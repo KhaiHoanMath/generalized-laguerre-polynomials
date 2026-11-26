@@ -2,6 +2,7 @@ import Laguerre.FactorPacketEnergy
 import Laguerre.UniformArithmetic
 import Laguerre.LogarithmicFormsFibers
 import Laguerre.SmallParameter
+import Laguerre.RootGapUniform
 
 /-!
 # Uniform irreducibility after the Farey estimate
@@ -11,10 +12,11 @@ Both are proved in the project. Consequently the uniform irreducibility
 argument needs only the small-parameter range and the height of reducible
 specializations. In the large-parameter range even the former is unnecessary.
 
-The strongest theorem derives the small-parameter range from the explicit
-root gap `n/4 < ‖z‖-s+1`, using the quantitative prime number theorem and
-the prime-square obstruction. The remaining inputs are this geometric gap
-and the explicitly stated prime specialization of Matveev's estimate.
+The complete small-parameter theorem now supplies the general root gap,
+the quantitative prime number theorem, and the prime-square obstruction
+internally. Uniform irreducibility for all positive integral parameters
+therefore requires only the explicitly stated prime specialization of
+Matveev's estimate. Earlier interfaces are retained for compatibility.
 -/
 
 namespace Laguerre
@@ -115,5 +117,33 @@ theorem uniform_irreducible_of_root_gap (hMat : MatveevPrimeEstimate)
   intro n s hn hs hsmall
   exact small n s ((le_max_right ..).trans hn) hs hsmall
     (gap n s ((le_max_left ..).trans hn) hs hsmall)
+
+/-- Uniform irreducibility from the local crossing-sign statement and the
+prime specialization of Matveev. The boundary extension, Hermite coverage,
+maximum principle, Schur root gap, and small-parameter arithmetic are all
+supplied by proved theorems. The local sign remains an explicit input of this earlier interface. -/
+theorem uniform_irreducible_of_crossing_signs (hMat : MatveevPrimeEstimate)
+    (Ncross : ℕ)
+    (hcross : ∀ n : ℕ, Ncross ≤ n → RootModulusCrossingSignSamples n) :
+    ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → 0 < s → Irreducible (H n (s:ℚ)) :=
+  uniform_irreducible_of_root_gap hMat Ncross
+    (uniform_quarter_root_gap_of_crossing_samples Ncross hcross)
+
+/-- The complete small-parameter irreducibility theorem. All analytic
+root-gap and prime-distribution inputs are supplied by proved theorems. -/
+theorem exists_small_parameter_irreducible :
+    ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → 0 < s →
+      (s:ℝ) < (n:ℝ)^(5/2:ℝ) → Irreducible (H n (s:ℚ)) := by
+  obtain ⟨N, hsmall⟩ := exists_small_parameter_irreducible_of_gap
+  exact ⟨N, fun n s hn hs hsize =>
+    hsmall n s hn hs hsize (fun z hz => quarter_root_gap_nat n s hs hz)⟩
+
+/-- Uniform irreducibility for all positive integral parameters. The prime
+specialization of Matveev is the sole remaining mathematical input; the
+general root gap and all family-specific arithmetic estimates are proved. -/
+theorem uniform_irreducible_of_matveev (hMat : MatveevPrimeEstimate) :
+    ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → 0 < s → Irreducible (H n (s:ℚ)) := by
+  obtain ⟨Nsmall, hsmall⟩ := exists_small_parameter_irreducible
+  exact uniform_irreducible_of_small_parameter hMat Nsmall hsmall
 
 end Laguerre

@@ -55,16 +55,16 @@ import Laguerre
 #check Laguerre.irreducible_of_packet_occupations
 
 -- Conditional only on the stated prime-logarithm estimate.
-#check Laguerre.large_parameter_irreducible_of_matveev
+#check Laguerre.uniform_irreducible_of_matveev
 
 -- The exact remaining inputs to the current uniform reduction.
 #print Laguerre.ReducedAlternatingInputs
-#check Laguerre.uniform_from_root_gap_and_reduced_group_estimates
-#print axioms Laguerre.uniform_from_root_gap_and_reduced_group_estimates
+#check Laguerre.uniform_from_matveev_and_reduced_group_estimates
+#print axioms Laguerre.uniform_from_matveev_and_reduced_group_estimates
 
 -- Prime distribution and the cubic Galois argument have complete proofs.
 #check Laguerre.exists_prime_interval_lower
-#check Laguerre.exists_small_parameter_irreducible_of_gap
+#check Laguerre.exists_small_parameter_irreducible
 #check Laguerre.exists_cubic_galois_primitive
 #print axioms Laguerre.exists_cubic_galois_primitive
 #check Laguerre.exists_cubic_containsAlternating
@@ -72,12 +72,19 @@ import Laguerre
 #check Laguerre.exists_no_subpower_block
 #print axioms Laguerre.exists_no_subpower_block
 
+-- The uniform root gap and actual boundary sign are unconditional.
+#check Laguerre.quarter_root_gap_of_one_le
+#print axioms Laguerre.quarter_root_gap_of_one_le
+#check Laguerre.nonnegative_root_modulus_boundary
+
 -- Actual root continuation and singular asymptotics.
 #check Laguerre.exists_holomorphic_root_modulus
 #check Laguerre.exists_singular_root_asymptotics
 #check Laguerre.exists_holomorphic_root_modulus_complex_infty
 #check Laguerre.exists_holomorphic_root_modulus_complex_infty_remainder
 #check Laguerre.positive_root_count_eq_negative_interval
+#check Laguerre.real_root_count_eq_negative_interval
+#check Laguerre.upper_half_plane_root_count_eq_negative_interval
 
 -- Actual degree-two representing measure and analytic consequences.
 #check Laguerre.quadraticRootMeasure_mass
