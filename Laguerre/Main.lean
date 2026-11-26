@@ -1,4 +1,6 @@
-import Laguerre.Alternating
+import Laguerre.QuadraticHeight
+import Laguerre.UniformArithmetic
+import Laguerre.LogarithmicFormsFibers
 
 /-!
 # The uniform theorem and its remaining mathematical hypotheses
@@ -18,6 +20,18 @@ structure IrreducibilityInputs (n s : ℕ) : Prop where
   farey : (n : ℝ)^(5/2 : ℝ) ≤ s → ∀ d, SmallFactor n s d →
     d < 4800 ∨ ((n : ℝ)/4800)^(1/4 : ℝ) < Real.log ((s : ℝ)+n) / Real.log n
 
+private theorem eventually_log_degree {n : ℕ} (hb : 3^10000 ≤ n) :
+    0 < n ∧ 10000 ≤ Real.log (n : ℝ) := by
+  have hb' : (3:ℝ)^10000 ≤ n := by exact_mod_cast hb
+  have hn : 0 < n := (pow_pos (by decide : 0 < 3) _).trans_le hb
+  have hlog3 : (1:ℝ) ≤ Real.log 3 :=
+    (Real.le_log_iff_exp_le (by norm_num)).mpr Real.exp_one_lt_three.le
+  refine ⟨hn, ?_⟩
+  have h := Real.log_le_log (by positivity) hb'
+  rw [Real.log_pow] at h
+  norm_num at h
+  linarith
+
 /-- The conditional assembly of Theorem 1.1, with all quantitative
 and group-theoretic inputs exposed in the type. -/
 theorem uniform_from_estimates (Nirr Ngal A : ℕ)
@@ -26,18 +40,39 @@ theorem uniform_from_estimates (Nirr Ngal A : ℕ)
     UniformFrom (max (max Nirr (3^10000)) (max Ngal (galoisComparisonThreshold A))) := by
   apply uniformFrom_max
   · intro n s hn hs
-    have hb : 3^10000 ≤ n := (le_max_right ..).trans hn
-    have hb' : (3:ℝ)^10000 ≤ n := by exact_mod_cast hb
-    have hn0 : 0 < n := (pow_pos (by decide : 0 < 3) _).trans_le hb
-    have hlog3 : (1:ℝ) ≤ Real.log 3 :=
-      (Real.le_log_iff_exp_le (by norm_num)).mpr Real.exp_one_lt_three.le
-    have hlog : 10000 ≤ Real.log (n:ℝ) := by
-      have h := Real.log_le_log (by positivity) hb'
-      rw [Real.log_pow] at h
-      norm_num at h
-      linarith
+    obtain ⟨hn0,hlog⟩ := eventually_log_degree ((le_max_right ..).trans hn)
     have h := irr n s ((le_max_left ..).trans hn) hs
     exact irreducible_of_four_estimates n s hn0 hs hlog h.small_parameter h.height h.tangent h.farey
   · exact alternating_from_common_threshold A Ngal gal
+
+/-- The two family-specific irreducibility estimates that remain after the
+four-fiber height reduction and the unconditional tangent degree theorem. -/
+structure RemainingIrreducibilityInputs (n s : ℕ) : Prop where
+  small_parameter : (s:ℝ) < (n:ℝ)^(5/2:ℝ) → Irreducible (H n (s:ℚ))
+  farey : (n:ℝ)^(5/2:ℝ) ≤ s → ∀ d, SmallFactor n s d →
+    d < 4800 ∨ ((n:ℝ)/4800)^(1/4:ℝ) < Real.log ((s:ℝ)+n) / Real.log n
+
+/-- Theorem 1.1 reduced to the prime case of Matveev, the two outstanding
+factor estimates, and the outstanding group estimates. The height of
+reducible fibers, the tangent factor-degree bound and the real quadratic
+block bound are derived inside this proof. -/
+theorem uniform_from_remaining_estimates (hMat : MatveevPrimeEstimate) (Nirr Ngal A : ℕ)
+    (irr : ∀ n s : ℕ, Nirr ≤ n → 0 < s → RemainingIrreducibilityInputs n s)
+    (gal : ∀ n s : ℕ, Ngal ≤ n → 0 < s → RemainingAlternatingInputs n s A) :
+    ∃ N : ℕ, UniformFrom N := by
+  obtain ⟨Nh, height⟩ := reducible_height_of_matveev hMat (ε := 1/8) (by norm_num)
+  let N₁ := max (max Nh Nirr) (3^10000)
+  let N₂ := max Ngal (galoisComparisonThreshold A)
+  refine ⟨max N₁ N₂, uniformFrom_max N₁ N₂ ?_ ?_⟩
+  · intro n s hn hs
+    have hcut : max Nh Nirr ≤ n := (le_max_left ..).trans hn
+    obtain ⟨hn0,hlog⟩ := eventually_log_degree ((le_max_right ..).trans hn)
+    have h := irr n s ((le_max_right ..).trans hcut) hs
+    exact irreducible_from_three_estimates n s hn0 hs hlog h.small_parameter
+      (height n s ((le_max_left ..).trans hcut) hs) h.farey
+  · apply alternating_from_common_threshold
+    intro n s hn hs
+    exact { gal n s hn hs with
+      real_quadratic := fun hf B hc _ hr => real_quadratic_block_height hs hf B hc hr }
 
 end Laguerre

@@ -11,6 +11,14 @@ $$
 
 **Formalization status.** The project contains unconditional proofs of the results listed below and conditional reductions for the uniform theorem. The existence of an effective degree bound valid for every positive integer parameter is still open in this Lean development. The main declarations use the Galois action on the complex roots of the actual polynomial.
 
+## Proofs added in the continuation
+
+- [Adelic matrix energy](Laguerre/MatrixEnergy.lean) proves Theorem 3.4 for the roots in a finite Galois splitting field. It combines the [local valuation inequality](Laguerre/GlobalEnergy.lean), the [product formula with Galois-invariant real weights](Laguerre/AdelicProduct.lean) and the [archimedean disk inequality](Laguerre/EnergyArchimedean.lean). [Complex root separation](Laguerre/EnergyComplexSeparation.lean) holds for every real parameter s ≥ n with the stronger constant 1/10.
+- [Lemma 3.15](Laguerre/UniformArithmetic.lean) proves the tangent factor-degree bound for actual rational factors. [Lemma 4.20](Laguerre/QuadraticHeight.lean) proves the real quadratic block height bound from the block stabilizer's fixed field. The [height of reducible specializations](Laguerre/LogarithmicFormsFibers.lean) now follows from the precise external prime-log estimate of Matveev.
+- [Root moduli](Laguerre/RootRepresentation.lean) has a uniqueness proof in all degrees, [locally analytic root branches](Laguerre/RootRepContinuation.lean), and an [explicit absolutely continuous representing measure in degree two](Laguerre/RootRepQuadratic.lean).
+- [Quartic Galois groups](Laguerre/ExceptionalPairs.lean) contain the alternating group at every positive integral parameter. The [verified finite search](Laguerre/ExceptionalPairsSearch.lean) describes exactly the reducible positive parameters in each fixed degree.
+- [Theorem 1.1](Laguerre/Main.lean) has a stronger conditional end theorem, `uniform_from_remaining_estimates`. Its hypotheses omit the tangent and real quadratic estimates. The prime case of Matveev, the small-parameter and Farey bounds, and seven group estimates remain inputs to that theorem.
+
 ## Selected unconditional results
 
 The table gives representative results from the project. Each linked file contains the exact statement and its namespace.
@@ -33,7 +41,7 @@ The table gives representative results from the project. Each linked file contai
 
 The conditional assembly [uniform_from_estimates](Laguerre/Main.lean) states precisely which estimates suffice for Theorem 1.1 and gives the resulting threshold. In [Uniformity](Laguerre/Uniformity.lean), `irreducible_of_four_estimates` applies the small-parameter, height, tangent, and Farey estimates to a monic proper divisor of the actual specialization. In [Alternating](Laguerre/Alternating.lean), `alternating_from_common_threshold` constructs the field of a Galois block, proves that its degree equals the number of blocks, and checks the final real and imaginary quadratic contradictions under the recorded estimates.
 
-The [review](verification/REVIEW.md) identifies which parts of the manuscript still require proofs in Lean, including the root-modulus representation, global energy estimates, logarithmic forms, Laurent jets, and Runge effectivity.
+The [review](verification/REVIEW.md) identifies which parts of the manuscript still require proofs in Lean, including the general root-modulus existence theorem, applications of energy to specializations, logarithmic forms, Laurent jets, and Runge effectivity.
 
 ## Reproducing the checks
 

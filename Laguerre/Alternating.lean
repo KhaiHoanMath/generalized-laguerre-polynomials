@@ -98,10 +98,9 @@ theorem rootBlock_of_not_primitive {f : ℚ[X]} (hf : Irreducible f)
   by_contra hn
   exact hempty ⟨⟨B, hB, fun hs => hn (Or.inl hs), fun hu => hn (Or.inr hu)⟩⟩
 
-/-- The local, group-theoretic and two-block estimates used in the closing
-argument of Section 4, specialized to a single degree and parameter.
-The real and imaginary estimates refer to the fixed field of the given block. -/
-structure AlternatingInputs (n s : ℕ) (C : ℝ) : Prop where
+/-- The group-theoretic and arithmetic inputs in Section 4 that remain after
+the real quadratic height estimate is proved. -/
+structure RemainingAlternatingInputs (n s : ℕ) (C : ℝ) : Prop where
   /-- Proposition `prop:cubic-range`, conditional on irreducibility. -/
   cubic : (s : ℝ) ≤ (n : ℝ)^3 / (10*Real.log n) →
     Irreducible (H n (s : ℚ)) → ContainsAlternating (H n (s : ℚ))
@@ -118,10 +117,6 @@ structure AlternatingInputs (n s : ℕ) (C : ℝ) : Prop where
   /-- Proposition `prop:block-parameter-cap`. -/
   many_blocks : ∀ B : RootBlock (H n (s : ℚ)), 3 ≤ B.size → 3*B.size ≤ n →
     Real.log s ≤ C*(Real.log n)^9
-  /-- Lemma `be:real-quadratic-bound`. -/
-  real_quadratic : Irreducible (H n (s : ℚ)) →
-    ∀ B : RootBlock (H n (s : ℚ)), B.count = 2 → Module.finrank ℚ B.blockField = 2 →
-    B.HasRealEmbedding → Real.log s < 2*n*Real.log n
   /-- Proposition `eqn:imaginary-upper-bound`. -/
   imaginary_quadratic : ∀ B : RootBlock (H n (s : ℚ)), B.count = 2 →
     Module.finrank ℚ B.blockField = 2 → ¬ B.HasRealEmbedding →
@@ -129,6 +124,14 @@ structure AlternatingInputs (n s : ℕ) (C : ℝ) : Prop where
   /-- Corollary `fea:polynomial-height-exclusion` with κ = 6 and D = 5. -/
   nearby_nodes : (Real.log n)^6 ≤ Real.log s → Real.log s ≤ (n : ℝ)^5 →
     ¬ Nonempty (RootBlock (H n (s : ℚ)))
+
+/-- The original interface to the final permutation-group comparison. The
+remaining-estimates theorem supplies the real quadratic field bound itself. -/
+structure AlternatingInputs (n s : ℕ) (C : ℝ) : Prop extends RemainingAlternatingInputs n s C where
+  /-- Lemma `be:real-quadratic-bound`. -/
+  real_quadratic : Irreducible (H n (s : ℚ)) →
+    ∀ B : RootBlock (H n (s : ℚ)), B.count = 2 → Module.finrank ℚ B.blockField = 2 →
+    B.HasRealEmbedding → Real.log s < 2*n*Real.log n
 
 /-- The degree-only comparisons at the start of the proof of
 `thm:conditional-alternating`. -/
