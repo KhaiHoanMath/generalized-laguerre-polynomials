@@ -58,9 +58,23 @@ import Laguerre
 #check Laguerre.uniform_irreducible_of_matveev
 
 -- The exact remaining inputs to the current uniform reduction.
-#print Laguerre.ReducedAlternatingInputs
-#check Laguerre.uniform_from_matveev_and_reduced_group_estimates
-#print axioms Laguerre.uniform_from_matveev_and_reduced_group_estimates
+#print Laguerre.MatveevRationalEstimate
+#print Laguerre.ResidualAlternatingInputs
+#check Laguerre.uniform_from_matveev_and_three_group_estimates
+#print axioms Laguerre.uniform_from_matveev_and_three_group_estimates
+
+-- New block arithmetic and actual exceptional-action exclusions.
+#check Laguerre.exists_no_pair_block
+#check Laguerre.exists_many_blocks_height_of_matveev
+#check Laguerre.exists_prime_order_large_fixedPointRatio
+#check Laguerre.exists_no_cartesian_root_action
+#check Laguerre.exists_rough_prime_non_square_on_dense_set
+#check Laguerre.exists_rough_prime_non_cube_on_dense_set
+
+-- Normalized Padé polynomials, including their actual root actions.
+#check Laguerre.padeTable_jet
+#check Laguerre.padeTable_irreducible_of_matveev
+#check Laguerre.padeTable_uniform_of_matveev_and_three_group_estimates
 
 -- Prime distribution and the cubic Galois argument have complete proofs.
 #check Laguerre.exists_prime_interval_lower

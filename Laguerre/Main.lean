@@ -3,17 +3,18 @@ import Laguerre.UniformArithmetic
 import Laguerre.LogarithmicFormsFibers
 import Laguerre.UniformIrreducibility
 import Laguerre.AlternatingReduction
+import Laguerre.AlternatingArithmeticReduction
+import Laguerre.RootModulusGap
 
 /-!
 # The uniform theorem and its remaining mathematical hypotheses
 
-The current entry point is `uniform_from_matveev_and_reduced_group_estimates`.
-The general root gap is proved from actual global branches, canonical
-logarithms, singular crossing phases, and the half-plane maximum principle.
-All family-specific irreducibility estimates are supplied internally.
-The prime case of Matveev and five reduced group estimates remain explicit
-mathematical inputs. Cubic alternating containment and the full subpower
-block obstruction are supplied internally as well.
+The newest entry point is `uniform_from_matveev_and_three_group_estimates`.
+The root gap, actual boundary sign, both parameter ranges of irreducibility,
+pair-block exclusion, many-block height bound, cubic alternating containment,
+full subpower block obstruction, and real quadratic block bound are supplied
+internally. The universal rational Matveev estimate and three residual group
+estimates remain explicit mathematical hypotheses.
 
 The earlier interfaces are retained for compatibility. Their thresholds are
 explicit expressions in common thresholds for the supplied estimates.
@@ -123,7 +124,7 @@ theorem uniform_from_root_gap_and_group_estimates
   exact { gal n s hn hs with
     real_quadratic := fun hf B hc _ hr => real_quadratic_block_height hs hf B hc hr }
 
-/-- The earlier root-gap reduction of Theorem 1.1. Cubic alternating containment and
+/-- An earlier reduction of Theorem 1.1. Cubic alternating containment and
 the full subpower block obstruction are proved internally. The input record
 exposes five group estimates needed only for irreducible specializations above
 the cubic range. The displayed root gap and the prime
@@ -140,6 +141,51 @@ theorem uniform_from_root_gap_and_reduced_group_estimates
   obtain ⟨Nirr, hirr⟩ := uniform_irreducible_of_root_gap hMat Nroot gap
   obtain ⟨Nalt, halt⟩ := alternating_from_reduced_group_estimates Ngal A gal
   exact ⟨max Nirr Nalt, uniformFrom_max Nirr Nalt hirr halt⟩
+
+/-- Uniform irreducibility needs only the universal rational Matveev
+estimate and the boundary sign for actual modulus continuations. The
+boundary limits, full-slit asymptotics, root gap, and factor estimates
+are derived internally. -/
+theorem uniform_irreducible_of_modulus_boundary_sign
+    (hMat : MatveevRationalEstimate) (Nroot : ℕ)
+    (sign : ∀ n : ℕ, Nroot≤n → ModulusBoundarySign n) :
+    ∃ N : ℕ, ∀ n s : ℕ, N≤n → 0<s → Irreducible (H n (s:ℚ)) := by
+  apply uniform_irreducible_of_root_gap hMat.prime Nroot
+  intro n s hn hs _ z hz
+  exact quarter_root_gap_of_modulus_boundary_sign (sign n hn) hs hz
+
+/-- The current main reduction with a root-gap input. The many-block
+height estimate is proved from the rational Matveev hypothesis; the three
+remaining group estimates apply only to irreducible specializations above
+the cubic range. -/
+theorem uniform_from_root_gap_and_three_group_estimates
+    (hMat : MatveevRationalEstimate) (Nroot Ngal : ℕ)
+    (gap : ∀ n s : ℕ, Nroot≤n → 0<s →
+      (s:ℝ)<(n:ℝ)^(5/2:ℝ) →
+      ∀ z : ℂ, (H n (s:ℂ)).IsRoot z → (n:ℝ)/4<‖z‖-(s:ℝ)+1)
+    (gal : ∀ n s : ℕ, Ngal≤n → 0<s →
+      Irreducible (H n (s:ℚ)) →
+      (n:ℝ)^3/(10*Real.log n)<s → ResidualAlternatingInputs n s) :
+    ∃ N : ℕ, UniformFrom N := by
+  obtain ⟨Nirr,hirr⟩ := uniform_irreducible_of_root_gap hMat.prime Nroot gap
+  obtain ⟨Nalt,halt⟩ := alternating_from_matveev_and_three_group_estimates hMat Ngal gal
+  exact ⟨max Nirr Nalt,uniformFrom_max Nirr Nalt hirr halt⟩
+
+/-- An earlier reduction of Theorem 1.1. All its additional
+mathematical assumptions appear in the type: one universal logarithmic-form
+bound, the actual modulus boundary sign, and three group estimates. This is
+a conditional theorem, not a claim that those assumptions are proved. -/
+theorem uniform_from_boundary_sign_and_group_estimates
+    (hMat : MatveevRationalEstimate) (Nroot Ngal : ℕ)
+    (sign : ∀ n : ℕ, Nroot≤n → ModulusBoundarySign n)
+    (gal : ∀ n s : ℕ, Ngal≤n → 0<s →
+      Irreducible (H n (s:ℚ)) →
+      (n:ℝ)^3/(10*Real.log n)<s → ResidualAlternatingInputs n s) :
+    ∃ N : ℕ, UniformFrom N := by
+  apply uniform_from_root_gap_and_three_group_estimates hMat Nroot Ngal
+  · intro n s hn hs _ z hz
+    exact quarter_root_gap_of_modulus_boundary_sign (sign n hn) hs hz
+  · exact gal
 
 /-- Theorem 1.1 reduced to the local analytic crossing sign, the prime
 case of Matveev, and the five remaining group estimates. Global root
@@ -168,5 +214,20 @@ theorem uniform_from_matveev_and_reduced_group_estimates
   obtain ⟨Nirr, hirr⟩ := uniform_irreducible_of_matveev hMat
   obtain ⟨Nalt, halt⟩ := alternating_from_reduced_group_estimates Ngal A gal
   exact ⟨max Nirr Nalt, uniformFrom_max Nirr Nalt hirr halt⟩
+
+/-- The strongest current reduction of Theorem 1.1. The general root gap
+and all family-specific irreducibility estimates are proved internally.
+The many-block height estimate follows from the same universal rational
+Matveev input, and blocks of size two are excluded unconditionally in the
+required range. Exactly the three displayed group estimates remain. -/
+theorem uniform_from_matveev_and_three_group_estimates
+    (hMat : MatveevRationalEstimate) (Ngal : ℕ)
+    (gal : ∀ n s : ℕ, Ngal≤n → 0<s →
+      Irreducible (H n (s:ℚ)) →
+      (n:ℝ)^3/(10*Real.log n)<s → ResidualAlternatingInputs n s) :
+    ∃ N : ℕ, UniformFrom N := by
+  obtain ⟨Nirr,hirr⟩ := uniform_irreducible_of_matveev hMat.prime
+  obtain ⟨Nalt,halt⟩ := alternating_from_matveev_and_three_group_estimates hMat Ngal gal
+  exact ⟨max Nirr Nalt,uniformFrom_max Nirr Nalt hirr halt⟩
 
 end Laguerre
