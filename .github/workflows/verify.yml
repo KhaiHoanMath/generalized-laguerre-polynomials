@@ -1,0 +1,16 @@
+name: Verify the Lean development
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: 'false'
+          use-mathlib-cache: 'false'
+          build: 'false'
+      - name: Build, audit axioms, and check the Appell certificate
+        run: bash verification/check.sh --fetch-cache
