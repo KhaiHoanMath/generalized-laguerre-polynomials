@@ -1,0 +1,90 @@
+# Verification guide
+
+The proofs use Lean **4.33.1** and mathlib commit
+**0df444a360eaa60ab8c11dca51a86af692955474**, as recorded in
+[lean-toolchain](../lean-toolchain), [lakefile.toml](../lakefile.toml), and
+[lake-manifest.json](../lake-manifest.json).
+
+## Build and audit
+
+From the repository root, with elan, Bash, and Python 3.9 or later installed:
+
+```sh
+bash verification/check.sh --fetch-cache
+```
+
+For subsequent runs with the dependency cache already present:
+
+```sh
+bash verification/check.sh
+```
+
+The script checks that [Laguerre.lean](../Laguerre.lean) imports every project
+module, builds those modules in dependency order, builds the library entry
+point, runs the transitive axiom audit, and recomputes the Appendix B
+certificate. The [GitHub Actions workflow](../.github/workflows/verify.yml)
+runs the same command on pushes and pull requests.
+
+## What the axiom audit establishes
+
+[Audit.lean](Audit.lean) traverses every declaration in every imported
+`Laguerre` module and examines its transitive axiom dependencies. It permits
+only `propext`, `Classical.choice`, and `Quot.sound`. A proof depending on
+`sorryAx` or a newly introduced mathematical axiom fails this check.
+
+A theorem may still be conditional on an explicit mathematical hypothesis.
+That hypothesis belongs to the theorem's type and is not an axiom dependency.
+For this reason, a successful axiom audit does not establish that Theorem 1.1
+has been proved unconditionally. Its remaining hypotheses are displayed in
+[Main.lean](../Laguerre/Main.lean) and listed in the [main README](../README.md).
+
+## Inspecting the mathematical statements
+
+After building, save the following in a temporary Lean file and run
+`lake env lean` on that file:
+
+```lean
+import Laguerre
+
+-- No unproved energy or packet hypothesis: the actual factor theorem.
+#check Laguerre.farey_factor_degree
+#print axioms Laguerre.farey_factor_degree
+
+-- A finite arithmetic criterion for actual rational irreducibility.
+#check Laguerre.irreducible_of_normalized_packet_minima
+#check Laguerre.irreducible_of_packet_occupations
+
+-- Conditional only on the stated prime-logarithm estimate.
+#check Laguerre.large_parameter_irreducible_of_matveev
+
+-- The exact remaining inputs to the current uniform reduction.
+#print Laguerre.RemainingAlternatingInputs
+#check Laguerre.uniform_from_small_parameter_and_group_estimates
+#print axioms Laguerre.uniform_from_small_parameter_and_group_estimates
+
+-- Actual degree-two representing measure and analytic consequences.
+#check Laguerre.quadraticRootMeasure_mass
+#check Laguerre.quadratic_root_modulus_measure_unique
+#check Laguerre.quadratic_excess_strict_derivative_signs
+```
+
+For the finite packet criterion, the occupation sets, divisibility conditions,
+and squared-discrepancy minima are finite integer data. The final comparison
+also involves real logarithms and square roots; an application must supply
+rigorous proofs of those inequalities. A floating-point computation alone
+does not discharge them.
+
+## Independent finite calculation
+
+[appell_certificate.py](appell_certificate.py) recomputes the 28 residues
+printed in Appendix B from the defining falling-factorial coefficients. It
+is an independent check of those arithmetic values. The Lean finite-field
+factorizations and resultant proofs are separate declarations in the Appell
+modules, checked by the Lean kernel.
+
+## Mathematical coverage
+
+[REVIEW.md](REVIEW.md) gives the manuscript-to-code coverage and identifies
+the unfinished constructions. [AUDIT_2026-11-26.md](AUDIT_2026-11-26.md)
+records an independent review of the new interfaces, constants, and analytic
+dependencies. Neither document replaces the exact Lean theorem types.

@@ -7,17 +7,48 @@ H_{n,s}(X)=\sum_{k=0}^n\binom nk(s)_kX^{n-k},
 \qquad (s)_k=s(s+1)\cdots(s+k-1).
 $$
 
-[Paper on Hexagon](https://hexagonmath.org/pdf/2611.00087v1) · [Lean entry point](Laguerre.lean) · [Manuscript review and proof coverage](verification/REVIEW.md)
+[Revised manuscript source](paper/Generalized_Laguerre_Revised.tex) · [Public preprint on Hexagon](https://hexagonmath.org/pdf/2611.00087v1) · [Lean entry point](Laguerre.lean) · [Manuscript review and proof coverage](verification/REVIEW.md) · [Independent mathematical audit](verification/AUDIT_2026-11-26.md)
 
-**Formalization status.** The project contains unconditional proofs of the results listed below and conditional reductions for the uniform theorem. The existence of an effective degree bound valid for every positive integer parameter is still open in this Lean development. The main declarations use the Galois action on the complex roots of the actual polynomial.
+The revised LaTeX source is the exact author-supplied copy used in this continuation. The theorem numbering below follows that copy.
 
-## Proofs added in the continuation
+**Formalization status.** The Farey factor-degree dichotomy is now proved for the actual Laguerre polynomial, including all local root counts, rational factor occupations, and global energy estimates. **Theorem 1.1 is still conditional in this development.** Its strongest current reduction requires Matveev's prime-logarithm estimate, irreducibility in the small-parameter range, and seven group estimates. No `sorry` or additional axiom is used to supply these missing mathematical results. The Galois conclusions use the action on the complex roots of the specified rational polynomial.
 
-- [Adelic matrix energy](Laguerre/MatrixEnergy.lean) proves Theorem 3.4 for the roots in a finite Galois splitting field. It combines the [local valuation inequality](Laguerre/GlobalEnergy.lean), the [product formula with Galois-invariant real weights](Laguerre/AdelicProduct.lean) and the [archimedean disk inequality](Laguerre/EnergyArchimedean.lean). [Complex root separation](Laguerre/EnergyComplexSeparation.lean) holds for every real parameter s ≥ n with the stronger constant 1/10.
-- [Lemma 3.15](Laguerre/UniformArithmetic.lean) proves the tangent factor-degree bound for actual rational factors. [Lemma 4.20](Laguerre/QuadraticHeight.lean) proves the real quadratic block height bound from the block stabilizer's fixed field. The [height of reducible specializations](Laguerre/LogarithmicFormsFibers.lean) now follows from the precise external prime-log estimate of Matveev.
-- [Root moduli](Laguerre/RootRepresentation.lean) has a uniqueness proof in all degrees, [locally analytic root branches](Laguerre/RootRepContinuation.lean), and an [explicit absolutely continuous representing measure in degree two](Laguerre/RootRepQuadratic.lean).
-- [Quartic Galois groups](Laguerre/ExceptionalPairs.lean) contain the alternating group at every positive integral parameter. The [verified finite search](Laguerre/ExceptionalPairsSearch.lean) describes exactly the reducible positive parameters in each fixed degree.
-- [Theorem 1.1](Laguerre/Main.lean) has a stronger conditional end theorem, `uniform_from_remaining_estimates`. Its hypotheses omit the tangent and real quadratic estimates. The prime case of Matveev, the small-parameter and Farey bounds, and seven group estimates remain inputs to that theorem.
+## Main declarations
+
+Declaration names are in namespace `Laguerre`, with additional namespaces shown explicitly. Each linked file gives the exact hypotheses.
+
+| Manuscript result | Public Lean declaration | Status |
+| --- | --- | --- |
+| Theorem 1.1: uniform arithmetic | `uniform_from_small_parameter_and_group_estimates` | [Conditional reduction](Laguerre/Main.lean); remaining inputs listed below |
+| Proposition 3.21: uniform irreducibility | `uniform_irreducible_of_small_parameter` | [Conditional only on Matveev and the small-parameter range](Laguerre/UniformIrreducibility.lean) |
+| All sufficiently large n, uniformly for s ≥ n^(5/2) | `large_parameter_irreducible_of_matveev` | [Matveev's estimate is the sole unproved input](Laguerre/UniformIrreducibility.lean) |
+| Lemma 3.20: Farey alternative | `farey_factor_degree` | [Proved for every actual monic rational factor under the lemma's size hypotheses](Laguerre/FactorPacketEnergy.lean) |
+| Lemma 3.15: tangent factor-degree bound | `tangent_factor_degree` | [Proved](Laguerre/UniformArithmetic.lean) |
+| Theorem 3.4: adelic matrix energy | `Adelic.adelic_matrix_energy` | [Proved for the stated general data](Laguerre/MatrixEnergy.lean) |
+| Laguerre matrix energy and factor budget | `Adelic.laguerre_matrix_energy_budget`, `Adelic.factor_energy_budget` | [Family-specific data constructed and estimates proved](Laguerre/LaguerreEnergy.lean), [factor application](Laguerre/EnergyProjectors.lean) |
+| Exact local root packets and occupations | `Adelic.node_root_packets`, `Adelic.node_factor_occupation_dvd` | [Root counts](Laguerre/LaguerreRootPackets.lean) and [divisibility for rational factors](Laguerre/FactorOccupation.lean) proved |
+| Proposition 3.6: factor and block projectors | `Energy.chargeMatrix_blockMass`, `Energy.blockProjector_blockMass`, `Energy.blockProjector_prime_support_imbalance` | [Factor projector](Laguerre/EnergyProjectors.lean) and [block projector, occupation variance, and prime support bounds](Laguerre/BlockProjectors.lean) proved |
+| Energy of an actual Galois block | `RootBlock.energyMatrix_data`, `RootBlock.laguerre_packet_energy_bound` | [Orbit partition, splitting-field transport, matrix properties, and global and finite-prime energy bounds constructed](Laguerre/RootBlockEnergy.lean) |
+| Corollary 3.7 specialized to H | `irreducible_of_normalized_packet_minima` | [Finite numerical irreducibility criterion](Laguerre/PacketIrreducibility.lean) proved for n ≥ 2 and s ≥ n |
+| Theorem 2.5: representing measure | General uniqueness; `quadratic_root_modulus_measure_unique` in degree two | [General existence remains unfinished](Laguerre/RootRepresentation.lean); [degree-two existence](Laguerre/RootRepQuadratic.lean) and [analytic consequences](Laguerre/RootRepQuadraticAnalysis.lean) proved |
+| Hermite asymptotics underlying Corollary 2.6 | `exists_laguerre_root_hermite_asymptotics` | [Actual Laguerre root branches near infinity and all three asymptotic limits proved](Laguerre/HermiteBranchAsymptotics.lean) |
+
+The new Farey proof starts with the polynomial coefficients. Weighted Newton endpoints count the roots of each local radius. The norm of a rational factor's constant coefficient gives the occupation divisibility. A Galois-invariant rank-one matrix then connects these counts to the global energy inequality. The prime-counting and correction-sum bounds needed here are proved by elementary estimates inside Lean; the Farey theorem has no external prime-distribution hypothesis.
+
+For s ≥ n and log n ≥ 10000, and a positive semidefinite, Galois-invariant matrix Q with zero row sums, the proved elementary matrix budget is
+
+$$
+\mathcal E(Q)\le\operatorname{tr}(Q)
+\left(\frac12\log s+\frac{31}{20}\log n+\log40\right).
+$$
+
+This uses the proved correction bound `S(n) ≤ (21/20) log n` and disks of radius `sqrt(s/n)/20`. Its constants differ from the manuscript's sharper prime-sum version. It implies the exact factor bound needed in Lemma 3.17, `E < 3 n x(1-x) log s`, and preserves the Farey constant 4800.
+
+The numerical criterion minimizes the integer square `(nk-dN)²` over the finite admissible occupations `max(0,d-j) ≤ k ≤ min(d,n-j)` with `N=n-j` and `N ∣ e k`. It proves irreducibility if every candidate degree is excluded by an empty occupation set or by the explicit energy comparison. The purely local theorem `irreducible_of_packet_occupations` applies for every positive s. These criteria provide further routes for verified finite specializations; they do not supply the missing uniform small-parameter estimate automatically.
+
+For finite positive measures on a compact nonnegative interval, [BernsteinAnalysis](Laguerre/BernsteinAnalysis.lean) proves smoothness, the derivative formulas, and convergence to the total mass. Positive mass away from zero gives all strict derivative signs, strict increase, and strict concavity. For the actual degree-two measure, [RootRepQuadraticAnalysis](Laguerre/RootRepQuadraticAnalysis.lean) proves that mass is 1/2 and discharges this positivity condition.
+
+[HermiteScaling](Laguerre/HermiteScaling.lean) identifies the regular scaled family with the original Laguerre polynomial. [HermiteScalingDerivative](Laguerre/HermiteScalingDerivative.lean) proves its first parameter derivative is one third of the third Hermite derivative. The analytic implicit function theorem then constructs, at every Hermite root z, an actual Laguerre root for all sufficiently large real s with modulus excess tending to `(n−1)/3 + (Im z)²/6`. [BernsteinAsymptotics](Laguerre/BernsteinAsymptotics.lean) identifies this limit with the mass whenever the same branch has a representing measure. The global branch ordering and general representing-measure construction remain separate obligations.
 
 ## Selected unconditional results
 
@@ -39,11 +70,29 @@ The table gives representative results from the project. Each linked file contai
 
 ## Reading the uniform reductions
 
-The conditional assembly [uniform_from_estimates](Laguerre/Main.lean) states precisely which estimates suffice for Theorem 1.1 and gives the resulting threshold. In [Uniformity](Laguerre/Uniformity.lean), `irreducible_of_four_estimates` applies the small-parameter, height, tangent, and Farey estimates to a monic proper divisor of the actual specialization. In [Alternating](Laguerre/Alternating.lean), `alternating_from_common_threshold` constructs the field of a Galois block, proves that its degree equals the number of blocks, and checks the final real and imaginary quadratic contradictions under the recorded estimates.
+The current entry point is [uniform_from_small_parameter_and_group_estimates](Laguerre/Main.lean). Its conclusion is `∃ N, UniformFrom N`, where `UniformFrom N` requires irreducibility and alternating containment for every n ≥ N and every positive integral s. The following inputs still need proofs:
 
-The [review](verification/REVIEW.md) identifies which parts of the manuscript still require proofs in Lean, including the general root-modulus existence theorem, applications of energy to specializations, logarithmic forms, Laurent jets, and Runge effectivity.
+| Input | Exact remaining obligation |
+| --- | --- |
+| `MatveevPrimeEstimate` | The stated external lower bound for nonzero rational-prime logarithmic forms |
+| `small` | Uniform irreducibility for positive integers s < n^(5/2) |
+| `RemainingAlternatingInputs.cubic` | Alternating containment in the cubic parameter range, assuming irreducibility |
+| `.primitive` | Alternating containment for a primitive root action |
+| `.subpower` | Exclusion of block systems in the stated subpower height range |
+| `.pairs` | Exclusion of blocks of size two above the cubic range |
+| `.many_blocks` | The logarithmic parameter cap for at least three blocks of size at least three |
+| `.imaginary_quadratic` | The height bound for an imaginary quadratic block field |
+| `.nearby_nodes` | Exclusion of block systems in the specified polynomial height interval |
+
+The tangent and Farey bounds, the reduction of height to Matveev, and the real quadratic block bound are supplied by proved theorems. The earlier interfaces `uniform_from_estimates` and `uniform_from_remaining_estimates` remain available for compatibility, but ask for estimates that the new interface now derives.
+
+The exported existential conclusion records the uniform arithmetic assertion. Producing a complete computable absolute threshold from proved quantitative inputs, and the final list of exceptional pairs, is also unfinished. The existing fixed-degree search and parameter cap do not furnish that uniform list.
+
+The [review](verification/REVIEW.md) describes the missing constructions, including general root-modulus existence, the small-parameter prime-interval argument, group estimates, Laurent jets, and Runge effectivity. The [independent audit](verification/AUDIT_2026-11-26.md) checks the new Farey interfaces and distinguishes the uploaded manuscript from the public preprint.
 
 ## Reproducing the checks
+
+The [verification guide](verification/README.md) explains the build, the axiom audit, the finite certificate, and how to inspect the mathematical hypotheses of a theorem.
 
 The project pins Lean **4.33.1** and mathlib at **0df444a360eaa60ab8c11dca51a86af692955474**. With elan, Bash and Python 3.9 or later installed, run from the repository root
 
@@ -62,7 +111,12 @@ import Laguerre
 #check Laguerre.centered_partial_trace
 #check Laguerre.irreducible_of_parameter_ge_cap
 #check Laguerre.four_fiber_prime_support
+#check Laguerre.farey_factor_degree
+#check Laguerre.large_parameter_irreducible_of_matveev
+#check Laguerre.uniform_from_small_parameter_and_group_estimates
 #check Laguerre.prime_square_obstruction
 #check Laguerre.cubic_full_galois_group
 #check Laguerre.alternating_from_common_threshold
+#print axioms Laguerre.farey_factor_degree
+#print axioms Laguerre.uniform_from_small_parameter_and_group_estimates
 ```

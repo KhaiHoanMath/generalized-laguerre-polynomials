@@ -1,13 +1,18 @@
 import Laguerre.QuadraticHeight
 import Laguerre.UniformArithmetic
 import Laguerre.LogarithmicFormsFibers
+import Laguerre.UniformIrreducibility
 
 /-!
 # The uniform theorem and its remaining mathematical hypotheses
 
-The threshold below is an explicit expression in common thresholds for
-the estimates. An unconditional proof would have to produce those
-thresholds and prove the two records of estimates uniformly.
+The newest entry point is `uniform_from_small_parameter_and_group_estimates`.
+It derives the tangent and Farey factor bounds and the real quadratic block
+bound internally. The prime case of Matveev, the small-parameter range,
+and seven group estimates remain explicit mathematical hypotheses.
+
+The earlier interfaces are retained for compatibility. Their thresholds are
+explicit expressions in common thresholds for the supplied estimates.
 -/
 namespace Laguerre
 
@@ -45,15 +50,16 @@ theorem uniform_from_estimates (Nirr Ngal A : ℕ)
     exact irreducible_of_four_estimates n s hn0 hs hlog h.small_parameter h.height h.tangent h.farey
   · exact alternating_from_common_threshold A Ngal gal
 
-/-- The two family-specific irreducibility estimates that remain after the
-four-fiber height reduction and the unconditional tangent degree theorem. -/
+/-- The earlier two-estimate interface, retained for compatibility. The
+Farey field now has a proof in `farey_smallFactor`; the newest main theorem
+does not ask the caller to provide it. -/
 structure RemainingIrreducibilityInputs (n s : ℕ) : Prop where
   small_parameter : (s:ℝ) < (n:ℝ)^(5/2:ℝ) → Irreducible (H n (s:ℚ))
   farey : (n:ℝ)^(5/2:ℝ) ≤ s → ∀ d, SmallFactor n s d →
     d < 4800 ∨ ((n:ℝ)/4800)^(1/4:ℝ) < Real.log ((s:ℝ)+n) / Real.log n
 
-/-- Theorem 1.1 reduced to the prime case of Matveev, the two outstanding
-factor estimates, and the outstanding group estimates. The height of
+/-- An earlier reduction of Theorem 1.1 to the prime case of Matveev, two
+factor estimates, and the group estimates. The height of
 reducible fibers, the tangent factor-degree bound and the real quadratic
 block bound are derived inside this proof. -/
 theorem uniform_from_remaining_estimates (hMat : MatveevPrimeEstimate) (Nirr Ngal A : ℕ)
@@ -74,5 +80,23 @@ theorem uniform_from_remaining_estimates (hMat : MatveevPrimeEstimate) (Nirr Nga
     intro n s hn hs
     exact { gal n s hn hs with
       real_quadratic := fun hf B hc _ hr => real_quadratic_block_height hs hf B hc hr }
+
+/-- The strongest current assembly of Theorem 1.1. The large-parameter factor-energy
+estimates are proved, so the only family-specific irreducibility assumption
+is the range `s < n^(5/2)`. The prime-logarithm theorem and the seven entries
+of `RemainingAlternatingInputs` remain explicit hypotheses, not axioms. -/
+theorem uniform_from_small_parameter_and_group_estimates
+    (hMat : MatveevPrimeEstimate) (Nsmall Ngal A : ℕ)
+    (small : ∀ n s : ℕ, Nsmall ≤ n → 0 < s →
+      (s:ℝ) < (n:ℝ)^(5/2:ℝ) → Irreducible (H n (s:ℚ)))
+    (gal : ∀ n s : ℕ, Ngal ≤ n → 0 < s → RemainingAlternatingInputs n s A) :
+    ∃ N : ℕ, UniformFrom N := by
+  obtain ⟨Nirr, hirr⟩ := uniform_irreducible_of_small_parameter hMat Nsmall small
+  refine ⟨max Nirr (max Ngal (galoisComparisonThreshold A)),
+    uniformFrom_max Nirr (max Ngal (galoisComparisonThreshold A)) hirr ?_⟩
+  apply alternating_from_common_threshold
+  intro n s hn hs
+  exact { gal n s hn hs with
+    real_quadratic := fun hf B hc _ hr => real_quadratic_block_height hs hf B hc hr }
 
 end Laguerre
