@@ -8,7 +8,7 @@ done < <(python3 - <<'PYCACHE'
 from pathlib import Path
 from re import findall
 imports = set()
-for root in ("Laguerre", "PrimeNumberTheoremAnd"):
+for root in ("Laguerre", "PrimeNumberTheoremAnd", "PrimeCycleJordan"):
     for path in Path(root).rglob("*.lean"):
         imports.update(findall(
             r"(?m)^(?:(?:public|private) )?import (Mathlib[.][\w.]+)", path.read_text()))
@@ -18,18 +18,18 @@ PYCACHE
 if [[ "${1:-}" == "--fetch-cache" ]]; then
   lake exe cache get "${imports[@]}"
 fi
-# Compile both project and vendored PNT modules in dependency order to
+# Compile project and both vendored proof libraries in dependency order to
 # keep peak memory bounded. Mathlib dependencies use the pinned cache.
 module_order=$(python3 - <<'PYORDER'
 from graphlib import TopologicalSorter
 from pathlib import Path
 from re import findall
 graph = {}
-for root in ("Laguerre", "PrimeNumberTheoremAnd"):
+for root in ("Laguerre", "PrimeNumberTheoremAnd", "PrimeCycleJordan"):
     for path in sorted(Path(root).rglob("*.lean")):
         module = ".".join(path.with_suffix("").parts)
         graph[module] = findall(
-            r"(?m)^(?:(?:public|private) )?import ((?:Laguerre|PrimeNumberTheoremAnd)[.][\w.]+)$",
+            r"(?m)^(?:(?:public|private) )?import ((?:Laguerre|PrimeNumberTheoremAnd|PrimeCycleJordan)[.][\w.]+)$",
             path.read_text())
 umbrella = set(findall(r"(?m)^import (Laguerre[.]\w+)$", Path("Laguerre.lean").read_text()))
 if umbrella != {module for module in graph if module.startswith("Laguerre.")}:

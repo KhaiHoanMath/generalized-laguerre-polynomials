@@ -34,8 +34,8 @@ theorem eventually_cubic_has_prime_cycle :
     (by simpa only [natDegree_H] using hhalf) hdiv⟩
 
 /-- Irreducibility makes the actual cubic-range Galois action primitive.
-Thus the separate cubic alternating-group input follows from the primitive
-group input already used in the final theorem. -/
+The prime-cycle Jordan theorem upgrades this to alternating containment
+in `CubicAlternating.lean`. -/
 theorem eventually_cubic_galois_primitive :
     ∀ᶠ n : ℕ in atTop, ∀ s : ℕ, 0 < s →
       (s:ℝ) ≤ (n:ℝ)^3/(10*Real.log n) →

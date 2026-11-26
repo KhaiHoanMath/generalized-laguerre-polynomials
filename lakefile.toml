@@ -8,6 +8,9 @@ name = "Laguerre"
 [[lean_lib]]
 name = "PrimeNumberTheoremAnd"
 
+[[lean_lib]]
+name = "PrimeCycleJordan"
+
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"

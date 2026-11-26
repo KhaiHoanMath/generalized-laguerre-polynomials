@@ -19,6 +19,7 @@ import Laguerre.BlockSupport
 import Laguerre.CubicNewton
 import Laguerre.CubicPrimes
 import Laguerre.CubicPrimitivity
+import Laguerre.CubicAlternating
 import Laguerre.Discriminant
 import Laguerre.Edges
 import Laguerre.Effective
@@ -47,6 +48,7 @@ import Laguerre.HeightOnePackets
 import Laguerre.Hermite
 import Laguerre.HermiteBranchAsymptotics
 import Laguerre.HermiteGlobalAsymptotics
+import Laguerre.HermiteRemainder
 import Laguerre.HermiteModulusAsymptotics
 import Laguerre.HermiteModulusReal
 import Laguerre.HermiteScaling

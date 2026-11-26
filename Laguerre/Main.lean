@@ -11,7 +11,7 @@ The newest entry point is `uniform_from_root_gap_and_reduced_group_estimates`.
 It derives both parameter ranges of irreducibility, the tangent and Farey
 factor bounds, and the real quadratic block bound internally. The prime
 case of Matveev, the explicit uniform root gap, and five reduced group
-estimates remain mathematical hypotheses. Cubic primitivity and the
+estimates remain mathematical hypotheses. Cubic alternating containment and the
 full subpower block obstruction are supplied internally as well.
 
 The earlier interfaces are retained for compatibility. Their thresholds are
@@ -122,9 +122,10 @@ theorem uniform_from_root_gap_and_group_estimates
   exact { gal n s hn hs with
     real_quadratic := fun hf B hc _ hr => real_quadratic_block_height hs hf B hc hr }
 
-/-- The strongest current reduction of Theorem 1.1. Cubic primitivity and
+/-- The strongest current reduction of Theorem 1.1. Cubic alternating containment and
 the full subpower block obstruction are proved internally. The input record
-exposes the five remaining group estimates. The displayed root gap and the prime
+exposes five group estimates needed only for irreducible specializations above
+the cubic range. The displayed root gap and the prime
 case of Matveev are the remaining irreducibility inputs. -/
 theorem uniform_from_root_gap_and_reduced_group_estimates
     (hMat : MatveevPrimeEstimate) (Nroot Ngal A : ℕ)
@@ -132,7 +133,8 @@ theorem uniform_from_root_gap_and_reduced_group_estimates
       (s:ℝ) < (n:ℝ)^(5/2:ℝ) →
       ∀ z : ℂ, (H n (s:ℂ)).IsRoot z → (n:ℝ)/4 < ‖z‖-(s:ℝ)+1)
     (gal : ∀ n s : ℕ, Ngal ≤ n → 0 < s →
-      Irreducible (H n (s:ℚ)) → ReducedAlternatingInputs n s A) :
+      Irreducible (H n (s:ℚ)) →
+      (n:ℝ)^3/(10*Real.log n) < s → ReducedAlternatingInputs n s A) :
     ∃ N : ℕ, UniformFrom N := by
   obtain ⟨Nirr, hirr⟩ := uniform_irreducible_of_root_gap hMat Nroot gap
   obtain ⟨Nalt, halt⟩ := alternating_from_reduced_group_estimates Ngal A gal

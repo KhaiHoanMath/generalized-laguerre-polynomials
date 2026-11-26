@@ -1,12 +1,12 @@
 import Laguerre.QuadraticHeight
-import Laguerre.CubicPrimitivity
+import Laguerre.CubicAlternating
 import Laguerre.BlockSubpowerLarge
 
 /-!
 # Reduced inputs for the uniform alternating-group argument
 
-The cubic range is proved primitive and therefore uses the primitive
-case already required elsewhere. The full subpower block obstruction is
+The cubic range has a complete alternating-containment proof using the
+prime-cycle Jordan theorem. The full subpower block obstruction is
 proved in both block-count regimes, using block-product degrees and actual
 inertia orbits. This module exposes the five group estimates still needed
 by the final comparison.
@@ -17,7 +17,7 @@ open Polynomial MulAction
 
 attribute [local instance] Polynomial.Gal.splits_ℚ_ℂ
 
-/-- The remaining group estimates after supplying cubic primitivity,
+/-- The remaining group estimates after supplying cubic alternating containment,
 the full subpower obstruction, and the real quadratic height bound. -/
 structure ReducedAlternatingInputs (n s : ℕ) (C : ℝ) : Prop where
   /-- Alternating containment for a primitive root action. -/
@@ -42,21 +42,23 @@ All prime-counting, cubic Newton, subpower block, and real
 quadratic-field inputs are supplied by proved theorems. -/
 theorem alternating_from_reduced_group_estimates (Ngal A : ℕ)
     (inputs : ∀ n s : ℕ, Ngal ≤ n → 0 < s →
-      Irreducible (H n (s:ℚ)) → ReducedAlternatingInputs n s A) :
+      Irreducible (H n (s:ℚ)) →
+      (n:ℝ)^3/(10*Real.log n) < s → ReducedAlternatingInputs n s A) :
     ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → 0 < s →
       Irreducible (H n (s:ℚ)) → ContainsAlternating (H n (s:ℚ)) := by
-  obtain ⟨Ncub, hcub⟩ := exists_cubic_galois_primitive
+  obtain ⟨Ncub, hcub⟩ := exists_cubic_containsAlternating
   obtain ⟨Nblock, hblock⟩ := exists_no_subpower_block
   refine ⟨max (max Ngal (max Ncub Nblock)) (galoisComparisonThreshold A), ?_⟩
   intro n s hn hs hf
   have hcut : max Ngal (max Ncub Nblock) ≤ n := (le_max_left ..).trans hn
   have haux : max Ncub Nblock ≤ n := (le_max_right ..).trans hcut
-  have h := inputs n s ((le_max_left ..).trans hcut) hs hf
+  by_cases hsmall : (s:ℝ) ≤ (n:ℝ)^3/(10*Real.log n)
+  · exact hcub n s ((le_max_left ..).trans haux) hs hsmall hf
+  have h := inputs n s ((le_max_left ..).trans hcut) hs hf (lt_of_not_ge hsmall)
   apply containsAlternating_of_estimates hs hf
     (alternatingComparisons_of_threshold A ((le_max_right ..).trans hn))
   exact {
-    cubic := fun hc hirr => h.primitive
-      (hcub n s ((le_max_left ..).trans haux) hs hc hirr)
+    cubic := fun hc hirr => hcub n s ((le_max_left ..).trans haux) hs hc hirr
     primitive := h.primitive
     subpower := fun hlarge hheight =>
       hblock n ((le_max_right ..).trans haux) s hlarge hheight hf
