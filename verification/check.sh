@@ -4,23 +4,39 @@ cd "$(dirname "$0")/.."
 imports=()
 while IFS= read -r name; do
   imports+=("$name")
-done < <(awk '$1 == "import" && $2 ~ /^Mathlib[.]/ {print $2}' Laguerre/*.lean | sort -u)
+done < <(python3 - <<'PYCACHE'
+from pathlib import Path
+from re import findall
+imports = set()
+for root in ("Laguerre", "PrimeNumberTheoremAnd"):
+    for path in Path(root).rglob("*.lean"):
+        imports.update(findall(
+            r"(?m)^(?:(?:public|private) )?import (Mathlib[.][\w.]+)", path.read_text()))
+print("\n".join(sorted(imports)))
+PYCACHE
+)
 if [[ "${1:-}" == "--fetch-cache" ]]; then
   lake exe cache get "${imports[@]}"
 fi
-# Compile project modules in dependency order to keep the peak memory
-# bounded on a standard runner. Mathlib dependencies use the pinned cache.
+# Compile both project and vendored PNT modules in dependency order to
+# keep peak memory bounded. Mathlib dependencies use the pinned cache.
 module_order=$(python3 - <<'PYORDER'
 from graphlib import TopologicalSorter
 from pathlib import Path
 from re import findall
 graph = {}
-for path in sorted(Path("Laguerre").glob("*.lean")):
-    graph["Laguerre." + path.stem] = findall(
-        r"(?m)^import (Laguerre[.]\w+)$", path.read_text())
+for root in ("Laguerre", "PrimeNumberTheoremAnd"):
+    for path in sorted(Path(root).rglob("*.lean")):
+        module = ".".join(path.with_suffix("").parts)
+        graph[module] = findall(
+            r"(?m)^(?:(?:public|private) )?import ((?:Laguerre|PrimeNumberTheoremAnd)[.][\w.]+)$",
+            path.read_text())
 umbrella = set(findall(r"(?m)^import (Laguerre[.]\w+)$", Path("Laguerre.lean").read_text()))
-if umbrella != set(graph):
+if umbrella != {module for module in graph if module.startswith("Laguerre.")}:
     raise SystemExit("Laguerre.lean must import every project module")
+missing = {dependency for dependencies in graph.values() for dependency in dependencies} - graph.keys()
+if missing:
+    raise SystemExit("Missing project dependency modules: " + ", ".join(sorted(missing)))
 print("\n".join(TopologicalSorter(graph).static_order()))
 PYORDER
 )

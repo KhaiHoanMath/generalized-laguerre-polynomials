@@ -2,14 +2,17 @@ import Laguerre.QuadraticHeight
 import Laguerre.UniformArithmetic
 import Laguerre.LogarithmicFormsFibers
 import Laguerre.UniformIrreducibility
+import Laguerre.AlternatingReduction
 
 /-!
 # The uniform theorem and its remaining mathematical hypotheses
 
-The newest entry point is `uniform_from_small_parameter_and_group_estimates`.
-It derives the tangent and Farey factor bounds and the real quadratic block
-bound internally. The prime case of Matveev, the small-parameter range,
-and seven group estimates remain explicit mathematical hypotheses.
+The newest entry point is `uniform_from_root_gap_and_reduced_group_estimates`.
+It derives both parameter ranges of irreducibility, the tangent and Farey
+factor bounds, and the real quadratic block bound internally. The prime
+case of Matveev, the explicit uniform root gap, and five reduced group
+estimates remain mathematical hypotheses. Cubic primitivity and the
+full subpower block obstruction are supplied internally as well.
 
 The earlier interfaces are retained for compatibility. Their thresholds are
 explicit expressions in common thresholds for the supplied estimates.
@@ -81,7 +84,7 @@ theorem uniform_from_remaining_estimates (hMat : MatveevPrimeEstimate) (Nirr Nga
     exact { gal n s hn hs with
       real_quadratic := fun hf B hc _ hr => real_quadratic_block_height hs hf B hc hr }
 
-/-- The strongest current assembly of Theorem 1.1. The large-parameter factor-energy
+/-- The earlier assembly of Theorem 1.1. The large-parameter factor-energy
 estimates are proved, so the only family-specific irreducibility assumption
 is the range `s < n^(5/2)`. The prime-logarithm theorem and the seven entries
 of `RemainingAlternatingInputs` remain explicit hypotheses, not axioms. -/
@@ -98,5 +101,41 @@ theorem uniform_from_small_parameter_and_group_estimates
   intro n s hn hs
   exact { gal n s hn hs with
     real_quadratic := fun hf B hc _ hr => real_quadratic_block_height hs hf B hc hr }
+
+/-- An assembly of Theorem 1.1 with the earlier group interface. The small-parameter
+arithmetic, including its shrinking prime intervals, is proved internally.
+The remaining irreducibility hypotheses are the displayed root gap and
+Matveev's prime-logarithm estimate. The seven group estimates are exposed
+by `RemainingAlternatingInputs`; none is introduced as an axiom. -/
+theorem uniform_from_root_gap_and_group_estimates
+    (hMat : MatveevPrimeEstimate) (Nroot Ngal A : ℕ)
+    (gap : ∀ n s : ℕ, Nroot ≤ n → 0 < s →
+      (s:ℝ) < (n:ℝ)^(5/2:ℝ) →
+      ∀ z : ℂ, (H n (s:ℂ)).IsRoot z → (n:ℝ)/4 < ‖z‖-(s:ℝ)+1)
+    (gal : ∀ n s : ℕ, Ngal ≤ n → 0 < s → RemainingAlternatingInputs n s A) :
+    ∃ N : ℕ, UniformFrom N := by
+  obtain ⟨Nirr, hirr⟩ := uniform_irreducible_of_root_gap hMat Nroot gap
+  refine ⟨max Nirr (max Ngal (galoisComparisonThreshold A)),
+    uniformFrom_max Nirr (max Ngal (galoisComparisonThreshold A)) hirr ?_⟩
+  apply alternating_from_common_threshold
+  intro n s hn hs
+  exact { gal n s hn hs with
+    real_quadratic := fun hf B hc _ hr => real_quadratic_block_height hs hf B hc hr }
+
+/-- The strongest current reduction of Theorem 1.1. Cubic primitivity and
+the full subpower block obstruction are proved internally. The input record
+exposes the five remaining group estimates. The displayed root gap and the prime
+case of Matveev are the remaining irreducibility inputs. -/
+theorem uniform_from_root_gap_and_reduced_group_estimates
+    (hMat : MatveevPrimeEstimate) (Nroot Ngal A : ℕ)
+    (gap : ∀ n s : ℕ, Nroot ≤ n → 0 < s →
+      (s:ℝ) < (n:ℝ)^(5/2:ℝ) →
+      ∀ z : ℂ, (H n (s:ℂ)).IsRoot z → (n:ℝ)/4 < ‖z‖-(s:ℝ)+1)
+    (gal : ∀ n s : ℕ, Ngal ≤ n → 0 < s →
+      Irreducible (H n (s:ℚ)) → ReducedAlternatingInputs n s A) :
+    ∃ N : ℕ, UniformFrom N := by
+  obtain ⟨Nirr, hirr⟩ := uniform_irreducible_of_root_gap hMat Nroot gap
+  obtain ⟨Nalt, halt⟩ := alternating_from_reduced_group_estimates Ngal A gal
+  exact ⟨max Nirr Nalt, uniformFrom_max Nirr Nalt hirr halt⟩
 
 end Laguerre

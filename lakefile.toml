@@ -5,6 +5,9 @@ defaultTargets = ["Laguerre"]
 [[lean_lib]]
 name = "Laguerre"
 
+[[lean_lib]]
+name = "PrimeNumberTheoremAnd"
+
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"

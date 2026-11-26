@@ -20,15 +20,15 @@ bash verification/check.sh
 ```
 
 The script checks that [Laguerre.lean](../Laguerre.lean) imports every project
-module, builds those modules in dependency order, builds the library entry
-point, runs the transitive axiom audit, and recomputes the Appendix B
+module, builds both the project and vendored quantitative PNT modules in
+dependency order, builds the library entry point, runs the transitive axiom audit, and recomputes the Appendix B
 certificate. The [GitHub Actions workflow](../.github/workflows/verify.yml)
 runs the same command on pushes and pull requests.
 
 ## What the axiom audit establishes
 
 [Audit.lean](Audit.lean) traverses every declaration in every imported
-`Laguerre` module and examines its transitive axiom dependencies. It permits
+`Laguerre` and `PrimeNumberTheoremAnd` module and examines its transitive axiom dependencies. It permits
 only `propext`, `Classical.choice`, and `Quot.sound`. A proof depending on
 `sorryAx` or a newly introduced mathematical axiom fails this check.
 
@@ -58,9 +58,23 @@ import Laguerre
 #check Laguerre.large_parameter_irreducible_of_matveev
 
 -- The exact remaining inputs to the current uniform reduction.
-#print Laguerre.RemainingAlternatingInputs
-#check Laguerre.uniform_from_small_parameter_and_group_estimates
-#print axioms Laguerre.uniform_from_small_parameter_and_group_estimates
+#print Laguerre.ReducedAlternatingInputs
+#check Laguerre.uniform_from_root_gap_and_reduced_group_estimates
+#print axioms Laguerre.uniform_from_root_gap_and_reduced_group_estimates
+
+-- Prime distribution and cubic primitivity have complete proofs.
+#check Laguerre.exists_prime_interval_lower
+#check Laguerre.exists_small_parameter_irreducible_of_gap
+#check Laguerre.exists_cubic_galois_primitive
+#print axioms Laguerre.exists_cubic_galois_primitive
+#check Laguerre.exists_no_subpower_block
+#print axioms Laguerre.exists_no_subpower_block
+
+-- Actual root continuation and singular asymptotics.
+#check Laguerre.exists_holomorphic_root_modulus
+#check Laguerre.exists_singular_root_asymptotics
+#check Laguerre.exists_holomorphic_root_modulus_complex_infty
+#check Laguerre.positive_root_count_eq_negative_interval
 
 -- Actual degree-two representing measure and analytic consequences.
 #check Laguerre.quadraticRootMeasure_mass
@@ -83,6 +97,12 @@ factorizations and resultant proofs are separate declarations in the Appell
 modules, checked by the Lean kernel.
 
 ## Mathematical coverage
+
+The quantitative PNT dependency has a fixed source revision and a complete
+license in [its provenance record](../PrimeNumberTheoremAnd/PROVENANCE.md).
+Its prime-number-theorem proof is not replaced by an axiom. All fourteen
+vendored modules are included in the declaration audit, including declarations
+whose original namespace is global rather than `PrimeNumberTheoremAnd`.
 
 [REVIEW.md](REVIEW.md) gives the manuscript-to-code coverage and identifies
 the unfinished constructions. [AUDIT_2026-11-26.md](AUDIT_2026-11-26.md)
