@@ -3,7 +3,7 @@
 A Lean 4 companion to Khai-Hoan Nguyen-Dang’s paper on the monic polynomials
 `H n s = ∑ k ≤ n, binom(n,k) (s)_k X^(n-k)`, where `(s)_k` denotes the rising factorial.
 
-The verified development includes Schur’s discriminant in every degree, the signed Padé Wronskian and its coprimality consequence, and irreducibility in degrees three and four for every positive integer parameter. The uniform theorem in arbitrary degree still has outstanding proof obligations. In particular, the assumptions in `Laguerre.Uniformity` must be read as hypotheses.
+The verified development includes Schur’s discriminant in every degree, the strict centered partial-trace bound, the signed Padé Wronskian, the prime-square obstruction, and irreducibility in degrees three and four for every positive integer parameter. The uniform theorem in arbitrary degree still has outstanding proof obligations. In particular, the assumptions in `Laguerre.Uniformity` must be read as hypotheses.
 
 ## Verification
 
