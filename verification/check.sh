@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-mapfile -t imports < <(awk '$1 == "import" && $2 ~ /^Mathlib[.]/ {print $2}' Laguerre/*.lean | sort -u)
+imports=()
+while IFS= read -r name; do
+  imports+=("$name")
+done < <(awk '$1 == "import" && $2 ~ /^Mathlib[.]/ {print $2}' Laguerre/*.lean | sort -u)
 if [[ "${1:-}" == "--fetch-cache" ]]; then
   lake exe cache get "${imports[@]}"
 fi

@@ -1,4 +1,8 @@
 import Laguerre.Hermite
+import Mathlib.RingTheory.PowerSeries.Inverse
+import Mathlib.Data.Nat.Choose.Basic
+import Mathlib.FieldTheory.Galois.Basic
+import Mathlib.RingTheory.Adjoin.Polynomial.Basic
 import Mathlib.Analysis.Complex.Liouville
 import Mathlib.Analysis.Complex.TaylorSeries
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
@@ -526,5 +530,277 @@ theorem imaginary_quadratic_parameter_bound {n b : ℕ} (hn : 4 ≤ n) (hn₂ : 
     exact (cauchy_odd_part_estimates hρ hM₀ hv.le hsmall (hholo k j) (hbd k j) (hodd k j)).2
   · intro k
     exact norm_sq_integer_of_mem_quadratic K hK (hmem k) (hint k) (hconj k)
+
+end Laguerre.Interpolation
+
+/-! ## Factorial denominators of the reduced jet matrix -/
+
+namespace Laguerre.Interpolation
+open PowerSeries Finset
+open scoped BigOperators
+
+variable {A : Type*} [Ring A] (S : Subring A)
+
+/-- The chosen integral subring contains the factorial-scaled coefficients. -/
+def FactorialCoefficients (d : ℕ) (U : PowerSeries A) : Prop :=
+  ∀ k, (d*k).factorial • coeff k U ∈ S
+
+private theorem factorial_term {d i j : ℕ} {x y : A}
+    (hx : (d*i).factorial • x ∈ S) (hy : (d*j).factorial • y ∈ S) :
+    (d*(i+j)).factorial • (x*y) ∈ S := by
+  obtain ⟨c,hc⟩ := Nat.factorial_mul_factorial_dvd_factorial_add (d*i) (d*j)
+  rw [Nat.mul_add, hc, Nat.mul_comm _ c, ← smul_smul]
+  apply S.nsmul_mem
+  have h := S.mul_mem hx hy
+  rwa [smul_mul_assoc, mul_smul_comm, smul_smul] at h
+
+/-- Taking the product of factorially integral series preserves the same
+factorial bound, including for matrices. -/
+theorem FactorialCoefficients.mul {d : ℕ} {U V : PowerSeries A}
+    (hU : FactorialCoefficients S d U) (hV : FactorialCoefficients S d V) :
+    FactorialCoefficients S d (U*V) := by
+  intro k
+  rw [coeff_mul, Finset.smul_sum]
+  apply S.sum_mem
+  rintro ⟨i,j⟩ hij
+  obtain rfl : i+j = k := mem_antidiagonal.mp hij
+  exact factorial_term S (hU i) (hV j)
+
+/-- Once the normalized coefficients of a branch are integral, the
+coefficients of all its monomials obey the same factorial denominator. -/
+theorem FactorialCoefficients.pow {d : ℕ} {U : PowerSeries A}
+    (hU : FactorialCoefficients S d U) (j : ℕ) :
+    FactorialCoefficients S d (U^j) := by
+  induction j with
+  | zero =>
+    intro k
+    by_cases hk : k = 0
+    · subst k; simp
+    · simp [PowerSeries.coeff_one, hk]
+  | succ j ih =>
+    rw [pow_succ]
+    exact FactorialCoefficients.mul S ih hU
+
+/-- If the constant coefficient is the identity, the reciprocal has the same
+factorial denominators as the given matrix series. -/
+theorem FactorialCoefficients.invOfUnit {d : ℕ} {U : PowerSeries A}
+    (hU : FactorialCoefficients S d U) (h₀ : constantCoeff U = 1) :
+    U * invOfUnit U 1 = 1 ∧ FactorialCoefficients S d (invOfUnit U 1) := by
+  refine ⟨PowerSeries.mul_invOfUnit _ _ h₀, ?_⟩
+  intro k
+  induction k using Nat.strong_induction_on with
+  | h k ih =>
+    rw [coeff_invOfUnit]
+    by_cases hk : k = 0
+    · subst k; simp
+    · simp only [if_neg hk, inv_one, Units.val_one, neg_one_mul, smul_neg]
+      apply S.neg_mem
+      rw [Finset.smul_sum]
+      apply S.sum_mem
+      rintro ⟨i,j⟩ hij
+      by_cases hj : j < k
+      · rw [if_pos hj]
+        have hsum := mem_antidiagonal.mp hij
+        rw [← hsum]
+        exact factorial_term S (hU _) (ih j hj)
+      · simp [if_neg hj]
+
+/-- Multiplication by the final parameter shifts the coefficient of order
+`2k` to order `2k-1`. For the paper's scale `d=3` this is `(6k-3)!`. -/
+theorem reduced_jet_factorial_bound {O B : PowerSeries A}
+    (hO : FactorialCoefficients S 3 O) (hB : FactorialCoefficients S 3 B)
+    (h₀ : constantCoeff O = 1) {k : ℕ} (hk : 0 < k) :
+    (6*k-3).factorial • coeff (2*k) (X*(invOfUnit O 1*B)) ∈ S := by
+  obtain ⟨_,hI⟩ := FactorialCoefficients.invOfUnit S hO h₀
+  have h := FactorialCoefficients.mul S hI hB (2*k-1)
+  rw [show 2*k = (2*k-1)+1 by omega, coeff_succ_X_mul]
+  simpa only [show 3*(2*k-1) = 6*k-3 by omega] using h
+
+/-- The subring of rational matrices with integer entries. -/
+def integerMatrices (ι : Type*) [Fintype ι] [DecidableEq ι] : Subring (Matrix ι ι ℚ) :=
+  ((Int.castRingHom ℚ).mapMatrix : Matrix ι ι ℤ →+* Matrix ι ι ℚ).range
+
+theorem mem_integerMatrices_iff {ι : Type*} [Fintype ι] [DecidableEq ι] (A : Matrix ι ι ℚ) :
+    A ∈ integerMatrices ι ↔ ∀ i j, ∃ z : ℤ, A i j = z := by
+  constructor
+  · rintro ⟨B,rfl⟩ i j
+    exact ⟨B i j,rfl⟩
+  · intro h
+    choose B hB using h
+    exact ⟨B, Matrix.ext (fun i j => (hB i j).symm)⟩
+
+/-- The entrywise denominator `(6k-3)!` for the coefficient of the
+reduced odd jet matrix, from the input substitution-series denominators. -/
+theorem reduced_jet_matrix_denominators {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {O B : PowerSeries (Matrix ι ι ℚ)} (h₀ : constantCoeff O = 1)
+    (hO : ∀ a i j, ∃ z : ℤ, ((3*a).factorial : ℚ) * coeff a O i j = z)
+    (hB : ∀ a i j, ∃ z : ℤ, ((3*a).factorial : ℚ) * coeff a B i j = z)
+    {k : ℕ} (hk : 0 < k) (i j : ι) :
+    ∃ z : ℤ, ((6*k-3).factorial : ℚ) * coeff (2*k) ((X : PowerSeries (Matrix ι ι ℚ))*(invOfUnit O 1*B)) i j = z := by
+  have hfac (U : PowerSeries (Matrix ι ι ℚ))
+      (h : ∀ a i j, ∃ z : ℤ, ((3*a).factorial : ℚ) * coeff a U i j = z) :
+      FactorialCoefficients (integerMatrices ι) 3 U := by
+    intro a
+    apply (mem_integerMatrices_iff _).2
+    simpa only [Matrix.smul_apply, nsmul_eq_mul] using h a
+  have h := reduced_jet_factorial_bound (integerMatrices ι) (hfac O hO) (hfac B hB) h₀ hk
+  simpa only [Matrix.smul_apply, nsmul_eq_mul] using (mem_integerMatrices_iff _).mp h i j
+
+end Laguerre.Interpolation
+
+namespace Laguerre.Interpolation
+open Polynomial ComplexConjugate Finset
+open scoped BigOperators
+
+/-- Summing a polynomial over a block gives an element of the fixed field
+of every subgroup preserving that block. -/
+theorem polynomial_block_sum_mem_fixedField {F L : Type*} [Field F] [Field L] [Algebra F L]
+    (H : Subgroup (L ≃ₐ[F] L)) (B : Finset L) (P : Polynomial F)
+    (hB : ∀ σ ∈ H, B.map σ.toEquiv.toEmbedding = B) :
+    (∑ z ∈ B, aeval z P) ∈ IntermediateField.fixedField H := by
+  apply (IntermediateField.mem_fixedField_iff _ _).2
+  intro σ hσ
+  rw [map_sum]
+  calc
+    _ = ∑ z ∈ B, aeval (σ z) P := by
+      apply sum_congr rfl
+      intro z _
+      exact (Polynomial.aeval_algHom_apply σ.toAlgHom z P).symm
+    _ = ∑ z ∈ B.map σ.toEquiv.toEmbedding, aeval z P := by rw [sum_map]; rfl
+    _ = _ := by rw [hB σ hσ]
+
+/-- Conjugation preserves every quadratic subfield of the complex numbers. -/
+theorem conj_mem_quadratic (K : IntermediateField ℚ ℂ) [FiniteDimensional ℚ K]
+    (hK : Module.finrank ℚ K = 2) {z : ℂ} (hz : z ∈ K) : conj z ∈ K := by
+  let : Algebra.IsQuadraticExtension ℚ K := { finrank_eq_two' := hK }
+  let σ : ℂ ≃ₐ[ℚ] ℂ := Complex.conjAe.restrictScalars ℚ
+  let x : K := ⟨z,hz⟩
+  have h := σ.restrictNormal_commutes K x
+  exact h ▸ (σ.restrictNormal K x).property
+
+private theorem int_aeval_integral {z : ℂ} (hz : IsIntegral ℤ z) (P : Polynomial ℤ) :
+    IsIntegral ℤ (aeval z P) := by
+  change aeval z P ∈ integralClosure ℤ ℂ
+  apply (Algebra.adjoin_le (S := integralClosure ℤ ℂ) (Set.singleton_subset_iff.mpr hz))
+  exact Polynomial.aeval_mem_adjoin_singleton ℤ z
+
+/-- The trace sums are algebraic integers and their difference has integral
+squared norm in the imaginary quadratic block field. The roots in the chosen
+block are the chosen members of the conjugate pairs. -/
+theorem paired_block_norm_integral {b : ℕ} (K : IntermediateField ℚ ℂ)
+    [FiniteDimensional ℚ K] (hK : Module.finrank ℚ K = 2)
+    (z : Fin b → ℂ) (hz : ∀ j, IsIntegral ℤ (z j)) (P : Polynomial ℤ)
+    (hmem : ∑ j, aeval (z j) P ∈ K) :
+    ∃ m : ℕ, ‖(∑ j, aeval (z j) P) - conj (∑ j, aeval (z j) P)‖^2 = (m : ℝ) := by
+  let t : ℂ := ∑ j, aeval (z j) P
+  have ht : IsIntegral ℤ t := by
+    change t ∈ integralClosure ℤ ℂ
+    exact (integralClosure ℤ ℂ).sum_mem (fun j _ => int_aeval_integral (hz j) P)
+  have hσ : IsIntegral ℤ (conj t) := ht.map (Complex.conjAe.restrictScalars ℤ).toAlgHom
+  exact norm_sq_integer_of_mem_quadratic K hK (K.sub_mem hmem (conj_mem_quadratic K hK hmem))
+    (ht.sub hσ) (by simp [sub_eq_add_neg, add_comm])
+
+/-- The representative of a conjugate pair chosen by a block sign. -/
+noncomputable def selectedBranch (ε : ℝ) (z : ℂ) : ℂ := if ε=1 then z else conj z
+
+/-- For actual integer polynomial values on conjugate pairs, a single
+fixed-field membership for the selected block suffices for the squared-norm
+condition in the height argument. -/
+theorem blockDifference_norm_of_paired_roots {b : ℕ} (K : IntermediateField ℚ ℂ)
+    [FiniteDimensional ℚ K] (hK : Module.finrank ℚ K = 2)
+    (z y : Fin b → ℂ) (ε : Fin b → ℝ) (G : Fin b → Fin b → ℂ) (k : Fin b)
+    (hz : ∀ j, IsIntegral ℤ (z j)) (hε : ∀ j, |ε j| = 1)
+    (hchoice : ∀ j, y j = selectedBranch (ε j) (z j)) (P : Polynomial ℤ)
+    (hG : ∀ j, 2*G k j = aeval (z j) P - aeval (conj (z j)) P)
+    (hmem : ∑ j, aeval (y j) P ∈ K) :
+    ∃ m : ℕ, ‖blockDifference ε G k‖^2 = (m : ℝ) := by
+  let σ : ℂ →ₐ[ℤ] ℂ := (Complex.conjAe.restrictScalars ℤ).toAlgHom
+  have hval (w : ℂ) : aeval (conj w) P = conj (aeval w P) :=
+    Polynomial.aeval_algHom_apply σ w P
+  have hpair (j : Fin b) : 2*((ε j : ℂ)* G k j) = aeval (y j) P - conj (aeval (y j) P) := by
+    have hsign : ε j = 1 ∨ ε j = -1 := (abs_eq (by norm_num : (0:ℝ) ≤ 1)).mp (hε j)
+    rw [hchoice j]
+    obtain h | h := hsign
+    · simpa [selectedBranch, h, hval] using hG j
+    · have hd := hG j
+      rw [hval] at hd
+      simp [selectedBranch, h, hval, show (-1:ℝ) ≠ 1 by norm_num, mul_comm] 
+      linear_combination -hd
+  have heq : blockDifference ε G k = (∑ j, aeval (y j) P) - conj (∑ j, aeval (y j) P) := by
+    rw [blockDifference, Finset.mul_sum, map_sum, ← Finset.sum_sub_distrib]
+    exact sum_congr rfl (fun j _ => hpair j)
+  rw [heq]
+  apply paired_block_norm_integral K hK y _ P hmem
+  intro j
+  rw [hchoice j,selectedBranch]
+  split_ifs
+  · exact hz j
+  · exact (hz j).map σ
+
+end Laguerre.Interpolation
+
+namespace Laguerre.Interpolation
+open Finset
+open scoped BigOperators
+
+/-- The denominators in the exponential expansion divide the factorial of
+the number of labels in the corresponding cycle type. -/
+theorem cycle_denominator_dvd (s : Finset ℕ) (r : ℕ → ℕ)
+    (hm : ∀ m ∈ s, 0 < m) :
+    (∏ m ∈ s, m^(r m)*(r m).factorial) ∣ (∑ m ∈ s, r m*m).factorial := by
+  have h := block_factorials_dvd s id r hm 0
+  simp only [id_eq, Nat.factorial_zero, one_mul, Nat.zero_add] at h
+  refine (Finset.prod_dvd_prod_of_dvd _ _ ?_).trans h
+  intro m hms
+  exact mul_dvd_mul (pow_dvd_pow_of_dvd (Nat.dvd_factorial (hm m hms) le_rfl) _) dvd_rfl
+
+/-- For cycles of length at least three, their total length is bounded by
+three times their weight. In particular `(3l)!` clears every such denominator. -/
+theorem coefficient_cycle_denominator_dvd (s : Finset ℕ) (r : ℕ → ℕ)
+    (hm : ∀ m ∈ s, 3 ≤ m) (l : ℕ) (hl : ∑ m ∈ s, r m*(m-2) = l) :
+    (∏ m ∈ s, m^(r m)*(r m).factorial) ∣ (3*l).factorial := by
+  refine (cycle_denominator_dvd s r (fun m hs => by have := hm m hs; omega)).trans
+    (Nat.factorial_dvd_factorial ?_)
+  rw [← hl, Finset.mul_sum]
+  apply Finset.sum_le_sum
+  intro m hms
+  have h := Nat.mul_le_mul_left (r m) (show m ≤ 3*(m-2) by have := hm m hms; omega)
+  simpa only [Nat.mul_left_comm (r m) 3] using h
+
+/-- Every Taylor contribution in the implicit branch recursion becomes
+integral after multiplication by `(3k)!`. The statement applies to the
+quotient algebra `ℚ[T]/(h_n)`, whose integral coefficients form a subring. -/
+theorem implicit_hermite_term_integral {A : Type*} [CommRing A] [Algebra ℚ A] (S : Subring A)
+    (indices : Finset ℕ) (r : ℕ → ℕ) (l k : ℕ) (c : A) (u : ℕ → A)
+    (hpos : ∀ i ∈ indices, 0 < i) (hweight : l + ∑ i ∈ indices, i*r i = k)
+    (hc : ((3*l).factorial : A)*c ∈ S)
+    (hu : ∀ i ∈ indices, ((3*i).factorial : A)*u i ∈ S) :
+    algebraMap ℚ A (((3*k).factorial : ℚ) / (∏ i ∈ indices, (r i).factorial : ℕ)) *
+      (c * ∏ i ∈ indices, (u i)^(r i)) ∈ S := by
+  let W := (3*l).factorial * ∏ i ∈ indices, (3*i).factorial ^ r i
+  let Q := ∏ i ∈ indices, (r i).factorial
+  have hd : W*Q ∣ (3*k).factorial := by
+    simpa only [W,Q,Finset.prod_mul_distrib,Nat.mul_assoc] using
+      hermite_recursion_denominator_dvd indices r hpos l k hweight
+  obtain ⟨t,ht⟩ := hd
+  have hQ : (Q : ℚ) ≠ 0 := by dsimp [Q]; positivity
+  have hratio : ((3*k).factorial : ℚ)/(Q : ℚ) = (t : ℚ)*(W : ℚ) := by
+    rw [ht]
+    push_cast
+    field_simp
+  have hp : (∏ i ∈ indices, (((3*i).factorial : A)*u i)^(r i)) ∈ S :=
+    S.prod_mem (fun i hi => S.pow_mem (hu i hi) (r i))
+  have hscaled := S.mul_mem hc hp
+  simp_rw [mul_pow] at hscaled
+  rw [Finset.prod_mul_distrib] at hscaled
+  have heq : (W : A) * (c * ∏ i ∈ indices, u i ^ r i) ∈ S := by
+    dsimp [W]
+    push_cast
+    convert hscaled using 1
+    ring
+  change algebraMap ℚ A (((3*k).factorial : ℚ)/(Q : ℚ)) * (c * ∏ i ∈ indices, u i ^ r i) ∈ S
+  rw [hratio, map_mul, map_natCast, map_natCast, mul_assoc]
+  change (t : A) * ((W : A) * (c * ∏ i ∈ indices, u i ^ r i)) ∈ S.toSubsemiring
+  simpa only [nsmul_eq_mul] using S.nsmul_mem heq t
 
 end Laguerre.Interpolation

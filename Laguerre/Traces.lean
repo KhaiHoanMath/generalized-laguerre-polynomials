@@ -391,7 +391,9 @@ theorem factor_root_enumeration (n : ℕ) (s : ℝ) (hs : 0<s) {g : ℂ[X]} (hg 
   · intro j
     have hm : (e j).val ∈ g.roots := (e j).prop
     exact (mem_roots (monic_H n (s:ℂ)).ne_zero).mp (Multiset.mem_of_le hle hm)
-  · rw [e.sum_comp fun i => i.val, sum_coe_sort T id, ← Finset.sum_val]
+  · rw [e.sum_comp fun i => i.val]
+    change (∑ i : T, id (i.val)) = _
+    rw [sum_coe_sort T id, ← Finset.sum_val]
     change g.roots.sum = -g.nextCoeff
     rw [hsplit.nextCoeff_eq_neg_sum_roots_of_monic hg, neg_neg]
 

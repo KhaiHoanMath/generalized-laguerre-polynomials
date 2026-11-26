@@ -1,10 +1,12 @@
-import Laguerre.Basic
+import Laguerre.Discriminant
+import Laguerre.GaloisSign
 import Mathlib.Algebra.BigOperators.Associated
 import Mathlib.FieldTheory.RatFunc.Basic
 import Mathlib.FieldTheory.PolynomialGaloisGroup
 import Mathlib.GroupTheory.GroupAction.Jordan
 import Mathlib.RingTheory.Polynomial.Eisenstein.Basic
 import Mathlib.RingTheory.Polynomial.GaussLemma
+import Mathlib.RingTheory.Polynomial.RationalRoot
 import Mathlib.Data.ZMod.QuotientGroup
 import Mathlib.NumberTheory.Bertrand
 import Mathlib.GroupTheory.PGroup
@@ -25,13 +27,14 @@ import Mathlib.Tactic.NormNum
 An arithmetic decomposition group acts on a coset space.  In the manuscript
 its orbits count the closed points lying above infinity.  The proofs below identify
 these orbits with double cosets, compute the orders of cyclic normalizers, and
-derive the prime-divisor and primitivity criteria. Jordan's general prime-cycle implication is an explicit theorem argument.
+derive the prime-divisor and primitivity criteria. Jordan's general prime-cycle
+implication is an explicit theorem argument.
 The required prime interval follows from the central-binomial estimates in
 mathlib's proof of Bertrand's postulate.
 The small-degree cases are proved without a classification of finite groups.
 The final section proves generic irreducibility over the rational function field by
-Eisenstein and gives the permutation-group implication from the two cited
-finite inertia types. The curve-theoretic application of Runge's theorem is in
+Eisenstein, identifies a simple zero of Schur's generic discriminant, and
+gives the permutation-group implication from the two cited finite inertia types. The curve-theoretic application of Runge's theorem is in
 the manuscript.
 -/
 
@@ -700,6 +703,42 @@ theorem multiple_orbits_degrees_six_seven {X : Type*} [Fintype X] [DecidableEq X
   have hprim := preprimitive_of_large_prime_dvd H (p := 5) (by decide) (by omega) hH
   exact hmiss (alternatingGroup_le_of_isPreprimitive_of_isThreeCycle_mem hprim hv₃ hv)
 
+/-- The finite-group conclusion for the actual inertia cycle type, uniformly
+in all degrees at least five. Only the Jordan implication for large prime
+cycles in degrees at least eight is supplied as an external argument. -/
+theorem multiple_orbits_hermite_inertia {X : Type*} [Fintype X] [DecidableEq X]
+    (hn : 5 ≤ Fintype.card X) (σ : Equiv.Perm X) (D H : Subgroup (Equiv.Perm X))
+    [IsPretransitive H X]
+    (hD : D ≤ Subgroup.normalizer (Subgroup.zpowers σ : Set (Equiv.Perm X)))
+    (hσ : σ.cycleType = Multiset.replicate (Fintype.card X / 2) 2)
+    (hJordan : ∀ p : ℕ, p.Prime → Fintype.card X < 2 * p → p + 3 ≤ Fintype.card X →
+      JordanPrimeCycle X p)
+    (hmiss : ¬ alternatingGroup X ≤ H) :
+    1 < Nat.card (orbitRel.Quotient D (Equiv.Perm X ⧸ H)) := by
+  by_cases hlarge : 8 ≤ Fintype.card X
+  · obtain ⟨p, hp, hhalf, hgap⟩ := prime_between_degrees hlarge
+    apply multiple_orbits_at_infinity σ D H hD hp (by omega) hhalf hgap _ _
+      (hJordan p hp hhalf hgap) hmiss
+    · intro hc
+      have := Multiset.eq_of_mem_replicate (hσ ▸ hc)
+      omega
+    · rw [σ.card_fixedPoints, hσ, Multiset.sum_replicate, nsmul_eq_mul, Nat.cast_id]
+      omega
+  have hsq : σ ^ 2 = 1 := pow_prime_eq_one_iff.mpr (fun _ h ↦ Multiset.eq_of_mem_replicate (hσ ▸ h))
+  have ho : orderOf σ = 2 := by
+    apply ((Nat.dvd_prime Nat.prime_two).mp (orderOf_dvd_iff_pow_eq_one.mpr hsq)).resolve_left
+    intro h
+    rw [orderOf_eq_one_iff.mp h, cycleType_one] at hσ
+    have := congrArg Multiset.card hσ
+    simp at this
+    omega
+  have hc := hD.trans (normalizer_zpowers_le_centralizer_of_order_two ho)
+  by_cases hf : Fintype.card X = 5
+  · exact multiple_orbits_degree_five hf σ D H hc (by simpa [hf] using hσ) hmiss
+  have hs : Fintype.card X = 6 ∨ Fintype.card X = 7 := by omega
+  exact multiple_orbits_degrees_six_seven hs σ D H hc
+    (by rwa [show Fintype.card X / 2 = 3 by omega] at hσ) hmiss
+
 /-- The unramified specialization's subgroup fixes a sheet of `G/H` precisely
 when it is contained in some conjugate of `H`. -/
 theorem fixed_coset_iff {G : Type*} [Group G] (U H : Subgroup G) :
@@ -814,6 +853,81 @@ theorem generic_irreducible {K : Type*} [Field K] [CharZero K] {n : ℕ} (hn : 0
       (K := RatFunc K)).mp (generic_irreducible_polynomial hn)
   simpa using h
 
+
+/-- The generic discriminant has a simple zero at the parameter `-m` in
+degree `m+2`. -/
+theorem generic_discr_simple_zero {K : Type*} [Field K] [CharZero K] (m : ℕ) :
+    rootMultiplicity (-(m : K)) (H (m+2) (X : K[X])).discr = 1 := by
+  rw [discr_H, Finset.prod_range_succ (n := m)]
+  let A : K[X] := (-1)^((m+2)*(m+1)/2) *
+    (∏ j ∈ range (m+2), (j+1 : K[X])^(j+1)) *
+    (∏ i ∈ range m, (X+i)^(m+1-i))
+  have ha : A.eval (-(m : K)) ≠ 0 := by
+    simp only [A, eval_mul, eval_pow, eval_neg, eval_one, eval_prod, eval_add, eval_natCast, eval_X]
+    apply mul_ne_zero (mul_ne_zero (by simp) ?_) ?_
+    · exact Finset.prod_ne_zero_iff.mpr fun i _ ↦ pow_ne_zero _ (by exact_mod_cast Nat.succ_ne_zero i)
+    · apply Finset.prod_ne_zero_iff.mpr
+      intro i hi
+      have hin : i < m := Finset.mem_range.mp hi
+      apply pow_ne_zero
+      intro hh
+      have he : (i : K) = m := by linear_combination hh
+      exact (Nat.ne_of_lt hin) (Nat.cast_injective he)
+  have hne : A ≠ 0 := by rintro h; simp [h] at ha
+  have ht : ((X : K[X]) + (m : K[X])) = X - C (-(m : K)) := by simp
+  rw [show m+1-m=1 by omega, pow_one, ← mul_assoc]
+  change rootMultiplicity _ (A * (X + (m : K[X]))) = _
+  rw [ht, ← pow_one (X - C (-(m : K))), rootMultiplicity_mul_X_sub_C_pow hne,
+    rootMultiplicity_eq_zero ha, zero_add]
+
+/-- A polynomial with a simple root cannot become a square in its fraction
+field. Integral closedness descends any proposed square root. -/
+private theorem nonsquare_of_simple_root {K : Type*} [Field K] {P : K[X]} {a : K}
+    (hm : rootMultiplicity a P = 1) : ¬ IsSquare (algebraMap K[X] (RatFunc K) P) := by
+  rintro ⟨z, hz⟩
+  have hzi : IsIntegral K[X] (z^2) := by
+    rw [sq, ← hz]
+    exact isIntegral_algebraMap
+  obtain ⟨g, hg⟩ := IsIntegrallyClosed.exists_algebraMap_eq_of_isIntegral_pow (by decide : 0 < 2) hzi
+  rw [← hg, ← map_mul] at hz
+  have hP := (IsFractionRing.injective K[X] (RatFunc K)) hz
+  have hne : g * g ≠ 0 := by
+    intro h
+    rw [hP, h, rootMultiplicity_zero] at hm
+    contradiction
+  rw [hP, rootMultiplicity_mul hne] at hm
+  omega
+
+/-- For every positive degree at least two, Schur's discriminant is a
+nonsquare over the rational function field, including over geometric constants. -/
+theorem generic_discr_nonsquare {K : Type*} [Field K] [CharZero K] (m : ℕ) :
+    ¬ IsSquare (H (m+2) (algebraMap K[X] (RatFunc K) X)).discr := by
+  have hmap : algebraMap K[X] (RatFunc K) (H (m+2) (X : K[X])).discr =
+      (H (m+2) (algebraMap K[X] (RatFunc K) X)).discr := by
+    simp [discr_H]
+  rw [← hmap]
+  exact nonsquare_of_simple_root (generic_discr_simple_zero m)
+
+/-- The generic Galois action contains an odd permutation in every degree
+at least two, even after extending the characteristic-zero constant field. -/
+theorem generic_galois_not_le_alternating {K : Type*} [Field K] [CharZero K] (m : ℕ)
+    {E : Type*} [Field E] [Algebra (RatFunc K) E] :
+    let f := H (m+2) (algebraMap K[X] (RatFunc K) X)
+    ∀ [Fact ((f.map (algebraMap (RatFunc K) E)).Splits)] [DecidableEq (f.rootSet E)],
+      ¬ (Gal.galActionHom f E).range ≤ alternatingGroup (f.rootSet E) := by
+  intro f _ _
+  apply mt (GaloisSign.square_discr_iff_gal_le_alternating_of_splits (E := E) f
+    (monic_H ..) (generic_irreducible (by omega : 0 < m+2)).separable (by simp [f])).mpr
+  exact generic_discr_nonsquare m
+
+/-- Positive rational parameters lie outside the branch locus in all
+positive degrees, directly from Schur's product. -/
+theorem separable_H_of_positive (m : ℕ) {s : ℚ} (hs : 0 < s) : (H (m+1) s).Separable := by
+  apply (GaloisSign.discr_ne_zero_iff_separable _ (monic_H ..) (by simp)).mp
+  rw [discr_H]
+  apply mul_ne_zero (mul_ne_zero (pow_ne_zero _ (by norm_num)) ?_) ?_
+  · exact Finset.prod_ne_zero_iff.mpr fun j _ ↦ pow_ne_zero _ (by positivity)
+  · exact Finset.prod_ne_zero_iff.mpr fun i _ ↦ pow_ne_zero _ (by positivity)
 
 /-- In a transitive group, a cycle fixing precisely one point forces
 primitivity: a block through that point containing any other point contains
