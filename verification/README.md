@@ -36,11 +36,14 @@ A theorem may still be conditional on an explicit mathematical hypothesis.
 That hypothesis belongs to the theorem's type and is not an axiom dependency.
 For this reason, a successful axiom audit does not establish that Theorem 1.1
 has been proved unconditionally. The strongest current reduction is in
-[MainUniversal.lean](../Laguerre/MainUniversal.lean). Its inputs are
-the universal rational Matveev estimate, the universal Burness–Guralnick
-classification, the purely arithmetic weighted-powers estimate derived in
-the manuscript from Loxton, and the height bound for actual imaginary
-two-block systems.
+[MainFiniteJets.lean](../Laguerre/MainFiniteJets.lean). Its inputs are
+`MatveevRationalEstimate`, `NondiagonalPrimitiveClassification`,
+`SimultaneousRationalLogarithmLowerBound`, and
+`HermiteOddJetSurjectivity`. The last assertion asks only for surjectivity of
+the concrete finite rational odd-jet matrix. Actual common integral Taylor
+representatives, all denominator and coefficient-height bounds, bounded
+integer lifts, analytic jets and the imaginary height deduction are proved.
+The [continuation audit](CONTINUATION_2026-11-27.md) records the exact boundary.
 The older interface in [Main.lean](../Laguerre/Main.lean) remains available.
 The [main README](../README.md) and [REVIEW.md](REVIEW.md) explain the scope of
 the completed theorems and the remaining constructions.
@@ -80,12 +83,25 @@ import Laguerre
 
 -- The exact remaining inputs to the current uniform reduction.
 #print Laguerre.MatveevRationalEstimate
+#print Laguerre.NondiagonalPrimitiveClassification
+#print Laguerre.SimultaneousRationalLogarithmLowerBound
+#print Laguerre.HermiteOddJetSurjectivity
+#check Laguerre.uniform_from_matveev_nondiagonal_simultaneous_and_jet_surjectivity
+#print axioms Laguerre.uniform_from_matveev_nondiagonal_simultaneous_and_jet_surjectivity
 #print Laguerre.BurnessGuralnickClassification
 #print Laguerre.BurnessGuralnickWreathClassification
 #print Laguerre.WeightedNearbyPowerEstimate
 #print Laguerre.ResidualQuadraticInputs
 #check Laguerre.uniform_from_three_universal_estimates_and_imaginary_bound
 #print axioms Laguerre.uniform_from_three_universal_estimates_and_imaginary_bound
+
+-- Generic full symmetric Galois group has no additional mathematical input.
+#check Laguerre.generic_splittingField_galois_image_eq_top
+#print axioms Laguerre.generic_splittingField_galois_image_eq_top
+#check Laguerre.generic_root_adjoin_isAtom
+#check Laguerre.exists_bounded_integral_hermite_jet_representatives
+#check Laguerre.coarseIntegralHermiteJetInterpolation_of_surjectivity
+#print axioms Laguerre.coarseIntegralHermiteJetInterpolation_of_surjectivity
 
 -- Every surviving block has two translates; odd degree excludes this.
 #check Laguerre.exists_two_block_reduction_of_matveev
@@ -177,20 +193,38 @@ accepts that classification as an explicit argument.
 
 The two-block trace theorem derives the block-field membership, conjugate
 pair selection, integrality, and squared-norm conditions from an actual
-imaginary block. Its remaining analytic jet hypotheses are visible in the
-type of `imaginary_block_height_of_integral_jets`. The nearby-node witness
-constructs the actual independent integers and controlled factorizations.
-Its exclusion theorem accepts `WeightedNearbyPowerEstimate` as an explicit
-universal hypothesis; the proof of that logarithmic-form estimate remains
-outside the checked development.
+imaginary block. The current `coarseIntegralHermiteJetInterpolation_of_surjectivity`
+constructs bounded integer coefficient arrays and their actual analytic jets
+from `HermiteOddJetSurjectivity`; the finite matrix rank is the remaining
+geometric premise. The nearby-node witness constructs the actual independent
+integers and controlled factorizations, and the quantitative basis and height
+arguments now derive `WeightedNearbyPowerEstimate` from the literal
+`SimultaneousRationalLogarithmLowerBound`. The latter universal estimate
+remains unproved.
 
-## Independent finite calculation
+## Independent finite calculations
 
 [appell_certificate.py](appell_certificate.py) recomputes the 28 residues
 printed in Appendix B from the defining falling-factorial coefficients. It
 is an independent check of those arithmetic values. The Lean finite-field
 factorizations and resultant proofs are separate declarations in the Appell
 modules, checked by the Lean kernel.
+
+[hermite_jet_rank_examples.py](hermite_jet_rank_examples.py) is an optional,
+standard-library-only finite rank check:
+
+```sh
+python3 verification/hermite_jet_rank_examples.py
+```
+
+It constructs the exact scaled polynomial recurrence and the formal root in
+`Q[T]/(h_n)`, checks the derivative inverse and all denominator units, and
+certifies matrix ranks using nonzero minors modulo the prime `1000003`.
+The matrices for `n=4` and `n=6` have full row rank `34` and `111`.
+The `n=2` control has rank `4` with `5` rows; that degree is explicitly
+excluded from `HermiteOddJetSurjectivity`. These are independent finite
+calculations, not Lean proofs of the universal rank assertion. They are
+intentionally separate from the mandatory project build and axiom audit.
 
 ## Mathematical coverage
 

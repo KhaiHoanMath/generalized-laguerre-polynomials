@@ -225,8 +225,7 @@ magnitude at most \(n\), giving transformed rational heights at most
 \]
 Relations on the selected coordinates extend to every prime because
 the original valuation vectors lie in the full span and restriction to
-the selected coordinates is injective on that span. This justification
-is part of the unfinished quantitative formalization.
+the selected coordinates is injective on that span. This justification is now proved in the quantitative coordinate formalization.
 
 The admissible logarithmic height caps for cofactors, extracted roots,
 exceptional primes, and the reference node are respectively
@@ -243,18 +242,53 @@ Combining the simultaneous lower bound with
  L^7\le C H^8u^{16}U^8T^9.
 \]
 For example, the checked bookkeeping permits the universal choice
-\(C=132\cdot64000^8\cdot528^{52800}\). This numerical expression is
-research documentation; it is not a kernel-checked constant theorem.
+\(C=132\cdot64000^8\cdot528^{52800}\). This numerical expression is now kernel checked in
+`NearbyLoxtonReduction.lean`; the only remaining premise of that reduction is
+`SimultaneousRationalLogarithmLowerBound`.
 
 ### Exact formal boundary
 
 `NearbyBlockWitness.lean` proves the actual nine-node arithmetic witness.
-`NearbyLogForms.lean` proves rational independence of the eight log ratios,
-independence of any coefficient rows representing them, their exact
-logarithmic expansions, and \(0<|\Lambda_i|\le n/s\).
-Thus qualitative rank preservation and the elementary upper bounds are
-proved. The quantitative basis-coordinate and height-product construction
-above, and the simultaneous logarithmic lower bound itself, remain
-unfinished. `NearbyBlockExclusion.lean` explicitly takes
-`WeightedNearbyPowerEstimate` as an argument and proves the resulting
-block exclusion; it does not prove or declare that estimate as an axiom.
+`NearbyLogForms.lean` proves the independent log ratios, their exact expansions,
+and their elementary upper bounds. The new `BoundedCoordinates`,
+`NearbyLogCoordinates`, `NearbyLogBasis`, `NearbyLogHeights`, and
+`NearbySimultaneousData` modules construct the basis, shared denominator,
+reduced coefficient heights, independent rows, and weighted height product.
+`NearbyLoxtonBounds` and `NearbyLoxtonReduction` prove the complete numerical
+reduction, including the displayed universal constant.
+
+The exact endpoint is
+
+```lean
+weightedNearbyPowerEstimate_of_simultaneous_logarithms
+  (hSL : SimultaneousRationalLogarithmLowerBound) : WeightedNearbyPowerEstimate
+```
+
+The simultaneous lower bound itself remains unproved. The newer block
+exclusion works up to `log s≤n⁷`; both the previous and enlarged windows use
+only this literal lower-bound input after all arithmetic data are constructed.
+No estimate is declared as an axiom.
+
+
+## Additional Baker–Wüstholz source and compatibility review
+
+A further candidate was inspected at
+[`SkidanovAlex/leaneval-deepseek`](https://github.com/SkidanovAlex/leaneval-deepseek/tree/896822d055dbaee35de1ca04cf46c2bf203000c9/bakerWustholz_linearForms_logs),
+pinned to commit `896822d055dbaee35de1ca04cf46c2bf203000c9`.
+Its endpoint is `Work.BW.bw_holds`. The inspected dependency closure contains
+989 source modules. A lexical source audit found no explicit proof holes,
+added axioms, unsafe declarations, or evaluation-based proof bypasses.
+This source audit is not a kernel verification of the final theorem.
+
+The candidate targets Lean 4.35.0-rc3 and a later Mathlib. A separate scratch
+compatibility experiment on this repository's unchanged pins successfully
+compiled a prefix of 260 source modules. The final Baker–Wüstholz endpoint
+was not reached. The port and candidate are not imported, vendored, or counted
+in the project proof audit.
+
+The candidate's rank-dependent constant has different growth from the exact
+uniform `MatveevRationalEstimate` budget. Therefore even a completely checked
+port would not immediately prove that proposition. An at-most-eight-term
+application could use a larger absolute constant, and explicit conditional
+bridges for that application were checked separately, but no unconditional
+many-block bound or uniform theorem is claimed from this incomplete port.
