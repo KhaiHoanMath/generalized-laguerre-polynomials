@@ -35,8 +35,15 @@ only `propext`, `Classical.choice`, and `Quot.sound`. A proof depending on
 A theorem may still be conditional on an explicit mathematical hypothesis.
 That hypothesis belongs to the theorem's type and is not an axiom dependency.
 For this reason, a successful axiom audit does not establish that Theorem 1.1
-has been proved unconditionally. Its remaining hypotheses are displayed in
-[Main.lean](../Laguerre/Main.lean) and listed in the [main README](../README.md).
+has been proved unconditionally. The strongest current reduction is in
+[MainUniversal.lean](../Laguerre/MainUniversal.lean). Its inputs are
+the universal rational Matveev estimate, the universal Burness–Guralnick
+classification, the purely arithmetic weighted-powers estimate derived in
+the manuscript from Loxton, and the height bound for actual imaginary
+two-block systems.
+The older interface in [Main.lean](../Laguerre/Main.lean) remains available.
+The [main README](../README.md) and [REVIEW.md](REVIEW.md) explain the scope of
+the completed theorems and the remaining constructions.
 
 ## Inspecting the mathematical statements
 
@@ -57,24 +64,59 @@ import Laguerre
 -- Conditional only on the stated prime-logarithm estimate.
 #check Laguerre.uniform_irreducible_of_matveev
 
+-- Unconditional arithmetic in a growing parameter range.
+#check Laguerre.exists_cubic_parameter_irreducible
+#check Laguerre.exists_cubic_parameter_arithmetic
+#print axioms Laguerre.exists_cubic_parameter_arithmetic
+#check Laguerre.padeTable_cubic_parameter_arithmetic
+#check Laguerre.exists_small_parameter_arithmetic
+#print axioms Laguerre.exists_small_parameter_arithmetic
+#check Laguerre.padeTable_small_parameter_arithmetic
+
 -- The exact remaining inputs to the current uniform reduction.
 #print Laguerre.MatveevRationalEstimate
-#print Laguerre.ResidualAlternatingInputs
-#check Laguerre.uniform_from_matveev_and_three_group_estimates
-#print axioms Laguerre.uniform_from_matveev_and_three_group_estimates
+#print Laguerre.BurnessGuralnickClassification
+#print Laguerre.BurnessGuralnickWreathClassification
+#print Laguerre.WeightedNearbyPowerEstimate
+#print Laguerre.ResidualQuadraticInputs
+#check Laguerre.uniform_from_three_universal_estimates_and_imaginary_bound
+#print axioms Laguerre.uniform_from_three_universal_estimates_and_imaginary_bound
+
+-- Every surviving block has two translates; odd degree excludes this.
+#check Laguerre.exists_two_block_reduction_of_matveev
+#check Laguerre.odd_degree_irreducible_primitive_of_matveev
+#check Laguerre.odd_degree_uniform_of_matveev_and_classification
 
 -- New block arithmetic and actual exceptional-action exclusions.
 #check Laguerre.exists_no_pair_block
 #check Laguerre.exists_many_blocks_height_of_matveev
 #check Laguerre.exists_prime_order_large_fixedPointRatio
 #check Laguerre.exists_no_cartesian_root_action
+#check Laguerre.exists_no_subset_root_action
+#print axioms Laguerre.exists_no_subset_root_action
 #check Laguerre.exists_rough_prime_non_square_on_dense_set
 #check Laguerre.exists_rough_prime_non_cube_on_dense_set
+
+-- A universal finite combinatorial theorem, with no classification input.
+#check Laguerre.Primitive.exists_sparse_common_fixed_subset_counts
+#print axioms Laguerre.Primitive.exists_sparse_common_fixed_subset_counts
+#check Laguerre.Primitive.subsetPermutationHom_injective
+#check Laguerre.Primitive.SubsetWreathActionModel.alternatives
+#check Laguerre.BurnessGuralnickWreathClassification.toClassification
+#check Laguerre.exists_primitive_containsAlternating_of_classification
+
+-- Actual data for quadratic-block height and the nearby-node argument.
+#check Laguerre.RootBlock.conjugation_smul_eq_compl
+#check Laguerre.RootBlock.polynomialTrace_difference_norm_sq
+#check Laguerre.RootBlock.imaginary_block_height_of_integral_jets
+#check Laguerre.Hermite.exists_ordered_positive_nodes
+#check Laguerre.exists_nearbyBlockWitness
+#check Laguerre.exists_no_rootBlock_of_weighted_powers
 
 -- Normalized Padé polynomials, including their actual root actions.
 #check Laguerre.padeTable_jet
 #check Laguerre.padeTable_irreducible_of_matveev
-#check Laguerre.padeTable_uniform_of_matveev_and_three_group_estimates
+#check Laguerre.padeTable_uniform_of_three_universal_estimates_and_imaginary_bound
 
 -- Prime distribution and the cubic Galois argument have complete proofs.
 #check Laguerre.exists_prime_interval_lower
@@ -90,6 +132,8 @@ import Laguerre
 #check Laguerre.quarter_root_gap_of_one_le
 #print axioms Laguerre.quarter_root_gap_of_one_le
 #check Laguerre.nonnegative_root_modulus_boundary
+#check Laguerre.strictMonoOn_root_modulus_excess
+#print axioms Laguerre.strictMonoOn_root_modulus_excess
 
 -- Actual root continuation and singular asymptotics.
 #check Laguerre.exists_holomorphic_root_modulus
@@ -111,6 +155,29 @@ and squared-discrepancy minima are finite integer data. The final comparison
 also involves real logarithms and square roots; an application must supply
 rigorous proofs of those inequalities. A floating-point computation alone
 does not discharge them.
+
+The cubic-range theorem has no unproved estimate among its arguments: it
+gives irreducibility and alternating containment for every positive integral
+`s≤n³/(10 log n)` beyond one degree threshold. The general theorem for all
+positive integral parameters remains conditional on the four inputs listed above.
+
+The new finite group argument is also inspectable independently of the
+arithmetic. Its sparse candidate set contains common fixed-subset counts for
+every finite group action satisfying the stated high common fixed fraction.
+Its proof uses orbit decompositions and a finite histogram count. The
+arithmetic theorem then constructs an actual inertia subgroup whose common
+fixed count avoids such a sparse set. Neither step assumes the universal
+primitive classification. Only the later alternating-containment theorem
+accepts that classification as an explicit argument.
+
+The two-block trace theorem derives the block-field membership, conjugate
+pair selection, integrality, and squared-norm conditions from an actual
+imaginary block. Its remaining analytic jet hypotheses are visible in the
+type of `imaginary_block_height_of_integral_jets`. The nearby-node witness
+constructs the actual independent integers and controlled factorizations.
+Its exclusion theorem accepts `WeightedNearbyPowerEstimate` as an explicit
+universal hypothesis; the proof of that logarithmic-form estimate remains
+outside the checked development.
 
 ## Independent finite calculation
 

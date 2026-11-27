@@ -1,5 +1,6 @@
 import Laguerre.PrimitiveCartesianFixedSet
-import Laguerre.PrimitiveInertiaFixed
+import Mathlib.Data.Set.Card
+import Mathlib.GroupTheory.GroupAction.Basic
 
 /-!
 # Explicit Cartesian models of a finite group action

@@ -201,7 +201,7 @@ theorem uniform_from_crossing_signs_and_reduced_group_estimates
   uniform_from_root_gap_and_reduced_group_estimates hMat Ncross Ngal A
     (uniform_quarter_root_gap_of_crossing_samples Ncross hcross) gal
 
-/-- The current reduction of Theorem 1.1. All family-specific estimates
+/-- The five-field compatibility reduction of Theorem 1.1. All family-specific estimates
 needed for irreducibility, including the uniform root gap, are proved.
 The remaining explicit inputs are Matveev's prime-logarithm estimate and
 the five group estimates for irreducible parameters above the cubic range. -/
@@ -215,11 +215,12 @@ theorem uniform_from_matveev_and_reduced_group_estimates
   obtain ⟨Nalt, halt⟩ := alternating_from_reduced_group_estimates Ngal A gal
   exact ⟨max Nirr Nalt, uniformFrom_max Nirr Nalt hirr halt⟩
 
-/-- The strongest current reduction of Theorem 1.1. The general root gap
+/-- The three-field compatibility reduction of Theorem 1.1. The general root gap
 and all family-specific irreducibility estimates are proved internally.
 The many-block height estimate follows from the same universal rational
 Matveev input, and blocks of size two are excluded unconditionally in the
-required range. Exactly the three displayed group estimates remain. -/
+required range. Exactly the three displayed group estimates are inputs to
+this interface. The stronger assembly is in `Laguerre.MainUniversal`. -/
 theorem uniform_from_matveev_and_three_group_estimates
     (hMat : MatveevRationalEstimate) (Ngal : ℕ)
     (gal : ∀ n s : ℕ, Ngal≤n → 0<s →

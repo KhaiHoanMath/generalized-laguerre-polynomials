@@ -143,15 +143,17 @@ theorem eventually_small_factor_degree_of_gap :
 private theorem square_interval_real_bound {n m s d : ℝ}
     (hn : 1 ≤ n) (hm : 0 < m) (hs : 0 ≤ s) (hd : 0 ≤ d)
     (hsum : m+d=n) (hhalf : n ≤ 2*m) :
-    (s+n)/m^2-s/n^2+2 ≤ 8*s*d/n^3+6 := by
+    (s+n)/m^2-s/n^2+2 ≤ 6*s*d/n^3+6 := by
   have hn0 : 0 < n := by linarith
   have hsq : n^2 ≤ 4*m^2 := by nlinarith
-  have hdiff : n^2-m^2 ≤ 2*n*d := by nlinarith [sq_nonneg d]
-  have hkey : (n^2-m^2)*n ≤ 8*d*m^2 := by
-    have h₁ := mul_le_mul_of_nonneg_right hdiff hn0.le
-    have h₂ := mul_le_mul_of_nonneg_left hsq (mul_nonneg (by norm_num : (0:ℝ) ≤ 2) hd)
+  have hfactor : (n+m)*n ≤ 6*m^2 := by
+    have h₁ : n+m ≤ 3*m := by linarith
+    have h₂ := mul_le_mul h₁ hhalf hn0.le (by positivity : (0:ℝ)≤3*m)
     nlinarith
-  have hratio : (n^2-m^2)/(m^2*n^2) ≤ 8*d/n^3 := by
+  have hkey : (n^2-m^2)*n ≤ 6*d*m^2 := by
+    have hh := mul_le_mul_of_nonneg_left hfactor hd
+    nlinarith [hsum]
+  have hratio : (n^2-m^2)/(m^2*n^2) ≤ 6*d/n^3 := by
     apply (div_le_div_iff₀ (by positivity : 0 < m^2*n^2) (by positivity : 0 < n^3)).mpr
     convert mul_le_mul_of_nonneg_right hkey (sq_nonneg n) using 1 <;> ring
   have hmain := mul_le_mul_of_nonneg_left hratio hs
@@ -162,19 +164,19 @@ private theorem square_interval_real_bound {n m s d : ℝ}
     field_simp
     ring
   rw [heq]
-  have hmain' : s*((n^2-m^2)/(m^2*n^2)) ≤ 8*s*d/n^3 := by
+  have hmain' : s*((n^2-m^2)/(m^2*n^2)) ≤ 6*s*d/n^3 := by
     calc
-      _ ≤ s*(8*d/n^3) := hmain
+      _ ≤ s*(6*d/n^3) := hmain
       _ = _ := by ring
   linarith
 
 /-- The floor-function prime-square count has an upper bound proportional
 to `s*d/n^3`, with an absolute rounding allowance. -/
-theorem prime_square_count_real {n s : ℕ} (hn : 0 < n) (hs : 0 < s)
+theorem prime_square_count_real_six {n s : ℕ} (hn : 0 < n) (hs : 0 < s)
     {f : ℚ[X]} (hf : f ∣ H n (s:ℚ)) (hd0 : 0 < f.natDegree)
     (hd : 2*f.natDegree ≤ n) :
     ((n.primeCounting-(n-f.natDegree).primeCounting:ℕ):ℝ) ≤
-      8*(s:ℝ)*f.natDegree/(n:ℝ)^3+6 := by
+      6*(s:ℝ)*f.natDegree/(n:ℝ)^3+6 := by
   let d := f.natDegree
   let m := n-d
   let a := (s+n-1)/(n-d+1)^2
@@ -215,8 +217,21 @@ theorem prime_square_count_real {n s : ℕ} (hn : 0 < n) (hs : 0 < s)
     exact_mod_cast (Nat.sub_add_cancel (show d ≤ n by dsimp [d]; omega))
   have hhalf : (n:ℝ) ≤ 2*(m:ℝ) := by exact_mod_cast (show n ≤ 2*m by dsimp [m,d]; omega)
   have hreal := square_interval_real_bound hn1 hm0 (Nat.cast_nonneg s) (Nat.cast_nonneg d) hsum hhalf
-  change _ ≤ 8*(s:ℝ)*(d:ℝ)/(n:ℝ)^3+6
+  change _ ≤ 6*(s:ℝ)*(d:ℝ)/(n:ℝ)^3+6
   linarith
+
+/-- Compatibility form of the prime-square count with the earlier relaxed
+constant. The sharper coefficient six is available in
+`prime_square_count_real_six`. -/
+theorem prime_square_count_real {n s : ℕ} (hn : 0 < n) (hs : 0 < s)
+    {f : ℚ[X]} (hf : f ∣ H n (s:ℚ)) (hd0 : 0 < f.natDegree)
+    (hd : 2*f.natDegree ≤ n) :
+    ((n.primeCounting-(n-f.natDegree).primeCounting:ℕ):ℝ) ≤
+      8*(s:ℝ)*f.natDegree/(n:ℝ)^3+6 := by
+  have h := prime_square_count_real_six hn hs hf hd0 hd
+  apply h.trans
+  gcongr
+  norm_num
 
 /-- In the small-parameter range, the prime-square obstruction gives an
 upper interval count of order `d/sqrt n`. -/

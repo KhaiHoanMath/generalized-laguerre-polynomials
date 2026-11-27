@@ -7,11 +7,11 @@ H_{n,s}(X)=\sum_{k=0}^n\binom nk(s)_kX^{n-k},
 \qquad (s)_k=s(s+1)\cdots(s+k-1).
 $$
 
-[Revised manuscript source](paper/Generalized_Laguerre_Revised.tex) · [Public preprint on Hexagon](https://hexagonmath.org/pdf/2611.00087v1) · [Lean entry point](Laguerre.lean) · [Manuscript review and proof coverage](verification/REVIEW.md) · [Independent mathematical audit](verification/AUDIT_2026-11-26.md)
+[Revised manuscript source](paper/Generalized_Laguerre_Revised.tex) · [Public preprint on Hexagon](https://hexagonmath.org/pdf/2611.00087v1) · [Lean entry point](Laguerre.lean) · [Manuscript review and proof coverage](verification/REVIEW.md) · [Latest proof audit](verification/AUDIT_2026-11-27.md) · [Earlier mathematical audit](verification/AUDIT_2026-11-26.md)
 
 The revised LaTeX source is the exact author-supplied copy used in this continuation. The theorem numbering below follows that copy.
 
-**Formalization status. Theorem 1.1 remains conditional.** The general root gap and the complete small-parameter irreducibility argument are now proved. Uniform irreducibility for every positive integral parameter depends only on the stated Matveev estimate. The strongest entry point for the full theorem requires one universal rational-base Matveev estimate and **three** group estimates. The pair-block exclusion is proved, and the many-block height bound is derived from the same Matveev estimate. Uniform small support is proved for every positive integral parameter, including the prime-order fixed-point-ratio bound needed in the primitive-group argument. Every Galois conclusion concerns the actual action on the complex roots of the specified polynomial. Missing results occur as explicit theorem hypotheses; no `sorry` or additional axiom supplies them.
+**Formalization status. Theorem 1.1 remains conditional for arbitrary positive integral parameters.** Irreducibility and alternating containment are now **unconditional for positive integers `s ≤ n³/(10 log n)`**, above one absolute existential degree threshold. A formal construction of an effective numerical cutoff remains unfinished. The strongest general entry point requires three universal theorems—an explicit rational Matveev estimate, a precise Burness–Guralnick classification consequence, and a rank-eight weighted-powers estimate—and the imaginary quadratic block height bound. All family-specific primitive-action exclusions and the actual nearby-node construction are proved. In odd degree the two-block cases disappear, leaving just Matveev and the classification. Every Galois conclusion concerns the actual action on the complex roots. Missing results remain explicit theorem hypotheses; no `sorry` or additional axiom supplies them.
 
 ## Main declarations
 
@@ -19,10 +19,13 @@ Declaration names are in namespace `Laguerre`, with additional namespaces shown 
 
 | Manuscript result | Public Lean declaration | Status |
 | --- | --- | --- |
-| Theorem 1.1: uniform arithmetic | `uniform_from_matveev_and_three_group_estimates` | [Conditional reduction](Laguerre/Main.lean); exact remaining inputs listed below |
+| Theorem 1.1: uniform arithmetic | `uniform_from_three_universal_estimates_and_imaginary_bound` | [Conditional reduction](Laguerre/MainUniversal.lean); three universal inputs and the imaginary quadratic height bound listed below |
+| Theorem 1.1 in the range `0 < s ≤ n³/(10 log n)` | `exists_cubic_parameter_arithmetic` | [Unconditional irreducibility and alternating containment, with one threshold independent of s](Laguerre/CubicArithmetic.lean) |
+| Theorem 1.1 in the range `0 < s < n^(5/2)` | `exists_small_parameter_arithmetic` | [Unconditional irreducibility and alternating containment, with one threshold independent of s](Laguerre/SmallParameterArithmetic.lean) |
+| Theorem 1.1 in odd degree | `odd_degree_uniform_of_matveev_and_classification` | [Only the two universal inputs remain](Laguerre/MainClassification.lean); neither quadratic estimate is assumed |
 | Corollary 1.2: effective finite exceptional set | `reducibleParameterRow`, `mem_reducibleParameterRow` | [Exact executable reducibility search in each fixed degree](Laguerre/ExceptionalPairsSearch.lean); the full effective Galois exception set and a uniform computable cutoff remain unfinished |
 | Theorem 1.3: root-modulus representation | `measure_eq_of_bernsteinExcess_eq`, `quadratic_root_modulus_measure_unique` | [General uniqueness](Laguerre/RootRepresentation.lean), [degree-two existence and consequences](Laguerre/RootRepQuadraticAnalysis.lean), and general consequences from a supplied measure; arbitrary-degree existence remains unfinished |
-| Corollary 1.4: exponential Padé table | `padeTable_uniform_of_matveev_and_three_group_estimates` | [Both actual normalized polynomials have the required arithmetic under exactly the remaining Theorem 1.1 inputs; irreducibility alone needs only prime-base Matveev](Laguerre/PadeUniformArithmetic.lean) |
+| Corollary 1.4: exponential Padé table | `padeTable_uniform_of_three_universal_estimates_and_imaginary_bound` | [Both actual normalized polynomials inherit the exact remaining Theorem 1.1 inputs](Laguerre/PadeUniformArithmetic.lean); [unconditional arithmetic in the corresponding cubic regions](Laguerre/CubicArithmetic.lean) |
 | Proposition 3.21: uniform irreducibility | `uniform_irreducible_of_matveev` | [Matveev is the sole remaining input](Laguerre/UniformIrreducibility.lean); all family-specific analytic and arithmetic estimates are proved |
 | Small-parameter irreducibility | `exists_small_parameter_irreducible` | [Complete proof](Laguerre/UniformIrreducibility.lean), using the proved general root gap and shrinking prime intervals |
 | Prime intervals used in the Padé argument | `exists_prime_interval_lower` | [Proved from the audited quantitative PNT](Laguerre/PrimeIntervals.lean) |
@@ -38,6 +41,12 @@ Declaration names are in namespace `Laguerre`, with additional namespaces shown 
 | Prime-order fixed-point ratio | `exists_prime_order_large_fixedPointRatio` | [An actual prime-order root permutation with ratio strictly greater than `1/√(p+1)`](Laguerre/PrimitivePrimeOrder.lean); classification remains separate |
 | Finite subset and Cartesian action lemmas | `Primitive.even_homogeneous_subset_period_le_two`, `Primitive.cartesian_fixed_point_factorization`, `Primitive.cartesian_support_ne_three` | [Subset counting and period obstruction](Laguerre/PrimitiveSubsetCycles.lean), [Cartesian fixed points](Laguerre/PrimitiveCartesian.lean), and [minimum support](Laguerre/PrimitiveCartesianSupport.lean) proved |
 | Exclusion of Cartesian root actions | `exists_no_cartesian_root_action` | [Actual root action excluded from every nontrivial Cartesian product model above the cubic range](Laguerre/PrimitiveCartesianExclusion.lean), under irreducibility; no Ford estimate or cyclic inertia generator is assumed |
+| Exclusion of proper subset root actions | `exists_no_subset_root_action` | [Every action on ℓ-subsets with `2 ≤ ℓ < m/2` excluded above the cubic range](Laguerre/PrimitiveSubsetExclusion.lean), under irreducibility; the proof treats arbitrary inertia subgroups |
+| Primitive alternating containment | `exists_primitive_containsAlternating_of_classification` | [All family-specific arithmetic proved](Laguerre/PrimitiveClassificationReduction.lean); the universal finite-group classification remains an explicit input |
+| Structural two-block reduction | `exists_two_block_reduction_of_matveev` | [Every remaining block has exactly two translates and `sqrt n < log s`](Laguerre/TwoBlockReduction.lean), assuming rational Matveev |
+| Actual nearby-node construction | `exists_nearbyBlockWitness` | [Nine multiplicatively independent nodes with actual power decompositions and controlled cofactors](Laguerre/NearbyBlockWitness.lean); no logarithmic-form estimate is assumed |
+| Nearby-block exclusion | `exists_no_rootBlock_of_weighted_powers` | [All family arithmetic proved from one universal weighted-powers estimate](Laguerre/NearbyBlockExclusion.lean) |
+| Actual imaginary quadratic traces | `RootBlock.conjugation_smul_eq_compl`, `RootBlock.polynomialTrace_difference_norm_sq` | [Conjugation, actual block-field membership, and integral squared norms proved](Laguerre/ImaginaryBlockTrace.lean) |
 | All sufficiently large n, uniformly for s ≥ n^(5/2) | `large_parameter_irreducible_of_matveev` | [Matveev's estimate is the sole unproved input](Laguerre/UniformIrreducibility.lean) |
 | Lemma 3.20: Farey alternative | `farey_factor_degree` | [Proved for every actual monic rational factor under the lemma's size hypotheses](Laguerre/FactorPacketEnergy.lean) |
 | Lemma 3.15: tangent factor-degree bound | `tangent_factor_degree` | [Proved](Laguerre/UniformArithmetic.lean) |
@@ -58,6 +67,7 @@ Declaration names are in namespace `Laguerre`, with additional namespaces shown 
 | Appendix A: complex remainder | `exists_holomorphic_root_modulus_complex_infty_remainder` | [The actual global modulus satisfies `Q(s)=s+θ+O(1/s)` throughout the slit plane at infinity](Laguerre/HermiteRemainder.lean) |
 | Coverage by Hermite branches | `exists_root_modulus_through_with_hermite_asymptotics` | [Every root at every positive real parameter belongs to a global branch with the full-slit asymptotics and remainder](Laguerre/HermiteCoverage.lean) |
 | General root gap | `schur_root_gap_of_one_le`, `quarter_root_gap_nat` | [Complete proof for every real parameter at least one, with no degree cutoff or supplied analytic input](Laguerre/RootGapUniform.lean) |
+| Strict increase in Theorem 1.3 | `strictMonoOn_root_modulus_excess` | [Every continuous choice of an actual root has strictly increasing modulus excess, in every degree at least two](Laguerre/RootModulusStrict.lean); no analytic parametrization or measure is assumed |
 
 The new Farey proof starts with the polynomial coefficients. Weighted Newton endpoints count the roots of each local radius. The norm of a rational factor's constant coefficient gives the occupation divisibility. A Galois-invariant rank-one matrix then connects these counts to the global energy inequality. The prime-counting and correction-sum bounds needed here are proved by elementary estimates inside Lean; the Farey theorem has no external prime-distribution hypothesis.
 
@@ -83,6 +93,14 @@ $$
 
 [PrimeSupportSharp](Laguerre/PrimeSupportSharp.lean) proves the coefficient-one prime-support estimate and a bound for the number of distinct prime factors. These combine with the Padé budget to force a proper factor degree above `n/(400000 log n)`. The quantitative PNT gives more than `4d/(5 log n)` primes in `(n-d,n]`; the prime-square obstruction gives at most `8d/sqrt(n)+6` in the small-parameter range. The bounds contradict each other for all sufficiently large n. The complete argument is [SmallParameter](Laguerre/SmallParameter.lean).
 
+The unconditional range is sharpened in [CubicArithmetic](Laguerre/CubicArithmetic.lean). If a proper factor has degree `d≤n/2`, the exact prime-square count now gives
+
+$$
+\pi(n)-\pi(n-d)\le \frac{6sd}{n^3}+6.
+$$
+
+For `s≤n³/(10 log n)`, this is at most `3d/(5 log n)+6`, while the proved prime interval theorem gives a strict lower bound `4d/(5 log n)`. The same Padé degree bound eventually gives `d>40 log n`, absorbing the rounding allowance. Thus irreducibility is unconditional throughout the full cubic range. Combining it with the proved long-cycle alternating-containment theorem gives `exists_cubic_parameter_arithmetic`. The Padé numerator and denominator inherit this stronger range with their exact degree and parameter substitutions.
+
 The PNT proof is an attributed, pinned dependency from **PrimeNumberTheoremAnd**, through its Lean 4.33 Goldbach port. The fourteen required source modules are included with their Apache 2.0 license; documentation metadata was removed without changing the mathematical proofs. [Provenance and exact source revision](PrimeNumberTheoremAnd/PROVENANCE.md). The verification script audits every declaration in this dependency as well as the Laguerre declarations.
 
 The cubic prime selection, its actual Newton slope, divisibility of the splitting-field Galois order, and the resulting long prime cycle are proved in [CubicPrimes](Laguerre/CubicPrimes.lean), [CubicNewton](Laguerre/CubicNewton.lean), and [CubicPrimitivity](Laguerre/CubicPrimitivity.lean). [CubicAlternating](Laguerre/CubicAlternating.lean) applies the general prime-cycle Jordan theorem and proves alternating containment in this range conditional only on irreducibility. The two-module Jordan proof by Yawara Ishida is included from a pinned CFSG source revision with its Apache 2.0 license; it imports only Mathlib and is independently covered by the axiom audit. [Jordan provenance](PrimeCycleJordan/PROVENANCE.md).
@@ -99,9 +117,17 @@ $$
 
 whenever both the block size and the number of blocks are at least three, above a common degree cutoff. The witness, prime selection, logarithmic identity, and absorption of `log s/n` are all constructed in the proof.
 
-[PrimitiveSmallSupportLocal](Laguerre/PrimitiveSmallSupportLocal.lean) constructs a nonidentity actual inertia element supported on at most the node width. The cubic progression obstruction applied to short progressions of triple widths gives arbitrarily small relative support above the cubic range. Three-cycles from cubic alternating containment handle the complementary range. [PrimitivePrimeOrder](Laguerre/PrimitivePrimeOrder.lean) therefore proves, for each positive integer `c`, a uniform cutoff after which there is a nonidentity Galois element with `c·support≤n`. A suitable power has prime order and no larger support. For `c=3`, its fixed-point ratio is at least `2/3>1/√(p+1)`. The primitive classification bridge and exclusion of the proper subset actions remain unfinished.
+[PrimitiveSmallSupportLocal](Laguerre/PrimitiveSmallSupportLocal.lean) constructs a nonidentity actual inertia element supported on at most the node width. The cubic progression obstruction applied to short progressions of triple widths gives arbitrarily small relative support above the cubic range. Three-cycles from cubic alternating containment handle the complementary range. [PrimitivePrimeOrder](Laguerre/PrimitivePrimeOrder.lean) therefore proves, for each positive integer `c`, a uniform cutoff after which there is a nonidentity Galois element with `c·support≤n`. A suitable power has prime order and no larger support. For `c=3`, its fixed-point ratio is at least `2/3>1/√(p+1)`. The classification theorem itself remains an input; its exceptional action models are now excluded by proofs.
 
-The Cartesian exceptional actions are now excluded above the cubic range. [PrimitiveInertiaFixed](Laguerre/PrimitiveInertiaFixed.lean) proves that the common fixed set of an actual inertia subgroup has exactly the complementary node label as its cardinality. [PrimitiveCartesianCounts](Laguerre/PrimitiveCartesianCounts.lean) counts the possible common fixed-set sizes: at proportion at least `(q−1)/q`, there are at most `4n/q²` proper candidate counts. Dense cubic progressions produce a node outside that set. [PrimitiveCartesianExclusion](Laguerre/PrimitiveCartesianExclusion.lean) assembles the contradiction for an equivariant Cartesian model of the actual roots. The remaining primitive-group work is the classification bridge and the proper subset actions.
+The Cartesian exceptional actions are excluded above the cubic range. [PrimitiveInertiaFixed](Laguerre/PrimitiveInertiaFixed.lean) proves that the common fixed set of an actual inertia subgroup has exactly the complementary node label as its cardinality. [PrimitiveCartesianCounts](Laguerre/PrimitiveCartesianCounts.lean) counts the possible common fixed-set sizes: at proportion at least `(q−1)/q`, there are at most `4n/q²` proper candidate counts. Dense cubic progressions produce a node outside that set. [PrimitiveCartesianExclusion](Laguerre/PrimitiveCartesianExclusion.lean) assembles the contradiction for an equivariant Cartesian model of the actual roots.
+
+The proper subset actions are also excluded. [PrimitiveSubsetCommonSupport](Laguerre/PrimitiveSubsetCommonSupport.lean) combines directed-boundary counting with averaging over the subgroup to prove `q·T ≤ 4m`, for `q≥1` and `1≤ℓ≤m/2`, where `T` is the union of the base supports, whenever the common fixed ℓ-subsets have proportion at least `(q−1)/q`. [PrimitiveSubsetFibers](Laguerre/PrimitiveSubsetFibers.lean) and [PrimitiveSubsetOrbitCounts](Laguerre/PrimitiveSubsetOrbitCounts.lean) encode each common fixed count by the histogram of nontrivial orbit sizes. A stars-and-bars bound and an integer binomial comparison give at most `64·binomial(m,ℓ)/q²` possible outputs, for `q=1000000` and sufficiently large `m`. [PrimitiveFixedCountGeneral](Laguerre/PrimitiveFixedCountGeneral.lean) supplies an actual inertia subgroup whose fixed count avoids that set. [PrimitiveSubsetExclusion](Laguerre/PrimitiveSubsetExclusion.lean) handles all `2 ≤ ℓ < m/2`, including the finitely bounded small-base case.
+
+[PrimitiveClassificationReduction](Laguerre/PrimitiveClassificationReduction.lean) therefore obtains primitive alternating containment from one universal classification proposition, stated for arbitrary finite faithful primitive actions. [TwoBlockReduction](Laguerre/TwoBlockReduction.lean) isolates the remaining imprimitive case: exactly two blocks, with `sqrt n < log s`. Odd degree rules it out. [ImaginaryBlockTrace](Laguerre/ImaginaryBlockTrace.lean) supplies the actual conjugation and algebraic-integer norm steps for the imaginary quadratic case; construction of the quantitatively bounded integral jets remains unfinished.
+
+[NearbyBlockWitness](Laguerre/NearbyBlockWitness.lean) now constructs the arithmetic data for the final two-block obstruction. The widths are primes in `(n/2,n]`; actual inertia forces divisibility of all large-prime node valuations by the corresponding width. Maximal-valuation allocation and two-budget deletion retain more than `5^8` nodes with at most two assigned small primes and cofactor logarithm at most `1000(log n)²`. The proved independence lemma selects nine multiplicatively independent nodes. [NearbyBlockExclusion](Laguerre/NearbyBlockExclusion.lean) supplies the remaining scalar contradiction from the universal rank-eight weighted-powers estimate. Its quantification is purely arithmetic, with no polynomial or block in its data type; that universal estimate itself remains unproved. [NearbyLogForms](Laguerre/NearbyLogForms.lean) proves the rational independence of the eight log ratios, preservation of row independence in any representation by logarithmic bases, the exact power-factorization expansion, and `0<|Λᵢ|≤n/s`. The outstanding logarithmic-form work is the quantitative coordinate and height bounds and the simultaneous lower bound.
+
+[HermitePositiveNodes](Laguerre/HermitePositiveNodes.lean) constructs the ordered positive imaginary Hermite nodes. [HermitePositiveBranches](Laguerre/HermitePositiveBranches.lean) constructs their simultaneous analytic germs and the exact polynomial odd parts used by the block argument. These results, together with actual block-field integrality, supply the algebraic and qualitative analytic data. Pole cancellation, the integral-jet construction, and its uniform quantitative bounds remain necessary for the imaginary height estimate.
 
 The analytic continuation starts from the actual polynomial family. Properness and local inverses give its root covering; simply connected lifting gives global branches and logarithms. At `s=-m`, the substitution `s=ρ^(n-m)-m`, `X=ρw` gives a polynomial family with exactly `n-m` simple limiting roots satisfying
 
@@ -114,13 +140,15 @@ Its implicit root germs prove the complex asymptotics `X/ρ → w`. [RootRepReal
 
 For finite positive measures on a compact nonnegative interval, [BernsteinAnalysis](Laguerre/BernsteinAnalysis.lean) proves smoothness, the derivative formulas, and convergence to the total mass. Positive mass away from zero gives all strict derivative signs, strict increase, and strict concavity. For the actual degree-two measure, [RootRepQuadraticAnalysis](Laguerre/RootRepQuadraticAnalysis.lean) proves that mass is 1/2 and discharges this positivity condition.
 
-[HermiteScaling](Laguerre/HermiteScaling.lean) identifies the regular scaled family with the original Laguerre polynomial. [HermiteScalingDerivative](Laguerre/HermiteScalingDerivative.lean) proves its first parameter derivative is one third of the third Hermite derivative. The analytic implicit function theorem then constructs, at every Hermite root z, an actual Laguerre root for all sufficiently large real s with modulus excess tending to `(n−1)/3 + (Im z)²/6`. [BernsteinAsymptotics](Laguerre/BernsteinAsymptotics.lean) identifies this limit with the mass whenever the same branch has a representing measure. The global branch ordering and general representing-measure construction remain separate obligations.
+[HermiteScaling](Laguerre/HermiteScaling.lean) identifies the regular scaled family with the original Laguerre polynomial. [HermiteScalingDerivative](Laguerre/HermiteScalingDerivative.lean) proves its first parameter derivative is one third of the third Hermite derivative. The analytic implicit function theorem then constructs, at every Hermite root z, an actual Laguerre root for all sufficiently large real s with modulus excess tending to `(n−1)/3 + (Im z)²/6`. [BernsteinAsymptotics](Laguerre/BernsteinAsymptotics.lean) identifies this limit with the mass whenever the same branch has a representing measure. Global branch ordering is proved; construction of the general representing measure remains unfinished.
 
 [HermiteModulusAsymptotics](Laguerre/HermiteModulusAsymptotics.lean) proves the simultaneous reflection identity and constructs an even holomorphic normalized square-root germ. With `s=v⁻²`, it gives actual paired Laguerre roots and the complex limit `q(v)/v²−v⁻² → (n−1)/3+(Im z)²/6` as `v→0`. [HermiteModulusReal](Laguerre/HermiteModulusReal.lean) proves that the paired roots are conjugate for real scaling parameters and that `q(v)/v²` equals their actual modulus. [HermiteGlobalAsymptotics](Laguerre/HermiteGlobalAsymptotics.lean) now proves the global matching identities on a right half-disc. The principal inverse square root then transfers the limit to `Q(s)−s` along every complex approach to infinity in the slit plane, including approaches arbitrarily close to the slit. The theorem constructs the global branches and assumes no matching condition. [HermiteRemainder](Laguerre/HermiteRemainder.lean) upgrades this to `Q(s)=s+θ+O(1/s)`, where `θ=(n−1)/3+(Im z)²/6`, by the fourth-order Taylor expansion of the even analytic germ. The remainder theorem constructs the actual global branches and assumes no matching condition.
 
 [HermiteCoverage](Laguerre/HermiteCoverage.lean) proves that these branches cover every root at every positive parameter. The upper boundary extensions and their continuity are also proved. The shorter maximum-principle route is complete: the actual crossing phases give nonnegative boundary values, the maximum principle gives a nonnegative imaginary part in the upper half-plane, and the vertical derivative gives monotonicity of the modulus excess on the positive axis. The Schur-parameter estimate then gives the general root gap in [RootGapUniform](Laguerre/RootGapUniform.lean). No representing measure, boundary sign, or matching condition is supplied as a hypothesis to that theorem.
 
 A second complete route, [RootBoundaryFullSign](Laguerre/RootBoundaryFullSign.lean), proves the sign for `n≥2` through an ordered family of actual boundary logarithms and then deduces the same root gap. The local crossing route covers every degree, with vacuous or elementary small-degree endpoints. The two routes are proved independently of the general representing-measure construction.
+
+[RootModulusStrict](Laguerre/RootModulusStrict.lean) strengthens monotonicity to strict increase for every actual branch in degree at least two. The positive-axis excess is real analytic. Equality at two parameters would make it constant on their interval, and analytic uniqueness would make it constant on the whole positive axis. Its limit at zero is zero, while its Hermite limit is positive. This contradiction proves strict increase without assuming any measure. The complete Bernstein representation and its higher derivative signs still require the general measure construction.
 
 ## Selected unconditional results
 
@@ -142,18 +170,20 @@ The table gives representative results from the project. Each linked file contai
 
 ## Reading the uniform reductions
 
-The current entry point is [uniform_from_matveev_and_three_group_estimates](Laguerre/Main.lean). Its conclusion is `∃ N, UniformFrom N`, where `UniformFrom N` requires irreducibility and alternating containment for every `n≥N` and every positive integral `s`. The three group estimates in [ResidualAlternatingInputs](Laguerre/AlternatingArithmeticReduction.lean) are requested only for irreducible specializations above the cubic range, `s>n³/(10 log n)`. The complete list of remaining inputs to this entry point is:
+The current entry point is [uniform_from_three_universal_estimates_and_imaginary_bound](Laguerre/MainUniversal.lean). Its conclusion is `∃ N, UniformFrom N`, where `UniformFrom N` requires irreducibility and alternating containment for every `n≥N` and every positive integral `s`. The remaining family-specific height bound is requested only for irreducible specializations above the cubic range, `s>n³/(10 log n)`, with an actual imaginary quadratic two-block system. The complete list of remaining inputs is:
 
 | Input | Exact remaining obligation |
 | --- | --- |
 | `MatveevRationalEstimate` | The universal rational-base logarithmic-form estimate stated in [MatveevRational](Laguerre/MatveevRational.lean); its prime-base specialization is proved |
-| `ResidualAlternatingInputs.primitive` | Alternating containment for a primitive root action; the uniform small-support and strict prime-order fixed-point-ratio premises are already proved |
-| `.imaginary_quadratic` | `log s < 1000 n⁴ log n` for a two-block system with imaginary quadratic block field |
-| `.nearby_nodes` | No nontrivial root block when `(log n)^6≤log s≤n^5` |
+| `BurnessGuralnickClassification` | A universal finite primitive-group classification consequence; its exact action models and threshold are stated in [PrimitiveClassificationReduction](Laguerre/PrimitiveClassificationReduction.lean) |
+| `WeightedNearbyPowerEstimate` | The universal eight-form, two-exceptional-prime case of the manuscript's weighted-powers lemma, in eighth-power form; [exact arithmetic data and inequality](Laguerre/NearbyBlockExclusion.lean) |
+| `imag` in `MainUniversal` | `log s < 1000 n⁴ log n` for an actual two-block system with imaginary quadratic block field; its bounded integral jets are not yet constructed |
 
-The general root gap, complete small-parameter irreducibility theorem, tangent and Farey bounds, reduction of factor height to Matveev, cubic alternating containment, subpower block obstruction, pair-block exclusion, many-block height bound, and real quadratic block bound are supplied internally. [AlternatingArithmeticReduction](Laguerre/AlternatingArithmeticReduction.lean) assembles the three-field group interface. Earlier entry points remain available for compatibility and ask for some estimates now proved by the current interface.
+The general root gap, complete cubic-range arithmetic, tangent and Farey bounds, reduction of factor height to Matveev, subpower block obstruction, pair-block exclusion, many-block height bound, real quadratic block bound, prime-order fixed-point ratio, both exceptional-action exclusions, actual independent nearby nodes, and the final scalar contradiction are supplied internally. Earlier entry points remain available for compatibility. For odd degree, `odd_degree_uniform_of_matveev_and_classification` needs only `MatveevRationalEstimate` and `BurnessGuralnickClassification`.
 
 The rational logarithmic-form hypothesis is a stated specialization of Matveev, *An explicit lower bound for a homogeneous rational linear form in logarithms of algebraic numbers. II*, Corollary 2.3, p. 1219 ([primary PDF](https://www.mathnet.ru/links/5646f8921f46364ead641a660a874d86/im314_eng.pdf)). For rational numbers the corollary permits the coefficient `2^(6t+20)`. The source, height normalization, coefficient parameter, and harmless insertion of zero terms are recorded in [MatveevRational](Laguerre/MatveevRational.lean). This theorem has not been proved in Lean in this repository.
+
+The finite-group input is a weakened consequence of Burness and Guralnick, *Fixed point ratios for finite primitive groups and applications*, Corollary 2 and Remark 2, article p. 5 ([published primary PDF](https://research-information.bris.ac.uk/ws/portalfiles/portal/352858685/1_s2.0_S0001870822005953_main.pdf)). Its threshold is `1/sqrt(p+1)`. The classification theorem itself has not been proved in this repository. A [pinned source and parameter review](verification/LOGARITHMIC_INPUT_REVIEW.md) explains why the inspected external logarithmic-form developments do not yet replace the required uniform Matveev input.
 
 The exported existential conclusion records the uniform arithmetic assertion. Producing a complete computable absolute threshold from proved quantitative inputs, and the final list of exceptional pairs, is also unfinished. The existing fixed-degree search and parameter cap do not furnish that uniform list.
 
@@ -183,6 +213,10 @@ import Laguerre
 #check Laguerre.farey_factor_degree
 #check Laguerre.large_parameter_irreducible_of_matveev
 #check Laguerre.exists_small_parameter_irreducible
+#check Laguerre.exists_small_parameter_arithmetic
+#check Laguerre.exists_cubic_parameter_irreducible
+#check Laguerre.exists_cubic_parameter_arithmetic
+#check Laguerre.padeTable_cubic_parameter_arithmetic
 #check Laguerre.uniform_irreducible_of_matveev
 #check Laguerre.exists_cubic_galois_primitive
 #check Laguerre.exists_cubic_containsAlternating
@@ -191,6 +225,9 @@ import Laguerre
 #check Laguerre.exists_many_blocks_height_of_matveev
 #check Laguerre.exists_smallSupport_all_parameters
 #check Laguerre.exists_prime_order_large_fixedPointRatio
+#check Laguerre.exists_no_subset_root_action
+#check Laguerre.exists_primitive_containsAlternating_of_classification
+#check Laguerre.odd_degree_uniform_of_matveev_and_classification
 #check Laguerre.exists_holomorphic_root_modulus
 #check Laguerre.exists_complex_root_pair_asymptotics
 #check Laguerre.exists_holomorphic_root_modulus_complex_infty
@@ -198,6 +235,12 @@ import Laguerre
 #check Laguerre.positive_root_count_eq_negative_interval
 #check Laguerre.exists_root_modulus_through_with_hermite_asymptotics
 #check Laguerre.quarter_root_gap_nat
+#check Laguerre.exists_root_branch_strictMono_excess
+#check Laguerre.strictMonoOn_root_modulus_excess
+#check Laguerre.exists_nearbyBlockWitness
+#check Laguerre.exists_no_rootBlock_of_weighted_powers
+#check Laguerre.uniform_from_three_universal_estimates_and_imaginary_bound
+#check Laguerre.uniform_from_matveev_classification_and_quadratic_estimates
 #check Laguerre.uniform_from_matveev_and_three_group_estimates
 #check Laguerre.padeTable_uniform
 #check Laguerre.prime_square_obstruction
@@ -206,6 +249,13 @@ import Laguerre
 #print axioms Laguerre.farey_factor_degree
 #print Laguerre.MatveevRationalEstimate
 #print Laguerre.ResidualAlternatingInputs
+#print Laguerre.BurnessGuralnickClassification
+#print Laguerre.ResidualQuadraticInputs
+#print Laguerre.WeightedNearbyPowerEstimate
 #print axioms Laguerre.quarter_root_gap_nat
+#print axioms Laguerre.exists_cubic_parameter_arithmetic
+#print axioms Laguerre.strictMonoOn_root_modulus_excess
+#print axioms Laguerre.uniform_from_three_universal_estimates_and_imaginary_bound
 #print axioms Laguerre.uniform_from_matveev_and_three_group_estimates
+#print axioms Laguerre.uniform_from_matveev_classification_and_quadratic_estimates
 ```
