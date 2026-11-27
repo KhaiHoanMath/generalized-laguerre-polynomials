@@ -11,7 +11,7 @@ $$
 
 The revised LaTeX source is the exact author-supplied copy used in this continuation. The theorem numbering below follows that copy.
 
-**Formalization status. Theorem 1.1 remains conditional for arbitrary positive integral parameters.** Irreducibility and alternating containment are now **unconditional for positive integers `s ≤ n³/(10 log n)`**, above one absolute existential degree threshold. A formal construction of an effective numerical cutoff remains unfinished. The strongest general entry point requires three universal theorems—an explicit rational Matveev estimate, a precise Burness–Guralnick classification consequence, and a rank-eight weighted-powers estimate—and the imaginary quadratic block height bound. All family-specific primitive-action exclusions and the actual nearby-node construction are proved. In odd degree the two-block cases disappear, leaving just Matveev and the classification. Every Galois conclusion concerns the actual action on the complex roots. Missing results remain explicit theorem hypotheses; no `sorry` or additional axiom supplies them.
+**Formalization status. Theorem 1.1 remains conditional for arbitrary positive integral parameters.** Irreducibility and alternating containment are now **unconditional for positive integers `s ≤ n³/(10 log n)`**, above one absolute existential degree threshold. Irreducibility and actual Galois primitivity are also **unconditional throughout `log s < n^(1/8)`**; alternating containment in that larger range needs only the universal finite-group classification. A formal construction of an effective numerical cutoff remains unfinished. The strongest general entry point requires three universal theorems—an explicit rational Matveev estimate, a precise Burness–Guralnick classification consequence, and a rank-eight weighted-powers estimate—and the imaginary quadratic block height bound. All family-specific primitive-action exclusions and the actual nearby-node construction are proved. In odd degree the two-block cases disappear, leaving just Matveev and the classification. Every Galois conclusion concerns the actual action on the complex roots. Missing results remain explicit theorem hypotheses; no `sorry` or additional axiom supplies them.
 
 ## Main declarations
 
@@ -21,6 +21,7 @@ Declaration names are in namespace `Laguerre`, with additional namespaces shown 
 | --- | --- | --- |
 | Theorem 1.1: uniform arithmetic | `uniform_from_three_universal_estimates_and_imaginary_bound` | [Conditional reduction](Laguerre/MainUniversal.lean); three universal inputs and the imaginary quadratic height bound listed below |
 | Theorem 1.1 in the range `0 < s ≤ n³/(10 log n)` | `exists_cubic_parameter_arithmetic` | [Unconditional irreducibility and alternating containment, with one threshold independent of s](Laguerre/CubicArithmetic.lean) |
+| Irreducibility and primitivity for `log s < n^(1/8)` | `exists_subexponential_parameter_irreducible_primitive` | [Unconditional, with one threshold independent of the positive integral parameter](Laguerre/SubexponentialArithmetic.lean); alternating containment in this range is proved separately from the universal classification alone |
 | Theorem 1.1 in the range `0 < s < n^(5/2)` | `exists_small_parameter_arithmetic` | [Unconditional irreducibility and alternating containment, with one threshold independent of s](Laguerre/SmallParameterArithmetic.lean) |
 | Theorem 1.1 in odd degree | `odd_degree_uniform_of_matveev_and_classification` | [Only the two universal inputs remain](Laguerre/MainClassification.lean); neither quadratic estimate is assumed |
 | Corollary 1.2: effective finite exceptional set | `reducibleParameterRow`, `mem_reducibleParameterRow` | [Exact executable reducibility search in each fixed degree](Laguerre/ExceptionalPairsSearch.lean); the full effective Galois exception set and a uniform computable cutoff remain unfinished |
@@ -100,6 +101,8 @@ $$
 $$
 
 For `s≤n³/(10 log n)`, this is at most `3d/(5 log n)+6`, while the proved prime interval theorem gives a strict lower bound `4d/(5 log n)`. The same Padé degree bound eventually gives `d>40 log n`, absorbing the rounding allowance. Thus irreducibility is unconditional throughout the full cubic range. Combining it with the proved long-cycle alternating-containment theorem gives `exists_cubic_parameter_arithmetic`. The Padé numerator and denominator inherit this stronger range with their exact degree and parameter substitutions.
+
+[SubexponentialArithmetic](Laguerre/SubexponentialArithmetic.lean) exports a further direct consequence of the completed estimates. The tangent and Farey argument proves irreducibility whenever `log s < n^(1/8)`, after the small-parameter theorem is supplied internally. No logarithmic-form estimate is needed when this height inequality is the stated parameter range. The complete subpower obstruction also proves that every sufficiently large irreducible specialization with `log s ≤ sqrt n` is primitive. Combining the two gives unconditional irreducibility and primitivity for `s < exp(n^(1/8))`. The separate alternating-containment corollary takes only `BurnessGuralnickClassification`. The normalized Padé numerator and denominator inherit the unconditional irreducibility range with their respective parameter substitutions.
 
 The PNT proof is an attributed, pinned dependency from **PrimeNumberTheoremAnd**, through its Lean 4.33 Goldbach port. The fourteen required source modules are included with their Apache 2.0 license; documentation metadata was removed without changing the mathematical proofs. [Provenance and exact source revision](PrimeNumberTheoremAnd/PROVENANCE.md). The verification script audits every declaration in this dependency as well as the Laguerre declarations.
 
@@ -217,6 +220,11 @@ import Laguerre
 #check Laguerre.exists_cubic_parameter_irreducible
 #check Laguerre.exists_cubic_parameter_arithmetic
 #check Laguerre.padeTable_cubic_parameter_arithmetic
+#check Laguerre.exists_subexponential_parameter_irreducible
+#check Laguerre.exists_primitive_of_log_le_sqrt
+#check Laguerre.exists_subexponential_parameter_irreducible_primitive
+#check Laguerre.exists_subexponential_parameter_arithmetic_of_classification
+#check Laguerre.padeTable_subexponential_irreducible
 #check Laguerre.uniform_irreducible_of_matveev
 #check Laguerre.exists_cubic_galois_primitive
 #check Laguerre.exists_cubic_containsAlternating

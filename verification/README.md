@@ -68,6 +68,11 @@ import Laguerre
 #check Laguerre.exists_cubic_parameter_irreducible
 #check Laguerre.exists_cubic_parameter_arithmetic
 #print axioms Laguerre.exists_cubic_parameter_arithmetic
+#check Laguerre.exists_subexponential_parameter_irreducible_primitive
+#print axioms Laguerre.exists_subexponential_parameter_irreducible_primitive
+#check Laguerre.exists_primitive_of_log_le_sqrt
+#check Laguerre.exists_subexponential_parameter_arithmetic_of_classification
+#check Laguerre.padeTable_subexponential_irreducible
 #check Laguerre.padeTable_cubic_parameter_arithmetic
 #check Laguerre.exists_small_parameter_arithmetic
 #print axioms Laguerre.exists_small_parameter_arithmetic

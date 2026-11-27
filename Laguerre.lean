@@ -228,6 +228,7 @@ import Laguerre.Specialization
 import Laguerre.SquareClasses
 import Laguerre.SquareFiberSupport
 import Laguerre.Subdirect
+import Laguerre.SubexponentialArithmetic
 import Laguerre.SubpowerNumerics
 import Laguerre.TraceProjection
 import Laguerre.Traces
