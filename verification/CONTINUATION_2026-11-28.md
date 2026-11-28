@@ -248,11 +248,18 @@ imaginary Hermite root used in `(n−1)/3+(Im w)^2/6`. It also proves that
 mass is attached to the corresponding branch. [ROOT_MEASURE_PROOF](ROOT_MEASURE_PROOF.md)
 gives the complete dependency chain.
 
-The earlier explicit boundary-density candidate is separately proved finite
-and absolutely continuous. Identification of that particular density with the
-constructed measure, and the finer branch-specific exact-support assertion,
-are not claimed by the current theorem. Support containment in `[0,n−1]` is
-part of the construction.
+The full Cayley change of variables in
+[RootModulusDensity](../Laguerre/RootModulusDensity.lean) identifies the
+constructed measure with the explicit boundary-density candidate. The theorem
+`actualRootModulus_candidate_spec` proves its transform and exact mass. The
+branch-specific exact support is now proved in
+[RootModulusExactSupport](../Laguerre/RootModulusExactSupport.lean). The exact
+active-label count and strict complementary-angle inequalities give support
+`[0,n−1−j]` for the smaller conjugate label, including the odd-degree middle
+branch. [RootOriginLabels](../Laguerre/RootOriginLabels.lean) proves the phase
+limit `(2j+1)π/n` at zero. [RootModulusSharpMain](../Laguerre/RootModulusSharpMain.lean)
+assembles the actual mass and transform with this support and both strict mass
+bounds, with no asymptotic or representing-measure premise.
 
 ## 6. Remaining formalization work
 
@@ -261,7 +268,6 @@ part of the construction.
 | Rational Matveev | Prove `MatveevRationalEstimate` with arbitrary rank and unbounded coefficients. The elementary Liouville theorem and the full stated Matveev bound for `B≤2^26` are now proved in [RationalLogGap](../Laguerre/RationalLogGap.lean). |
 | Simultaneous logarithms | Prove `SimultaneousRationalLogarithmLowerBound`. The independent bases, coefficient rank, common denominator, rational heights, and final scalar comparison are already constructed. |
 | Effectivity and Corollary 1.2 | Supply a complete computable uniform cutoff and effective Runge theory for the Galois exception rows. The executable reducibility row search and its exact finite global assembly conditional on Matveev are proved in [ReducibleExceptions](../Laguerre/ReducibleExceptions.lean). |
-| Stronger analytic descriptions | Identify the explicit candidate density and the finer exact support of each branch. These are stronger than support containment and absolute continuity in Theorem 1.3. |
 
 The primary logarithmic statements are Matveev's
 [Corollary 2.3](https://www.mathnet.ru/eng/im314) and the simultaneous estimate

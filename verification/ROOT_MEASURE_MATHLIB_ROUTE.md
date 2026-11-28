@@ -1,6 +1,6 @@
 # Root-measure route through the pinned Mathlib Poisson formula
 
-**Status update:** The general representing measure, absolute continuity, normalization, uniqueness, and all strict derivative signs are now proved in [RootModulusMain](../Laguerre/RootModulusMain.lean). See [ROOT_MEASURE_PROOF](ROOT_MEASURE_PROOF.md) for the completed Cayley/Schwarz construction. This note retains the earlier route investigation and explicit-density candidate; identification of that particular density remains separate.
+**Status update:** The general representing measure, absolute continuity, normalization, uniqueness, and all strict derivative signs are now proved in [RootModulusMain](../Laguerre/RootModulusMain.lean). [RootModulusDensity](../Laguerre/RootModulusDensity.lean) also identifies the constructed measure with the explicit boundary-density candidate and proves its transform and exact mass. See [ROOT_MEASURE_PROOF](ROOT_MEASURE_PROOF.md) for the completed construction. The dated investigation below records the earlier state; its then-unfinished representation steps are now superseded. The branch-specific exact support and strict mass bounds are also proved in [RootModulusSharpMain](../Laguerre/RootModulusSharpMain.lean), with the near-origin phase labels identified in [RootOriginLabels](../Laguerre/RootOriginLabels.lean).
 
 Date: 2026-11-28. This records the pinned Poisson dependency, a proved
 quantitative boundary derivative estimate, and the sharp boundary-tail

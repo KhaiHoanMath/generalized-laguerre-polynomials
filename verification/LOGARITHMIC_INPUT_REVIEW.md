@@ -336,20 +336,25 @@ and four explicit closures of original end-of-file scopes. None of these
 transformations changes a mathematical statement or supplies a proof hole.
 
 The newer resource-bounded checking route uses selective Mathlib imports and
-Lean's module visibility. At this update, `BWPublic000` through `BWPublic003`
-have completed successfully, covering the first **240 source modules** in
-the recorded dependency order. Later chunks are not certified by that
-prefix. Earlier non-module checkpoints and an interrupted tail run also
-do not establish the endpoint. In particular, there is **no successful
-kernel check or transitive axiom audit of the final Baker–Wüstholz theorem**
-to report from this experiment.
+Lean's module visibility. At the final checkpoint, `BWPublic000` through
+`BWPublic010`, including the partition of chunk 007, have completed
+successfully on 4.35.0-rc3, covering the first **493 of 992 source modules**
+in the recorded dependency order. Checking stopped cleanly before chunk
+011. Original source hashes and the partition/visibility transformations
+were rechecked. Later chunks are not certified by this prefix. Earlier
+non-module checkpoints and interrupted runs also do not establish the
+endpoint. In particular, there is **no successful kernel check or transitive
+axiom audit of the final Baker–Wüstholz theorem** to report from this
+experiment.
 
 The isolated backport check also identified a missing later-Mathlib symmetric
 polynomial evaluation module and older API differences, including
 `Multiset.esymm_of_card_lt` and `Polynomial.scaleRoots_aeval_smul`. That one
 evaluation module, with three elementary compatibility lemmas, and a selective
-import prelude have now compiled separately on 4.33.1. This is not a compatible
-build of the Baker–Wüstholz proof itself: a successful check on 4.35 would still
+import prelude have now compiled separately on 4.33.1. The isolated
+4.33.1 prefix through chunk 003 also checks the first **240 source modules**;
+the next chunk stopped at a missing dependency cache object. This is not a
+compatible build of the complete Baker–Wüstholz proof: a successful check on 4.35 would still
 require the complete port and a new endpoint audit on the project's pins.
 The candidate, transformed source, and
 research build artifacts are not imported, vendored, or counted in this

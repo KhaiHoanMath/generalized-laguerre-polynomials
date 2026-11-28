@@ -53,11 +53,76 @@ centered remainder to the derivative of that germ at zero. Uniqueness of
 the scaling limit identifies the same `w`, yielding the main theorem's
 explicit `O(1)` characterization.
 
-The subtype gives support **contained in** `[0,n-1]`. This theorem does
-not assert the branch-dependent exact support `[0,n-1-j]` of
-Proposition 2.8. It also does not identify the constructed measure with
-the explicit boundary-density candidate from `RootBoundaryDensity.lean`.
-Absolute continuity itself is proved independently and is unconditional.
+The subtype in `root_modulus_theorem` gives support contained in
+`[0,n-1]`. The subsequent `RootModulusDensity.lean` identifies the
+constructed measure with the explicit boundary-density candidate.
+`RootModulusExactSupport.lean` proves the branch-dependent exact support,
+and `RootModulusSharpMain.lean` assembles this conclusion with the actual
+Hermite mass, transform, and strict mass bounds. Absolute continuity is
+also proved independently and is unconditional.
+
+## Identification of the explicit density
+
+`RootModulusDensity.lean` proves that the angular Cayley coordinate maps
+`(0,2π)` onto the real axis and has absolute Jacobian `(1+T²)/2`.
+The full nonnegative-integral change of variables cancels this Jacobian
+against the circle weight. It gives Stieltjes density `Im(F(-t))/π`
+and Bernstein density `Im(F(-t))/(π*t)` for the generic boundary datum.
+The clipping map changes only points where the datum vanishes, and the
+interval-subtype transport preserves the exact measure identity.
+
+For the actual modulus, `actualRootModulus_bernsteinMeasure_eq_candidate`
+identifies the constructed measure with `rootBoundaryCandidateMeasure`.
+`actualRootModulus_candidate_spec` then proves the candidate's finiteness,
+exact Hermite mass, and Bernstein transform. `OrderedModulusCandidate.lean`
+discharges these hypotheses for every member of the actual ordered
+family: global root uniqueness and uniqueness of the normalized square
+root identify the branch with its Hermite continuation.
+
+## Exact support and strict mass bounds
+
+The following additional steps prove the exact-support proposition.
+
+1. `RootBoundaryExactCount.lean` uses the proved positive-root count on
+   `(-k,1-k)`. A bijection with the labels whose carried angle is `2π`
+   proves that exactly `k` labels have escaped and exactly `n-k` remain.
+2. `RootBoundaryStrictAngles.lean` proves that the angle sum of an
+   originally complementary pair lies strictly between `2π` and `4π`
+   precisely when at least one label remains active. The normalized
+   paired modulus therefore has strictly positive imaginary part in
+   that case, and zero imaginary part once both labels have escaped.
+3. `RootBoundarySharpDensity.lean` applies this to every interval
+   `(m,m+1)` in the density coordinate. For label `i`, put
+   `L=n-1-min(i,n-1-i)`. The density is strictly positive on each such
+   interval with `m<L` and vanishes for `t≥L`. Continuity includes the
+   singular integer parameters in the vanishing statement. It also
+   vanishes for `t≤0`.
+4. Removing the countable integer set gives the exact almost-everywhere
+   criterion `density(t)≠0 ↔ 0<t<L`. The candidate's pushforward from
+   the interval subtype to the real line equals this full real density
+   measure. `BoundaryDensitySupport.lean` identifies its null sets with
+   those of Lebesgue measure restricted to `(0,L)`, proving that its
+   topological support is the closure `[0,L]`.
+5. `RootOriginLabels.lean` proves that the carried argument of label `i`
+   tends to `(2i+1)π/n` at zero. This is the exact near-origin phase
+   labeling in the manuscript. For the smaller conjugate label `j`,
+   the support endpoint is therefore `n-1-j`, including the middle
+   real branch in odd degree.
+6. `BernsteinSharpMassBounds.lean` integrates the strict kernel
+   inequalities on `0<t<L`. Positive total mass and finiteness give
+   `mass*s/(s+L)<excess(s)<mass` for every `s>0`. Both hypotheses and
+   full measure on the open interval are proved for the actual
+   boundary-density candidate.
+
+The combined theorem is
+`OrderedRootLogFamily.sharp_root_modulus_theorem` in
+`RootModulusSharpMain.lean`. Its inputs are an actual ordered root/log
+family, a degree at least two, and a label. The existence theorem
+`exists_orderedRootLogFamily` supplies such a family in every degree
+at least two. `exists_ordered_root_branch_eq` also identifies every
+continuous actual positive-axis branch with one of these indexed branches.
+The theorem does not assume a measure, a representation,
+a boundary-sign result, or Hermite asymptotics.
 
 ## Construction and analytic reconstruction
 

@@ -1,5 +1,7 @@
 # Review of a possible Herglotz–Poisson dependency
 
+**Current status:** The representation, absolute continuity, exact density, branch-specific support, and strict mass bounds have since been proved internally; see [ROOT_MEASURE_PROOF](ROOT_MEASURE_PROOF.md). The dated external-dependency investigation below is retained as a historical record. Its proposed external theorem is not used.
+
 Date: 2026-11-27. Scope: bounded inspection of primary source code.
 
 **No external theorem reviewed here is imported into this project. This review

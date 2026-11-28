@@ -20,7 +20,9 @@ continuous, and has no atoms.
 This module does not prove that its transform is the modulus excess or
 identify its total mass. The definition uses `ENNReal.ofReal`, as usual;
 the existing normalized boundary-sign theorem supplies nonnegativity for
-the actual normalized modulus.
+the actual normalized modulus. The later `RootModulusDensity` module
+identifies this candidate with the constructed Bernstein measure and
+proves its transform and exact mass.
 -/
 
 noncomputable section

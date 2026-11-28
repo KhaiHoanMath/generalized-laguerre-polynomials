@@ -11,7 +11,7 @@ $$
 
 **Theorem 1.1 remains conditional for arbitrary positive integral parameters.** Its strongest unrestricted endpoint now takes only two explicitly stated universal inputs: rational Matveev and the simultaneous rational-logarithm bound. Finite-group classification is no longer a hypothesis. The Hermite odd-jet rank and the resulting imaginary quadratic block estimate are proved internally. A complete effective absolute cutoff and the full exceptional-pair enumeration remain unfinished.
 
-**Theorem 1.3 is proved in every degree `n≥2`.** The development constructs the finite positive absolutely continuous measure for every continuous actual root branch, proves uniqueness and the exact Hermite mass, and derives the strict derivative signs in every positive order. No representing-measure hypothesis is supplied.
+**Theorem 1.3 is proved in every degree `n≥2`.** The development constructs the finite positive absolutely continuous measure for every continuous actual root branch, proves uniqueness and the exact Hermite mass, and derives the strict derivative signs in every positive order. The explicit density, branch-dependent exact support, and strict mass bounds are also proved. No representing-measure hypothesis is supplied.
 
 There is also an **unconditional subexponential parameter range** for both arithmetic conclusions: one absolute degree threshold works whenever
 
@@ -36,6 +36,7 @@ Declaration names are in namespace `Laguerre`. The linked source gives each exac
 | Corollary 1.2: reducible exceptions | `reducibleParameterRow`, `exists_exact_reducible_pairs_of_matveev` | [Executable fixed-degree search](Laguerre/ExceptionalPairsSearch.lean) and [exact finite global assembly conditional on Matveev](Laguerre/ReducibleExceptions.lean); no computed uniform cutoff |
 | Corollary 1.2: full effective exception set | `Effective.exceptionalPairsBelow_spec` | [Finite-list assembly](Laguerre/Effective.lean) is proved; effective Runge theory and the Galois exception lists are unfinished |
 | Theorem 1.3: root-modulus representation, mass, and derivative signs | `root_modulus_theorem` | [Proved for every continuous actual root branch and every `n≥2`](Laguerre/RootModulusMain.lean) |
+| Exact root-modulus density, support, and mass bounds | `OrderedRootLogFamily.sharp_root_modulus_theorem` | [Explicit boundary density, exact support `[0,n−1−j]`, and both strict bounds for every ordered branch](Laguerre/RootModulusSharpMain.lean) |
 | Corollary 1.4: exponential Padé table | `padeTable_uniform_from_two_logarithmic_estimates` | [The same two logarithmic inputs as the unrestricted arithmetic theorem](Laguerre/MainLogarithmic.lean) |
 | Corollary 1.4: unconditional subexponential regions | `padeTable_subexponential_parameter_arithmetic` | [Both normalized polynomials, with the exact shifts `b+1` and `a+1`](Laguerre/SubexponentialParameterArithmetic.lean) |
 | Generic Galois group | `generic_splittingField_galois_image_eq_top` | [Full symmetric action over the rational function field, in every characteristic-zero base field and `n≥2`](Laguerre/GenericGalois.lean) |
@@ -76,7 +77,15 @@ $$
 
 Here `ξ=|w.im|` is proved to be a root of Mathlib's probabilists' Hermite polynomial. The same `w` is the actual limit of `(α(s)+s)/√s`, and the theorem proves `α(s)=-s+w√s+O(1)`. The exact rotation identity relating the two Hermite normalizations is proved in [HermiteProbabilists](Laguerre/HermiteProbabilists.lean), and the bounded root remainder is proved in [RootHermiteRemainder](Laguerre/RootHermiteRemainder.lean).
 
-The proof compactifies the upper half-plane by the Cayley map, applies the disk Schwarz formula, and constructs a weighted pushforward of angular measure. A Jacobian argument proves absolute continuity. Fatou's lemma derives integrability of the singular normalizing weight `1/t`; dominated convergence identifies its integral with the Hermite limit. Moment recovery and polynomial approximation prove uniqueness. Dominated differentiation gives smoothness and every strict derivative sign. The support is contained in `[0,n−1]`; the manuscript's finer branch-specific exact-support description and identification with the earlier explicit candidate density are separate assertions. [Complete proof note](verification/ROOT_MEASURE_PROOF.md)
+The proof compactifies the upper half-plane by the Cayley map, applies the disk Schwarz formula, and constructs a weighted pushforward of angular measure. A Jacobian argument proves absolute continuity. Fatou's lemma derives integrability of the singular normalizing weight `1/t`; dominated convergence identifies its integral with the Hermite limit. Moment recovery and polynomial approximation prove uniqueness. Dominated differentiation gives smoothness and every strict derivative sign. The full Cayley change of variables also identifies the measure with the explicit boundary density `Im(q(-t+i0))/(π*t)` in [RootModulusDensity](Laguerre/RootModulusDensity.lean), and proves that candidate's transform and exact mass. The exact boundary-root count and complementary-angle inequalities then prove the branch-dependent support in [RootModulusExactSupport](Laguerre/RootModulusExactSupport.lean).
+
+For the smaller label `j` in a conjugate pair, set `L_j=n−1−j` and `Θ_j=μ_j([0,n−1])`. The measure has support exactly `[0,L_j]`, its density is positive on every `(m,m+1)` with `0≤m<L_j`, and
+
+$$
+\Theta_j\frac{s}{s+L_j}<|\alpha_j(s)|-s<\Theta_j\qquad(s>0).
+$$
+
+[RootOriginLabels](Laguerre/RootOriginLabels.lean) proves the precise phase limit `(2j+1)π/n` at zero, identifying the paper's labeling. [RootModulusSharpMain](Laguerre/RootModulusSharpMain.lean) assembles density, actual Hermite mass, exact support, and both strict bounds with no supplied measure or asymptotic premise. [Complete proof note](verification/ROOT_MEASURE_PROOF.md)
 
 ### Hermite odd-jet rank
 

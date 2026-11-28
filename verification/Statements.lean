@@ -64,6 +64,20 @@ example {n : ℕ} (hn : 2≤n) {f : ℝ → ℂ}
       StrictConcaveOn ℝ (Ioi 0) (fun s : ℝ => ‖f s‖-s) :=
   root_modulus_theorem hn hf hr
 
+example {n : ℕ} (hn : 2≤n) {f g q : ℂ → ℂ} {θ : ℝ}
+    (hf : AnalyticOnNhd ℂ f Complex.slitPlane)
+    (hg : AnalyticOnNhd ℂ g Complex.slitPlane)
+    (hq : AnalyticOnNhd ℂ q Complex.slitPlane)
+    (hr : ∀ s ∈ Complex.slitPlane, (H n s).IsRoot (f s) ∧
+      (H n s).IsRoot (g s) ∧ q s≠0 ∧ (q s)^2=f s*g s)
+    (hreal : ∀ x : ℝ, 0<x → q x=(‖f x‖ : ℂ))
+    (hlim : Tendsto (fun s => q s-s) (cocompact ℂ ⊓ 𝓟 Complex.slitPlane)
+      (𝓝 (θ : ℂ))) :
+    IsFiniteMeasure (rootBoundaryCandidateMeasure n q) ∧
+      rootBoundaryCandidateMeasure n q univ = ENNReal.ofReal θ ∧
+      ∀ s : ℝ, 0<s → (q s).re-s=bernsteinExcess (rootBoundaryCandidateMeasure n q) s :=
+  actualRootModulus_candidate_spec hn hf hg hq hr hreal hlim
+
 #check Laguerre.padeTable_uniform_from_two_logarithmic_estimates
 #check Laguerre.exists_exact_reducible_pairs_of_matveev
 #print axioms Laguerre.uniform_from_two_logarithmic_estimates
@@ -73,3 +87,41 @@ example {n : ℕ} (hn : 2≤n) {f : ℝ → ℂ}
 
 #print axioms Laguerre.exists_subexponential_parameter_arithmetic
 #print axioms Laguerre.odd_degree_uniform_from_matveev
+#print axioms Laguerre.actualRootModulus_bernsteinMeasure_eq_candidate
+#print axioms Laguerre.actualRootModulus_candidate_spec
+
+example {n : ℕ} (hn : 2≤n) (B : OrderedRootLogFamily n) (i : Fin n) :
+    ∃ w : ℂ,
+      IsFiniteMeasure (rootBoundaryCandidateMeasure n (B.modulus i)) ∧
+      rootBoundaryCandidateMeasure n (B.modulus i) ≪ volume ∧
+      rootBoundaryCandidateMeasure n (B.modulus i) univ=
+        ENNReal.ofReal (((n:ℝ)-1)/3+w.im^2/6) ∧
+      (Measure.map (fun t : Icc (0:ℝ) ((n:ℝ)-1) => (t:ℝ))
+        (rootBoundaryCandidateMeasure n (B.modulus i))).support=
+          Icc 0 (OrderedRootLogFamily.supportLength i:ℝ) ∧
+      (∀ s : ℝ, 0<s → ‖B.root i s‖=s+
+        bernsteinExcess (rootBoundaryCandidateMeasure n (B.modulus i)) s) ∧
+      (∀ s : ℝ, 0<s →
+        (((n:ℝ)-1)/3+w.im^2/6)*s/(s+(OrderedRootLogFamily.supportLength i:ℝ)) <
+            ‖B.root i s‖-s ∧
+        ‖B.root i s‖-s < ((n:ℝ)-1)/3+w.im^2/6) := by
+  obtain ⟨w,_,_,_,_,_,hfinite,hac,hmass,hsupport,hrep,hbounds,_⟩ :=
+    B.sharp_root_modulus_theorem hn i
+  exact ⟨w,hfinite,hac,hmass,hsupport,hrep,hbounds⟩
+
+example {n : ℕ} (hn : 2≤n) (B : OrderedRootLogFamily n) (i : Fin n) :
+    Tendsto (fun s : ℝ => (B.log i s).im) (𝓝[>] (0:ℝ))
+      (𝓝 ((2*(i.val:ℝ)+1)*Real.pi/(n:ℝ))) :=
+  B.tendsto_log_im_at_origin hn i
+
+example {n : ℕ} (hn : 2≤n) {f : ℝ → ℂ}
+    (hf : ContinuousOn f (Ioi 0))
+    (hr : ∀ s : ℝ, 0<s → (H n (s:ℂ)).IsRoot (f s)) :
+    ∃ B : OrderedRootLogFamily n, ∃ i : Fin n,
+      ∀ s : ℝ, 0<s → f s=B.root i s :=
+  exists_ordered_root_branch_eq hn hf hr
+
+#print axioms Laguerre.OrderedRootLogFamily.sharp_root_modulus_theorem
+#print axioms Laguerre.OrderedRootLogFamily.candidate_map_support
+#print axioms Laguerre.OrderedRootLogFamily.tendsto_log_im_at_origin
+#print axioms Laguerre.exists_ordered_root_branch_eq
