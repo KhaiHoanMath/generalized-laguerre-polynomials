@@ -1,6 +1,6 @@
 # Detailed proof map
 
-This detailed map also records retained intermediate and classification-based interfaces. The strongest current arithmetic endpoint is [MainLogarithmic](../Laguerre/MainLogarithmic.lean), with two logarithmic hypotheses; the complete measure theorem is [RootModulusMain](../Laguerre/RootModulusMain.lean).
+This detailed map also records retained intermediate and classification-based interfaces. The strongest current arithmetic endpoint is [BakerWustholzConsequences](../Laguerre/BakerWustholzConsequences.lean), with the varying-rank prime and nonsquare eight-form hypotheses; the complete measure theorem is [RootModulusMain](../Laguerre/RootModulusMain.lean).
 
 Lean 4 companion to the paper by **Khai-Hoan Nguyen-Dang**. The family is the monic normalization
 
@@ -13,11 +13,24 @@ $$
 
 The revised LaTeX source is the exact author-supplied copy used in this continuation. The theorem numbering below follows that copy.
 
-**General arithmetic status. Theorem 1.1 remains conditional for arbitrary positive integral parameters.** The retained classification-based entry point has three explicit inputs: the rational Matveev estimate, a restricted classification for prime-order elements inside a nonabelian simple socle, and the rational simultaneous-logarithm theorem. **The Hermite odd-jet surjectivity is now proved unconditionally.** Its proof reconstructs a nonzero polynomial from a hypothetical matrix annihilator and contradicts the exact Laurent order of a symmetric product over root pairs. The complete imaginary quadratic block-height construction, including common-disk branches and bounded integral analytic jets, therefore has no remaining interpolation hypothesis. The nearby logarithmic coordinates and their quantitative bounds are also proved. The two logarithmic estimates remain inputs of the strongest unrestricted endpoint in [MainLogarithmic](../Laguerre/MainLogarithmic.lean); the classification input is now unnecessary.
+**General arithmetic status. Theorem 1.1 remains conditional for arbitrary positive integral parameters.** The retained classification-based entry point has three explicit inputs: the rational Matveev estimate, a restricted classification for prime-order elements inside a nonabelian simple socle, and the rational simultaneous-logarithm theorem. **The Hermite odd-jet surjectivity is now proved unconditionally.** Its proof reconstructs a nonzero polynomial from a hypothetical matrix annihilator and contradicts the exact Laurent order of a symmetric product over root pairs. The complete imaginary quadratic block-height construction, including common-disk branches and bounded integral analytic jets, therefore has no remaining interpolation hypothesis. The nearby logarithmic coordinates and their quantitative bounds are also proved. The fixed-eight rational estimate is now proved from the complete Baker–Wüstholz development. Only the varying-rank prime and nonsquare eight-form estimates remain in [the strongest unrestricted endpoint](../Laguerre/BakerWustholzConsequences.lean); the classification input is unnecessary.
 
-**A separate unconditional route proves irreducibility and alternating containment throughout every fixed polynomial range `0<s≤n^A`.** For each fixed natural exponent `A`, it supplies a threshold `N(A)` independent of `s`. The proof uses coprime Newton-slope inertia packets and an elementary double-transitivity support bound. The stronger endpoint now proves both irreducibility and actual alternating containment for **`log s<n^(1/8)`**, with one absolute threshold. The fixed-exponent thresholds do not give one threshold uniform over arbitrary `s` or `A`. Constructing a complete effective numerical cutoff remains unfinished. Every Galois conclusion concerns the actual root action. All missing results are visible theorem hypotheses; no `sorry` or additional axiom supplies them.
+**A separate unconditional route proves irreducibility and alternating containment throughout every fixed polynomial range `0<s≤n^A`.** For each fixed natural exponent `A`, it supplies a threshold `N(A)` independent of `s`. The proof uses coprime Newton-slope inertia packets and an elementary double-transitivity support bound. The stronger lower-range endpoint proves both conclusions for **`log s≤n^(1/4)*log n/16`**, with one absolute threshold. The near-quadratic interval `2n log n≤log s≤Q(n)`, with `Q(n)=n²/(128000·2^128·(log n)^7)`, and the unbounded upper interval `1000n⁶ log n≤log s` are now unconditional as well. The fixed-exponent thresholds do not give one threshold uniform over arbitrary `s` or `A`. Constructing a complete effective numerical cutoff remains unfinished. Every Galois conclusion concerns the actual root action. All missing results are visible theorem hypotheses; no `sorry` or additional axiom supplies them.
 
 ## Main declarations
+
+The new [fixed-rank proof note](FIXED_RANK_LOGARITHM_PROOF.md) and [local factor note](HIGH_NODE_FACTOR_PROOF.md) record the precise new arguments. The following declarations supersede stronger-hypothesis interfaces retained later in this table:
+
+| New public endpoint | Exact scope |
+| --- | --- |
+| `fixedEightRationalLogarithmEstimate_proved` | Unconditional, coefficient `2^128`, from the audited complete Baker–Wüstholz proof. |
+| `uniform_from_prime_and_nonsquare` | Every positive integral parameter; only the varying-rank prime estimate and eight-form ranks 9–33 remain. |
+| `exists_arithmetic_counterexample_windows` | Actual reducible or imaginary-block witnesses confined to the two stated open height intervals. |
+| `exists_near_quadratic_parameter_arithmetic`, `exists_middle_parameter_arithmetic`, `exists_high_parameter_arithmetic` | Unconditional complete arithmetic on the closed middle and unbounded upper ranges. |
+| `exists_odd_degree_containsAlternating` | Every irreducible odd-degree specialization beyond one threshold, without a logarithmic premise. |
+| `square_eight_integer_logarithm_estimate` | Unconditional square simultaneous estimate with coefficient 100. |
+| `factor_high_power_node_occupation_of_degree_gap` | Corrected occupation divisibility with factorial background, under an explicit residue gap. |
+
 
 For the concise current result table, see the [repository README](../README.md). New growing-exponent, two-packet, and complete measure proofs are summarized in the [current continuation](CONTINUATION_2026-11-28.md).
 
@@ -26,7 +39,7 @@ Declaration names are in namespace `Laguerre`, with additional namespaces shown 
 | Manuscript result | Public Lean declaration | Status |
 | --- | --- | --- |
 | Theorem 1.1: unconditional fourth-root height region | `exists_quarter_root_height_arithmetic`, `exists_quarter_parameter_arithmetic` | [Both arithmetic conclusions with one threshold, no logarithmic or classification premise](../Laguerre/QuarterRootParameterArithmetic.lean); exact quotient cutoff and `log s≤n^(1/4)*log n/16` |
-| Fixed-rank group-height input | `exists_primitive_containsAlternating_of_eight`, `exists_two_block_reduction_of_eight` | [Only an at-most-eight-term rational logarithmic bound with a fixed positive constant](../Laguerre/FixedLogarithmGalois.lean); estimate remains a hypothesis |
+| Fixed-rank group-height input | `exists_primitive_containsAlternating_of_eight`, `exists_two_block_reduction_of_eight` | [General fixed-eight interface](../Laguerre/FixedLogarithmGalois.lean); its coefficient `2^128` instance is now proved in [BakerWustholzConsequences](../Laguerre/BakerWustholzConsequences.lean) |
 | Theorem 1.1: uniform arithmetic | `uniform_from_matveev_inner_socle_and_simultaneous` | [Retained classification-based reduction](../Laguerre/MainProvedJets.lean); three universal inputs, listed below; the Hermite jet assertion is proved internally |
 | Theorem 1.1 in every fixed polynomial range `0<s≤n^A` | `exists_polynomial_parameter_arithmetic` | [Unconditional irreducibility and alternating containment](../Laguerre/PolynomialParameterArithmetic.lean); the threshold depends on the fixed exponent `A`, and is uniform in `s` |
 | Theorem 1.1 in the quartic range `0<s≤n⁴` | `exists_quartic_parameter_arithmetic` | [Unconditional instance](../Laguerre/PolynomialParameterArithmetic.lean) of the preceding family |
@@ -207,7 +220,7 @@ The table gives representative results from the project. Each linked file contai
 
 ## Reading the retained classification-based reduction
 
-The strongest current endpoint is [MainLogarithmic](../Laguerre/MainLogarithmic.lean), with only the two logarithmic estimates. The following section records the earlier classification-based interface and its proof map.
+The strongest current endpoint is [BakerWustholzConsequences](../Laguerre/BakerWustholzConsequences.lean), with only `MatveevPrimeEstimate` and `NonsquareEightIntegerLogarithmEstimate K`. The following section records the earlier classification-based interface and its proof map.
 
 The retained classification-based entry point is [uniform_from_matveev_inner_socle_and_simultaneous](../Laguerre/MainProvedJets.lean). Its conclusion is `∃ N, UniformFrom N`, where `UniformFrom N` requires irreducibility and alternating containment for every `n≥N` and every positive integral `s`. The explicit inputs of that retained interface are:
 
@@ -241,7 +254,7 @@ The project pins Lean **4.33.1** and mathlib at **0df444a360eaa60ab8c11dca51a86a
 bash verification/check.sh --fetch-cache
 ```
 
-The script downloads the mathlib cache for all project, PNT, and Jordan imports, builds all three libraries in dependency order, audits every declaration in those libraries, and recomputes the 28 printed residues in Appendix B. Subsequent local checks can omit `--fetch-cache`. The axiom audit permits only propositional extensionality, classical choice, and quotient soundness. An explicit hypothesis of a conditional theorem is visible in its type and is a separate mathematical obligation.
+The script downloads the mathlib cache for all project, PNT, Jordan, and Baker–Wüstholz imports, builds all four libraries in dependency order, audits every declaration in those libraries, and recomputes the 28 printed residues in Appendix B. Subsequent local checks can omit `--fetch-cache`. The axiom audit permits only propositional extensionality, classical choice, and quotient soundness. An explicit hypothesis of a conditional theorem is visible in its type and is a separate mathematical obligation.
 
 To inspect a particular statement after building, put the following in a Lean file.
 

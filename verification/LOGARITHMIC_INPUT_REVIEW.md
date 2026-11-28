@@ -1,11 +1,8 @@
 # Review of candidate logarithmic-form dependencies
 
-Reviewed on **2026-11-27**, updated on **2026-11-28**. None of the external developments below has been
-imported into this repository. This is a source and parameter review, not a
-claim that all of their transitive dependencies have been rebuilt with this
-project's Lean version.
+Reviewed on **2026-11-27**, updated on **2026-11-28**. The complete Baker–Wüstholz development described at the end of this review is now imported and checked on the project's pinned Lean version. The other candidate developments below are source and parameter reviews; they are not imported or represented as fully rebuilt here.
 
-## The estimate the current argument actually needs
+## The original interface and the dependence needed by the argument
 
 `Laguerre.MatveevRationalEstimate` quantifies over arbitrary finite families of
 positive rational bases `a i / b i`, integer coefficients `c i`, and admissible
@@ -33,12 +30,14 @@ Thus an ineffective constant for each fixed family, a qualitative
 nonvanishing theorem, or an explicit estimate with unsuitable height
 dependence cannot simply replace the current hypothesis.
 
-The current uniform endpoint is
-`MainLogarithmic.uniform_from_two_logarithmic_estimates`. Its only external
-mathematical premises are `MatveevRationalEstimate` and
-`SimultaneousRationalLogarithmLowerBound`. The classification premise from
-the earlier endpoint has been removed using the proved coprime-inertia and
-width-counting arguments. Neither logarithmic premise is an axiom declaration.
+The earlier `uniform_from_two_logarithmic_estimates` endpoint retains the
+full rational and simultaneous interfaces. The stronger current endpoint,
+`uniform_from_prime_and_nonsquare` in
+[BakerWustholzConsequences](../Laguerre/BakerWustholzConsequences.lean), uses
+only `MatveevPrimeEstimate` and `NonsquareEightIntegerLogarithmEstimate K`.
+The fixed-eight rational estimate is now an actual theorem, with coefficient
+`2^128`. Classification has already been removed using the proved inertia
+and width-counting arguments. No logarithmic estimate is declared as an axiom.
 
 ## Elementary logarithmic results proved in this repository
 
@@ -190,7 +189,7 @@ estimate above. This review did not rebuild the ancillary development.
 ### 5. Statements and partial infrastructure
 
 The pinned [LeanEval manifest](https://github.com/leanprover/lean-eval/blob/f03b744959aac50ab1dd8ee2d4dd4397df5d4e6f/manifests/problems/bakerWustholz_linearForms_logs.toml)
-still identifies `bakerWustholz_linearForms_logs` as a hole.
+identifies `bakerWustholz_linearForms_logs` as a benchmark hole. That manifest is the challenge, not the separate candidate proof now imported below.
 The [atlas wanted module](https://github.com/facebookresearch/atlas-lean/blob/fc8113501acd464d53750e6eb1bed470e4b95873/WantedExt/NumberTheory/BakerWustholzWanted.lean)
 is a wanted statement, not a reusable proof.
 TauCeti's [Waldschmidt interpolation directory](https://github.com/TauCetiProject/TauCeti/tree/557dcf0fc5cc930bb3dd80a7f1aff6d8f2288647/TauCeti/NumberTheory/Transcendental/Waldschmidt/Interpolation)
@@ -311,66 +310,155 @@ only this literal lower-bound input after all arithmetic data are constructed.
 No estimate is declared as an axiom.
 
 
-## Additional Baker–Wüstholz source and compatibility review
+## Complete Baker–Wüstholz proof and compatible integration
 
-A further candidate was inspected at
+The imported source is
 [`SkidanovAlex/leaneval-deepseek`](https://github.com/SkidanovAlex/leaneval-deepseek/tree/896822d055dbaee35de1ca04cf46c2bf203000c9/bakerWustholz_linearForms_logs),
-pinned to commit `896822d055dbaee35de1ca04cf46c2bf203000c9`.
-Its internal endpoint is `Work.BW.bw_holds`, and its submitted endpoint is
-`Submission.bakerWustholz_linearForms_logs`. The complete recorded closure
-contains **991 candidate modules and one statement fixture**. The fixture is
-the unchanged mathematical statement from
-[`ChallengeDeps.lean`](https://github.com/leanprover/lean-eval/blob/f03b744959aac50ab1dd8ee2d4dd4397df5d4e6f/generated/bakerWustholz_linearForms_logs/ChallengeDeps.lean),
-with only a trailing newline added. Candidate files were compared with the
-pinned Git blobs; the upstream Apache-2.0 license and notice were preserved
-in the separate experiment. A lexical source audit found no explicit proof holes,
-added axioms, unsafe declarations, or evaluation-based proof bypasses.
-This source audit is not a kernel verification of the final theorem.
+pinned to `896822d055dbaee35de1ca04cf46c2bf203000c9`. Its internal endpoint is
+`Work.BW.bw_holds`, and the full submitted endpoint is
+`Submission.bakerWustholz_linearForms_logs`. The recorded closure contains
+991 candidate source files and one benchmark fixture. The expected
+mathematical statement comes from the pinned
+[`ChallengeDeps.lean`](https://github.com/leanprover/lean-eval/blob/f03b744959aac50ab1dd8ee2d4dd4397df5d4e6f/generated/bakerWustholz_linearForms_logs/ChallengeDeps.lean).
 
-The source targets Lean **4.35.0-rc3**, with Mathlib pinned in the experiment to
-`5e0c4e5239cb0a2d86d68a884bf52cfd963fce22`. The experiment is separate from this
-repository and does not change its Lean **4.33.1** or Mathlib pins. Deterministic
-amalgamation records the source hashes, injective private-name replacements,
-nineteen duplicate public-helper renamings, eight qualified `Finset` opens,
-and four explicit closures of original end-of-file scopes. None of these
-transformations changes a mathematical statement or supplies a proof hole.
+The complete closure first passed on its original Lean **4.35.0-rc3**, with
+Mathlib `5e0c4e5239cb0a2d86d68a884bf52cfd963fce22`. The independent theorem
+contract, rational specialization, and transitive audit also passed; that
+audit checked 4,872 exported declarations across 30 modules. This supersedes
+the earlier partial-prefix report recorded in this file.
 
-The newer resource-bounded checking route uses selective Mathlib imports and
-Lean's module visibility. At the final checkpoint, `BWPublic000` through
-`BWPublic010`, including the partition of chunk 007, have completed
-successfully on 4.35.0-rc3, covering the first **493 of 992 source modules**
-in the recorded dependency order. Checking stopped cleanly before chunk
-011. Original source hashes and the partition/visibility transformations
-were rechecked. Later chunks are not certified by this prefix. Earlier
-non-module checkpoints and interrupted runs also do not establish the
-endpoint. In particular, there is **no successful kernel check or transitive
-axiom audit of the final Baker–Wüstholz theorem** to report from this
-experiment.
+The final namespaced backport has now passed on the project's unchanged
+**Lean 4.33.1** and Mathlib
+`0df444a360eaa60ab8c11dca51a86af692955474`. The sources, license, notices,
+original source hashes, compatibility changes, and verification records are
+included under [BakerWustholz](../BakerWustholz/README.md).
 
-The isolated backport check also identified a missing later-Mathlib symmetric
-polynomial evaluation module and older API differences, including
-`Multiset.esymm_of_card_lt` and `Polynomial.scaleRoots_aeval_smul`. That one
-evaluation module, with three elementary compatibility lemmas, and a selective
-import prelude have now compiled separately on 4.33.1. The isolated
-4.33.1 prefix through chunk 003 also checks the first **240 source modules**;
-the next chunk stopped at a missing dependency cache object. This is not a
-compatible build of the complete Baker–Wüstholz proof: a successful check on 4.35 would still
-require the complete port and a new endpoint audit on the project's pins.
-The candidate, transformed source, and
-research build artifacts are not imported, vendored, or counted in this
-repository's proof audit.
+Two separate checks are important:
 
-The candidate's rank-dependent constant has different growth from the exact
-uniform `MatveevRationalEstimate` budget. Specifically its factor
-`18*(t+1)!*t^(t+1)*(32*d)^(t+2)*log(2*t*d)` has order
-`exp(O(t log t))` in the rank, rather than the exponential rank factor needed
-by the varying-prime argument. Therefore even a completely checked port
-would not immediately prove that proposition. An at-most-eight-term rational
-application could use the absolute constant `2^128` with height caps at least
-one. The rational specialization and finite constant comparison were checked
-as conditional lemmas in the separate experiment, but no unconditional
-many-block bound or uniform theorem is claimed from the incomplete endpoint
-verification. A single-form Baker–Wüstholz bound also does not supply the
-simultaneous estimate above: the nearby-node argument uses the eighth root
-of a product of several large heights, which cannot be recovered by simply
-applying a single-form bound to each row.
+1. [BenchmarkStatement](../BakerWustholz/BenchmarkStatement.lean) defines the
+   complete expected proposition without importing the candidate proof.
+   [BenchmarkContract](../BakerWustholz/BenchmarkContract.lean) then supplies
+   a direct proof term for that proposition, with exactly the original
+   mathematical hypotheses and independently copied constant and height
+   definitions.
+2. [ClosureAudit](../BakerWustholz/ClosureAudit.lean) traverses the proof
+   declarations and all their transitive axiom dependencies. Only
+   `propext`, `Classical.choice`, and `Quot.sound` are allowed. The main
+   repository audit also includes this vendor namespace.
+
+The compatibility changes include the missing symmetric-polynomial
+evaluation API, Hasse derivatives, older finite-place norm APIs, and a
+direct proof of the common-integral-denominator lemma. An older
+`Module.Free` requirement is supplied at the relevant rings-of-integers
+applications; no such extra premise appears in the independently checked
+public theorem. Private-name and module-visibility transformations are
+recorded. No proof hole, additional mathematical axiom, or weakened kernel
+setting is used.
+
+[RationalEight](../BakerWustholz/RationalEight.lean) proves the exact positive
+rational consequence used by the Laguerre group arguments:
+
+```text
+t ≤ 8, A_i ≥ 1, log a_i ≤ A_i, log b_i ≤ A_i,
+B ≥ 1, |c_i| ≤ B, Lambda = sum c_i(log a_i-log b_i) ≠ 0
+  ==> log |Lambda| > -2^128 * (product A_i) * (1+log B).
+```
+
+The proof handles arbitrary numerator/denominator representations, signed
+coefficients, cancellation, and a real coefficient cutoff. It proves the
+rational height conversion, rounds the cutoff to a natural number, and
+checks the finite constant comparison. The positive slack converts the
+upstream non-strict inequality to the strict bound above.
+
+This proves alternating containment for primitive irreducible members and
+for all irreducible odd-degree members, without a supplied logarithmic premise.
+It also excludes real quadratic block fields of irreducible members and
+proves the near-quadratic and unbounded upper arithmetic ranges.
+See [BakerWustholzConsequences](../Laguerre/BakerWustholzConsequences.lean)
+and the [fixed-rank proof note](FIXED_RANK_LOGARITHM_PROOF.md).
+
+The rank-dependent upstream constant still contains
+`18*(t+1)!*t^(t+1)*(32*d)^(t+2)*log(2*t*d)`. Its rank loss has order
+`exp(O(t log t))`. This does not supply the exponential rank dependence
+used to absorb the varying-prime product into an arbitrarily small power
+of the radical. Thus the required `MatveevPrimeEstimate` remains open here.
+
+### The exact varying-rank bottleneck
+
+[FourFiberTheorem](../Laguerre/FourFiberTheorem.lean) supplies nearby integers
+`x=s+i`, `y=s+j`, with `0≤i<j≤3` and `R=rad(x*y)<n^6`, from an actual reducible
+specialization. [LogarithmicForms](../Laguerre/LogarithmicForms.lean) writes
+`log(y/x)` using all primes dividing `x*y`. The rank `r=omega(x*y)` is not
+bounded by an absolute constant. Its proved `prime_log_product_bound`
+absorbs the Matveev product into `C_eta*R^eta` for every `eta>0`, uniformly
+in that rank.
+
+The present [irreducibility assembly](../Laguerre/UniformIrreducibility.lean)
+uses the resulting height bound with exponent `epsilon=1/8`. The intermediate
+choice is `eta=epsilon/24=1/192`, leading to `R^(2*eta)≤n^(1/16)`. A bound
+with only an unspecified fixed positive power of `R` is insufficient for
+that step. The BW rank factor has logarithm `2*r*log r+O(r)`; even the
+radical-implied estimate `r=O(log n/log log n)` only makes this loss polynomial
+in `n`, without the arbitrary-small-power control the proof uses.
+
+This diagnoses the current reduction. It does not rule out another proof
+using additional structure of the actual nearby pair. The new [local factor
+constraints](HIGH_NODE_FACTOR_PROOF.md) provide necessary valuation relations
+under explicit residue gaps, but do not yet bound the total contribution
+of primes outside those conditions.
+
+## The remaining simultaneous input can be restricted to ranks 9–33
+
+The application now needs only eight independent rational-coefficient
+forms in independent logarithms of positive integers, with `9≤r≤33`.
+One fixed coefficient `K` suffices. With logarithmic height caps `A_j≥2`,
+coefficient height cutoff `B≥4`, and `Omega=product A_j`, the requested
+conclusion is
+
+```text
+exists i,
+  exp(-K*(Omega*log Omega)^(1/8)*log(B*Omega)) < |Lambda_i|.
+```
+
+[NearbyFullSpanRank](../Laguerre/NearbyFullSpanRank.lean) proves that the
+actual chosen basis spans all nine independent node logarithms, not only
+the eight form rows. [SquareSimultaneousLogarithms](../Laguerre/SquareSimultaneousLogarithms.lean)
+also proves the square rank-eight case unconditionally, with coefficient
+100, by clearing row denominators and using the integer determinant and
+adjugate. These results remove unnecessary rank and base generality but do
+not prove the nonsquare estimate.
+
+The ordinary Baker–Wüstholz endpoint bounds one form using the full product
+of its heights. Applying it row by row does not produce the eighth root
+of the joint height product. The source's analytic construction concerns
+one distinguished linear form; its algebraic zero estimates alone do not
+provide the required simultaneous analytic construction. This is the
+remaining mathematical step, not a missing constant adjustment.
+
+## Additional bounded source search on 2026-11-28
+
+A further indexed GitHub search checked the names Matveev, Loxton, Gaudron,
+Philippon, Waldschmidt, and linear forms in logarithms. Candidate statements
+were inspected for their actual quantifier order, dependence on rank and
+height, and whether a lower bound was supplied as a hypothesis. This was a
+bounded source search, not a proof that no other formalization exists.
+
+- [`openai/math`](https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6)
+  contained no matching Lean logarithmic lower-bound endpoint in the inspected
+  results; its Matveev matches were bibliographic or geometric.
+- [`LeanPool/lean-pool`](https://github.com/LeanPool/lean-pool/tree/3bdb4e06989cb5ab9fed6d9c49f4553296cccd9d)
+  included linear-form height upper bounds, elementary prime-product estimates,
+  and unrelated local-lemma results. These did not supply the required
+  transcendence lower bound.
+- The additional Waldschmidt/interpolation candidates provided analytic size
+  estimates, residual estimates, or one-form Liouville bounds. The inspected
+  unit-equation exponent statement still took its logarithmic lower bound
+  as an explicit parameter.
+- [`carlok/diaz-modulus-lean`](https://github.com/carlok/diaz-modulus-lean/tree/c369262ca67aebd1b5bf5ba6a5157ee0f29fd591)
+  provided a qualitative nonvanishing statement in its Baker mirror, rather
+  than the quantitative nonsquare eight-form inequality above.
+
+The useful complete external proof found in this review is the pinned
+Baker–Wüstholz development actually incorporated and checked here. The
+remaining prime-rank and nonsquare simultaneous estimates remain visible
+proof obligations in the public endpoint.

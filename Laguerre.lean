@@ -10,6 +10,7 @@ import Laguerre.AppellFamily
 import Laguerre.AppellFibers
 import Laguerre.AppellResultants
 import Laguerre.Applications
+import Laguerre.BakerWustholzConsequences
 import Laguerre.Basic
 import Laguerre.BernsteinAnalysis
 import Laguerre.BernsteinAsymptotics
@@ -32,6 +33,7 @@ import Laguerre.BoundaryCayleyJacobian
 import Laguerre.BoundaryCircleMeasure
 import Laguerre.BoundaryDensitySupport
 import Laguerre.BoundedCoordinates
+import Laguerre.BoundedRankSimultaneousLogarithms
 import Laguerre.CoprimeInertiaPackets
 import Laguerre.CoprimeNodeModulus
 import Laguerre.CoprimeWidthCriterion
@@ -65,8 +67,12 @@ import Laguerre.FiberBounds
 import Laguerre.FiberCases
 import Laguerre.Fibers
 import Laguerre.FiniteMatrixAnnihilator
+import Laguerre.FixedLogarithmArithmetic
 import Laguerre.FixedLogarithmGalois
+import Laguerre.FixedLogarithmImaginaryReduction
+import Laguerre.FixedLogarithmQuadraticWindow
 import Laguerre.FixedLogarithmRealBlocks
+import Laguerre.FixedLogarithmUniform
 import Laguerre.FixedRationalLogarithms
 import Laguerre.FormalRootMoments
 import Laguerre.FourFiberTheorem
@@ -136,7 +142,12 @@ import Laguerre.HermiteScalingField
 import Laguerre.HermiteScalingLimit
 import Laguerre.HermiteTaylorIntegral
 import Laguerre.HermiteTaylorParity
+import Laguerre.HighNodeFactorObstruction
+import Laguerre.HighNodeResidueObstruction
 import Laguerre.HighParameterAlternating
+import Laguerre.HighPowerNodeFactorObstruction
+import Laguerre.HighPowerNodeGeometry
+import Laguerre.HighPowerNodeValuation
 import Laguerre.ImaginaryBlockTrace
 import Laguerre.ImaginaryHeightPower
 import Laguerre.ImaginaryJetInput
@@ -160,6 +171,7 @@ import Laguerre.LcmParameterNodes
 import Laguerre.LogarithmicForms
 import Laguerre.LogarithmicFormsFibers
 import Laguerre.LogarithmicFormsNodes
+import Laguerre.LowSlopeFactorCriterion
 import Laguerre.Main
 import Laguerre.MainClassification
 import Laguerre.MainFiniteJets
@@ -176,6 +188,7 @@ import Laguerre.NearbyAlternating
 import Laguerre.NearbyAlternatingWitness
 import Laguerre.NearbyBlockExclusion
 import Laguerre.NearbyBlockWitness
+import Laguerre.NearbyFullSpanRank
 import Laguerre.NearbyLogBasis
 import Laguerre.NearbyLogCoordinates
 import Laguerre.NearbyLogForms
@@ -399,6 +412,7 @@ import Laguerre.SmoothPowers
 import Laguerre.Specialization
 import Laguerre.SquareClasses
 import Laguerre.SquareFiberSupport
+import Laguerre.SquareSimultaneousLogarithms
 import Laguerre.StieltjesNormalization
 import Laguerre.Subdirect
 import Laguerre.SubexponentialArithmetic
@@ -412,6 +426,7 @@ import Laguerre.Traces
 import Laguerre.Trimmed
 import Laguerre.TwoBlockReduction
 import Laguerre.TwoCluster
+import Laguerre.TwoDigitHighNodeGeometry
 import Laguerre.TwoOrbitInertiaPackets
 import Laguerre.UniformArithmetic
 import Laguerre.UniformArithmeticDeletion

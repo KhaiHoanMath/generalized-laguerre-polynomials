@@ -20,15 +20,36 @@ bash verification/check.sh
 ```
 
 The script checks that [Laguerre.lean](../Laguerre.lean) imports every project
-module, builds the project and vendored quantitative PNT and Jordan modules in
+module, builds the project and vendored quantitative PNT, Jordan, and Baker–Wüstholz modules in
 dependency order, builds the library entry point, checks the public theorem contracts, runs the transitive axiom audit, and recomputes the Appendix B
 certificate. The [GitHub Actions workflow](../.github/workflows/verify.yml)
 runs the same command on pushes and pull requests.
 
+### Baker–Wüstholz integration checked on 2026-11-28
+
+Every module of the compatible Baker–Wüstholz proof was compiled on the pins
+above. The actual Laguerre bridge, complete project import, public statement
+contracts, integrated axiom audit, and Appendix B recomputation all passed.
+The integrated audit reported:
+
+| Library | Declarations checked | Imported modules |
+| --- | ---: | ---: |
+| Laguerre | 7,393 | 441 |
+| Baker–Wüstholz | 8,815 | 35 |
+| Quantitative PNT | 1,096 | 14 |
+| Prime-cycle Jordan | 39 | 2 |
+
+The separate module-mode BW audit checked 4,890 exported declarations; the
+ordinary project imports also expose private declarations, accounting for
+the larger integrated count. Both audits allow exactly the same three
+standard axioms. The [vendor provenance](../BakerWustholz/README.md) records
+all original source hashes, compatibility changes, and the proof-preserving
+comment cleanup before publication. CI rebuilds the published source files.
+
 ## What the axiom audit establishes
 
 [Audit.lean](Audit.lean) traverses every declaration in every imported
-`Laguerre`, `PrimeNumberTheoremAnd`, and `PrimeCycleJordan` module and examines its transitive axiom dependencies. It permits
+`Laguerre`, `PrimeNumberTheoremAnd`, `PrimeCycleJordan`, and `BakerWustholz` module and examines its transitive axiom dependencies. It permits
 only `propext`, `Classical.choice`, and `Quot.sound`. A proof depending on
 `sorryAx` or a newly introduced mathematical axiom fails this check.
 
@@ -36,17 +57,20 @@ A theorem may still be conditional on an explicit mathematical hypothesis.
 That hypothesis belongs to the theorem's type and is not an axiom dependency.
 For this reason, a successful axiom audit does not establish that Theorem 1.1
 has been proved unconditionally. The strongest current reduction is in
-[MainLogarithmic.lean](../Laguerre/MainLogarithmic.lean). Its two inputs are
-`MatveevRationalEstimate` and `SimultaneousRationalLogarithmLowerBound`.
+[BakerWustholzConsequences.lean](../Laguerre/BakerWustholzConsequences.lean). Its two inputs are
+`MatveevPrimeEstimate` and `NonsquareEightIntegerLogarithmEstimate K`.
+The fixed-eight input is supplied by the proved Baker–Wüstholz theorem.
 Finite-group classification and Hermite odd-jet rank are not hypotheses.
 The complete analytic representation and all derivative signs in
 [RootModulusMain.lean](../Laguerre/RootModulusMain.lean) are unconditional for
 continuous actual root branches. Both arithmetic conclusions are
 unconditional when `log s≤n^(1/4)*log n/16`, and throughout the sharper quotient cutoff, by
 [QuarterRootParameterArithmetic.lean](../Laguerre/QuarterRootParameterArithmetic.lean).
-The odd-degree unrestricted endpoint needs rational Matveev alone.
+Both arithmetic conclusions also hold on `2n log n≤log s≤Q(n)`, where `Q(n)=n²/(128000·2^128·(log n)^7)`, and on `1000n⁶ log n≤log s`, with no logarithmic hypotheses. The odd-degree unrestricted endpoint now needs only the prime estimate.
 
-[Statements.lean](Statements.lean) checks these mathematical types separately
+[BakerWustholz/BenchmarkStatement.lean](../BakerWustholz/BenchmarkStatement.lean) defines the complete expected number-field proposition without importing the candidate. The independently compiled contract must inhabit that proposition directly.
+
+[Statements.lean](Statements.lean) checks the Laguerre mathematical types separately
 from the axiom traversal. The [continuation](CONTINUATION_2026-11-28.md),
 [Hermite rank proof](HERMITE_JET_PROOF.md),
 [measure proof](ROOT_MEASURE_PROOF.md), and
@@ -65,13 +89,15 @@ below also records retained interfaces and intermediate theorems.
 
 ```lean
 import Laguerre
-#check Laguerre.uniform_from_two_logarithmic_estimates
-#check Laguerre.odd_degree_uniform_from_matveev
+#check Laguerre.uniform_from_prime_and_nonsquare
+#check Laguerre.odd_degree_uniform_from_prime
+#check Laguerre.exists_arithmetic_counterexample_windows
+#print axioms Laguerre.fixedEightRationalLogarithmEstimate_proved
 #check Laguerre.exists_quarter_parameter_arithmetic
 #check Laguerre.exists_quarter_root_height_arithmetic
 #check Laguerre.padeTable_quarter_parameter_arithmetic
 #check Laguerre.root_modulus_theorem
-#print axioms Laguerre.uniform_from_two_logarithmic_estimates
+#print axioms Laguerre.uniform_from_prime_and_nonsquare
 #print axioms Laguerre.root_modulus_theorem
 ```
 
@@ -241,7 +267,7 @@ classification input. The exact quantifier order and Padé offsets are
 explained in [POLYNOMIAL_PARAMETER_PROOF.md](POLYNOMIAL_PARAMETER_PROOF.md).
 This does not give one threshold uniform in `A`. The general theorem for
 all positive integral parameters remains conditional on the two logarithmic inputs
-in `MainLogarithmic.lean`.
+in `BakerWustholzConsequences.lean`.
 
 The exceptional-action exclusion is also inspectable independently of the
 arithmetic. Its sparse candidate set contains common fixed-subset counts for

@@ -5,26 +5,30 @@ Khai-Hoan Nguyen-Dang, *Uniform irreducibility and Galois groups of generalized 
 ## Theorem 1.1: exact current boundary
 
 The strongest unrestricted endpoint is
-[`uniform_from_two_logarithmic_estimates`](../Laguerre/MainLogarithmic.lean):
+[`uniform_from_prime_and_nonsquare`](../Laguerre/BakerWustholzConsequences.lean):
 
 ```lean
-(hMat : MatveevRationalEstimate)
-(hSL : SimultaneousRationalLogarithmLowerBound) :
+(hPrime : MatveevPrimeEstimate) {K : ℝ}
+(hSL : NonsquareEightIntegerLogarithmEstimate K) :
   ∃ N : ℕ, UniformFrom N
 ```
 
 `UniformFrom N` quantifies over **every** `n≥N` and **every** positive integral `s`. It asserts irreducibility of the actual rational polynomial `H n s` and containment of the alternating group in the image of its actual Galois action on the complex roots. No classification or Hermite interpolation assertion is a hypothesis of this endpoint.
 
-The two logarithmic statements have not been proved in this repository. They are known mathematical inputs whose formalization remains necessary; an axiom audit of this implication does not supply them. A complete effective, executable absolute cutoff is also not supplied. Consequently this is not yet a full unconditional formalization of Theorem 1.1 as stated in the paper.
+The varying-rank prime estimate and the nonsquare eight-form estimate have not been proved in this repository. The fixed-eight rational single-form estimate is now proved from the complete checked Baker–Wüstholz development. They are known mathematical inputs whose formalization remains necessary; an axiom audit of this implication does not supply them. A complete effective, executable absolute cutoff is also not supplied. Consequently this is not yet a full unconditional formalization of Theorem 1.1 as stated in the paper.
 
 The improvements are substantive:
 
+- [BakerWustholzConsequences](../Laguerre/BakerWustholzConsequences.lean) discharges the fixed-eight input with coefficient `2^128`. Primitive irreducible members and all odd-degree irreducible members eventually contain the alternating group without a logarithmic premise. The near-quadratic and unbounded upper arithmetic ranges are unconditional. `exists_arithmetic_counterexample_windows` places every possible remaining failure into the two precise windows described in the [repository overview](../README.md).
+- [SquareSimultaneousLogarithms](../Laguerre/SquareSimultaneousLogarithms.lean) proves the square case by a determinant argument; only ranks 9–33 remain in the simultaneous input. [Proof note](FIXED_RANK_LOGARITHM_PROOF.md).
+- The new [local factor constraints](HIGH_NODE_FACTOR_PROOF.md) include the full factorial valuation correction and an arbitrary-digit residue-gap criterion. They do not yet control the global exceptional-prime contribution.
+
 - [RootModulusMain](../Laguerre/RootModulusMain.lean) proves the full root-modulus measure theorem, independently of the arithmetic inputs.
 - [HermiteOddJetRank](../Laguerre/HermiteOddJetRank.lean) proves the concrete odd-jet rank and supplies bounded integral analytic jets. The actual imaginary two-block height bound is `log s<1000n⁶ log n`; no interpolation hypothesis remains. This coarser sixth-power bound fits the proved seventh-power nearby-node window. The manuscript's sharper fourth-power bound is not claimed by this construction.
-- [PrimitiveTwoOrbitSmallSupport](../Laguerre/PrimitiveTwoOrbitSmallSupport.lean) proves the particular two-orbit group implication needed for the actual inertia packets. Its application and trimmed prime selection give a primitive height cap from Matveev, without a classification theorem.
+- [PrimitiveTwoOrbitSmallSupport](../Laguerre/PrimitiveTwoOrbitSmallSupport.lean) proves the particular two-orbit group implication needed for the actual inertia packets. Its application and trimmed prime selection give a primitive height cap from the now-proved fixed-eight estimate, without a classification theorem.
 - [QuarterRootParameterArithmetic](../Laguerre/QuarterRootParameterArithmetic.lean) enlarges the unconditional arithmetic region to **`log s≤n^(1/4)*log n/16`**, with the sharper exact cutoff `log(s+n)/log n≤(n/4800)^(1/4)` also proved. The existing Farey and tangent bounds supply irreducibility; a new coprime-width surplus supplies alternating containment. No logarithmic estimate or classification premise remains in this restricted theorem.
 - [SubexponentialParameterArithmetic](../Laguerre/SubexponentialParameterArithmetic.lean) proves both arithmetic conclusions **unconditionally throughout `log s<n^(1/8)`**, with a single degree threshold independent of the parameter. Its counting theorem has a genuine surplus over the exact maximal-valuation deletion budget.
-- [PrimitiveMatveev](../Laguerre/PrimitiveMatveev.lean) proves the unrestricted odd-degree result from rational Matveev alone. The simultaneous estimate is not needed in odd degree.
+- [BakerWustholzConsequences](../Laguerre/BakerWustholzConsequences.lean) proves the unrestricted odd-degree result from the prime estimate alone. The simultaneous estimate is not needed in odd degree.
 
 The older classifications and their family-specific exclusions remain as compatible alternative interfaces. The proposition `InnerSoclePrimitiveClassification` is still unformalized, but it is not a remaining premise of the strongest theorem. The [group and counting proof note](DOUBLE_TRANSITIVITY_ROUTE.md) explains the new route.
 
@@ -73,7 +77,7 @@ The measure is constructed, not assumed. The proof checks the filled Cayley comp
 
 [PadeTable](../Laguerre/PadeTable.lean) defines the actual normalized numerator and denominator, proves their values at zero, exact degrees, and Taylor contact. [GaloisTransport](../Laguerre/GaloisTransport.lean) transports the actual root permutation images through nonzero scalar multiplication and reflection `X↦−X`.
 
-`padeTable_uniform_from_two_logarithmic_estimates` inherits exactly the two remaining inputs of the unrestricted arithmetic theorem. The strongest unconditional endpoint `padeTable_quarter_parameter_arithmetic` applies when `log(b+1)≤a^(1/4)*log a/16` for the numerator and `log(a+1)≤b^(1/4)*log b/16` for the denominator. The retained endpoint `padeTable_subexponential_parameter_arithmetic` applies when `log(b+1)<a^(1/8)` for the numerator and `log(a+1)<b^(1/8)` for the denominator, after a common degree threshold. The odd-degree Padé endpoint needs Matveev alone. No parameter or normalization shift is suppressed.
+`padeTable_uniform_from_prime_and_nonsquare` inherits exactly the two narrowed remaining inputs of the unrestricted arithmetic theorem. The unconditional lower-range endpoint `padeTable_quarter_parameter_arithmetic` applies when `log(b+1)≤a^(1/4)*log a/16` for the numerator and `log(a+1)≤b^(1/4)*log b/16` for the denominator. The new `padeTable_near_quadratic_parameter_arithmetic` and `padeTable_high_parameter_arithmetic` also supply the near-quadratic and unbounded upper regions, using the same exact shifts. The retained endpoint `padeTable_subexponential_parameter_arithmetic` applies when `log(b+1)<a^(1/8)` for the numerator and `log(a+1)<b^(1/8)` for the denominator, after a common degree threshold. The retained odd-degree Padé endpoint needs Matveev alone. No parameter or normalization shift is suppressed.
 
 ## Other proved results and remaining applications
 

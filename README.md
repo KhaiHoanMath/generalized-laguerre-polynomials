@@ -9,7 +9,7 @@ $$
 
 [Revised manuscript](paper/Generalized_Laguerre_Revised.tex) · [Public preprint](https://hexagonmath.org/pdf/2611.00087v1) · [Verification guide](verification/README.md) · [Detailed proof map](verification/PROOF_MAP.md)
 
-**Theorem 1.1 remains conditional for arbitrary positive integral parameters.** Its strongest unrestricted endpoint now takes only two explicitly stated universal inputs: rational Matveev and the simultaneous rational-logarithm bound. Finite-group classification is no longer a hypothesis. The Hermite odd-jet rank and the resulting imaginary quadratic block estimate are proved internally. A complete effective absolute cutoff and the full exceptional-pair enumeration remain unfinished.
+**Theorem 1.1 remains conditional for arbitrary positive integral parameters.** The full Baker–Wüstholz proof is now incorporated and checked on the pinned toolchain, discharging the fixed-eight logarithmic input used in the Galois arguments. The strongest unrestricted endpoint retains only the varying-rank prime estimate and an eight-form simultaneous estimate at ranks 9–33. Finite-group classification and Hermite interpolation are not hypotheses. A complete effective absolute cutoff and the full exceptional-pair enumeration remain unfinished.
 
 **Theorem 1.3 is proved in every degree `n≥2`.** The development constructs the finite positive absolutely continuous measure for every continuous actual root branch, proves uniqueness and the exact Hermite mass, and derives the strict derivative signs in every positive order. The explicit density, branch-dependent exact support, and strict mass bounds are also proved. No representing-measure hypothesis is supplied.
 
@@ -25,20 +25,31 @@ The threshold is chosen before both the degree and the positive integral paramet
 
 Declaration names are in namespace `Laguerre`. The linked source gives each exact type. Numbering follows the revised manuscript.
 
+The new logarithmic cutoff is
+
+$$
+Q(n)=\frac{n^2}{128000\cdot 2^{128}(\log n)^7}.
+$$
+
 | Manuscript result | Public Lean declaration | Scope |
 | --- | --- | --- |
-| Theorem 1.1: uniform irreducibility and alternating containment | `uniform_from_two_logarithmic_estimates` | [All positive integral parameters, conditional on the two logarithmic inputs below](Laguerre/MainLogarithmic.lean) |
+| Theorem 1.1: uniform irreducibility and alternating containment | `uniform_from_prime_and_nonsquare` | [All positive integral parameters, with the two narrowed logarithmic inputs below](Laguerre/BakerWustholzConsequences.lean) |
 | Theorem 1.1: unconditional fourth-root height region | `exists_quarter_root_height_arithmetic`, `exists_quarter_parameter_arithmetic` | [One threshold for the exact quotient cutoff and the simpler bound above](Laguerre/QuarterRootParameterArithmetic.lean) |
+| Theorem 1.1: unconditional near-quadratic range | `exists_near_quadratic_parameter_arithmetic` | [Both conclusions for `2n log n≤log s≤Q(n)`](Laguerre/BakerWustholzConsequences.lean) |
+| Theorem 1.1: unconditional middle range | `exists_middle_parameter_arithmetic` | [Both conclusions for `2n log n≤log s≤n√n`](Laguerre/BakerWustholzConsequences.lean) |
+| Theorem 1.1: unconditional unbounded upper range | `exists_high_parameter_arithmetic` | [Both conclusions for `1000n⁶ log n≤log s`](Laguerre/BakerWustholzConsequences.lean) |
+| Primitive and odd-degree Galois conclusions | `exists_primitive_containsAlternating`, `exists_odd_degree_containsAlternating` | [No logarithmic-form hypothesis; irreducibility is explicit](Laguerre/BakerWustholzConsequences.lean) |
 | Theorem 1.1: previous eighth-root region | `exists_subexponential_parameter_arithmetic` | [One threshold for `log s<n^(1/8)`](Laguerre/SubexponentialParameterArithmetic.lean) |
 | Theorem 1.1: explicit logarithmic-power region | `exists_polylog_parameter_arithmetic` | [One threshold for `log s≤(log n)^6`, without external inputs](Laguerre/PolylogParameterArithmetic.lean) |
 | Theorem 1.1: entire upper parameter range | `exists_arithmetic_of_logarithms_above_sixth` | [All `log s≥(log n)^6`, with no upper bound on `s`; only the two logarithmic estimates](Laguerre/HighParameterAlternating.lean) |
-| Theorem 1.1 in odd degree | `odd_degree_uniform_from_matveev` | [Rational Matveev alone; no simultaneous estimate or classification](Laguerre/PrimitiveMatveev.lean) |
+| Theorem 1.1 in odd degree | `odd_degree_uniform_from_prime` | [The prime estimate alone; the fixed-eight Galois estimate is proved](Laguerre/BakerWustholzConsequences.lean) |
 | Uniform irreducibility | `uniform_irreducible_of_matveev` | [Matveev's prime-logarithm estimate is the sole remaining input](Laguerre/UniformIrreducibility.lean) |
 | Corollary 1.2: reducible exceptions | `reducibleParameterRow`, `exists_exact_reducible_pairs_of_matveev` | [Executable fixed-degree search](Laguerre/ExceptionalPairsSearch.lean) and [exact finite global assembly conditional on Matveev](Laguerre/ReducibleExceptions.lean); no computed uniform cutoff |
 | Corollary 1.2: full effective exception set | `Effective.exceptionalPairsBelow_spec` | [Finite-list assembly](Laguerre/Effective.lean) is proved; effective Runge theory and the Galois exception lists are unfinished |
 | Theorem 1.3: root-modulus representation, mass, and derivative signs | `root_modulus_theorem` | [Proved for every continuous actual root branch and every `n≥2`](Laguerre/RootModulusMain.lean) |
 | Exact root-modulus density, support, and mass bounds | `OrderedRootLogFamily.sharp_root_modulus_theorem` | [Explicit boundary density, exact support `[0,n−1−j]`, and both strict bounds for every ordered branch](Laguerre/RootModulusSharpMain.lean) |
-| Corollary 1.4: exponential Padé table | `padeTable_uniform_from_two_logarithmic_estimates` | [The same two logarithmic inputs as the unrestricted arithmetic theorem](Laguerre/MainLogarithmic.lean) |
+| Corollary 1.4: exponential Padé table | `padeTable_uniform_from_prime_and_nonsquare` | [The same narrowed inputs, with both actual normalization shifts](Laguerre/BakerWustholzConsequences.lean) |
+| Corollary 1.4: unconditional near-quadratic and upper regions | `padeTable_near_quadratic_parameter_arithmetic`, `padeTable_high_parameter_arithmetic` | [Both actual normalized polynomials, with `b+1` and `a+1` shifts](Laguerre/BakerWustholzConsequences.lean) |
 | Corollary 1.4: unconditional fourth-root regions | `padeTable_quarter_parameter_arithmetic` | [Both normalized polynomials, with exact shifts and the enlarged logarithmic bounds](Laguerre/QuarterRootParameterArithmetic.lean) |
 | Corollary 1.4: previous eighth-root regions | `padeTable_subexponential_parameter_arithmetic` | [Both normalized polynomials, with the exact shifts `b+1` and `a+1`](Laguerre/SubexponentialParameterArithmetic.lean) |
 | Generic Galois group | `generic_splittingField_galois_image_eq_top` | [Full symmetric action over the rational function field, in every characteristic-zero base field and `n≥2`](Laguerre/GenericGalois.lean) |
@@ -48,26 +59,51 @@ Declaration names are in namespace `Laguerre`. The linked source gives each exac
 
 ## What the unrestricted arithmetic proof still uses
 
-The current unrestricted endpoint has type
+The strongest current unrestricted endpoint has type
 
 ```lean
-(hMat : MatveevRationalEstimate)
-(hSL : SimultaneousRationalLogarithmLowerBound) :
+(hPrime : MatveevPrimeEstimate) {K : ℝ}
+(hSL : NonsquareEightIntegerLogarithmEstimate K) :
   ∃ N : ℕ, UniformFrom N
 ```
 
 | Explicit input | Mathematical content and status |
 | --- | --- |
-| `MatveevRationalEstimate` | [Rational linear forms in logarithms](Laguerre/MatveevRational.lean), with the stated dependence on the number of terms and unbounded integral coefficients. [Matveev, Corollary 2.3](https://www.mathnet.ru/eng/im314). The estimate is proved for coefficient bound `B≤2^26` in [RationalLogGap](Laguerre/RationalLogGap.lean); the unrestricted version has not been formalized here. |
-| `SimultaneousRationalLogarithmLowerBound` | [The precise simultaneous lower bound](Laguerre/SimultaneousLogarithmInput.lean) for independent rational bases and a full-row-rank rational coefficient matrix. The nearby-node bases, rank, denominator, height bounds, and final reduction are proved. [Primary statement used: Stewart, Lemma 1](https://uwaterloo.ca/pure-mathematics/sites/default/files/uploads/documents/aa133-2-01.pdf). The lower bound itself has not been formalized here. |
+| `MatveevPrimeEstimate` | [One form in a varying number of distinct prime logarithms](Laguerre/LogarithmicForms.lean), with exponential rank dependence and logarithmic dependence on unbounded integer coefficients. This supplies unrestricted irreducibility. [Matveev, Corollary 2.3](https://www.mathnet.ru/eng/im314). The required estimate is not yet proved here. |
+| `NonsquareEightIntegerLogarithmEstimate K` | [Eight independent forms in 9–33 independent positive integer logarithms](Laguerre/SquareSimultaneousLogarithms.lean), with rational coefficients and the essential eighth-root height-product bound. One absolute coefficient suffices; the proof internally enlarges it if needed. [The universal source statement is Stewart, Lemma 1](https://uwaterloo.ca/pure-mathematics/sites/default/files/uploads/documents/aa133-2-01.pdf). The nonsquare lower bound is not yet proved here. |
 
-The group-height proofs now also expose [a smaller fixed-rank interface](Laguerre/FixedRationalLogarithms.lean): an estimate for at most eight rational logarithms with any fixed positive coefficient. [FixedLogarithmGalois](Laguerre/FixedLogarithmGalois.lean) derives primitive alternating containment and the two-block reduction from that interface alone. [NearbyPairLogarithms](Laguerre/NearbyPairLogarithms.lean) cancels the reference term between two nodes and uses at most seven bases. This gives [primitivity and alternating containment for irreducible members with `log s≤n√n`, and excludes every real quadratic two-block](Laguerre/FixedLogarithmRealBlocks.lean), using the fixed-eight input alone. That estimate remains an explicit hypothesis; these reductions do not discharge the varying-rank estimate used for irreducibility.
+The [full Baker–Wüstholz proof](BakerWustholz/README.md), including an independent contract for the complete number-field theorem, now proves
 
-The earlier classification-based interfaces remain available for compatibility. Their classification propositions are not used as hypotheses of `uniform_from_two_logarithmic_estimates`.
+```lean
+fixedEightRationalLogarithmEstimate_proved :
+  FixedEightRationalLogarithmEstimate (2^128)
+```
 
-The two logarithmic estimates are theorem parameters, not axioms added to Lean. An axiom audit verifies the proof of the implication; it does not supply these mathematical premises. The existential threshold has not been turned into the paper's complete effective numerical cutoff.
+The fixed-eight Galois consequences therefore have no supplied transcendence premise. Write `Q(n)=n²/(128000·2^128·(log n)^7)`. The [seven-base pair argument](Laguerre/NearbyPairLogarithms.lean) and its [near-quadratic refinement](Laguerre/FixedLogarithmQuadraticWindow.lean) prove primitivity for irreducible members when `log s≤Q(n)`, and exclude real quadratic blocks. The simpler window `log s≤n√n` also remains available. The [actual remaining obstruction](Laguerre/BakerWustholzConsequences.lean) is a system of exactly two blocks with an imaginary quadratic block field and `Q(n)<log s<1000n⁶ log n`. The [square eight-form case](Laguerre/SquareSimultaneousLogarithms.lean) is proved independently with coefficient 100. The [actual coordinate basis has rank at least nine](Laguerre/NearbyFullSpanRank.lean), so only the nonsquare ranks remain. [Full proof note](verification/FIXED_RANK_LOGARITHM_PROOF.md)
+
+The earlier `uniform_from_two_logarithmic_estimates` and classification-based interfaces remain available for compatibility. Their stronger inputs are unnecessary in the new endpoint.
+
+The remaining estimates are theorem parameters. The axiom audit checks the proofs of these implications; it does not supply their hypotheses. The existential degree threshold has not been turned into the paper's complete effective numerical cutoff.
+
+### Exact locations of possible counterexamples
+
+One absolute degree threshold suffices for the following alternative, proved as `exists_arithmetic_counterexample_windows`:
+
+| Possible failure | Necessary parameter interval and structure |
+| --- | --- |
+| Reducibility | `n^(1/4) log n / 16 < log s < 2n log n`. |
+| Irreducibility with failure of alternating containment | An actual system of two blocks with imaginary quadratic block field, with `Q(n) < log s < 1000n⁶ log n`. |
+
+In particular, both arithmetic conclusions are unconditional on the near-quadratic interval `2n log n≤log s≤Q(n)` and on the unbounded upper interval `1000n⁶ log n≤log s`, in addition to the fourth-root lower region. In odd degree the unconditional upper interval already starts at `2n log n`. These statements preserve uniformity in the positive integral parameter. They do not prove that the remaining windows contain no exceptions.
 
 ## New completed arguments
+
+### Baker–Wüstholz and the exact factor constraints
+
+The vendored proof includes the complete 992-file upstream proof closure, organized into reproducible module checkpoints, its Apache-2.0 notices, source hashes, and explicit compatibility changes. The full theorem is checked against a candidate-free copy of the expected proposition, and every imported proof declaration is audited. The project remains on Lean 4.33.1 and its existing Mathlib revision. [Provenance and reproduction](BakerWustholz/README.md)
+
+The local factor analysis now includes the factorial correction at primes at or below the degree. For a high node and an actual factor of degree `d`, the new theorems produce an occupation `d−j≤κ≤d` with `(n−j)∣(v_p(s+j+1)+v_p(n!))*κ`, under the explicit local residue conditions. Their higher-digit version also proves `n≤2d*v_p(s+j+1)+2j`. A checked one-node example explains why the parameter cap and a radical bound alone cannot control all exceptional primes. [Exact hypotheses and proof](verification/HIGH_NODE_FACTOR_PROOF.md)
+
 
 ### Root-modulus measures
 
@@ -145,9 +181,11 @@ The audit permits only `propext`, `Classical.choice`, and `Quot.sound`. Inspect 
 import Laguerre
 #check Laguerre.root_modulus_theorem
 #check Laguerre.exists_quarter_parameter_arithmetic
-#check Laguerre.uniform_from_two_logarithmic_estimates
+#check Laguerre.uniform_from_prime_and_nonsquare
+#check Laguerre.exists_arithmetic_counterexample_windows
+#print axioms Laguerre.fixedEightRationalLogarithmEstimate_proved
 #print axioms Laguerre.root_modulus_theorem
 #print axioms Laguerre.hermiteOddJetSurjectivity
 ```
 
-[Verification details](verification/README.md) · [Manuscript coverage](verification/REVIEW.md) · [Latest arithmetic proof](verification/QUARTER_ROOT_PARAMETER_PROOF.md) · [Continuation record](verification/CONTINUATION_2026-11-28.md) · [PNT provenance](PrimeNumberTheoremAnd/PROVENANCE.md) · [Jordan provenance](PrimeCycleJordan/PROVENANCE.md) · [Finite-group source provenance](third_party/SocleProduct_PROVENANCE.md)
+[Verification details](verification/README.md) · [Manuscript coverage](verification/REVIEW.md) · [Latest arithmetic proof](verification/QUARTER_ROOT_PARAMETER_PROOF.md) · [Continuation record](verification/CONTINUATION_2026-11-28.md) · [Baker–Wüstholz provenance](BakerWustholz/README.md) · [PNT provenance](PrimeNumberTheoremAnd/PROVENANCE.md) · [Jordan provenance](PrimeCycleJordan/PROVENANCE.md) · [Finite-group source provenance](third_party/SocleProduct_PROVENANCE.md)

@@ -1,4 +1,5 @@
 import Laguerre
+import BakerWustholz.BenchmarkContract
 
 /-!
 # Public theorem contracts
@@ -165,3 +166,91 @@ example {C : ℕ} (hC : 0 < C) (hEight : FixedEightRationalLogarithmEstimate C) 
 
 #print axioms Laguerre.exists_no_real_quadratic_block_of_eight
 #print axioms Laguerre.exists_containsAlternating_of_log_le_degree_sqrt_of_eight
+
+-- The new local occupation formula concerns an actual polynomial factor.
+#check Laguerre.factor_high_node_corrected_occupation
+#print axioms Laguerre.factor_high_node_corrected_occupation
+#print axioms Laguerre.factor_high_node_factorial_valuation_dvd
+
+-- The rank is that of the chosen basis of all original logarithmic bases.
+#check Laguerre.WeightedNearbyPowerData.exists_simultaneousData_rank_nine
+#print axioms Laguerre.WeightedNearbyPowerData.exists_simultaneousData_rank_nine
+#print axioms Laguerre.square_eight_integer_logarithm_estimate
+#print axioms Laguerre.weightedNearbyPowerEstimate_of_nonsquare
+
+example {C : ℕ} (hC : 0 < C) (hEight : FixedEightRationalLogarithmEstimate C) :
+    ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → 0 < s →
+      1000 * (n : ℝ)^6 * Real.log n ≤ Real.log s →
+      Irreducible (H n (s : ℚ)) ∧ ContainsAlternating (H n (s : ℚ)) :=
+  exists_high_parameter_arithmetic_of_eight hC hEight
+
+example (hPrime : MatveevPrimeEstimate) {C : ℕ} (hC : 0 < C)
+    (hEight : FixedEightRationalLogarithmEstimate C) {K : ℝ}
+    (hSL : NonsquareEightIntegerLogarithmEstimate K) :
+    ∃ N : ℕ, UniformFrom N :=
+  uniform_from_prime_eight_and_nonsquare hPrime hC hEight hSL
+
+#print axioms Laguerre.irreducible_of_log_parameter_ge_cap
+#print axioms Laguerre.exists_middle_parameter_arithmetic_of_eight
+#print axioms Laguerre.exists_high_parameter_arithmetic_of_eight
+#print axioms Laguerre.uniform_from_prime_eight_and_nonsquare
+
+#check Laguerre.factor_high_power_node_occupation_of_degree_gap
+#print axioms Laguerre.factor_high_power_node_occupation_of_degree_gap
+#print axioms Laguerre.factor_high_power_node_valuation_lower
+
+-- The expected universal proposition is defined without the candidate import.
+example : BWBenchmarkSpecification.Statement :=
+  BWBenchmarkContract.exact_universal_contract
+
+example : FixedEightRationalLogarithmEstimate (2^128) :=
+  fixedEightRationalLogarithmEstimate_proved
+
+-- These consequences take no logarithmic-form estimate as a premise.
+example : ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → 0 < s →
+    2 * (n : ℝ) * Real.log n ≤ Real.log s →
+    Real.log s ≤ (n : ℝ)^2 / (128000 * (2 : ℝ)^128 * (Real.log n)^7) →
+    Irreducible (H n (s : ℚ)) ∧ ContainsAlternating (H n (s : ℚ)) :=
+  exists_near_quadratic_parameter_arithmetic
+
+example : ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → 0 < s →
+    2 * (n : ℝ) * Real.log n ≤ Real.log s →
+    Real.log s ≤ (n : ℝ) * Real.sqrt n →
+    Irreducible (H n (s : ℚ)) ∧ ContainsAlternating (H n (s : ℚ)) :=
+  exists_middle_parameter_arithmetic
+
+example : ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → 0 < s →
+    1000 * (n : ℝ)^6 * Real.log n ≤ Real.log s →
+    Irreducible (H n (s : ℚ)) ∧ ContainsAlternating (H n (s : ℚ)) :=
+  exists_high_parameter_arithmetic
+
+example : ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → Odd n → 0 < s →
+    Irreducible (H n (s : ℚ)) → ContainsAlternating (H n (s : ℚ)) :=
+  exists_odd_degree_containsAlternating
+
+example (hPrime : MatveevPrimeEstimate) {K : ℝ}
+    (hSL : NonsquareEightIntegerLogarithmEstimate K) :
+    ∃ N : ℕ, UniformFrom N :=
+  uniform_from_prime_and_nonsquare hPrime hSL
+
+example : ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → 0 < s →
+    ¬(Irreducible (H n (s : ℚ)) ∧ ContainsAlternating (H n (s : ℚ))) →
+    (((n : ℝ)^(1/(4 : ℝ)) * Real.log n / 16 < Real.log s ∧
+        Real.log s < 2 * (n : ℝ) * Real.log n) ∧
+      ¬Irreducible (H n (s : ℚ))) ∨
+    (Irreducible (H n (s : ℚ)) ∧
+      ∃ B : RootBlock (H n (s : ℚ)), B.count = 2 ∧ ¬B.HasRealEmbedding ∧
+        (n : ℝ)^2 / (128000 * (2 : ℝ)^128 * (Real.log n)^7) < Real.log s ∧
+        Real.log s < 1000 * (n : ℝ)^6 * Real.log n) :=
+  exists_arithmetic_counterexample_windows
+
+#print axioms BWBenchmarkContract.exact_universal_contract
+#print axioms Laguerre.fixedEightRationalLogarithmEstimate_proved
+#print axioms Laguerre.exists_near_quadratic_parameter_arithmetic
+#print axioms Laguerre.exists_middle_parameter_arithmetic
+#print axioms Laguerre.exists_high_parameter_arithmetic
+#print axioms Laguerre.exists_arithmetic_counterexample_windows
+#print axioms Laguerre.uniform_from_prime_and_nonsquare
+#print axioms Laguerre.odd_degree_uniform_from_prime
+#print axioms Laguerre.padeTable_uniform_from_prime_and_nonsquare
+#print axioms Laguerre.exists_one_node_bad_residues

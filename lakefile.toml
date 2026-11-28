@@ -11,6 +11,10 @@ name = "PrimeNumberTheoremAnd"
 [[lean_lib]]
 name = "PrimeCycleJordan"
 
+[[lean_lib]]
+name = "BakerWustholz"
+moreLeanArgs = ["-j1", "-M3600"]
+
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"

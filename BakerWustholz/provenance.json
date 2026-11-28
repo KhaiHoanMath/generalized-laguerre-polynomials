@@ -1,0 +1,1463 @@
+{
+  "status": "The full Lean 4.33.1 proof closure, exact independent benchmark contract, and fixed-eight rational corollary passed. Publication comment/whitespace normalization is separately certified to preserve every proof token.",
+  "candidate_repository": "https://github.com/SkidanovAlex/leaneval-deepseek",
+  "candidate_commit": "896822d055dbaee35de1ca04cf46c2bf203000c9",
+  "benchmark_repository": "https://github.com/leanprover/lean-eval",
+  "benchmark_commit": "f03b744959aac50ab1dd8ee2d4dd4397df5d4e6f",
+  "original_lean": "4.35.0-rc3",
+  "original_lean_commit": "470d5ce1400764999581fd26d5d72b00d990b0f4",
+  "original_mathlib_commit": "5e0c4e5239cb0a2d86d68a884bf52cfd963fce22",
+  "target_lean": "4.33.1",
+  "target_lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "target_mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "source_files": {
+    "candidate": 991,
+    "benchmark_fixture": 1,
+    "total": 992
+  },
+  "source_manifest": "source_manifest.json",
+  "benchmark_fixture_normalization": "One additional trailing LF in the checked fixture; no mathematical change.",
+  "public_module_transforms": [
+    {
+      "source": "BWMerged000.lean",
+      "destination": "BWPublic000.lean",
+      "original_sha256": "c322b424e443c600da4a62b97a5c7650cc5fd8f518d767f01478497042651970",
+      "transformed_sha256": "b52786b7b605af23d85a74994b660b11673af7a98eadd5e76021307cc3af6bca",
+      "original_first_line": "import Mathlib",
+      "new_prefix": "module\npublic import BWSelectiveImports\n@[expose] public section\n",
+      "part_ordinal": 0,
+      "parts": 1,
+      "public_visibility_promotions": [],
+      "proof_normalization_adjustments": [],
+      "preserved_body_sha256": "2931964c110928c6da59c5dcda98b6def3810f735994e784eacafe7391892808"
+    },
+    {
+      "source": "BWMerged001.lean",
+      "destination": "BWPublic001.lean",
+      "original_sha256": "c680cfbbf34c1540ef07b041664f373aa4e5216b71a86ca206ae4c3c73a2a11a",
+      "transformed_sha256": "7d67d640cdd481102055120ae69ae901b6be708dad8b5db2cefb5647d4b8c36d",
+      "original_first_line": "import BWMerged000",
+      "new_prefix": "module\npublic import BWPublic000\npublic import Mathlib.LinearAlgebra.LinearIndependent.BaseChange\n@[expose] public section\n",
+      "part_ordinal": 0,
+      "parts": 1,
+      "public_visibility_promotions": [],
+      "proof_normalization_adjustments": [],
+      "preserved_body_sha256": "41ff0072d06a97f3425487579ce28236149573a7f72cdefe245f6e3f62fdaa16"
+    },
+    {
+      "source": "BWMerged002.lean",
+      "destination": "BWPublic002.lean",
+      "original_sha256": "03fff25cbffa6c52536fff4a841758b3253f4ff4543997d67e1c649eefe504ef",
+      "transformed_sha256": "335afc501003eec32f5a9b16f283647ea29ef91f32ec31b9fb5202d9f41de014",
+      "original_first_line": "import BWMerged001",
+      "new_prefix": "module\npublic import BWPublic001\npublic import Mathlib.Algebra.Order.Star.Real\npublic import Mathlib.MeasureTheory.Integral.Layercake\npublic import Mathlib.Analysis.Matrix.Order\npublic import Mathlib.LinearAlgebra.Matrix.Rank\n@[expose] public section\n",
+      "part_ordinal": 0,
+      "parts": 1,
+      "public_visibility_promotions": [],
+      "proof_normalization_adjustments": [],
+      "preserved_body_sha256": "2447be09870e8efeb692c6482e416bb128a8bcac38430149649c565b047273e6"
+    },
+    {
+      "source": "BWMerged003.lean",
+      "destination": "BWPublic003.lean",
+      "original_sha256": "6445ce3bd737b0aa119eb29e0142c02056c511928ad597ed34823deef0067780",
+      "transformed_sha256": "a59b1aa996e2a03043194e196114a83fc0f2c426125023047c1d83f6f4a83b35",
+      "original_first_line": "import BWMerged002",
+      "new_prefix": "module\npublic import BWPublic002\npublic import Mathlib.Analysis.Normed.Affine.MazurUlam\npublic import Mathlib.Algebra.FiniteSupport.Basic\n@[expose] public section\n",
+      "part_ordinal": 0,
+      "parts": 1,
+      "public_visibility_promotions": [],
+      "proof_normalization_adjustments": [],
+      "preserved_body_sha256": "c3f59b03d6291d9b9d46ce27050919671dc471d43481b908f8dfd35b44d172ee"
+    },
+    {
+      "source": "BWMerged004.lean",
+      "destination": "BWPublic004.lean",
+      "original_sha256": "170e2118be620ae8121fec66a6f3f013bf2fa932f212801b8955cfb738b7840d",
+      "transformed_sha256": "2e73c29de631c144c810d50f9b0e9cacdd91666e1f454da8173fa32cb05f8349",
+      "original_first_line": "import BWMerged003",
+      "new_prefix": "module\npublic import BWPublic003\npublic import Mathlib.Data.Sym.Card\npublic import Mathlib.LinearAlgebra.Matrix.AbsoluteValue\npublic import Mathlib.Algebra.Algebra.Field\n@[expose] public section\n",
+      "part_ordinal": 0,
+      "parts": 1,
+      "public_visibility_promotions": [],
+      "proof_normalization_adjustments": [],
+      "preserved_body_sha256": "68452f2b9e0af76b65f3137e040477695be2170458c95aa48454a499cbb4c0db"
+    },
+    {
+      "source": "BWMerged005.lean",
+      "destination": "BWPublic005.lean",
+      "original_sha256": "884dbf8527aba26ec153e4918319e9c948aeda18378607d06fd28fe5e856cce0",
+      "transformed_sha256": "7d43e36cf3471ae4719b35329755e6d9216892f85653b00f012728f701a26d36",
+      "original_first_line": "import BWMerged004",
+      "new_prefix": "module\npublic import BWPublic004\npublic import Mathlib.Algebra.BigOperators.Group.Finset.Interval\npublic import Mathlib.Algebra.MvPolynomial.Funext\n@[expose] public section\n",
+      "part_ordinal": 0,
+      "parts": 1,
+      "public_visibility_promotions": [],
+      "proof_normalization_adjustments": [],
+      "preserved_body_sha256": "e634d182233f04ddfe04b558992f20ef57ba1ac87ea79339d85574952f087ebd"
+    },
+    {
+      "source": "BWMerged006.lean",
+      "destination": "BWPublic006.lean",
+      "original_sha256": "c862eda71efdc7c9a30f51d9770ef2af9f95bf6acebf12834bda175b93100beb",
+      "transformed_sha256": "c621d7440663ad5d6a73a43a177e71ab33cdaa685eba5c62801210b9a3e8f738",
+      "original_first_line": "import BWMerged005",
+      "new_prefix": "module\npublic import BWPublic005\n@[expose] public section\n",
+      "part_ordinal": 0,
+      "parts": 1,
+      "public_visibility_promotions": [],
+      "proof_normalization_adjustments": [],
+      "preserved_body_sha256": "ab9832502350d9f926716c2b82712239ceb92f626d899a8c4fe94aef35caeca4"
+    },
+    {
+      "source": "BWMerged007.lean",
+      "destination": "BWPublic007A.lean",
+      "original_sha256": "0528e5ce2dcafcc57cd6df9610b07ccb6b8b8b8a438f3e279a16001d10bc86b8",
+      "transformed_sha256": "aab4bafc483dec28268fe5f457fb675b47850120d1c4992e5d66c6450513a9a2",
+      "original_first_line": "import BWMerged006",
+      "new_prefix": "module\npublic import BWPublic006\npublic import Mathlib.Algebra.Group.ForwardDiff\n@[expose] public section\n",
+      "part_ordinal": 0,
+      "parts": 3,
+      "public_visibility_promotions": [],
+      "proof_normalization_adjustments": [],
+      "preserved_body_sha256": "393a5a35772d67c61a299cc682aba981d6305c3d67e35cd188afe3abf2d17d7b"
+    },
+    {
+      "source": "BWMerged007.lean",
+      "destination": "BWPublic007B.lean",
+      "original_sha256": "0528e5ce2dcafcc57cd6df9610b07ccb6b8b8b8a438f3e279a16001d10bc86b8",
+      "transformed_sha256": "0c8002862edb3ff72f8db3feefa576b6e8402cebc45b5928c4bc35b4ed0061b2",
+      "original_first_line": "import BWMerged006",
+      "new_prefix": "module\npublic import BWPublic007A\n@[expose] public section\nset_option autoImplicit false\n\n",
+      "part_ordinal": 1,
+      "parts": 3,
+      "public_visibility_promotions": [],
+      "proof_normalization_adjustments": [],
+      "preserved_body_sha256": "36856926553fb713050f79708d18f19eae08d9bcc09ea35f6f4c4e1010c9444a"
+    },
+    {
+      "source": "BWMerged007.lean",
+      "destination": "BWPublic007.lean",
+      "original_sha256": "0528e5ce2dcafcc57cd6df9610b07ccb6b8b8b8a438f3e279a16001d10bc86b8",
+      "transformed_sha256": "b863912e392a7cf4113d460ee14cba4ffc20a4d5b352aaadf7262b0d3d620162",
+      "original_first_line": "import BWMerged006",
+      "new_prefix": "module\npublic import BWPublic007B\n@[expose] public section\nset_option autoImplicit false\n\n",
+      "part_ordinal": 2,
+      "parts": 3,
+      "public_visibility_promotions": [],
+      "proof_normalization_adjustments": [],
+      "preserved_body_sha256": "2c26a8b7b514ee42463aa353eef354cce99b4532c06fea171896b7417efc2f76"
+    },
+    {
+      "source": "BWMerged008.lean",
+      "destination": "BWPublic008.lean",
+      "original_sha256": "e6fa6321077f0a5dfb358512afc1a05f56f9a0fd9bc6061fc91dfa3878740cca",
+      "transformed_sha256": "4353b23cf00a6e2d88f220fd26ee4ae4dcfeab65280e071d1f3ed9d14adaee72",
+      "original_first_line": "import BWMerged007",
+      "new_prefix": "module\npublic import BWPublic007\n@[expose] public section\n",
+      "part_ordinal": 0,
+      "parts": 1,
+      "public_visibility_promotions": [],
+      "proof_normalization_adjustments": [],
+      "preserved_body_sha256": "63f3068b5ca63d4e11d0f4b54e8c31ec4de46e98de353aaf0294006bb3c52029"
+    },
+    {
+      "source": "BWMerged009.lean",
+      "destination": "BWPublic009.lean",
+      "original_sha256": "c5a58b4a1790045e3f3f07f51572a0a82d3d7e32a8af360ff8315cbb90519346",
+      "transformed_sha256": "22f23ab8bf04bb18a79d992ad863c749235f5b94993b215b18e83717830195bc",
+      "original_first_line": "import BWMerged008",
+      "new_prefix": "module\npublic import BWPublic008\n@[expose] public section\n",
+      "part_ordinal": 0,
+      "parts": 1,
+      "public_visibility_promotions": [
+        "bwLocal430_mono"
+      ],
+      "proof_normalization_adjustments": [],
+      "preserved_body_sha256": "53ef226d036c6128b2775a3b5294d6ab9030964708adf65e76d84b67484cce99"
+    },
+    {
+      "source": "BWMerged010.lean",
+      "destination": "BWPublic010.lean",
+      "original_sha256": "0bed58b2e885f7005bc2ffc09db848c84f70b4b87a49498653915022f959f31a",
+      "transformed_sha256": "2e371950fc23ffde02ec965ee00e94517e10ac7886004a15dbdb75cfe424ebfa",
+      "original_first_line": "import BWMerged009",
+      "new_prefix": "module\npublic import BWPublic009\n@[expose] public section\n",
+      "part_ordinal": 0,
+      "parts": 1,
+      "public_visibility_promotions": [],
+      "proof_normalization_adjustments": [],
+      "preserved_body_sha256": "2e63552220e4771e5730e572094190abd007ff00f247a8b66a305d1514f63d6e"
+    },
+    {
+      "source": "BWMerged011.lean",
+      "destination": "BWPublic011.lean",
+      "original_sha256": "2b7fc143474948758edac15dcddbb233190fdb47e4d817630a8f201a3a1a8998",
+      "transformed_sha256": "724f5bc29954fc91dca7e82c080d6e3c2728b4de109698d28be64bdd4e058754",
+      "original_first_line": "import BWMerged010",
+      "new_prefix": "module\npublic import BWPublic010\n@[expose] public section\n",
+      "part_ordinal": 0,
+      "parts": 1,
+      "public_visibility_promotions": [],
+      "proof_normalization_adjustments": [],
+      "preserved_body_sha256": "0e865e8e0f39e2a99c25d8c280f5817f597a4414c0826b74343ae610d5925cef"
+    },
+    {
+      "source": "BWMerged012.lean",
+      "destination": "BWPublic012.lean",
+      "original_sha256": "63fd24f3f7cb48b92922fd559a6d1205ae7d6ecd4cf39c8ecc892ba20c7f550e",
+      "transformed_sha256": "0dfea352d757b41a39b754da82273307a557c5a69bb57fc32f77847b12b7d15c",
+      "original_first_line": "import BWMerged011",
+      "new_prefix": "module\npublic import BWPublic011\npublic import Mathlib.RingTheory.Derivation.Lie\n@[expose] public section\n",
+      "part_ordinal": 0,
+      "parts": 1,
+      "public_visibility_promotions": [],
+      "proof_normalization_adjustments": [],
+      "preserved_body_sha256": "58a2959590f7c820cf2436b66e404d8d97b252dc24457b2c84d954a6600196a5"
+    },
+    {
+      "source": "BWMerged013.lean",
+      "destination": "BWPublic013.lean",
+      "original_sha256": "f4dd7ac533b2566b99175cd9a1992fb3ff805ed75ca3ff3d30ea92b3fe71a65b",
+      "transformed_sha256": "a3d9878aa5a21f969798e1a73c870eb963ffbd8fe81326a0352ca8c9122a402d",
+      "original_first_line": "import BWMerged012",
+      "new_prefix": "module\npublic import BWPublic012\n@[expose] public section\n",
+      "part_ordinal": 0,
+      "parts": 1,
+      "public_visibility_promotions": [],
+      "proof_normalization_adjustments": [],
+      "preserved_body_sha256": "0b3a119b24fe4d0a48ea8d5dff00f93bbcb626a8b8c39ff41af84332b67a56b6"
+    },
+    {
+      "source": "BWMerged014.lean",
+      "destination": "BWPublic014.lean",
+      "original_sha256": "0b37405e89228653bef574ae5200d95b7fb74d274038992c9ef0586cd4178e3c",
+      "transformed_sha256": "ddd96f387ac5b1e3c2edd1300248b2b6bcb545493dc7fc6e28e6a4d18ac8a878",
+      "original_first_line": "import BWMerged013",
+      "new_prefix": "module\npublic import BWPublic013\npublic import Mathlib.RingTheory.IntegralClosure.GoingDown\npublic import Mathlib.RingTheory.KrullDimension.Field\npublic import Mathlib.RingTheory.KrullDimension.Regular\npublic import Mathlib.RingTheory.NoetherNormalization\n@[expose] public section\n",
+      "part_ordinal": 0,
+      "parts": 1,
+      "public_visibility_promotions": [],
+      "proof_normalization_adjustments": [],
+      "preserved_body_sha256": "34928519d0e8da8eeab6d6cb8ab32b799d01de874090074297e5be3f6ad77420"
+    },
+    {
+      "source": "BWMerged015.lean",
+      "destination": "BWPublic015.lean",
+      "original_sha256": "07715a365e077f66ced744fdc8dae13793bf4918e3757c65032c00e78f41c6a2",
+      "transformed_sha256": "63503565a94ab74867a3cc7d401bc6d51368be7033c2f2d0ce2d8c3928978960",
+      "original_first_line": "import BWMerged014",
+      "new_prefix": "module\npublic import BWPublic014\n@[expose] public section\n",
+      "part_ordinal": 0,
+      "parts": 1,
+      "public_visibility_promotions": [],
+      "proof_normalization_adjustments": [],
+      "preserved_body_sha256": "53c817c0f30939012d5ef429c54ff779ada5f90f463007de84109b215e9bffc9"
+    },
+    {
+      "source": "BWMerged016.lean",
+      "destination": "BWPublic016.lean",
+      "original_sha256": "1769b5392cf4f921306e01591bc2b4422da80d73f900f71f81bb9195def51394",
+      "transformed_sha256": "b4e8e457b4773d4c0e2a0a0762a0e3832e34e704380c7d9fce41ee90f993dd6b",
+      "original_first_line": "import BWMerged015",
+      "new_prefix": "module\npublic import BWPublic015\npublic import Mathlib.RingTheory.GradedAlgebra.Radical\n@[expose] public section\n",
+      "part_ordinal": 0,
+      "parts": 1,
+      "public_visibility_promotions": [],
+      "proof_normalization_adjustments": [],
+      "preserved_body_sha256": "d343a25f0e50f0e307834e50ddbd54f6e8599f39ace6168c3c10e856c1b7d4a0"
+    },
+    {
+      "source": "BWMerged017.lean",
+      "destination": "BWPublic017.lean",
+      "original_sha256": "88e18778a407f5710e6158bf24b7e9f44a08bf2797858d990311535b4d94cbe3",
+      "transformed_sha256": "c84baa95e2d3e46cc1224574d601174f506cfc5bd9c20b155a29dccf3d612349",
+      "original_first_line": "import BWMerged016",
+      "new_prefix": "module\npublic import BWPublic016\npublic import Mathlib.Data.Pi.Interval\n@[expose] public section\n",
+      "part_ordinal": 0,
+      "parts": 1,
+      "public_visibility_promotions": [],
+      "proof_normalization_adjustments": [],
+      "preserved_body_sha256": "89bfe4f2d3747163485883315365bf9ea7e9ac74d920107e5561bba44caef88c"
+    },
+    {
+      "source": "BWMerged018.lean",
+      "destination": "BWPublic018.lean",
+      "original_sha256": "5cc2f90286f0758c64e234c820758ba6439348c18ba2e55002bfa2e0c506e11f",
+      "transformed_sha256": "e64026536ac75ffc174a72f802cc593c2163ee11fcadd76613d03299738ca550",
+      "original_first_line": "import BWMerged017",
+      "new_prefix": "module\npublic import BWPublic017\n@[expose] public section\n",
+      "part_ordinal": 0,
+      "parts": 1,
+      "public_visibility_promotions": [],
+      "proof_normalization_adjustments": [],
+      "preserved_body_sha256": "d89376230cf1e5b0d8c9282eeb104ab2619b59a2cc8c3861a58050c0abab60d8"
+    },
+    {
+      "source": "BWMerged019.lean",
+      "destination": "BWPublic019.lean",
+      "original_sha256": "fefd3f93ff079c86af0b6ff160ecf3add99f59c9558f2f66bba737e7c965ffb0",
+      "transformed_sha256": "922626edc1f4f12fef59d7b4e77fbad5f84ae7ae00a5c00b91a6b8c7f6a41913",
+      "original_first_line": "import BWMerged018",
+      "new_prefix": "module\npublic import BWPublic018\npublic import Mathlib.Data.Rat.Star\n@[expose] public section\n",
+      "part_ordinal": 0,
+      "parts": 1,
+      "public_visibility_promotions": [],
+      "proof_normalization_adjustments": [],
+      "preserved_body_sha256": "34bd825aa7186073b338cf1aa4c5620d4066392b1e153250896ce6fd69355551"
+    },
+    {
+      "source": "BWMerged020.lean",
+      "destination": "BWPublic020.lean",
+      "original_sha256": "5e2b60d223dff741c0cbc4e9f925da65c7aa3692ef622f7d3cb3f73214440b78",
+      "transformed_sha256": "74b1946fa499238887b7e88e4195e9cbecff7d9cab952d1238b3fe97ece73e36",
+      "original_first_line": "import BWMerged019",
+      "new_prefix": "module\npublic import BWPublic019\n@[expose] public section\n",
+      "part_ordinal": 0,
+      "parts": 1,
+      "public_visibility_promotions": [],
+      "proof_normalization_adjustments": [
+        {
+          "declaration": "Work.BW.formQ",
+          "change": "Explicit rational scalar normalization before the original show step",
+          "old": "  map_smul' c v := by\n    show (∑ i, ((c * v i : ℚ) : ℂ) * ℓ i)",
+          "new": "  map_smul' c v := by\n    simp only [RingHom.id_apply, Pi.smul_apply, Rat.smul_def, Rat.cast_id]\n    show (∑ i, ((c * v i : ℚ) : ℂ) * ℓ i)"
+        }
+      ],
+      "preserved_body_sha256": "d5345639a20864a8d3c9442e4d80736e796a6c8848a4748debeb0d8029459995"
+    },
+    {
+      "source": "BWMerged021.lean",
+      "destination": "BWPublic021.lean",
+      "original_sha256": "0c5c9ba9a0dbdbfdd80e197928457e89e4c97f868621228fe3062aafc5267805",
+      "transformed_sha256": "6d88811fb334c5bcc62d9e4a3f7ebb637bb23640f2fea1f7df285bb18ae13edf",
+      "original_first_line": "import BWMerged020",
+      "new_prefix": "module\npublic import BWPublic020\n@[expose] public section\n",
+      "part_ordinal": 0,
+      "parts": 1,
+      "public_visibility_promotions": [
+        "bwLocal984_wgt"
+      ],
+      "proof_normalization_adjustments": [],
+      "preserved_body_sha256": "b543ac5a41f8defe1b3bf022bb307a64b0569bf7d1e7fbeb90fb461747f6e66f"
+    }
+  ],
+  "lean433_api_backport": [
+    {
+      "file": "BW433Public000.lean",
+      "before_sha256": "e9068f305577167422e82b5ccac915df24f978311f939ae433d6d1c13631414a",
+      "after_sha256": "6cddac710b500a3dc4d1f333b1706521067703d95fa41dd831c38ff465f6cf42",
+      "removed_unsupported_elaborator_option_lines": 62,
+      "name_replacements": {
+        "finsum_le_finsum": 2,
+        "Finset.prod_le_prod": 1,
+        "Finset.prod_le_one₀": 1,
+        "Finset.prod_le_prod₀": 2,
+        "ite_eq_left": 1,
+        "ite_eq_right": 1
+      }
+    },
+    {
+      "file": "BW433Public001.lean",
+      "before_sha256": "a4fab1275ab0b78411a6a5f3203eed9aa76eaebd63265ca4b44be12fc53979a3",
+      "after_sha256": "704a0fc932eca9430c3712d17ad45ae6d53425bf17b652da075464f50624044b",
+      "removed_unsupported_elaborator_option_lines": 51,
+      "name_replacements": {
+        "Finset.prod_le_prod₀": 1
+      }
+    },
+    {
+      "file": "BW433Public002.lean",
+      "before_sha256": "f6a68daf5cbf908275f60088c9af7347645ecd94d7f56b0ad1121b8f817aa68c",
+      "after_sha256": "1f9356b0a6dcd71465f6035a659f86ad7d0903e70440c6a3c007c94219f01b60",
+      "removed_unsupported_elaborator_option_lines": 60,
+      "name_replacements": {
+        "dite_eq_left": 2,
+        "ite_eq_right": 1,
+        "Finset.prod_le_one₀": 2,
+        "Finset.prod_le_prod₀": 5
+      }
+    },
+    {
+      "file": "BW433Public003.lean",
+      "before_sha256": "24687e29152f069759f9e245c160e1308bfade240cc26e442fd8c0aeb7c61ac6",
+      "after_sha256": "ddfd959805bd4f6681d6063c53f8e3ecde75ffc32aecc1ae29deb7de3c1ba145",
+      "removed_unsupported_elaborator_option_lines": 63,
+      "name_replacements": {
+        "Finset.prod_le_prod₀": 1,
+        "ite_eq_left": 2,
+        "ite_eq_right": 4,
+        "dite_eq_left": 1,
+        "dite_eq_right": 1
+      }
+    },
+    {
+      "file": "BW433Public004.lean",
+      "before_sha256": "1deca951123e5aaebb613d98ac3675cc9284de830d53a7a457c5bf75c4eefffb",
+      "after_sha256": "a2ca33f1986e4c1cd08865e1035951de6533b2de3815a2c183ef1fee2812114e",
+      "removed_unsupported_elaborator_option_lines": 44,
+      "name_replacements": {
+        "dite_eq_left": 2,
+        "dite_eq_right": 1,
+        "Finset.prod_le_prod₀": 7
+      }
+    },
+    {
+      "file": "BW433Public005.lean",
+      "before_sha256": "3e5242c6ba3c9efebb399427e76e1cc66f5fa1afde59380b83df03e5713df725",
+      "after_sha256": "8eec3ac99009bcb41837fefbb0d14899111c99d430a48be3806ca2859320ea73",
+      "removed_unsupported_elaborator_option_lines": 37,
+      "name_replacements": {
+        "Finset.prod_le_prod₀": 4,
+        "Finset.one_le_prod₀": 1,
+        "ite_eq_left": 7,
+        "ite_eq_right": 6
+      }
+    },
+    {
+      "file": "BW433Public006.lean",
+      "before_sha256": "bdb95f38dd44217ede2ea585c21c2c73c6b446fe6a86ec64d21e4116d711384d",
+      "after_sha256": "4b19a91dfc9f4ecb6de8714dc863871b47b96bb09cb0cb830250e62f7d835bb5",
+      "removed_unsupported_elaborator_option_lines": 26,
+      "name_replacements": {
+        "Finset.prod_le_prod₀": 2,
+        "Finset.prod_le_prod": 2
+      }
+    },
+    {
+      "file": "BW433Public007.lean",
+      "before_sha256": "3ff599da533f861656e77f28a4ebee77ae4709ad6c30d2ec64746af24720f9b2",
+      "after_sha256": "cf938436d8604dc2f845d0f4646ca48dd2ec8052f434c188db619938dfb57504",
+      "removed_unsupported_elaborator_option_lines": 13,
+      "name_replacements": {}
+    },
+    {
+      "file": "BW433Public007A.lean",
+      "before_sha256": "c01348f4e77e2bb62e2b008a0982a83dfa86aa03bd211cf608d6eb9652082dca",
+      "after_sha256": "c8b574de8d0921a20daae12a73d32c5db2156e0e4d2c8e5bc362041e8263e038",
+      "removed_unsupported_elaborator_option_lines": 15,
+      "name_replacements": {
+        "Finset.prod_le_prod₀": 1
+      }
+    },
+    {
+      "file": "BW433Public007B.lean",
+      "before_sha256": "3d78d9168b0f7e585b692558d7ce810fa452b47a6cedd40b58616bde267b6867",
+      "after_sha256": "af898249e9ebd05f3f6b314ba7cd885caa1fce7c0d6b6e14fe67395f97522439",
+      "removed_unsupported_elaborator_option_lines": 15,
+      "name_replacements": {
+        "Finset.prod_le_prod₀": 1,
+        "ite_eq_right": 3,
+        "ite_eq_left": 3,
+        "finsum_le_finsum": 1
+      }
+    },
+    {
+      "file": "BW433Public008.lean",
+      "before_sha256": "0f755d4a6b25a1520047bc630657d6662c086da401b1654884774fcd34ad785f",
+      "after_sha256": "4e445b0aecfd29d6aafbb3fd42117c94cdd62392cd27515fb6993a9abb389d69",
+      "removed_unsupported_elaborator_option_lines": 34,
+      "name_replacements": {
+        "ite_eq_right": 1,
+        "Finset.prod_le_prod₀": 2
+      }
+    },
+    {
+      "file": "BW433Public009.lean",
+      "before_sha256": "e99eae45c72859b49173120e73d5cbbf7ab15e373430fd475e1d4dde4a321bc0",
+      "after_sha256": "d2a5ffa8cf41529ecb1dd1072ceb01bea6c40e5d2dd67946d7c8b307d8e0c3ce",
+      "removed_unsupported_elaborator_option_lines": 44,
+      "name_replacements": {
+        "ite_eq_left": 3,
+        "ite_eq_right": 3,
+        "Finset.prod_le_prod₀": 4,
+        "Finset.one_le_prod₀": 1,
+        "finsum_le_finsum": 2
+      }
+    },
+    {
+      "file": "BW433Public010.lean",
+      "before_sha256": "46f52a417822b9c6d4a2e760405a76e6423156ed679a8a2174d1d32266ad71b9",
+      "after_sha256": "52839eabb53a893ec9a8b147f7d72a00affa3b2e7a0a6734fd6982a917f7f6c6",
+      "removed_unsupported_elaborator_option_lines": 23,
+      "name_replacements": {
+        "monomial_mul_monomial": 1,
+        "ite_eq_left": 4,
+        "ite_eq_right": 5
+      }
+    },
+    {
+      "file": "BW433Public011.lean",
+      "before_sha256": "845d23226e3b56dd266c976823f22ada56be0552f272fc6acb716f84eb9bdff2",
+      "after_sha256": "59f481932d685fb4903dd5915c3a8d90bde21b484aedbe44ba83dfe8a842e366",
+      "removed_unsupported_elaborator_option_lines": 49,
+      "name_replacements": {
+        "Finset.prod_le_prod₀": 5,
+        "ite_eq_left": 2,
+        "ite_eq_right": 2
+      }
+    },
+    {
+      "file": "BW433Public012.lean",
+      "before_sha256": "3ace7a0d428e3412a09c7f0ee9598466ab4165b3db6bf86cdc95aacf8244414a",
+      "after_sha256": "d831b4e360f8f185b0f9671eafe3e7f00628d26fa226b7f50fd0dd6d0f1a815d",
+      "removed_unsupported_elaborator_option_lines": 49,
+      "name_replacements": {
+        "Finset.prod_le_prod₀": 4,
+        "ite_eq_left": 10,
+        "ite_eq_right": 8,
+        "dite_eq_left": 2,
+        "dite_eq_right": 1,
+        "monomial_mul_monomial": 1
+      }
+    },
+    {
+      "file": "BW433Public013.lean",
+      "before_sha256": "aea9a853ff96247cfc3670bd515edd2effa4ca5dfe815ba4e9b01eb22f744b05",
+      "after_sha256": "f08189d1038cca53c8823de777a60cc3bb97329033549b8fd992edb5f401baba",
+      "removed_unsupported_elaborator_option_lines": 39,
+      "name_replacements": {
+        "ite_eq_right": 6,
+        "ite_eq_left": 6,
+        "dite_eq_left": 4,
+        "dite_eq_right": 3,
+        "finsum_le_finsum": 1
+      }
+    },
+    {
+      "file": "BW433Public014.lean",
+      "before_sha256": "6e43e52492304e6de481af979c915d3093c50f13d552989ccbbf5fc8c2b1b4b7",
+      "after_sha256": "71a16bd1ffc2d4af7ee7c8bf57b09ba0e9bbec47af16c819374be7bda340ec64",
+      "removed_unsupported_elaborator_option_lines": 27,
+      "name_replacements": {
+        "Ideal.IsIntegral.under_lt_under": 5,
+        "List.Nodup.getElem_inj": 1,
+        "MvPolynomial.ringKrullDim_of_isNoetherianRing_of_finite": 9,
+        "Ideal.isMaximal_under_of_isIntegral_of_isMaximal": 1,
+        "ite_eq_left": 1,
+        "ite_eq_right": 1,
+        "dite_eq_left": 1
+      }
+    },
+    {
+      "file": "BW433Public015.lean",
+      "before_sha256": "01dedef32bad08a8427258440e614f17bceef917dece80d662dfe3f1cdc8c8d3",
+      "after_sha256": "d4776eabbe82a24da09e516e9bf172203062d3c5d29663fcdd7ca2a5156f5ddd",
+      "removed_unsupported_elaborator_option_lines": 37,
+      "name_replacements": {
+        "dite_eq_left": 2,
+        "ite_eq_left": 7,
+        "ite_eq_right": 5,
+        "dite_eq_right": 2
+      }
+    },
+    {
+      "file": "BW433Public016.lean",
+      "before_sha256": "63e6de65e0b41379936e72e27e7cf76ceaa3835d91eaf321c96d95d59e385425",
+      "after_sha256": "e9d6e4089cdecd81d73656b81fe4435ff9574cdf76fd6e4bf1f7a00b290cb051",
+      "removed_unsupported_elaborator_option_lines": 51,
+      "name_replacements": {
+        "ite_eq_right": 6,
+        "dite_eq_left": 4,
+        "dite_eq_right": 3,
+        "monomial_mul_monomial": 3,
+        "ite_eq_left": 6
+      }
+    },
+    {
+      "file": "BW433Public017.lean",
+      "before_sha256": "9cdd935773149f1921a91702e7610dffbea4ca91fca7970cacd287ab9acc84fd",
+      "after_sha256": "c09c17211ef7531745edf3fe1dc097725e9fe1a9559b363cb73afc779659658d",
+      "removed_unsupported_elaborator_option_lines": 44,
+      "name_replacements": {
+        "dite_eq_left": 3,
+        "dite_eq_right": 2,
+        "monomial_mul_monomial": 2,
+        "ite_eq_left": 4,
+        "ite_eq_right": 2,
+        "Finset.prod_le_prod": 1,
+        "Finset.prod_le_prod₀": 1
+      }
+    },
+    {
+      "file": "BW433Public018.lean",
+      "before_sha256": "359107a90e6f82ad5c23f9aa88fb70d9dc76bf3900e5440274ae7b291cb1c253",
+      "after_sha256": "0a931fe6497c1ccc7e9e5257d3c203fbe9a127fd4c1a011c1cf9816da8eee140",
+      "removed_unsupported_elaborator_option_lines": 66,
+      "name_replacements": {
+        "ite_eq_left": 4,
+        "ite_eq_right": 4,
+        "Finset.prod_le_prod₀": 3
+      }
+    },
+    {
+      "file": "BW433Public019.lean",
+      "before_sha256": "55ce798c2f27661de6213316cbd53facb230a35681226c5425b5fa33deebd0e6",
+      "after_sha256": "f3026a91eecfc2dc9ed281fa7dbc463494a4bb37301af51e9349fa49108cafd1",
+      "removed_unsupported_elaborator_option_lines": 47,
+      "name_replacements": {
+        "Finset.prod_le_prod₀": 7,
+        "Finset.prod_le_prod": 1
+      }
+    },
+    {
+      "file": "BW433Public020.lean",
+      "before_sha256": "989b4dcd6939943f1214f18e47763d79e668340085998dd669c0f1aa606cfce9",
+      "after_sha256": "2650cac489badf55c1fc286d03028dbf82829e60f256140f054dc3da3fc2f667",
+      "removed_unsupported_elaborator_option_lines": 61,
+      "name_replacements": {
+        "Finset.prod_le_prod₀": 3,
+        "finsum_le_finsum": 1,
+        "Finset.one_le_prod₀": 2
+      }
+    },
+    {
+      "file": "BW433Public021.lean",
+      "before_sha256": "aa682685012303ed6e22a7a2a9f67cb4af990fc2435b405c8492293727df4928",
+      "after_sha256": "b268f6ae8691c815a463cf47366e5c92af3ff3a899dde6d74120f4c3faa790dd",
+      "removed_unsupported_elaborator_option_lines": 11,
+      "name_replacements": {
+        "dite_eq_left": 3,
+        "dite_eq_right": 5,
+        "Finset.prod_le_prod₀": 5
+      }
+    }
+  ],
+  "explicit_compatibility_notes": [
+    "Add noncomputable to zcube/zcubeLo/zcubeHi whose quotient representatives use choice on4.33.",
+    "Add an explicit proposition equality change before the layercake rewrite in002.",
+    "Use the4.33 IsNonarchimedean.apply_intCast_le_one API; eliminate newer separate zero/one/neg arguments.",
+    "In007A, convert also generates an equality between definitionally equal Int divisibility instances; close that goal with rfl and retain the original cast/ring argument for integer expressions.",
+    "Prove finite-sum evaluation of derivations as Derivation.sum_apply in Compat007.lean, since4.33 lacks the later generic application instances.",
+    "In020, normalize rational scalar multiplication explicitly before the original formQ show step.",
+    "Copy later Mathlib symmetric-evaluation, Hasse-derivative map, and finite-place extension proofs, with the old ramification-index API rewritten using the established equality.",
+    "Rename every vendor module under BakerWustholz; the added symmetric-evaluation module does not shadow an existing Mathlib module.",
+    "Replace unavailable Algebra.natDenominator in the common-denominator lemma by a finite product of individually chosen integral denominators; the existential conclusion is unchanged.",
+    "MvPolynomial.monomial_mul_monomial is the earlier MvPolynomial.monomial_mul (same statement).",
+    "The multiplication-associativity subgoal in chunk010 is normalized with simpa only [mul_assoc] instead of the newer convert behavior.",
+    "Mark oddIdx noncomputable because the pinned integer interval instance uses choice; its definition and mathematical type are unchanged.",
+    "In chunk 011 derivative calculations, close definitionally equal instance goals introduced by the older convert tactic with rfl; retain ring for the scalar polynomial equality.",
+    "Use Polynomial.natDegree_le_of_dvd hdvd hQ, the pinned integral-domain version of the later Monic.natDegree_le_of_dvd helper.",
+    "In the multigraded Hilbert proof, use IsNoetherian.wf with the inferred polynomial-ring Noetherian instance; the later wellFoundedGT theorem has a different API.",
+    "In chunks 013–014, expand the pinned Finsupp.mapDomain definition and sum-application lemma where the later generic mapDomain_apply API was used, and use MvPolynomial.coeff_zero for the older multivariate-polynomial coefficient representation.",
+    "In chunk 014, use the pinned comap integral-extension names, the earlier finite-variable Krull-dimension theorem name, and List.Nodup.getElem_inj_iff.",
+    "Replace the later bundled-object notation in the Ext calculations by explicit ModuleCat.of and AddCommGrpCat.of constructors; the mathematical object and theorem types are unchanged.",
+    "Compat014 proves the two Krull-dimension/subsingleton equivalences and the finite-span height bound using the existing polynomial-ring and minimal-prime APIs. The first proof uses bot_lt_coe and Krull-dimension nonnegativity in place of the later WithBot.coe_bot_le lemma.",
+    "In chunk 015, use the pinned zero-based TFAE indices 0 and 3 for Module.Finite ↔ IsFiniteLength, use isNoetherian_iff' for the WellFoundedGT structure, and write Submodule.IsMinimalPrimaryDecomposition explicitly to avoid the old Ideal namespace alias.",
+    "In chunk 018, supply the measure and function arguments to the pinned Measure.map_smul API; the existing maps are measurable, as proved in the original argument.",
+    "In chunk 018 basis transport, explicitly close the definitionally equal rational/Pi instance goals produced by the older convert tactic with rfl, retaining the original pointwise extensional equality.",
+    "In chunk 019, close the older convert tactic’s definitionally equal structure goals with rfl before retaining the scalar ring normalization.",
+    "The Gram-determinant and h10_log_bound source sections in chunk 019 use a local maxHeartbeats budget of 2000000 on Lean 4.33.1; their mathematical statements and kernel checking are unchanged. Independent RSS and wall-time limits remain in force during verification.",
+    "In the rational Gram-determinant proof, use positive definiteness to obtain a unit matrix and then a unit determinant. The older det_pos theorem is specialized to RCLike scalars; the nonzero rational determinant conclusion is unchanged.",
+    "In chunk 020, close the older convert-generated definitional instance equalities with rfl, retaining the original ring/ring_nf arithmetic proofs.",
+    "Before publication, remove upstream environment metadata only inside comments and trim pre-existing trailing whitespace. The complete before/after correspondence is recorded in comment_sanitization.json; one existing space after an equality sign in BWPublic009 is the sole non-comment whitespace edit. Every proof token and line indentation is unchanged.",
+    "For publication whitespace checks, remove exactly one surplus blank EOF line from BWPublic007A.lean and BWPublic007B.lean. Both retain exactly one final newline; every proof token and line indentation is unchanged. The certificate records line_count_preserved=false only for these two files."
+  ],
+  "final_namespace_transforms": [
+    {
+      "destination": "BakerWustholz/BWPublic000.lean",
+      "source": "BW433Public000.lean",
+      "source_sha256": "6cddac710b500a3dc4d1f333b1706521067703d95fa41dd831c38ff465f6cf42",
+      "destination_sha256": "6b14ec72acc2e2c366286fc621b6fa0a977094353f40d94a2a61fc9d6770c277",
+      "checked_form_sha256": "6b14ec72acc2e2c366286fc621b6fa0a977094353f40d94a2a61fc9d6770c277"
+    },
+    {
+      "destination": "BakerWustholz/BWPublic001.lean",
+      "source": "BW433Public001.lean",
+      "source_sha256": "704a0fc932eca9430c3712d17ad45ae6d53425bf17b652da075464f50624044b",
+      "destination_sha256": "07da091ab461d2fb7be022674733fe870ad7a9de1e6115158d0858bd9394d9fc",
+      "checked_form_sha256": "07da091ab461d2fb7be022674733fe870ad7a9de1e6115158d0858bd9394d9fc"
+    },
+    {
+      "destination": "BakerWustholz/BWPublic002.lean",
+      "source": "BW433Public002.lean",
+      "source_sha256": "1f9356b0a6dcd71465f6035a659f86ad7d0903e70440c6a3c007c94219f01b60",
+      "destination_sha256": "039d3e5078a4cee41fed8ebe640f28e3915bf57fbc6543a3422ae33f60db6959",
+      "checked_form_sha256": "039d3e5078a4cee41fed8ebe640f28e3915bf57fbc6543a3422ae33f60db6959"
+    },
+    {
+      "destination": "BakerWustholz/BWPublic003.lean",
+      "source": "BW433Public003.lean",
+      "source_sha256": "ddfd959805bd4f6681d6063c53f8e3ecde75ffc32aecc1ae29deb7de3c1ba145",
+      "destination_sha256": "55716fb1902f98c0da40a81519c1fbf9a1ff672e71efa40f3b8347c1613a8594",
+      "checked_form_sha256": "55716fb1902f98c0da40a81519c1fbf9a1ff672e71efa40f3b8347c1613a8594"
+    },
+    {
+      "destination": "BakerWustholz/BWPublic004.lean",
+      "source": "BW433Public004.lean",
+      "source_sha256": "a2ca33f1986e4c1cd08865e1035951de6533b2de3815a2c183ef1fee2812114e",
+      "destination_sha256": "9b834fe660c9dd90bd547b8b1db03051be09837e1b917e56ce6cf5e1cfe95a5c",
+      "checked_form_sha256": "9b834fe660c9dd90bd547b8b1db03051be09837e1b917e56ce6cf5e1cfe95a5c"
+    },
+    {
+      "destination": "BakerWustholz/BWPublic005.lean",
+      "source": "BW433Public005.lean",
+      "source_sha256": "8eec3ac99009bcb41837fefbb0d14899111c99d430a48be3806ca2859320ea73",
+      "destination_sha256": "dfdad4258a04560439b43c93abfd023e7e7338f87b179f874e51c245a942b720",
+      "checked_form_sha256": "7e3a5bea78c1f86a57a71ab11c5baa71a286a8ad0f6e872affd60dd225905aa7"
+    },
+    {
+      "destination": "BakerWustholz/BWPublic006.lean",
+      "source": "BW433Public006.lean",
+      "source_sha256": "4b19a91dfc9f4ecb6de8714dc863871b47b96bb09cb0cb830250e62f7d835bb5",
+      "destination_sha256": "68bb75962ffb4ec20bbad21258dc0b312348b33e1933f8f2e115dab006f5ae8a",
+      "checked_form_sha256": "a1d31e9d32e385ca70b8f47fa2b1f34473cb5f0f2e09cd3c3e5a15e98b2648c7"
+    },
+    {
+      "destination": "BakerWustholz/BWPublic007.lean",
+      "source": "BW433Public007.lean",
+      "source_sha256": "cf938436d8604dc2f845d0f4646ca48dd2ec8052f434c188db619938dfb57504",
+      "destination_sha256": "0a8bac8d69acbb13619887c83ada10a01e0461f2bf231b85ae1b28a326e5ec98",
+      "checked_form_sha256": "25d29425de01545b29d9c53f74444828fed5af449c6bb27ba7254282c76c2a74"
+    },
+    {
+      "destination": "BakerWustholz/BWPublic007A.lean",
+      "source": "BW433Public007A.lean",
+      "source_sha256": "c8b574de8d0921a20daae12a73d32c5db2156e0e4d2c8e5bc362041e8263e038",
+      "destination_sha256": "e75cd8fc92cdb99d7d7f231d7e3afd0184b7080fc9726babad595494715b825b",
+      "checked_form_sha256": "fbd2c52f6e26716a18298cf33fa1465488d14fa511ecdcdf9bed4e7973551ffe"
+    },
+    {
+      "destination": "BakerWustholz/BWPublic007B.lean",
+      "source": "BW433Public007B.lean",
+      "source_sha256": "af898249e9ebd05f3f6b314ba7cd885caa1fce7c0d6b6e14fe67395f97522439",
+      "destination_sha256": "297ae9a4f014405cc266e8aebf8e72b37eb5149d01b3f1f32e1e57b2e3533ff8",
+      "checked_form_sha256": "054649f13d7ad8718e2bdb8769be9b9fde3f634e700f04aedcb7e9f8d52aed43"
+    },
+    {
+      "destination": "BakerWustholz/BWPublic008.lean",
+      "source": "BW433Public008.lean",
+      "source_sha256": "4e445b0aecfd29d6aafbb3fd42117c94cdd62392cd27515fb6993a9abb389d69",
+      "destination_sha256": "9b6c170270db93bbbf8ca3b7ad3fb11b45abb6f19f894656aa17bb6c53169438",
+      "checked_form_sha256": "be84c5651bb56855d658cfc07b014d3449754601ef3befdfecc68c23ac265ea5"
+    },
+    {
+      "destination": "BakerWustholz/BWPublic009.lean",
+      "source": "BW433Public009.lean",
+      "source_sha256": "d2a5ffa8cf41529ecb1dd1072ceb01bea6c40e5d2dd67946d7c8b307d8e0c3ce",
+      "destination_sha256": "bde32c87e3409f5f03e147d3f0d0e5217ca096338ae2758aaed37a6db3eeba6f",
+      "checked_form_sha256": "86a40206ab699116d0278bd188e1fdb44053a049107a06d3be81db809f6feb13"
+    },
+    {
+      "destination": "BakerWustholz/BWPublic010.lean",
+      "source": "BW433Public010.lean",
+      "source_sha256": "52839eabb53a893ec9a8b147f7d72a00affa3b2e7a0a6734fd6982a917f7f6c6",
+      "destination_sha256": "915ebf341d19cf0339c73ceef51cb72f596ddbebd998469d9c669cad00097da7",
+      "checked_form_sha256": "bc3515242054d6ff6cf430fed90980d35bf0cff20b46a8324926321f127e0b46"
+    },
+    {
+      "destination": "BakerWustholz/BWPublic011.lean",
+      "source": "BW433Public011.lean",
+      "source_sha256": "59f481932d685fb4903dd5915c3a8d90bde21b484aedbe44ba83dfe8a842e366",
+      "destination_sha256": "9929d32eb2f85fd070f9a45e39b2bb03be6c4d8d6c13070ac067f00b7d386107",
+      "checked_form_sha256": "acc36864172f07984affdd6c37f53d01943901b72abbf3b2a7bc3ba803616706"
+    },
+    {
+      "destination": "BakerWustholz/BWPublic012.lean",
+      "source": "BW433Public012.lean",
+      "source_sha256": "d831b4e360f8f185b0f9671eafe3e7f00628d26fa226b7f50fd0dd6d0f1a815d",
+      "destination_sha256": "bdfa1bead790e2360ea10866b882b5a811ba6e13e6388f796264f44113751efa",
+      "checked_form_sha256": "6492b162dea655e3acfcc521a4a47b7f64817ef26492100bf4c53eaad7c49843"
+    },
+    {
+      "destination": "BakerWustholz/BWPublic013.lean",
+      "source": "BW433Public013.lean",
+      "source_sha256": "f08189d1038cca53c8823de777a60cc3bb97329033549b8fd992edb5f401baba",
+      "destination_sha256": "e0335d393c2afe292fcfbfdc0804e7cf5460c493ba5900a0c8c5aff0b0146073",
+      "checked_form_sha256": "4c7f5bc61250526088afff187eea371eaba39985d3dd5b870e055438b60d85ff"
+    },
+    {
+      "destination": "BakerWustholz/BWPublic014.lean",
+      "source": "BW433Public014.lean",
+      "source_sha256": "71a16bd1ffc2d4af7ee7c8bf57b09ba0e9bbec47af16c819374be7bda340ec64",
+      "destination_sha256": "e98b8c308650bcf444068dc0fe4e8fc78a0fd2cff1e1e817d5523e9f71785b95",
+      "checked_form_sha256": "f2cfb7ae9e34a22e66af10d4ec2202e172afea7dc080afb1df7cc363cda72be9"
+    },
+    {
+      "destination": "BakerWustholz/BWPublic015.lean",
+      "source": "BW433Public015.lean",
+      "source_sha256": "d4776eabbe82a24da09e516e9bf172203062d3c5d29663fcdd7ca2a5156f5ddd",
+      "destination_sha256": "0e10a51496e6f5b3850a7a0d259a12af0999b5ade9a0b20e8f3fab40603464ff",
+      "checked_form_sha256": "49e223efacdc916a8934d6b42f14345b464d66c1157d6f68969d62492d94a9ed"
+    },
+    {
+      "destination": "BakerWustholz/BWPublic016.lean",
+      "source": "BW433Public016.lean",
+      "source_sha256": "e9d6e4089cdecd81d73656b81fe4435ff9574cdf76fd6e4bf1f7a00b290cb051",
+      "destination_sha256": "9d405eccc89085171ef6546f402f1a0611cae3c60871b9e2b5d2df8269cd4b8a",
+      "checked_form_sha256": "7743dd55ad3d9f1cf181603bd6418377fc2b0e102fc2acf0c6a65de2a2d875cb"
+    },
+    {
+      "destination": "BakerWustholz/BWPublic017.lean",
+      "source": "BW433Public017.lean",
+      "source_sha256": "c09c17211ef7531745edf3fe1dc097725e9fe1a9559b363cb73afc779659658d",
+      "destination_sha256": "bac593f9e115334e986b361276b707d6cb763d1587e28ac7eec6751ee30dc004",
+      "checked_form_sha256": "8632b86f6da1bf4822fe8332958dad45b5ebc96afc20abc8218bac2f57a3d6db"
+    },
+    {
+      "destination": "BakerWustholz/BWPublic018.lean",
+      "source": "BW433Public018.lean",
+      "source_sha256": "0a931fe6497c1ccc7e9e5257d3c203fbe9a127fd4c1a011c1cf9816da8eee140",
+      "destination_sha256": "707cb6dca7777c9500285c8eae5563c3c20753b034d93d1228c0a64a3b6f26ca",
+      "checked_form_sha256": "b6e9ec81fac56b70f149281eb8a7b3b20122f2178525fe82ae465264bd661b42"
+    },
+    {
+      "destination": "BakerWustholz/BWPublic019.lean",
+      "source": "BW433Public019.lean",
+      "source_sha256": "f3026a91eecfc2dc9ed281fa7dbc463494a4bb37301af51e9349fa49108cafd1",
+      "destination_sha256": "58906e27d2b894d5e54d7a11c5625ab9aacb003e1210e6348c8b4011449ed026",
+      "checked_form_sha256": "aead8ed361782e6785f273f28208966a3e5ef6801202f91a61eb5e555e0e7281"
+    },
+    {
+      "destination": "BakerWustholz/BWPublic020.lean",
+      "source": "BW433Public020.lean",
+      "source_sha256": "2650cac489badf55c1fc286d03028dbf82829e60f256140f054dc3da3fc2f667",
+      "destination_sha256": "35978360708aaa28871a18de0ca374e852912c4012aa9213f4453f8959d47827",
+      "checked_form_sha256": "35978360708aaa28871a18de0ca374e852912c4012aa9213f4453f8959d47827"
+    },
+    {
+      "destination": "BakerWustholz/BWPublic021.lean",
+      "source": "BW433Public021.lean",
+      "source_sha256": "b268f6ae8691c815a463cf47366e5c92af3ff3a899dde6d74120f4c3faa790dd",
+      "destination_sha256": "78a5ff1250f89a90bb5dadfe3aaf8510e8eb7a2c65b5dfb291e0adf88806ebd9",
+      "checked_form_sha256": "78a5ff1250f89a90bb5dadfe3aaf8510e8eb7a2c65b5dfb291e0adf88806ebd9"
+    },
+    {
+      "destination": "BakerWustholz/SelectiveImports.lean",
+      "source": "BW433SelectiveImports.lean",
+      "source_sha256": "a65caad6dc2fdb5c3642c9513d227c2985e981b7dfd4dfc7b587976ad0281c96",
+      "destination_sha256": "85480fc9303d45da28d8d01e350005ab18518d60afdd9ee80da2c3658ae71ea0",
+      "checked_form_sha256": "85480fc9303d45da28d8d01e350005ab18518d60afdd9ee80da2c3658ae71ea0"
+    },
+    {
+      "destination": "BakerWustholz/Compat004.lean",
+      "source": "BW433Compat004.lean",
+      "source_sha256": "5238f8ac650105d7d6ff4183b416ff28ffa54801957c660167589419b919043f",
+      "destination_sha256": "e3d45d90befa792d5d3d2ab5e505fc238a4214868947d5adb87af611b67e7a10",
+      "checked_form_sha256": "e3d45d90befa792d5d3d2ab5e505fc238a4214868947d5adb87af611b67e7a10"
+    },
+    {
+      "destination": "BakerWustholz/Compat007.lean",
+      "source": "BW433Compat007.lean",
+      "source_sha256": "bd97748f72f4394f5fe452ecf90f6d3fe0ef653f6e34d2f5325c6e72daa5d8fe",
+      "destination_sha256": "6b94eb5f88aed4da3ddc042a893d37f9b946fa7a5d317b02d1dfe22d260000f8",
+      "checked_form_sha256": "6b94eb5f88aed4da3ddc042a893d37f9b946fa7a5d317b02d1dfe22d260000f8"
+    },
+    {
+      "destination": "BakerWustholz/Compat014.lean",
+      "source": "BW433Compat014.lean",
+      "source_sha256": "8c2fc22ea038beccb6bbed675f6bb760b0970900a71bdb42aae124db2e90e7ee",
+      "destination_sha256": "51c7fb7b8942401d5078440ff3e62d77b0db840d012872e84cad36358e6b017e",
+      "checked_form_sha256": "51c7fb7b8942401d5078440ff3e62d77b0db840d012872e84cad36358e6b017e"
+    },
+    {
+      "destination": "BakerWustholz/SymmetricEval.lean",
+      "source": "Eval.lean",
+      "source_sha256": "aaef0faf944671170d20cb843ff96a749ccb50c295a87502097664a8d8b5e1f1",
+      "destination_sha256": "4a4ab2b632b38edf7bd46c5dbd8dc2001dd0dfcd4e2735b2ff25fe9d628a327b",
+      "checked_form_sha256": "4a4ab2b632b38edf7bd46c5dbd8dc2001dd0dfcd4e2735b2ff25fe9d628a327b"
+    },
+    {
+      "destination": "BakerWustholz/RationalLogHeights.lean",
+      "source": "BW433PublicRationalLogHeights.lean",
+      "source_sha256": "ecbfa6e2203501404b52be82c3d98a443a5ffaa21e248ed99df4e2a417af5461",
+      "destination_sha256": "c84b02eda0575dda4003aa233306a189e41b089d59241b45c3d590fb78797f54",
+      "checked_form_sha256": "c84b02eda0575dda4003aa233306a189e41b089d59241b45c3d590fb78797f54"
+    },
+    {
+      "destination": "BakerWustholz/RationalBWInterface.lean",
+      "source": "BW433PublicRationalBWInterface.lean",
+      "source_sha256": "4246c0ebf4b171b6736120128c320d130df605599b9820772437caa9bb420a5b",
+      "destination_sha256": "4459ad57ced4b44dd7ad93f3328b332746e4bb7c106d8f7b897989fa81704f28",
+      "checked_form_sha256": "4459ad57ced4b44dd7ad93f3328b332746e4bb7c106d8f7b897989fa81704f28"
+    },
+    {
+      "destination": "BakerWustholz/BenchmarkFixture.lean",
+      "source": "BW433PublicBenchmarkFixture.lean",
+      "source_sha256": "e403013451536408130d040d387219500997222a6501582c45f2ab2995787315",
+      "destination_sha256": "3dcb9db4b9ed2d97e0c790bde6505c31092198b9c8c30c95c010a08ee08eb72c",
+      "checked_form_sha256": "3dcb9db4b9ed2d97e0c790bde6505c31092198b9c8c30c95c010a08ee08eb72c"
+    },
+    {
+      "destination": "BakerWustholz/BenchmarkStatement.lean",
+      "source": "BW433PublicBenchmarkStatement.lean",
+      "source_sha256": "5e1fb01d4c90e8492621952846cc6c5a74fe0727e89c2598fddf0cd0d11ee8ab",
+      "destination_sha256": "2b986374608daeae309e5d7ceeb2355ef0cae7c52ce5730939494a1b65b0a48c",
+      "checked_form_sha256": "2b986374608daeae309e5d7ceeb2355ef0cae7c52ce5730939494a1b65b0a48c"
+    },
+    {
+      "destination": "BakerWustholz/BenchmarkContract.lean",
+      "source": "BW433PublicBenchmarkContract.lean",
+      "source_sha256": "edb9c482d6b39af0a80ae9c30bbd957d2082721274e28a07ff73303aee068e6f",
+      "destination_sha256": "3e2cadf7cd62d90434cd9ca66653e25883a66e5329f961013e2d3e620b1e961c",
+      "checked_form_sha256": "3e2cadf7cd62d90434cd9ca66653e25883a66e5329f961013e2d3e620b1e961c"
+    },
+    {
+      "destination": "BakerWustholz/RationalEight.lean",
+      "source": "RationalBWEight.lean",
+      "source_sha256": "2006cb3e953c5c615e865ae0e8adfcf482a3e4eec9ee583461150a7eb466c34f",
+      "destination_sha256": "14bf27194fad1eca2fac09c948e90b2866234ba6c2c5b98961b175a011001306",
+      "checked_form_sha256": "14bf27194fad1eca2fac09c948e90b2866234ba6c2c5b98961b175a011001306"
+    },
+    {
+      "destination": "BakerWustholz/ClosureAudit.lean",
+      "source": "generated all-declaration audit",
+      "source_sha256": "e00c5d8214c6d570a81542544be5bf2e2882de93cfad6f1fba2381fb718cd620",
+      "destination_sha256": "a0c6c051842c099b98a2b22ffa8c1658c2d8027cc652d871853c9ee03cda157e",
+      "checked_form_sha256": "a0c6c051842c099b98a2b22ffa8c1658c2d8027cc652d871853c9ee03cda157e"
+    },
+    {
+      "destination": "BakerWustholz.lean",
+      "source": "generated public umbrella",
+      "source_sha256": "4d57e51b9071d23a9141b8f4a9e7515fc00cbd2d892e6ddbfdf2298961278121",
+      "destination_sha256": "4d57e51b9071d23a9141b8f4a9e7515fc00cbd2d892e6ddbfdf2298961278121",
+      "checked_form_sha256": "4d57e51b9071d23a9141b8f4a9e7515fc00cbd2d892e6ddbfdf2298961278121"
+    }
+  ],
+  "original435_verification": {
+    "status": "passed",
+    "declarations": 4872,
+    "modules": 30,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "independent_contract": "BWBenchmarkContract.bakerWustholz_linearForms_logs",
+    "universal_endpoint": "Submission.bakerWustholz_linearForms_logs",
+    "fixed_eight_endpoint": "LaguerreBWRational.rational_eight_logarithm_lower_bound"
+  },
+  "target433_verification": {
+    "status": "Complete namespaced Lean4.33.1 proof closure, independent exact benchmark contract, unconditional rational fixed-eight corollary, and all-declaration axiom audit verified",
+    "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "axioms": {
+      "LaguerreBWRational.literalRationalBakerWustholz": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LaguerreBWRational.rational_eight_logarithm_lower_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BWBenchmarkContract.bakerWustholz_linearForms_logs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BWBenchmarkContract.exact_universal_contract": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "independent_full_statement_contract": {
+      "statement_header_sha256": "ea5374d9e5d68a8afed7f4a1b5ab1131fd8b0737c5818888b701938a14d486ed",
+      "candidate_free_statement_sha256": "2b986374608daeae309e5d7ceeb2355ef0cae7c52ce5730939494a1b65b0a48c",
+      "fixture_source_sha256": "aca1e34165a17684bf8fa3248cf20b244ecc3edbb2a1ebb7d5a9cc5afe39570d",
+      "contract": "BWBenchmarkContract.exact_universal_contract",
+      "extra_hypotheses": []
+    },
+    "supplementary_source_scan": {
+      "status": "passed",
+      "scope": "Supplementary comment/string-aware source scan; not a replacement for exact kernel contracts and transitive axiom collection.",
+      "sources_checked": 37,
+      "exception": "ClosureAudit.lean contains the explicit read-only collectAxioms command."
+    },
+    "all_exported_declarations_audited": 4890,
+    "all_audited_modules": 35,
+    "publication_source_correspondence": {
+      "certificate": "comment_sanitization.json",
+      "checked_files": 37,
+      "comment_normalized_files": 17,
+      "comment_edits": 95,
+      "non_comment_trailing_space_edits": [
+        {
+          "source": "BakerWustholz/BWPublic009.lean",
+          "lines": [
+            2201
+          ]
+        }
+      ],
+      "trailing_blank_eof_lines_removed": [
+        {
+          "source": "BakerWustholz/BWPublic007A.lean",
+          "lines": 1
+        },
+        {
+          "source": "BakerWustholz/BWPublic007B.lean",
+          "lines": 1
+        }
+      ],
+      "verification": "All proof sources were compiled before publication normalization; all proof tokens and line indentation are certified identical. Fresh CI builds the published files."
+    },
+    "checked_module_sources": [
+      {
+        "module": "BakerWustholz.BWPublic000",
+        "source_sha256": "6b14ec72acc2e2c366286fc621b6fa0a977094353f40d94a2a61fc9d6770c277",
+        "compiled_source_sha256": "6b14ec72acc2e2c366286fc621b6fa0a977094353f40d94a2a61fc9d6770c277",
+        "jobs": 2,
+        "elapsed_seconds": 69.2,
+        "peak_rss_mib": 2438.8
+      },
+      {
+        "module": "BakerWustholz.BWPublic001",
+        "source_sha256": "07da091ab461d2fb7be022674733fe870ad7a9de1e6115158d0858bd9394d9fc",
+        "compiled_source_sha256": "07da091ab461d2fb7be022674733fe870ad7a9de1e6115158d0858bd9394d9fc",
+        "jobs": 2,
+        "elapsed_seconds": 30.1,
+        "peak_rss_mib": 2467.3
+      },
+      {
+        "module": "BakerWustholz.BWPublic002",
+        "source_sha256": "039d3e5078a4cee41fed8ebe640f28e3915bf57fbc6543a3422ae33f60db6959",
+        "compiled_source_sha256": "039d3e5078a4cee41fed8ebe640f28e3915bf57fbc6543a3422ae33f60db6959",
+        "jobs": 2,
+        "elapsed_seconds": 46.1,
+        "peak_rss_mib": 2285.0
+      },
+      {
+        "module": "BakerWustholz.BWPublic003",
+        "source_sha256": "55716fb1902f98c0da40a81519c1fbf9a1ff672e71efa40f3b8347c1613a8594",
+        "compiled_source_sha256": "55716fb1902f98c0da40a81519c1fbf9a1ff672e71efa40f3b8347c1613a8594",
+        "jobs": 2,
+        "elapsed_seconds": 88.4,
+        "peak_rss_mib": 2325.4
+      },
+      {
+        "module": "BakerWustholz.BWPublic004",
+        "source_sha256": "9b834fe660c9dd90bd547b8b1db03051be09837e1b917e56ce6cf5e1cfe95a5c",
+        "compiled_source_sha256": "9b834fe660c9dd90bd547b8b1db03051be09837e1b917e56ce6cf5e1cfe95a5c",
+        "jobs": 2,
+        "elapsed_seconds": 170.3,
+        "peak_rss_mib": 2444.6
+      },
+      {
+        "module": "BakerWustholz.BWPublic005",
+        "source_sha256": "dfdad4258a04560439b43c93abfd023e7e7338f87b179f874e51c245a942b720",
+        "compiled_source_sha256": "7e3a5bea78c1f86a57a71ab11c5baa71a286a8ad0f6e872affd60dd225905aa7",
+        "jobs": 2,
+        "elapsed_seconds": 88.1,
+        "peak_rss_mib": 2879.0
+      },
+      {
+        "module": "BakerWustholz.BWPublic006",
+        "source_sha256": "68bb75962ffb4ec20bbad21258dc0b312348b33e1933f8f2e115dab006f5ae8a",
+        "compiled_source_sha256": "a1d31e9d32e385ca70b8f47fa2b1f34473cb5f0f2e09cd3c3e5a15e98b2648c7",
+        "jobs": 1,
+        "elapsed_seconds": 129.2,
+        "peak_rss_mib": 2909.5
+      },
+      {
+        "module": "BakerWustholz.BWPublic007",
+        "source_sha256": "0a8bac8d69acbb13619887c83ada10a01e0461f2bf231b85ae1b28a326e5ec98",
+        "compiled_source_sha256": "25d29425de01545b29d9c53f74444828fed5af449c6bb27ba7254282c76c2a74",
+        "jobs": 1,
+        "elapsed_seconds": 126.1,
+        "peak_rss_mib": 2694.3
+      },
+      {
+        "module": "BakerWustholz.BWPublic007A",
+        "source_sha256": "e75cd8fc92cdb99d7d7f231d7e3afd0184b7080fc9726babad595494715b825b",
+        "compiled_source_sha256": "fbd2c52f6e26716a18298cf33fa1465488d14fa511ecdcdf9bed4e7973551ffe",
+        "jobs": 1,
+        "elapsed_seconds": 26.0,
+        "peak_rss_mib": 2358.6
+      },
+      {
+        "module": "BakerWustholz.BWPublic007B",
+        "source_sha256": "297ae9a4f014405cc266e8aebf8e72b37eb5149d01b3f1f32e1e57b2e3533ff8",
+        "compiled_source_sha256": "054649f13d7ad8718e2bdb8769be9b9fde3f634e700f04aedcb7e9f8d52aed43",
+        "jobs": 1,
+        "elapsed_seconds": 13.0,
+        "peak_rss_mib": 2318.4
+      },
+      {
+        "module": "BakerWustholz.BWPublic008",
+        "source_sha256": "9b6c170270db93bbbf8ca3b7ad3fb11b45abb6f19f894656aa17bb6c53169438",
+        "compiled_source_sha256": "be84c5651bb56855d658cfc07b014d3449754601ef3befdfecc68c23ac265ea5",
+        "jobs": 1,
+        "elapsed_seconds": 244.3,
+        "peak_rss_mib": 2386.7
+      },
+      {
+        "module": "BakerWustholz.BWPublic009",
+        "source_sha256": "bde32c87e3409f5f03e147d3f0d0e5217ca096338ae2758aaed37a6db3eeba6f",
+        "compiled_source_sha256": "86a40206ab699116d0278bd188e1fdb44053a049107a06d3be81db809f6feb13",
+        "jobs": 1,
+        "elapsed_seconds": 299.4,
+        "peak_rss_mib": 2257.4
+      },
+      {
+        "module": "BakerWustholz.BWPublic010",
+        "source_sha256": "915ebf341d19cf0339c73ceef51cb72f596ddbebd998469d9c669cad00097da7",
+        "compiled_source_sha256": "bc3515242054d6ff6cf430fed90980d35bf0cff20b46a8324926321f127e0b46",
+        "jobs": 2,
+        "elapsed_seconds": 537.3,
+        "peak_rss_mib": 3456.1
+      },
+      {
+        "module": "BakerWustholz.BWPublic011",
+        "source_sha256": "9929d32eb2f85fd070f9a45e39b2bb03be6c4d8d6c13070ac067f00b7d386107",
+        "compiled_source_sha256": "acc36864172f07984affdd6c37f53d01943901b72abbf3b2a7bc3ba803616706",
+        "jobs": 2,
+        "elapsed_seconds": 93.1,
+        "peak_rss_mib": 2891.1
+      },
+      {
+        "module": "BakerWustholz.BWPublic012",
+        "source_sha256": "bdfa1bead790e2360ea10866b882b5a811ba6e13e6388f796264f44113751efa",
+        "compiled_source_sha256": "6492b162dea655e3acfcc521a4a47b7f64817ef26492100bf4c53eaad7c49843",
+        "jobs": 2,
+        "elapsed_seconds": 30.1,
+        "peak_rss_mib": 2636.1
+      },
+      {
+        "module": "BakerWustholz.BWPublic013",
+        "source_sha256": "e0335d393c2afe292fcfbfdc0804e7cf5460c493ba5900a0c8c5aff0b0146073",
+        "compiled_source_sha256": "4c7f5bc61250526088afff187eea371eaba39985d3dd5b870e055438b60d85ff",
+        "jobs": 2,
+        "elapsed_seconds": 25.0,
+        "peak_rss_mib": 2566.8
+      },
+      {
+        "module": "BakerWustholz.BWPublic014",
+        "source_sha256": "e98b8c308650bcf444068dc0fe4e8fc78a0fd2cff1e1e817d5523e9f71785b95",
+        "compiled_source_sha256": "f2cfb7ae9e34a22e66af10d4ec2202e172afea7dc080afb1df7cc363cda72be9",
+        "jobs": 2,
+        "elapsed_seconds": 21.0,
+        "peak_rss_mib": 2517.6
+      },
+      {
+        "module": "BakerWustholz.BWPublic015",
+        "source_sha256": "0e10a51496e6f5b3850a7a0d259a12af0999b5ade9a0b20e8f3fab40603464ff",
+        "compiled_source_sha256": "49e223efacdc916a8934d6b42f14345b464d66c1157d6f68969d62492d94a9ed",
+        "jobs": 2,
+        "elapsed_seconds": 24.0,
+        "peak_rss_mib": 2622.5
+      },
+      {
+        "module": "BakerWustholz.BWPublic016",
+        "source_sha256": "9d405eccc89085171ef6546f402f1a0611cae3c60871b9e2b5d2df8269cd4b8a",
+        "compiled_source_sha256": "7743dd55ad3d9f1cf181603bd6418377fc2b0e102fc2acf0c6a65de2a2d875cb",
+        "jobs": 2,
+        "elapsed_seconds": 19.0,
+        "peak_rss_mib": 2679.9
+      },
+      {
+        "module": "BakerWustholz.BWPublic017",
+        "source_sha256": "bac593f9e115334e986b361276b707d6cb763d1587e28ac7eec6751ee30dc004",
+        "compiled_source_sha256": "8632b86f6da1bf4822fe8332958dad45b5ebc96afc20abc8218bac2f57a3d6db",
+        "jobs": 2,
+        "elapsed_seconds": 22.0,
+        "peak_rss_mib": 2738.2
+      },
+      {
+        "module": "BakerWustholz.BWPublic018",
+        "source_sha256": "707cb6dca7777c9500285c8eae5563c3c20753b034d93d1228c0a64a3b6f26ca",
+        "compiled_source_sha256": "b6e9ec81fac56b70f149281eb8a7b3b20122f2178525fe82ae465264bd661b42",
+        "jobs": 2,
+        "elapsed_seconds": 21.0,
+        "peak_rss_mib": 2702.7
+      },
+      {
+        "module": "BakerWustholz.BWPublic019",
+        "source_sha256": "58906e27d2b894d5e54d7a11c5625ab9aacb003e1210e6348c8b4011449ed026",
+        "compiled_source_sha256": "aead8ed361782e6785f273f28208966a3e5ef6801202f91a61eb5e555e0e7281",
+        "jobs": 2,
+        "elapsed_seconds": 96.1,
+        "peak_rss_mib": 3188.3
+      },
+      {
+        "module": "BakerWustholz.BWPublic020",
+        "source_sha256": "35978360708aaa28871a18de0ca374e852912c4012aa9213f4453f8959d47827",
+        "compiled_source_sha256": "35978360708aaa28871a18de0ca374e852912c4012aa9213f4453f8959d47827",
+        "jobs": 2,
+        "elapsed_seconds": 49.0,
+        "peak_rss_mib": 2994.1
+      },
+      {
+        "module": "BakerWustholz.BWPublic021",
+        "source_sha256": "78a5ff1250f89a90bb5dadfe3aaf8510e8eb7a2c65b5dfb291e0adf88806ebd9",
+        "compiled_source_sha256": "78a5ff1250f89a90bb5dadfe3aaf8510e8eb7a2c65b5dfb291e0adf88806ebd9",
+        "jobs": 2,
+        "elapsed_seconds": 24.0,
+        "peak_rss_mib": 2553.3
+      },
+      {
+        "module": "BakerWustholz.SelectiveImports",
+        "source_sha256": "85480fc9303d45da28d8d01e350005ab18518d60afdd9ee80da2c3658ae71ea0",
+        "compiled_source_sha256": "85480fc9303d45da28d8d01e350005ab18518d60afdd9ee80da2c3658ae71ea0",
+        "jobs": 2,
+        "elapsed_seconds": 3.0,
+        "peak_rss_mib": 2142.6
+      },
+      {
+        "module": "BakerWustholz.Compat004",
+        "source_sha256": "e3d45d90befa792d5d3d2ab5e505fc238a4214868947d5adb87af611b67e7a10",
+        "compiled_source_sha256": "e3d45d90befa792d5d3d2ab5e505fc238a4214868947d5adb87af611b67e7a10",
+        "jobs": 2,
+        "elapsed_seconds": 4.0,
+        "peak_rss_mib": 1880.4
+      },
+      {
+        "module": "BakerWustholz.Compat007",
+        "source_sha256": "6b94eb5f88aed4da3ddc042a893d37f9b946fa7a5d317b02d1dfe22d260000f8",
+        "compiled_source_sha256": "6b94eb5f88aed4da3ddc042a893d37f9b946fa7a5d317b02d1dfe22d260000f8",
+        "jobs": 2,
+        "elapsed_seconds": 2.0,
+        "peak_rss_mib": 1029.0
+      },
+      {
+        "module": "BakerWustholz.Compat014",
+        "source_sha256": "51c7fb7b8942401d5078440ff3e62d77b0db840d012872e84cad36358e6b017e",
+        "compiled_source_sha256": "51c7fb7b8942401d5078440ff3e62d77b0db840d012872e84cad36358e6b017e",
+        "jobs": 1,
+        "elapsed_seconds": 3.0,
+        "peak_rss_mib": 2090.9
+      },
+      {
+        "module": "BakerWustholz.SymmetricEval",
+        "source_sha256": "4a4ab2b632b38edf7bd46c5dbd8dc2001dd0dfcd4e2735b2ff25fe9d628a327b",
+        "compiled_source_sha256": "4a4ab2b632b38edf7bd46c5dbd8dc2001dd0dfcd4e2735b2ff25fe9d628a327b",
+        "jobs": 2,
+        "elapsed_seconds": 3.0,
+        "peak_rss_mib": 1179.4
+      },
+      {
+        "module": "BakerWustholz.RationalLogHeights",
+        "source_sha256": "c84b02eda0575dda4003aa233306a189e41b089d59241b45c3d590fb78797f54",
+        "compiled_source_sha256": "c84b02eda0575dda4003aa233306a189e41b089d59241b45c3d590fb78797f54",
+        "jobs": 1,
+        "elapsed_seconds": 4.0,
+        "peak_rss_mib": 1862.1
+      },
+      {
+        "module": "BakerWustholz.RationalBWInterface",
+        "source_sha256": "4459ad57ced4b44dd7ad93f3328b332746e4bb7c106d8f7b897989fa81704f28",
+        "compiled_source_sha256": "4459ad57ced4b44dd7ad93f3328b332746e4bb7c106d8f7b897989fa81704f28",
+        "jobs": 2,
+        "elapsed_seconds": 3.0,
+        "peak_rss_mib": 1930.4
+      },
+      {
+        "module": "BakerWustholz.BenchmarkFixture",
+        "source_sha256": "3dcb9db4b9ed2d97e0c790bde6505c31092198b9c8c30c95c010a08ee08eb72c",
+        "compiled_source_sha256": "3dcb9db4b9ed2d97e0c790bde6505c31092198b9c8c30c95c010a08ee08eb72c",
+        "jobs": 1,
+        "elapsed_seconds": 3.0,
+        "peak_rss_mib": 1742.1
+      },
+      {
+        "module": "BakerWustholz.BenchmarkStatement",
+        "source_sha256": "2b986374608daeae309e5d7ceeb2355ef0cae7c52ce5730939494a1b65b0a48c",
+        "compiled_source_sha256": "2b986374608daeae309e5d7ceeb2355ef0cae7c52ce5730939494a1b65b0a48c",
+        "jobs": 1,
+        "elapsed_seconds": 2.0,
+        "peak_rss_mib": 1621.4
+      },
+      {
+        "module": "BakerWustholz.BenchmarkContract",
+        "source_sha256": "3e2cadf7cd62d90434cd9ca66653e25883a66e5329f961013e2d3e620b1e961c",
+        "compiled_source_sha256": "3e2cadf7cd62d90434cd9ca66653e25883a66e5329f961013e2d3e620b1e961c",
+        "jobs": 2,
+        "elapsed_seconds": 3.0,
+        "peak_rss_mib": 1981.1
+      },
+      {
+        "module": "BakerWustholz.RationalEight",
+        "source_sha256": "14bf27194fad1eca2fac09c948e90b2866234ba6c2c5b98961b175a011001306",
+        "compiled_source_sha256": "14bf27194fad1eca2fac09c948e90b2866234ba6c2c5b98961b175a011001306",
+        "jobs": 2,
+        "elapsed_seconds": 3.0,
+        "peak_rss_mib": 2210.5
+      },
+      {
+        "module": "BakerWustholz.ClosureAudit",
+        "source_sha256": "a0c6c051842c099b98a2b22ffa8c1658c2d8027cc652d871853c9ee03cda157e",
+        "compiled_source_sha256": "a0c6c051842c099b98a2b22ffa8c1658c2d8027cc652d871853c9ee03cda157e",
+        "jobs": 2,
+        "elapsed_seconds": 2.0,
+        "peak_rss_mib": 1976.7
+      },
+      {
+        "module": "BakerWustholz",
+        "source_sha256": "4d57e51b9071d23a9141b8f4a9e7515fc00cbd2d892e6ddbfdf2298961278121",
+        "compiled_source_sha256": "4d57e51b9071d23a9141b8f4a9e7515fc00cbd2d892e6ddbfdf2298961278121",
+        "jobs": 2,
+        "elapsed_seconds": 2.0,
+        "peak_rss_mib": 1976.3
+      }
+    ],
+    "main_project_integration": "Main-project wrappers are outside this vendor-only audit; see verification/Audit.lean.",
+    "scope": "Vendor proof closure and publication-source correspondence; main-project wrapper verification is separate."
+  },
+  "limitations": [
+    "The fixed-eight bound has coefficient 2^128 and height floors A_i ≥ 1.",
+    "It does not prove an arbitrary-rank Matveev bound or the simultaneous logarithmic estimate."
+  ],
+  "internal_statement_api_adaptations": [
+    {
+      "declaration": "Work.BW.absNorm_map_ringEquiv",
+      "added_typeclasses": [
+        "Module.Free ℤ R",
+        "Module.Free ℤ S"
+      ],
+      "reason": "Pinned Mathlib absNorm is defined with these instances; both actual applications use rings of integers. The exact universal endpoint contract adds no hypotheses."
+    }
+  ],
+  "build_options": {
+    "vendor_library": [
+      "-j1",
+      "-M3600"
+    ],
+    "vendor_lean_D_options": [],
+    "pinned_mathlib_source_build_options": [
+      "-DautoImplicit=false",
+      "-DmaxSynthPendingDepth=3"
+    ],
+    "mathlib_option_reason": "These are the pinned Mathlib lakefile defaults. Normal cache downloads or Lake builds apply them without changing the main package Lean options.",
+    "trust_options": "No trust-level or kernel-checking overrides.",
+    "local_source_resource_options": {
+      "BWPublic019.gramDet_rat_ne_zero.maxHeartbeats": 2000000,
+      "BWPublic019.h10_log_bound.maxHeartbeats": 2000000
+    }
+  },
+  "independent_full_statement_contract": {
+    "statement_header_sha256": "ea5374d9e5d68a8afed7f4a1b5ab1131fd8b0737c5818888b701938a14d486ed",
+    "candidate_free_statement_sha256": "2b986374608daeae309e5d7ceeb2355ef0cae7c52ce5730939494a1b65b0a48c",
+    "fixture_source_sha256": "aca1e34165a17684bf8fa3248cf20b244ecc3edbb2a1ebb7d5a9cc5afe39570d",
+    "contract": "BWBenchmarkContract.exact_universal_contract",
+    "extra_hypotheses": []
+  },
+  "mathlib_compatibility_sources": [
+    {
+      "repository": "https://github.com/leanprover-community/mathlib4",
+      "commit": "5e0c4e5239cb0a2d86d68a884bf52cfd963fce22",
+      "source": "Mathlib/Algebra/Polynomial/HasseDeriv.lean",
+      "source_sha256": "f40b17774e72347c77f5df680b737fd5f7ead8688ca739c3cb95db17f21d44b0",
+      "destination": "Compat004.lean",
+      "included_declarations": [
+        "Polynomial.hasseDeriv_map"
+      ],
+      "license": "Apache-2.0",
+      "attribution": "NOTICE and preserved source headers"
+    },
+    {
+      "repository": "https://github.com/leanprover-community/mathlib4",
+      "commit": "5e0c4e5239cb0a2d86d68a884bf52cfd963fce22",
+      "source": "Mathlib/NumberTheory/NumberField/Completion/FinitePlace.lean",
+      "source_sha256": "c429cbe6f0f3f6f1b009134a38d2e975a38af53272047320fefef3c6b8a6fe21",
+      "destination": "Compat004.lean",
+      "included_declarations": [
+        "NumberField.FinitePlace.equivHeightOneSpectrum_symm_apply_algebraMap"
+      ],
+      "license": "Apache-2.0",
+      "attribution": "NOTICE and preserved source headers"
+    },
+    {
+      "repository": "https://github.com/leanprover-community/mathlib4",
+      "commit": "5e0c4e5239cb0a2d86d68a884bf52cfd963fce22",
+      "source": "Mathlib/RingTheory/MvPolynomial/Symmetric/Eval.lean",
+      "source_sha256": "173018cc86b306b5a795ea6f403c2ad75153fd786badd31b8fa170aeed13e0b4",
+      "destination": "SymmetricEval.lean",
+      "included_declarations": [
+        "symmetric polynomial evaluation development"
+      ],
+      "license": "Apache-2.0",
+      "attribution": "NOTICE and preserved source headers"
+    },
+    {
+      "repository": "https://github.com/leanprover-community/mathlib4",
+      "commit": "5e0c4e5239cb0a2d86d68a884bf52cfd963fce22",
+      "source": "Mathlib/RingTheory/MvPolynomial/Symmetric/Defs.lean",
+      "source_sha256": "a18439e5a0eba5b96de8af85b8e43dd9b37e2214ab2214ed30175f9a28b4d80c",
+      "destination": "SymmetricEval.lean",
+      "included_declarations": [
+        "Multiset.esymm_zero",
+        "Multiset.esymm_of_card_lt"
+      ],
+      "license": "Apache-2.0",
+      "attribution": "NOTICE and preserved source headers"
+    },
+    {
+      "repository": "https://github.com/leanprover-community/mathlib4",
+      "commit": "5e0c4e5239cb0a2d86d68a884bf52cfd963fce22",
+      "source": "Mathlib/RingTheory/Polynomial/ScaleRoots.lean",
+      "source_sha256": "1a5f24512ad188784757efbc104b3cec1bb3070832983c645e80a36a6099140d",
+      "destination": "SymmetricEval.lean",
+      "included_declarations": [
+        "Polynomial.scaleRoots_aeval_smul"
+      ],
+      "license": "Apache-2.0",
+      "attribution": "NOTICE and preserved source headers"
+    },
+    {
+      "repository": "https://github.com/leanprover-community/mathlib4",
+      "commit": "5e0c4e5239cb0a2d86d68a884bf52cfd963fce22",
+      "source": "Mathlib/RingTheory/KrullDimension/Basic.lean",
+      "source_sha256": "8f13add369eccc487e8a64924cf065dc198bce4c7eb9207649f571349e008998",
+      "destination": "Compat014.lean",
+      "included_declarations": [
+        "ringKrullDim_eq_bot_iff_subsingleton",
+        "zero_le_ringKrullDim_iff_nontrivial"
+      ],
+      "license": "Apache-2.0",
+      "attribution": "NOTICE and preserved source headers"
+    },
+    {
+      "repository": "https://github.com/leanprover-community/mathlib4",
+      "commit": "5e0c4e5239cb0a2d86d68a884bf52cfd963fce22",
+      "source": "Mathlib/RingTheory/Ideal/KrullsHeightTheorem.lean",
+      "source_sha256": "04290ae77cf257ebeeb43edaade4eabf1e65a49262a765feb0267e71b1953251",
+      "destination": "Compat014.lean",
+      "included_declarations": [
+        "Ideal.height_span_le_card_of_span_ne_top"
+      ],
+      "license": "Apache-2.0",
+      "attribution": "NOTICE and preserved source headers"
+    }
+  ],
+  "license_manifest": {
+    "license": "Apache-2.0",
+    "license_file": "LICENSE",
+    "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "upstream_notice_preserved": true,
+    "benchmark_attribution": "Copyright 2026 Lean FRO, LLC, and the statement authors, as recorded in the upstream NOTICE.",
+    "mathlib_compatibility_attributions": "NOTICE; the complete copied-source list and hashes are in mathlib_compatibility_sources.",
+    "new_backport_modules": [
+      "Compat007.lean",
+      "RationalLogHeights.lean",
+      "RationalBWInterface.lean",
+      "RationalEight.lean",
+      "BenchmarkFixture.lean",
+      "BenchmarkStatement.lean",
+      "BenchmarkContract.lean",
+      "ClosureAudit.lean"
+    ],
+    "new_module_note": "The rational bookkeeping and interfaces, independently copied benchmark contracts, finite-sum derivation compatibility proof, and audit command were prepared for this formalization."
+  },
+  "publication_normalization": {
+    "certificate": "comment_sanitization.json",
+    "checked_before_normalization": true,
+    "files": 37,
+    "comment_metadata_lines_removed": 80,
+    "pre_existing_comment_whitespace_lines_trimmed": 15,
+    "non_comment_trailing_spaces_removed": 1,
+    "proof_tokens_unchanged": true,
+    "fresh_ci_rebuilds_published_sources": true,
+    "trailing_blank_eof_lines_removed": 2,
+    "eof_normalization_files": [
+      {
+        "source": "BakerWustholz/BWPublic007A.lean",
+        "lines": 1
+      },
+      {
+        "source": "BakerWustholz/BWPublic007B.lean",
+        "lines": 1
+      }
+    ]
+  }
+}

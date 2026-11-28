@@ -1,0 +1,1292 @@
+{
+  "purpose": "Remove upstream runtime metadata from comments before publication and trim pre-existing trailing whitespace. Every proof token and line indentation is unchanged.",
+  "sources": [
+    {
+      "source": "BakerWustholz/BWPublic000.lean",
+      "before_sha256": "6b14ec72acc2e2c366286fc621b6fa0a977094353f40d94a2a61fc9d6770c277",
+      "after_sha256": "6b14ec72acc2e2c366286fc621b6fa0a977094353f40d94a2a61fc9d6770c277",
+      "before_non_comment_layout_sha256": "9ebdb96b03d7d739a35b79d3606386ec2ffebc7bfcd86bbbdc787159a6c1d431",
+      "after_non_comment_layout_sha256": "9ebdb96b03d7d739a35b79d3606386ec2ffebc7bfcd86bbbdc787159a6c1d431",
+      "non_comment_bytes_identical": true,
+      "proof_tokens_identical": true,
+      "line_count_preserved": true,
+      "trailing_blank_eof_lines_removed": 0,
+      "non_comment_trailing_space_lines": [],
+      "comment_edits": []
+    },
+    {
+      "source": "BakerWustholz/BWPublic001.lean",
+      "before_sha256": "07da091ab461d2fb7be022674733fe870ad7a9de1e6115158d0858bd9394d9fc",
+      "after_sha256": "07da091ab461d2fb7be022674733fe870ad7a9de1e6115158d0858bd9394d9fc",
+      "before_non_comment_layout_sha256": "09531883ba8669ff3dbfff2f34430dff655ac5cbd542ba4c7876263f9f29621d",
+      "after_non_comment_layout_sha256": "09531883ba8669ff3dbfff2f34430dff655ac5cbd542ba4c7876263f9f29621d",
+      "non_comment_bytes_identical": true,
+      "proof_tokens_identical": true,
+      "line_count_preserved": true,
+      "trailing_blank_eof_lines_removed": 0,
+      "non_comment_trailing_space_lines": [],
+      "comment_edits": []
+    },
+    {
+      "source": "BakerWustholz/BWPublic002.lean",
+      "before_sha256": "039d3e5078a4cee41fed8ebe640f28e3915bf57fbc6543a3422ae33f60db6959",
+      "after_sha256": "039d3e5078a4cee41fed8ebe640f28e3915bf57fbc6543a3422ae33f60db6959",
+      "before_non_comment_layout_sha256": "72a5bd734d8b16286049fbe3c1e86ebc4b2be380d6ec2384cf3bbe156af7c4f4",
+      "after_non_comment_layout_sha256": "72a5bd734d8b16286049fbe3c1e86ebc4b2be380d6ec2384cf3bbe156af7c4f4",
+      "non_comment_bytes_identical": true,
+      "proof_tokens_identical": true,
+      "line_count_preserved": true,
+      "trailing_blank_eof_lines_removed": 0,
+      "non_comment_trailing_space_lines": [],
+      "comment_edits": []
+    },
+    {
+      "source": "BakerWustholz/BWPublic003.lean",
+      "before_sha256": "55716fb1902f98c0da40a81519c1fbf9a1ff672e71efa40f3b8347c1613a8594",
+      "after_sha256": "55716fb1902f98c0da40a81519c1fbf9a1ff672e71efa40f3b8347c1613a8594",
+      "before_non_comment_layout_sha256": "68020535d5d16da4298bc333f272ae68956d4ecfbab2e5ee0578ef288f15b49a",
+      "after_non_comment_layout_sha256": "68020535d5d16da4298bc333f272ae68956d4ecfbab2e5ee0578ef288f15b49a",
+      "non_comment_bytes_identical": true,
+      "proof_tokens_identical": true,
+      "line_count_preserved": true,
+      "trailing_blank_eof_lines_removed": 0,
+      "non_comment_trailing_space_lines": [],
+      "comment_edits": []
+    },
+    {
+      "source": "BakerWustholz/BWPublic004.lean",
+      "before_sha256": "9b834fe660c9dd90bd547b8b1db03051be09837e1b917e56ce6cf5e1cfe95a5c",
+      "after_sha256": "9b834fe660c9dd90bd547b8b1db03051be09837e1b917e56ce6cf5e1cfe95a5c",
+      "before_non_comment_layout_sha256": "59dd611018e77e3add6b4bbffb79bfe880c12904ff4b75712dca1a9241310c85",
+      "after_non_comment_layout_sha256": "59dd611018e77e3add6b4bbffb79bfe880c12904ff4b75712dca1a9241310c85",
+      "non_comment_bytes_identical": true,
+      "proof_tokens_identical": true,
+      "line_count_preserved": true,
+      "trailing_blank_eof_lines_removed": 0,
+      "non_comment_trailing_space_lines": [],
+      "comment_edits": []
+    },
+    {
+      "source": "BakerWustholz/BWPublic005.lean",
+      "before_sha256": "7e3a5bea78c1f86a57a71ab11c5baa71a286a8ad0f6e872affd60dd225905aa7",
+      "after_sha256": "dfdad4258a04560439b43c93abfd023e7e7338f87b179f874e51c245a942b720",
+      "before_non_comment_layout_sha256": "9b0470880483ce45c022a605d5188ef462aaf26b4f674c92325561b9b64d34ef",
+      "after_non_comment_layout_sha256": "9b0470880483ce45c022a605d5188ef462aaf26b4f674c92325561b9b64d34ef",
+      "non_comment_bytes_identical": true,
+      "proof_tokens_identical": true,
+      "line_count_preserved": true,
+      "trailing_blank_eof_lines_removed": 0,
+      "non_comment_trailing_space_lines": [],
+      "comment_edits": [
+        {
+          "line": 2814,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "1cb85e721c0eb5c1c2fe905cd7cd9f78bddab37439dd05cbc022abb795da4812",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 3063,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "1cb85e721c0eb5c1c2fe905cd7cd9f78bddab37439dd05cbc022abb795da4812",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 4606,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "1cb85e721c0eb5c1c2fe905cd7cd9f78bddab37439dd05cbc022abb795da4812",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 5474,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "1cb85e721c0eb5c1c2fe905cd7cd9f78bddab37439dd05cbc022abb795da4812",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 6125,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "1cb85e721c0eb5c1c2fe905cd7cd9f78bddab37439dd05cbc022abb795da4812",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 6377,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "1cb85e721c0eb5c1c2fe905cd7cd9f78bddab37439dd05cbc022abb795da4812",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 6798,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "1cb85e721c0eb5c1c2fe905cd7cd9f78bddab37439dd05cbc022abb795da4812",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        }
+      ]
+    },
+    {
+      "source": "BakerWustholz/BWPublic006.lean",
+      "before_sha256": "a1d31e9d32e385ca70b8f47fa2b1f34473cb5f0f2e09cd3c3e5a15e98b2648c7",
+      "after_sha256": "68bb75962ffb4ec20bbad21258dc0b312348b33e1933f8f2e115dab006f5ae8a",
+      "before_non_comment_layout_sha256": "2bc729ff3206e3fd7c3e232bbcf27c7ca5ff345dcb2fd777614cc1af9f1223b6",
+      "after_non_comment_layout_sha256": "2bc729ff3206e3fd7c3e232bbcf27c7ca5ff345dcb2fd777614cc1af9f1223b6",
+      "non_comment_bytes_identical": true,
+      "proof_tokens_identical": true,
+      "line_count_preserved": true,
+      "trailing_blank_eof_lines_removed": 0,
+      "non_comment_trailing_space_lines": [],
+      "comment_edits": [
+        {
+          "line": 44,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "1cb85e721c0eb5c1c2fe905cd7cd9f78bddab37439dd05cbc022abb795da4812",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 509,
+          "reasons": [
+            "upstream workspace metadata"
+          ],
+          "original_line_sha256": "7808f8dd6015c2b9cc1fa647e97dcac750f2939090ca9785e70900a265748ca4",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 510,
+          "reasons": [
+            "upstream local path"
+          ],
+          "original_line_sha256": "b8b5e0036ba1495793d3ff7dad671e8e1ecc070456c975c31ab0fb8874c48614",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 512,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "53dc9aa6f579fd94f429e78ff5e258f6481501d8811f3ea3672a76ad01a38bc1",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 707,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "1cb85e721c0eb5c1c2fe905cd7cd9f78bddab37439dd05cbc022abb795da4812",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 1193,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "1cb85e721c0eb5c1c2fe905cd7cd9f78bddab37439dd05cbc022abb795da4812",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 4115,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "1cb85e721c0eb5c1c2fe905cd7cd9f78bddab37439dd05cbc022abb795da4812",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        }
+      ]
+    },
+    {
+      "source": "BakerWustholz/BWPublic007.lean",
+      "before_sha256": "25d29425de01545b29d9c53f74444828fed5af449c6bb27ba7254282c76c2a74",
+      "after_sha256": "0a8bac8d69acbb13619887c83ada10a01e0461f2bf231b85ae1b28a326e5ec98",
+      "before_non_comment_layout_sha256": "4ea45b335fdfc646f0a43e7d03ceb66329d9320850191e75e5ca8c84428091dc",
+      "after_non_comment_layout_sha256": "4ea45b335fdfc646f0a43e7d03ceb66329d9320850191e75e5ca8c84428091dc",
+      "non_comment_bytes_identical": true,
+      "proof_tokens_identical": true,
+      "line_count_preserved": true,
+      "trailing_blank_eof_lines_removed": 0,
+      "non_comment_trailing_space_lines": [],
+      "comment_edits": [
+        {
+          "line": 225,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "1cb85e721c0eb5c1c2fe905cd7cd9f78bddab37439dd05cbc022abb795da4812",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        }
+      ]
+    },
+    {
+      "source": "BakerWustholz/BWPublic007A.lean",
+      "before_sha256": "fbd2c52f6e26716a18298cf33fa1465488d14fa511ecdcdf9bed4e7973551ffe",
+      "after_sha256": "e75cd8fc92cdb99d7d7f231d7e3afd0184b7080fc9726babad595494715b825b",
+      "before_non_comment_layout_sha256": "29a9a60b55f9a08c3398eb3919fa5ac5884db59633dbdb51988a21f4ef297a5f",
+      "after_non_comment_layout_sha256": "7c01ffdaa4d314a1f72d8fc0726366d7b270b09111530cc8ebb47716c17c22ea",
+      "non_comment_bytes_identical": false,
+      "proof_tokens_identical": true,
+      "line_count_preserved": false,
+      "trailing_blank_eof_lines_removed": 1,
+      "non_comment_trailing_space_lines": [],
+      "comment_edits": [
+        {
+          "line": 1091,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "1cb85e721c0eb5c1c2fe905cd7cd9f78bddab37439dd05cbc022abb795da4812",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        }
+      ]
+    },
+    {
+      "source": "BakerWustholz/BWPublic007B.lean",
+      "before_sha256": "054649f13d7ad8718e2bdb8769be9b9fde3f634e700f04aedcb7e9f8d52aed43",
+      "after_sha256": "297ae9a4f014405cc266e8aebf8e72b37eb5149d01b3f1f32e1e57b2e3533ff8",
+      "before_non_comment_layout_sha256": "282391ba4c97d30f90bc59094ba47a217ad8be77b7f763d7d98ebde49a496e77",
+      "after_non_comment_layout_sha256": "ad3cc1690d3a7ea136fdb43a5e6bd63608d901711406084ebd6ce28a6e2addaf",
+      "non_comment_bytes_identical": false,
+      "proof_tokens_identical": true,
+      "line_count_preserved": false,
+      "trailing_blank_eof_lines_removed": 1,
+      "non_comment_trailing_space_lines": [],
+      "comment_edits": []
+    },
+    {
+      "source": "BakerWustholz/BWPublic008.lean",
+      "before_sha256": "be84c5651bb56855d658cfc07b014d3449754601ef3befdfecc68c23ac265ea5",
+      "after_sha256": "9b6c170270db93bbbf8ca3b7ad3fb11b45abb6f19f894656aa17bb6c53169438",
+      "before_non_comment_layout_sha256": "f88237c0c75b1bfa42511b32e629499968ec438c70c44e06e9eeea171936d548",
+      "after_non_comment_layout_sha256": "f88237c0c75b1bfa42511b32e629499968ec438c70c44e06e9eeea171936d548",
+      "non_comment_bytes_identical": true,
+      "proof_tokens_identical": true,
+      "line_count_preserved": true,
+      "trailing_blank_eof_lines_removed": 0,
+      "non_comment_trailing_space_lines": [],
+      "comment_edits": [
+        {
+          "line": 44,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "1cb85e721c0eb5c1c2fe905cd7cd9f78bddab37439dd05cbc022abb795da4812",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 1649,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "1cb85e721c0eb5c1c2fe905cd7cd9f78bddab37439dd05cbc022abb795da4812",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 4403,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "1cb85e721c0eb5c1c2fe905cd7cd9f78bddab37439dd05cbc022abb795da4812",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        }
+      ]
+    },
+    {
+      "source": "BakerWustholz/BWPublic009.lean",
+      "before_sha256": "86a40206ab699116d0278bd188e1fdb44053a049107a06d3be81db809f6feb13",
+      "after_sha256": "bde32c87e3409f5f03e147d3f0d0e5217ca096338ae2758aaed37a6db3eeba6f",
+      "before_non_comment_layout_sha256": "76c5462d87e8e6e28317facb717836f28d7a407c78f5384aa986f3689a8f3c32",
+      "after_non_comment_layout_sha256": "70159e33d157952c8be7aae6929a2bb11cb2c9cc7fadd68b1ee56dae922086ab",
+      "non_comment_bytes_identical": false,
+      "proof_tokens_identical": true,
+      "line_count_preserved": true,
+      "trailing_blank_eof_lines_removed": 0,
+      "non_comment_trailing_space_lines": [
+        2201
+      ],
+      "comment_edits": [
+        {
+          "line": 44,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "1cb85e721c0eb5c1c2fe905cd7cd9f78bddab37439dd05cbc022abb795da4812",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 4011,
+          "reasons": [
+            "upstream workspace metadata"
+          ],
+          "original_line_sha256": "7808f8dd6015c2b9cc1fa647e97dcac750f2939090ca9785e70900a265748ca4",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 4012,
+          "reasons": [
+            "upstream local path"
+          ],
+          "original_line_sha256": "b8b5e0036ba1495793d3ff7dad671e8e1ecc070456c975c31ab0fb8874c48614",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 4014,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "53dc9aa6f579fd94f429e78ff5e258f6481501d8811f3ea3672a76ad01a38bc1",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 4568,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "1cb85e721c0eb5c1c2fe905cd7cd9f78bddab37439dd05cbc022abb795da4812",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 6146,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "1cb85e721c0eb5c1c2fe905cd7cd9f78bddab37439dd05cbc022abb795da4812",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 6521,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "1cb85e721c0eb5c1c2fe905cd7cd9f78bddab37439dd05cbc022abb795da4812",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        }
+      ]
+    },
+    {
+      "source": "BakerWustholz/BWPublic010.lean",
+      "before_sha256": "bc3515242054d6ff6cf430fed90980d35bf0cff20b46a8324926321f127e0b46",
+      "after_sha256": "915ebf341d19cf0339c73ceef51cb72f596ddbebd998469d9c669cad00097da7",
+      "before_non_comment_layout_sha256": "4984b164fff4c38af9b349be5f58c590c23ca7871e158cb8f09a7b5f45872a91",
+      "after_non_comment_layout_sha256": "4984b164fff4c38af9b349be5f58c590c23ca7871e158cb8f09a7b5f45872a91",
+      "non_comment_bytes_identical": true,
+      "proof_tokens_identical": true,
+      "line_count_preserved": true,
+      "trailing_blank_eof_lines_removed": 0,
+      "non_comment_trailing_space_lines": [],
+      "comment_edits": [
+        {
+          "line": 408,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "1cb85e721c0eb5c1c2fe905cd7cd9f78bddab37439dd05cbc022abb795da4812",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 1672,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "1cb85e721c0eb5c1c2fe905cd7cd9f78bddab37439dd05cbc022abb795da4812",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 2491,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "1cb85e721c0eb5c1c2fe905cd7cd9f78bddab37439dd05cbc022abb795da4812",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 2980,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "1cb85e721c0eb5c1c2fe905cd7cd9f78bddab37439dd05cbc022abb795da4812",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 3452,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "1cb85e721c0eb5c1c2fe905cd7cd9f78bddab37439dd05cbc022abb795da4812",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 3866,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "1cb85e721c0eb5c1c2fe905cd7cd9f78bddab37439dd05cbc022abb795da4812",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 4220,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "1cb85e721c0eb5c1c2fe905cd7cd9f78bddab37439dd05cbc022abb795da4812",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 4854,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "1cb85e721c0eb5c1c2fe905cd7cd9f78bddab37439dd05cbc022abb795da4812",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 5342,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "1cb85e721c0eb5c1c2fe905cd7cd9f78bddab37439dd05cbc022abb795da4812",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        }
+      ]
+    },
+    {
+      "source": "BakerWustholz/BWPublic011.lean",
+      "before_sha256": "acc36864172f07984affdd6c37f53d01943901b72abbf3b2a7bc3ba803616706",
+      "after_sha256": "9929d32eb2f85fd070f9a45e39b2bb03be6c4d8d6c13070ac067f00b7d386107",
+      "before_non_comment_layout_sha256": "1b6de2d2eac4f631841fe98badbece1ce380847a6b6c4d997c0a7e03fcf7dd93",
+      "after_non_comment_layout_sha256": "1b6de2d2eac4f631841fe98badbece1ce380847a6b6c4d997c0a7e03fcf7dd93",
+      "non_comment_bytes_identical": true,
+      "proof_tokens_identical": true,
+      "line_count_preserved": true,
+      "trailing_blank_eof_lines_removed": 0,
+      "non_comment_trailing_space_lines": [],
+      "comment_edits": [
+        {
+          "line": 118,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "1cb85e721c0eb5c1c2fe905cd7cd9f78bddab37439dd05cbc022abb795da4812",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 4304,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "1cb85e721c0eb5c1c2fe905cd7cd9f78bddab37439dd05cbc022abb795da4812",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 5426,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "1cb85e721c0eb5c1c2fe905cd7cd9f78bddab37439dd05cbc022abb795da4812",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 5912,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "1cb85e721c0eb5c1c2fe905cd7cd9f78bddab37439dd05cbc022abb795da4812",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 6303,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "1cb85e721c0eb5c1c2fe905cd7cd9f78bddab37439dd05cbc022abb795da4812",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 6612,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "1cb85e721c0eb5c1c2fe905cd7cd9f78bddab37439dd05cbc022abb795da4812",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        }
+      ]
+    },
+    {
+      "source": "BakerWustholz/BWPublic012.lean",
+      "before_sha256": "6492b162dea655e3acfcc521a4a47b7f64817ef26492100bf4c53eaad7c49843",
+      "after_sha256": "bdfa1bead790e2360ea10866b882b5a811ba6e13e6388f796264f44113751efa",
+      "before_non_comment_layout_sha256": "b8a2b9fee3c637a5f0285482182bec226aabb5b39e6498c64ec27f2612f0a3fe",
+      "after_non_comment_layout_sha256": "b8a2b9fee3c637a5f0285482182bec226aabb5b39e6498c64ec27f2612f0a3fe",
+      "non_comment_bytes_identical": true,
+      "proof_tokens_identical": true,
+      "line_count_preserved": true,
+      "trailing_blank_eof_lines_removed": 0,
+      "non_comment_trailing_space_lines": [],
+      "comment_edits": [
+        {
+          "line": 3837,
+          "reasons": [
+            "upstream execution command",
+            "upstream local path"
+          ],
+          "original_line_sha256": "6ff38daa20c38beeceb364c87f2fc2a85bfad98c251297e142e4465d1b389249",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 4047,
+          "reasons": [
+            "pre-existing trailing comment whitespace"
+          ],
+          "original_line_sha256": "8855c6119660c614d285554e51769066e94fcb75ff215ccc2fa6b4838b18756b",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        }
+      ]
+    },
+    {
+      "source": "BakerWustholz/BWPublic013.lean",
+      "before_sha256": "4c7f5bc61250526088afff187eea371eaba39985d3dd5b870e055438b60d85ff",
+      "after_sha256": "e0335d393c2afe292fcfbfdc0804e7cf5460c493ba5900a0c8c5aff0b0146073",
+      "before_non_comment_layout_sha256": "7966d9fdbb6293de4b28d7082cf35ebfc562f48d7afd06ddfa44da0dec873dce",
+      "after_non_comment_layout_sha256": "7966d9fdbb6293de4b28d7082cf35ebfc562f48d7afd06ddfa44da0dec873dce",
+      "non_comment_bytes_identical": true,
+      "proof_tokens_identical": true,
+      "line_count_preserved": true,
+      "trailing_blank_eof_lines_removed": 0,
+      "non_comment_trailing_space_lines": [],
+      "comment_edits": [
+        {
+          "line": 99,
+          "reasons": [
+            "upstream execution command",
+            "upstream local path"
+          ],
+          "original_line_sha256": "6ff38daa20c38beeceb364c87f2fc2a85bfad98c251297e142e4465d1b389249",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 309,
+          "reasons": [
+            "pre-existing trailing comment whitespace"
+          ],
+          "original_line_sha256": "8855c6119660c614d285554e51769066e94fcb75ff215ccc2fa6b4838b18756b",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 868,
+          "reasons": [
+            "upstream execution command",
+            "upstream local path"
+          ],
+          "original_line_sha256": "6ff38daa20c38beeceb364c87f2fc2a85bfad98c251297e142e4465d1b389249",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 1078,
+          "reasons": [
+            "pre-existing trailing comment whitespace"
+          ],
+          "original_line_sha256": "8855c6119660c614d285554e51769066e94fcb75ff215ccc2fa6b4838b18756b",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 1288,
+          "reasons": [
+            "upstream execution command",
+            "upstream local path"
+          ],
+          "original_line_sha256": "f6d7492b1dd52e9ff596a8feb3cf470aaf2f3deaf1bc545958fe205c05984723",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 3825,
+          "reasons": [
+            "upstream execution command",
+            "upstream local path"
+          ],
+          "original_line_sha256": "6ff38daa20c38beeceb364c87f2fc2a85bfad98c251297e142e4465d1b389249",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 4035,
+          "reasons": [
+            "pre-existing trailing comment whitespace"
+          ],
+          "original_line_sha256": "8855c6119660c614d285554e51769066e94fcb75ff215ccc2fa6b4838b18756b",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        }
+      ]
+    },
+    {
+      "source": "BakerWustholz/BWPublic014.lean",
+      "before_sha256": "f2cfb7ae9e34a22e66af10d4ec2202e172afea7dc080afb1df7cc363cda72be9",
+      "after_sha256": "e98b8c308650bcf444068dc0fe4e8fc78a0fd2cff1e1e817d5523e9f71785b95",
+      "before_non_comment_layout_sha256": "48e6da2a512cf03747a65c490b29b7a4d2d6b92202b412c8fbd3d5d3aed5a522",
+      "after_non_comment_layout_sha256": "48e6da2a512cf03747a65c490b29b7a4d2d6b92202b412c8fbd3d5d3aed5a522",
+      "non_comment_bytes_identical": true,
+      "proof_tokens_identical": true,
+      "line_count_preserved": true,
+      "trailing_blank_eof_lines_removed": 0,
+      "non_comment_trailing_space_lines": [],
+      "comment_edits": [
+        {
+          "line": 50,
+          "reasons": [
+            "upstream execution command",
+            "upstream local path"
+          ],
+          "original_line_sha256": "6ff38daa20c38beeceb364c87f2fc2a85bfad98c251297e142e4465d1b389249",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 260,
+          "reasons": [
+            "pre-existing trailing comment whitespace"
+          ],
+          "original_line_sha256": "8855c6119660c614d285554e51769066e94fcb75ff215ccc2fa6b4838b18756b",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 1251,
+          "reasons": [
+            "upstream execution command",
+            "upstream local path"
+          ],
+          "original_line_sha256": "6ff38daa20c38beeceb364c87f2fc2a85bfad98c251297e142e4465d1b389249",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 1461,
+          "reasons": [
+            "pre-existing trailing comment whitespace"
+          ],
+          "original_line_sha256": "8855c6119660c614d285554e51769066e94fcb75ff215ccc2fa6b4838b18756b",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 2403,
+          "reasons": [
+            "upstream execution command",
+            "upstream local path"
+          ],
+          "original_line_sha256": "6ff38daa20c38beeceb364c87f2fc2a85bfad98c251297e142e4465d1b389249",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 2613,
+          "reasons": [
+            "pre-existing trailing comment whitespace"
+          ],
+          "original_line_sha256": "8855c6119660c614d285554e51769066e94fcb75ff215ccc2fa6b4838b18756b",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 2802,
+          "reasons": [
+            "upstream execution command",
+            "upstream local path"
+          ],
+          "original_line_sha256": "6ff38daa20c38beeceb364c87f2fc2a85bfad98c251297e142e4465d1b389249",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 3012,
+          "reasons": [
+            "pre-existing trailing comment whitespace"
+          ],
+          "original_line_sha256": "8855c6119660c614d285554e51769066e94fcb75ff215ccc2fa6b4838b18756b",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 3301,
+          "reasons": [
+            "upstream execution command",
+            "upstream local path"
+          ],
+          "original_line_sha256": "6ff38daa20c38beeceb364c87f2fc2a85bfad98c251297e142e4465d1b389249",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 3511,
+          "reasons": [
+            "pre-existing trailing comment whitespace"
+          ],
+          "original_line_sha256": "8855c6119660c614d285554e51769066e94fcb75ff215ccc2fa6b4838b18756b",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 4070,
+          "reasons": [
+            "upstream workspace metadata"
+          ],
+          "original_line_sha256": "092ec10d7810253d0634329cc8c69072536c5c4f8b2cdd79fc00c79aac5359df",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 4748,
+          "reasons": [
+            "upstream workspace metadata"
+          ],
+          "original_line_sha256": "e24e0a09a8f992bdca4aacc2cfaa4e7dcb81554b067633c6cf494feb270ea3c9",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 6344,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "79876de5633de431917015401108418a79410fcd8a9f17e8a6b41b1a38305e36",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 6571,
+          "reasons": [
+            "upstream workspace metadata",
+            "upstream address metadata"
+          ],
+          "original_line_sha256": "ab24011956e48f5620bfb6302ead6171ef8361d0b1c16712ef2b371f0d89e0a8",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        }
+      ]
+    },
+    {
+      "source": "BakerWustholz/BWPublic015.lean",
+      "before_sha256": "49e223efacdc916a8934d6b42f14345b464d66c1157d6f68969d62492d94a9ed",
+      "after_sha256": "0e10a51496e6f5b3850a7a0d259a12af0999b5ade9a0b20e8f3fab40603464ff",
+      "before_non_comment_layout_sha256": "6a75c81d36646b1e58e246327557ef49e17f4308f5ad5775f6fc449f75a62a6a",
+      "after_non_comment_layout_sha256": "6a75c81d36646b1e58e246327557ef49e17f4308f5ad5775f6fc449f75a62a6a",
+      "non_comment_bytes_identical": true,
+      "proof_tokens_identical": true,
+      "line_count_preserved": true,
+      "trailing_blank_eof_lines_removed": 0,
+      "non_comment_trailing_space_lines": [],
+      "comment_edits": [
+        {
+          "line": 25,
+          "reasons": [
+            "upstream workspace metadata",
+            "upstream address metadata"
+          ],
+          "original_line_sha256": "ab24011956e48f5620bfb6302ead6171ef8361d0b1c16712ef2b371f0d89e0a8",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 253,
+          "reasons": [
+            "upstream workspace metadata",
+            "upstream address metadata"
+          ],
+          "original_line_sha256": "ab24011956e48f5620bfb6302ead6171ef8361d0b1c16712ef2b371f0d89e0a8",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 4648,
+          "reasons": [
+            "upstream execution command",
+            "upstream local path"
+          ],
+          "original_line_sha256": "6ff38daa20c38beeceb364c87f2fc2a85bfad98c251297e142e4465d1b389249",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 4858,
+          "reasons": [
+            "pre-existing trailing comment whitespace"
+          ],
+          "original_line_sha256": "8855c6119660c614d285554e51769066e94fcb75ff215ccc2fa6b4838b18756b",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 5101,
+          "reasons": [
+            "upstream execution command",
+            "upstream local path"
+          ],
+          "original_line_sha256": "f6d7492b1dd52e9ff596a8feb3cf470aaf2f3deaf1bc545958fe205c05984723",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 5539,
+          "reasons": [
+            "upstream execution command",
+            "upstream local path"
+          ],
+          "original_line_sha256": "f6d7492b1dd52e9ff596a8feb3cf470aaf2f3deaf1bc545958fe205c05984723",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 5765,
+          "reasons": [
+            "upstream execution command",
+            "upstream local path"
+          ],
+          "original_line_sha256": "f6d7492b1dd52e9ff596a8feb3cf470aaf2f3deaf1bc545958fe205c05984723",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 6027,
+          "reasons": [
+            "upstream execution command",
+            "upstream local path"
+          ],
+          "original_line_sha256": "f6d7492b1dd52e9ff596a8feb3cf470aaf2f3deaf1bc545958fe205c05984723",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 6483,
+          "reasons": [
+            "upstream execution command",
+            "upstream local path"
+          ],
+          "original_line_sha256": "6ff38daa20c38beeceb364c87f2fc2a85bfad98c251297e142e4465d1b389249",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 6693,
+          "reasons": [
+            "pre-existing trailing comment whitespace"
+          ],
+          "original_line_sha256": "8855c6119660c614d285554e51769066e94fcb75ff215ccc2fa6b4838b18756b",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 6835,
+          "reasons": [
+            "upstream execution command",
+            "upstream local path"
+          ],
+          "original_line_sha256": "f6d7492b1dd52e9ff596a8feb3cf470aaf2f3deaf1bc545958fe205c05984723",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        }
+      ]
+    },
+    {
+      "source": "BakerWustholz/BWPublic016.lean",
+      "before_sha256": "7743dd55ad3d9f1cf181603bd6418377fc2b0e102fc2acf0c6a65de2a2d875cb",
+      "after_sha256": "9d405eccc89085171ef6546f402f1a0611cae3c60871b9e2b5d2df8269cd4b8a",
+      "before_non_comment_layout_sha256": "5c372d9dc213f5fa7ff94a0426e1cc4ab188309c5304b099be57e56a3fe272f5",
+      "after_non_comment_layout_sha256": "5c372d9dc213f5fa7ff94a0426e1cc4ab188309c5304b099be57e56a3fe272f5",
+      "non_comment_bytes_identical": true,
+      "proof_tokens_identical": true,
+      "line_count_preserved": true,
+      "trailing_blank_eof_lines_removed": 0,
+      "non_comment_trailing_space_lines": [],
+      "comment_edits": [
+        {
+          "line": 303,
+          "reasons": [
+            "upstream execution command",
+            "upstream local path"
+          ],
+          "original_line_sha256": "f6d7492b1dd52e9ff596a8feb3cf470aaf2f3deaf1bc545958fe205c05984723",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 3279,
+          "reasons": [
+            "upstream execution command",
+            "upstream local path"
+          ],
+          "original_line_sha256": "f6d7492b1dd52e9ff596a8feb3cf470aaf2f3deaf1bc545958fe205c05984723",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 3980,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "79876de5633de431917015401108418a79410fcd8a9f17e8a6b41b1a38305e36",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        }
+      ]
+    },
+    {
+      "source": "BakerWustholz/BWPublic017.lean",
+      "before_sha256": "8632b86f6da1bf4822fe8332958dad45b5ebc96afc20abc8218bac2f57a3d6db",
+      "after_sha256": "bac593f9e115334e986b361276b707d6cb763d1587e28ac7eec6751ee30dc004",
+      "before_non_comment_layout_sha256": "5e435e0c3e62a5008642bf0effb5892c3d2f0c1f51013437aa47d4ad8b1b812a",
+      "after_non_comment_layout_sha256": "5e435e0c3e62a5008642bf0effb5892c3d2f0c1f51013437aa47d4ad8b1b812a",
+      "non_comment_bytes_identical": true,
+      "proof_tokens_identical": true,
+      "line_count_preserved": true,
+      "trailing_blank_eof_lines_removed": 0,
+      "non_comment_trailing_space_lines": [],
+      "comment_edits": [
+        {
+          "line": 1140,
+          "reasons": [
+            "upstream execution command"
+          ],
+          "original_line_sha256": "79876de5633de431917015401108418a79410fcd8a9f17e8a6b41b1a38305e36",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 1595,
+          "reasons": [
+            "upstream execution command",
+            "upstream local path"
+          ],
+          "original_line_sha256": "f6d7492b1dd52e9ff596a8feb3cf470aaf2f3deaf1bc545958fe205c05984723",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 1783,
+          "reasons": [
+            "upstream execution command",
+            "upstream local path"
+          ],
+          "original_line_sha256": "f6d7492b1dd52e9ff596a8feb3cf470aaf2f3deaf1bc545958fe205c05984723",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 5819,
+          "reasons": [
+            "upstream execution command",
+            "upstream local path"
+          ],
+          "original_line_sha256": "6ff38daa20c38beeceb364c87f2fc2a85bfad98c251297e142e4465d1b389249",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 6029,
+          "reasons": [
+            "pre-existing trailing comment whitespace"
+          ],
+          "original_line_sha256": "8855c6119660c614d285554e51769066e94fcb75ff215ccc2fa6b4838b18756b",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 6261,
+          "reasons": [
+            "upstream execution command",
+            "upstream local path"
+          ],
+          "original_line_sha256": "6ff38daa20c38beeceb364c87f2fc2a85bfad98c251297e142e4465d1b389249",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 6471,
+          "reasons": [
+            "pre-existing trailing comment whitespace"
+          ],
+          "original_line_sha256": "8855c6119660c614d285554e51769066e94fcb75ff215ccc2fa6b4838b18756b",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        }
+      ]
+    },
+    {
+      "source": "BakerWustholz/BWPublic018.lean",
+      "before_sha256": "b6e9ec81fac56b70f149281eb8a7b3b20122f2178525fe82ae465264bd661b42",
+      "after_sha256": "707cb6dca7777c9500285c8eae5563c3c20753b034d93d1228c0a64a3b6f26ca",
+      "before_non_comment_layout_sha256": "bd8ef7c987a55c807674c78ca240926c03359c5cf2ea86dcbbed7a341819befe",
+      "after_non_comment_layout_sha256": "bd8ef7c987a55c807674c78ca240926c03359c5cf2ea86dcbbed7a341819befe",
+      "non_comment_bytes_identical": true,
+      "proof_tokens_identical": true,
+      "line_count_preserved": true,
+      "trailing_blank_eof_lines_removed": 0,
+      "non_comment_trailing_space_lines": [],
+      "comment_edits": [
+        {
+          "line": 5903,
+          "reasons": [
+            "upstream workspace metadata"
+          ],
+          "original_line_sha256": "e1a5b3736c254bd35c73015dc7fee0841a854fd098a8c2007c68db3e04378821",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 6022,
+          "reasons": [
+            "upstream local path"
+          ],
+          "original_line_sha256": "5f8cc955058477d28992c1c94a1acfce21ff3cebac1058679f7933b6fa5e4aca",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 6472,
+          "reasons": [
+            "upstream workspace metadata"
+          ],
+          "original_line_sha256": "e1a5b3736c254bd35c73015dc7fee0841a854fd098a8c2007c68db3e04378821",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 6591,
+          "reasons": [
+            "upstream local path"
+          ],
+          "original_line_sha256": "5f8cc955058477d28992c1c94a1acfce21ff3cebac1058679f7933b6fa5e4aca",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        }
+      ]
+    },
+    {
+      "source": "BakerWustholz/BWPublic019.lean",
+      "before_sha256": "aead8ed361782e6785f273f28208966a3e5ef6801202f91a61eb5e555e0e7281",
+      "after_sha256": "58906e27d2b894d5e54d7a11c5625ab9aacb003e1210e6348c8b4011449ed026",
+      "before_non_comment_layout_sha256": "1104ffa5ca00552b48adc1da706bf17439f230058210cc8eb9fc58689e57f131",
+      "after_non_comment_layout_sha256": "1104ffa5ca00552b48adc1da706bf17439f230058210cc8eb9fc58689e57f131",
+      "non_comment_bytes_identical": true,
+      "proof_tokens_identical": true,
+      "line_count_preserved": true,
+      "trailing_blank_eof_lines_removed": 0,
+      "non_comment_trailing_space_lines": [],
+      "comment_edits": [
+        {
+          "line": 215,
+          "reasons": [
+            "upstream workspace metadata"
+          ],
+          "original_line_sha256": "e1a5b3736c254bd35c73015dc7fee0841a854fd098a8c2007c68db3e04378821",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 334,
+          "reasons": [
+            "upstream local path"
+          ],
+          "original_line_sha256": "5f8cc955058477d28992c1c94a1acfce21ff3cebac1058679f7933b6fa5e4aca",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 531,
+          "reasons": [
+            "upstream execution command",
+            "upstream local path"
+          ],
+          "original_line_sha256": "6ff38daa20c38beeceb364c87f2fc2a85bfad98c251297e142e4465d1b389249",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 741,
+          "reasons": [
+            "pre-existing trailing comment whitespace"
+          ],
+          "original_line_sha256": "8855c6119660c614d285554e51769066e94fcb75ff215ccc2fa6b4838b18756b",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 5743,
+          "reasons": [
+            "upstream execution command",
+            "upstream local path"
+          ],
+          "original_line_sha256": "6ff38daa20c38beeceb364c87f2fc2a85bfad98c251297e142e4465d1b389249",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "line": 5953,
+          "reasons": [
+            "pre-existing trailing comment whitespace"
+          ],
+          "original_line_sha256": "8855c6119660c614d285554e51769066e94fcb75ff215ccc2fa6b4838b18756b",
+          "sanitized_line_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        }
+      ]
+    },
+    {
+      "source": "BakerWustholz/BWPublic020.lean",
+      "before_sha256": "35978360708aaa28871a18de0ca374e852912c4012aa9213f4453f8959d47827",
+      "after_sha256": "35978360708aaa28871a18de0ca374e852912c4012aa9213f4453f8959d47827",
+      "before_non_comment_layout_sha256": "a9081993189f1b5289bbda1dbc8664b24352cd8f59f38f89df99065d84bf0241",
+      "after_non_comment_layout_sha256": "a9081993189f1b5289bbda1dbc8664b24352cd8f59f38f89df99065d84bf0241",
+      "non_comment_bytes_identical": true,
+      "proof_tokens_identical": true,
+      "line_count_preserved": true,
+      "trailing_blank_eof_lines_removed": 0,
+      "non_comment_trailing_space_lines": [],
+      "comment_edits": []
+    },
+    {
+      "source": "BakerWustholz/BWPublic021.lean",
+      "before_sha256": "78a5ff1250f89a90bb5dadfe3aaf8510e8eb7a2c65b5dfb291e0adf88806ebd9",
+      "after_sha256": "78a5ff1250f89a90bb5dadfe3aaf8510e8eb7a2c65b5dfb291e0adf88806ebd9",
+      "before_non_comment_layout_sha256": "579cb1db9c3736632320884b00157426dc8fd8e6881636dcbc15fa6877df03d2",
+      "after_non_comment_layout_sha256": "579cb1db9c3736632320884b00157426dc8fd8e6881636dcbc15fa6877df03d2",
+      "non_comment_bytes_identical": true,
+      "proof_tokens_identical": true,
+      "line_count_preserved": true,
+      "trailing_blank_eof_lines_removed": 0,
+      "non_comment_trailing_space_lines": [],
+      "comment_edits": []
+    },
+    {
+      "source": "BakerWustholz/SelectiveImports.lean",
+      "before_sha256": "85480fc9303d45da28d8d01e350005ab18518d60afdd9ee80da2c3658ae71ea0",
+      "after_sha256": "85480fc9303d45da28d8d01e350005ab18518d60afdd9ee80da2c3658ae71ea0",
+      "before_non_comment_layout_sha256": "967d0dfd0ad70de62e1e1b3cddadd682ba64e9956927e51a13af73f30f7f56f8",
+      "after_non_comment_layout_sha256": "967d0dfd0ad70de62e1e1b3cddadd682ba64e9956927e51a13af73f30f7f56f8",
+      "non_comment_bytes_identical": true,
+      "proof_tokens_identical": true,
+      "line_count_preserved": true,
+      "trailing_blank_eof_lines_removed": 0,
+      "non_comment_trailing_space_lines": [],
+      "comment_edits": []
+    },
+    {
+      "source": "BakerWustholz/Compat004.lean",
+      "before_sha256": "e3d45d90befa792d5d3d2ab5e505fc238a4214868947d5adb87af611b67e7a10",
+      "after_sha256": "e3d45d90befa792d5d3d2ab5e505fc238a4214868947d5adb87af611b67e7a10",
+      "before_non_comment_layout_sha256": "93b89c53609f5232c130d16106b1001fecbc49aacbfbd5756d03ddc6e4689ae2",
+      "after_non_comment_layout_sha256": "93b89c53609f5232c130d16106b1001fecbc49aacbfbd5756d03ddc6e4689ae2",
+      "non_comment_bytes_identical": true,
+      "proof_tokens_identical": true,
+      "line_count_preserved": true,
+      "trailing_blank_eof_lines_removed": 0,
+      "non_comment_trailing_space_lines": [],
+      "comment_edits": []
+    },
+    {
+      "source": "BakerWustholz/Compat007.lean",
+      "before_sha256": "6b94eb5f88aed4da3ddc042a893d37f9b946fa7a5d317b02d1dfe22d260000f8",
+      "after_sha256": "6b94eb5f88aed4da3ddc042a893d37f9b946fa7a5d317b02d1dfe22d260000f8",
+      "before_non_comment_layout_sha256": "75ec7f09ef9595e6572ec40f94b0789432da00e88eba13770b16259a4c9629cf",
+      "after_non_comment_layout_sha256": "75ec7f09ef9595e6572ec40f94b0789432da00e88eba13770b16259a4c9629cf",
+      "non_comment_bytes_identical": true,
+      "proof_tokens_identical": true,
+      "line_count_preserved": true,
+      "trailing_blank_eof_lines_removed": 0,
+      "non_comment_trailing_space_lines": [],
+      "comment_edits": []
+    },
+    {
+      "source": "BakerWustholz/Compat014.lean",
+      "before_sha256": "51c7fb7b8942401d5078440ff3e62d77b0db840d012872e84cad36358e6b017e",
+      "after_sha256": "51c7fb7b8942401d5078440ff3e62d77b0db840d012872e84cad36358e6b017e",
+      "before_non_comment_layout_sha256": "a43df9702fcf7d87fde3b1e39e07054ae8172d05ef57e5144282e79e763711ab",
+      "after_non_comment_layout_sha256": "a43df9702fcf7d87fde3b1e39e07054ae8172d05ef57e5144282e79e763711ab",
+      "non_comment_bytes_identical": true,
+      "proof_tokens_identical": true,
+      "line_count_preserved": true,
+      "trailing_blank_eof_lines_removed": 0,
+      "non_comment_trailing_space_lines": [],
+      "comment_edits": []
+    },
+    {
+      "source": "BakerWustholz/SymmetricEval.lean",
+      "before_sha256": "4a4ab2b632b38edf7bd46c5dbd8dc2001dd0dfcd4e2735b2ff25fe9d628a327b",
+      "after_sha256": "4a4ab2b632b38edf7bd46c5dbd8dc2001dd0dfcd4e2735b2ff25fe9d628a327b",
+      "before_non_comment_layout_sha256": "28c9f40ae5c414d64e728d639739dd551f89ffccef8e5a1119769dd228d0b028",
+      "after_non_comment_layout_sha256": "28c9f40ae5c414d64e728d639739dd551f89ffccef8e5a1119769dd228d0b028",
+      "non_comment_bytes_identical": true,
+      "proof_tokens_identical": true,
+      "line_count_preserved": true,
+      "trailing_blank_eof_lines_removed": 0,
+      "non_comment_trailing_space_lines": [],
+      "comment_edits": []
+    },
+    {
+      "source": "BakerWustholz/RationalLogHeights.lean",
+      "before_sha256": "c84b02eda0575dda4003aa233306a189e41b089d59241b45c3d590fb78797f54",
+      "after_sha256": "c84b02eda0575dda4003aa233306a189e41b089d59241b45c3d590fb78797f54",
+      "before_non_comment_layout_sha256": "ae33c01467ab920099b8f564c3e10d679dcc7dea0ee1cb2b0d58bc861e0aa72a",
+      "after_non_comment_layout_sha256": "ae33c01467ab920099b8f564c3e10d679dcc7dea0ee1cb2b0d58bc861e0aa72a",
+      "non_comment_bytes_identical": true,
+      "proof_tokens_identical": true,
+      "line_count_preserved": true,
+      "trailing_blank_eof_lines_removed": 0,
+      "non_comment_trailing_space_lines": [],
+      "comment_edits": []
+    },
+    {
+      "source": "BakerWustholz/RationalBWInterface.lean",
+      "before_sha256": "4459ad57ced4b44dd7ad93f3328b332746e4bb7c106d8f7b897989fa81704f28",
+      "after_sha256": "4459ad57ced4b44dd7ad93f3328b332746e4bb7c106d8f7b897989fa81704f28",
+      "before_non_comment_layout_sha256": "1ba74793f2c6c218b8b1e166c0a547a2376fb43ecb7651cb5d001ecb2e34f6d7",
+      "after_non_comment_layout_sha256": "1ba74793f2c6c218b8b1e166c0a547a2376fb43ecb7651cb5d001ecb2e34f6d7",
+      "non_comment_bytes_identical": true,
+      "proof_tokens_identical": true,
+      "line_count_preserved": true,
+      "trailing_blank_eof_lines_removed": 0,
+      "non_comment_trailing_space_lines": [],
+      "comment_edits": []
+    },
+    {
+      "source": "BakerWustholz/BenchmarkFixture.lean",
+      "before_sha256": "3dcb9db4b9ed2d97e0c790bde6505c31092198b9c8c30c95c010a08ee08eb72c",
+      "after_sha256": "3dcb9db4b9ed2d97e0c790bde6505c31092198b9c8c30c95c010a08ee08eb72c",
+      "before_non_comment_layout_sha256": "b830a8015096ab2b13dd8088ce1be4c3bb4df0469ff2c8221cee36bb861fef3f",
+      "after_non_comment_layout_sha256": "b830a8015096ab2b13dd8088ce1be4c3bb4df0469ff2c8221cee36bb861fef3f",
+      "non_comment_bytes_identical": true,
+      "proof_tokens_identical": true,
+      "line_count_preserved": true,
+      "trailing_blank_eof_lines_removed": 0,
+      "non_comment_trailing_space_lines": [],
+      "comment_edits": []
+    },
+    {
+      "source": "BakerWustholz/BenchmarkStatement.lean",
+      "before_sha256": "2b986374608daeae309e5d7ceeb2355ef0cae7c52ce5730939494a1b65b0a48c",
+      "after_sha256": "2b986374608daeae309e5d7ceeb2355ef0cae7c52ce5730939494a1b65b0a48c",
+      "before_non_comment_layout_sha256": "4a09cc40394d40f787a26c98fa43e8d27d919e31911634a753c0b95c3b2c4eaf",
+      "after_non_comment_layout_sha256": "4a09cc40394d40f787a26c98fa43e8d27d919e31911634a753c0b95c3b2c4eaf",
+      "non_comment_bytes_identical": true,
+      "proof_tokens_identical": true,
+      "line_count_preserved": true,
+      "trailing_blank_eof_lines_removed": 0,
+      "non_comment_trailing_space_lines": [],
+      "comment_edits": []
+    },
+    {
+      "source": "BakerWustholz/BenchmarkContract.lean",
+      "before_sha256": "3e2cadf7cd62d90434cd9ca66653e25883a66e5329f961013e2d3e620b1e961c",
+      "after_sha256": "3e2cadf7cd62d90434cd9ca66653e25883a66e5329f961013e2d3e620b1e961c",
+      "before_non_comment_layout_sha256": "43e0c4e3ac2dcfb11e4ac637dffa540eb2ac5caff9d401f1f942b21a9501a910",
+      "after_non_comment_layout_sha256": "43e0c4e3ac2dcfb11e4ac637dffa540eb2ac5caff9d401f1f942b21a9501a910",
+      "non_comment_bytes_identical": true,
+      "proof_tokens_identical": true,
+      "line_count_preserved": true,
+      "trailing_blank_eof_lines_removed": 0,
+      "non_comment_trailing_space_lines": [],
+      "comment_edits": []
+    },
+    {
+      "source": "BakerWustholz/RationalEight.lean",
+      "before_sha256": "14bf27194fad1eca2fac09c948e90b2866234ba6c2c5b98961b175a011001306",
+      "after_sha256": "14bf27194fad1eca2fac09c948e90b2866234ba6c2c5b98961b175a011001306",
+      "before_non_comment_layout_sha256": "30466bb18c65c935ce5c95a729b3b2d839740194c15fb80bbb51f5a6ec3e28b3",
+      "after_non_comment_layout_sha256": "30466bb18c65c935ce5c95a729b3b2d839740194c15fb80bbb51f5a6ec3e28b3",
+      "non_comment_bytes_identical": true,
+      "proof_tokens_identical": true,
+      "line_count_preserved": true,
+      "trailing_blank_eof_lines_removed": 0,
+      "non_comment_trailing_space_lines": [],
+      "comment_edits": []
+    },
+    {
+      "source": "BakerWustholz/ClosureAudit.lean",
+      "before_sha256": "a0c6c051842c099b98a2b22ffa8c1658c2d8027cc652d871853c9ee03cda157e",
+      "after_sha256": "a0c6c051842c099b98a2b22ffa8c1658c2d8027cc652d871853c9ee03cda157e",
+      "before_non_comment_layout_sha256": "dc9324d025610e5d5311caff2ad97b14c91c106e3a9d0e1c3614ae96ef74055d",
+      "after_non_comment_layout_sha256": "dc9324d025610e5d5311caff2ad97b14c91c106e3a9d0e1c3614ae96ef74055d",
+      "non_comment_bytes_identical": true,
+      "proof_tokens_identical": true,
+      "line_count_preserved": true,
+      "trailing_blank_eof_lines_removed": 0,
+      "non_comment_trailing_space_lines": [],
+      "comment_edits": []
+    },
+    {
+      "source": "BakerWustholz.lean",
+      "before_sha256": "4d57e51b9071d23a9141b8f4a9e7515fc00cbd2d892e6ddbfdf2298961278121",
+      "after_sha256": "4d57e51b9071d23a9141b8f4a9e7515fc00cbd2d892e6ddbfdf2298961278121",
+      "before_non_comment_layout_sha256": "4d57e51b9071d23a9141b8f4a9e7515fc00cbd2d892e6ddbfdf2298961278121",
+      "after_non_comment_layout_sha256": "4d57e51b9071d23a9141b8f4a9e7515fc00cbd2d892e6ddbfdf2298961278121",
+      "non_comment_bytes_identical": true,
+      "proof_tokens_identical": true,
+      "line_count_preserved": true,
+      "trailing_blank_eof_lines_removed": 0,
+      "non_comment_trailing_space_lines": [],
+      "comment_edits": []
+    }
+  ]
+}
