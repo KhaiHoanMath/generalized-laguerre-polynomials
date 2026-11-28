@@ -2,27 +2,29 @@ import Laguerre.ImaginaryHeightPower
 import Laguerre.HermitePositiveNodes
 
 /-!
-# The remaining finite Hermite interpolation problem
+# Finite Hermite interpolation interfaces for imaginary block heights
 
-The imaginary quadratic height argument now needs only bounded integer
+The imaginary quadratic height argument reduces to bounded integer
 coefficient arrays satisfying finitely many jet equations. The nodes and
-the actual analytic branches on the common numerical disk are constructed
-in this project. This file states the outstanding interpolation assertion
-independently of the positive integral parameter and of Galois blocks,
-and proves that it supplies the original imaginary block height bound.
+actual analytic branches on a common numerical disk are constructed here.
+The interpolation interfaces are independent of the positive integral
+parameter and of Galois blocks.
 
-`BoundedIntegralHermiteJetInterpolation` is an explicit proposition used
-as a theorem argument. Its existence claim is not proved in this file.
-In particular, the analytic construction does not imply surjectivity of
-the finite jet map or the required integral coefficient bound.
+The later `HermiteOddJetRank` module proves
+`Laguerre.coarseIntegralHermiteJetInterpolation`, with the sixth-power
+coefficient-height budget. That theorem uses the proved finite matrix
+surjectivity and bounded integral lifts; the common disk alone does not
+establish those facts. The stronger fourth-power proposition
+`BoundedIntegralHermiteJetInterpolation`, matching the manuscript's budget,
+remains an explicit hypothesis in its dedicated interface below.
 -/
 
 noncomputable section
 namespace Laguerre
 open Polynomial Complex
 
-/-- The finite integral interpolation assertion still needed for the
-imaginary quadratic argument. Every analytic function appearing here is
+/-- A finite integral interpolation assertion with a specified exponent
+in its coefficient-height budget. Every analytic function appearing here is
 an actual branch of the explicitly defined scaled Laguerre polynomial.
 Only integer arrays, one common nonzero integer multiplier, their size,
 and finitely many normalized Taylor coefficients are requested. -/

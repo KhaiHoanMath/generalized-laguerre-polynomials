@@ -42,14 +42,12 @@ theorem weighted_power_seventh_window_contradiction {n u L K : ℝ}
       (by nlinarith only [hbound] : n^7*n≤n^7*(K*u^41)) (pow_pos hn 7)
     exact hsmall.not_ge hcancel'
 
-/-- The universal weighted-powers inequality excludes every actual
-nontrivial root block in the final logarithmic height window. -/
-theorem exists_no_rootBlock_of_weighted_powers_seventh (hW : WeightedNearbyPowerEstimate) :
+/-- The weighted estimate excludes the arithmetic data themselves,
+independently of their source in a block or a permutation obstruction. -/
+theorem exists_no_nearbyPowerWitness_of_weighted_powers_seventh (hW : WeightedNearbyPowerEstimate) :
     ∃ N:ℕ,∀n s:ℕ,N≤n→0<s→(Real.log n)^6≤Real.log s→
-      Real.log s≤(n:ℝ)^7→Irreducible (H n (s:ℚ))→
-      ∀_B:RootBlock (H n (s:ℚ)),False := by
+      Real.log s≤(n:ℝ)^7→∀_W:NearbyBlockWitness n s,False := by
   obtain ⟨C,hC,hCbound⟩ := hW
-  obtain ⟨Nw,hw⟩ := exists_nearbyBlockWitness
   let K : ℝ := C*1000^8*8^9
   have hK : 0<K := by dsimp [K]; positivity
   have hcast : Tendsto (fun n:ℕ=>(n:ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
@@ -59,11 +57,10 @@ theorem exists_no_rootBlock_of_weighted_powers_seventh (hW : WeightedNearbyPower
   have hslow := (hlittle.bound (by positivity : (0:ℝ)<1/(2*K))).filter_mono hcast
   have hlog := (Real.tendsto_log_atTop.comp hcast).eventually_gt_atTop (max 10 K)
   have hall : ∀ᶠn:ℕ in atTop,∀s:ℕ,0<s→(Real.log n)^6≤Real.log s→
-      Real.log s≤(n:ℝ)^7→Irreducible (H n (s:ℚ))→
-      ∀_B:RootBlock (H n (s:ℚ)),False := by
-    filter_upwards [hslow,hlog,eventually_ge_atTop Nw,eventually_ge_atTop (3:ℕ)]
-      with n hslow hlog hnw hn
-    intro s hs hlo hhi hf B
+      Real.log s≤(n:ℝ)^7→∀_W:NearbyBlockWitness n s,False := by
+    filter_upwards [hslow,hlog,eventually_ge_atTop (3:ℕ)]
+      with n hslow hlog hn
+    intro s hs hlo hhi W
     let u := Real.log (n:ℝ)
     let L := Real.log (s:ℝ)
     change u^6≤L at hlo
@@ -92,7 +89,6 @@ theorem exists_no_rootBlock_of_weighted_powers_seventh (hW : WeightedNearbyPower
     have h2u : 2*u≤L := by
       have hh : 0≤u*(u-1) := mul_nonneg hu.le (by linarith)
       nlinarith only [hh,hu10,hHL]
-    obtain ⟨W⟩ := hw n s hnw hs hlo hf B
     have hraw := hCbound n s (1000*u^2) hn hs h2u hH2 hHL W.weightedPowerData
     change L^7≤C*(1000*u^2)^8*u^16*(max 1 (L/(n:ℝ)))^8*
       (Real.log ((n:ℝ)*L))^9 at hraw
@@ -124,7 +120,19 @@ theorem exists_no_rootBlock_of_weighted_powers_seventh (hW : WeightedNearbyPower
         _ < (n:ℝ) := by linarith
     exact weighted_power_seventh_window_contradiction hn0 hu hK hKu hsmall hlo hhi hestimate
   obtain ⟨N,hN⟩ := eventually_atTop.mp hall
-  exact ⟨N,fun n s hn hs hlo hhi hf B=>hN n hn s hs hlo hhi hf B⟩
+  exact ⟨N,fun n s hn hs hlo hhi W=>hN n hn s hs hlo hhi W⟩
 
+/-- The universal weighted-powers inequality excludes every actual
+nontrivial root block in the final logarithmic height window. -/
+theorem exists_no_rootBlock_of_weighted_powers_seventh (hW : WeightedNearbyPowerEstimate) :
+    ∃ N:ℕ,∀n s:ℕ,N≤n→0<s→(Real.log n)^6≤Real.log s→
+      Real.log s≤(n:ℝ)^7→Irreducible (H n (s:ℚ))→
+      ∀_B:RootBlock (H n (s:ℚ)),False := by
+  obtain ⟨Nw,hw⟩ := exists_nearbyBlockWitness
+  obtain ⟨Ne,he⟩ := exists_no_nearbyPowerWitness_of_weighted_powers_seventh hW
+  refine ⟨max Nw Ne,?_⟩
+  intro n s hn hs hlo hhi hf B
+  obtain ⟨W⟩ := hw n s ((le_max_left ..).trans hn) hs hlo hf B
+  exact he n s ((le_max_right ..).trans hn) hs hlo hhi W
 
 end Laguerre

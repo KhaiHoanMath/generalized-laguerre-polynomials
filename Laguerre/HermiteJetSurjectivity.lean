@@ -8,13 +8,15 @@ import Laguerre.ImaginaryJetInput
 
 The common representatives, their denominators and coefficient heights,
 the adjugate lifts, the supported weighted polynomials, and their actual
-analytic jets are all constructed. The only premise left in this chain
-is surjectivity of the explicitly defined rational odd-jet matrix.
+analytic jets are all constructed. This file defines the concrete rank
+proposition and proves the quantitative reduction from it.
 
-That rank assertion is stated as a proposition, not an axiom or a proved
-theorem. Generic symmetric monodromy and its intermediate-field obstruction
-are proved separately; the global residue-duality argument connecting a
-rank failure to that obstruction remains unfinished.
+The later `HermiteOddJetRank` module proves
+`Laguerre.hermiteOddJetSurjectivity`, using finite coefficient duality and a symmetric
+pair-product obstruction at infinity. No residue or Riemann--Roch premise
+is required. The resulting unconditional integral interpolation theorem
+has the sixth-power coefficient-height budget; the stronger fourth-power
+budget is a separate assertion.
 -/
 
 noncomputable section
@@ -23,9 +25,10 @@ open Polynomial Complex Matrix
 open Interpolation
 open scoped Classical
 
-/-- The remaining qualitative rank assertion for the concrete full odd
-Hermite jet matrix. Its coefficients are actual common representatives
-of the Taylor coefficients, with the fixed denominator constructed in
+/-- The qualitative rank assertion for the concrete full odd
+Hermite jet matrix, proved in the later `HermiteOddJetRank` module. Its
+coefficients are actual common representatives of the Taylor coefficients,
+with the fixed denominator constructed in
 `HermiteJetDenominator`. No numerical bound is requested here. -/
 def HermiteOddJetSurjectivity : Prop :=
   ∀ n b : ℕ, 2 ≤ b → n = 2*b →

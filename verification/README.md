@@ -21,7 +21,7 @@ bash verification/check.sh
 
 The script checks that [Laguerre.lean](../Laguerre.lean) imports every project
 module, builds the project and vendored quantitative PNT and Jordan modules in
-dependency order, builds the library entry point, runs the transitive axiom audit, and recomputes the Appendix B
+dependency order, builds the library entry point, checks the public theorem contracts, runs the transitive axiom audit, and recomputes the Appendix B
 certificate. The [GitHub Actions workflow](../.github/workflows/verify.yml)
 runs the same command on pushes and pull requests.
 
@@ -36,19 +36,41 @@ A theorem may still be conditional on an explicit mathematical hypothesis.
 That hypothesis belongs to the theorem's type and is not an axiom dependency.
 For this reason, a successful axiom audit does not establish that Theorem 1.1
 has been proved unconditionally. The strongest current reduction is in
-[MainFiniteJets.lean](../Laguerre/MainFiniteJets.lean). Its inputs are
-`MatveevRationalEstimate`, `NondiagonalPrimitiveClassification`,
-`SimultaneousRationalLogarithmLowerBound`, and
-`HermiteOddJetSurjectivity`. The last assertion asks only for surjectivity of
-the concrete finite rational odd-jet matrix. Actual common integral Taylor
-representatives, all denominator and coefficient-height bounds, bounded
-integer lifts, analytic jets and the imaginary height deduction are proved.
-The [continuation audit](CONTINUATION_2026-11-27.md) records the exact boundary.
+[MainLogarithmic.lean](../Laguerre/MainLogarithmic.lean). Its two inputs are
+`MatveevRationalEstimate` and `SimultaneousRationalLogarithmLowerBound`.
+Finite-group classification and Hermite odd-jet rank are not hypotheses.
+The complete analytic representation and all derivative signs in
+[RootModulusMain.lean](../Laguerre/RootModulusMain.lean) are unconditional for
+continuous actual root branches. Both arithmetic conclusions are
+unconditional when `log s<n^(1/8)` by
+[SubexponentialParameterArithmetic.lean](../Laguerre/SubexponentialParameterArithmetic.lean).
+The odd-degree unrestricted endpoint needs rational Matveev alone.
+
+[Statements.lean](Statements.lean) checks these mathematical types separately
+from the axiom traversal. The [continuation](CONTINUATION_2026-11-28.md),
+[Hermite rank proof](HERMITE_JET_PROOF.md),
+[measure proof](ROOT_MEASURE_PROOF.md), and
+[subexponential proof](SUBEXPONENTIAL_PARAMETER_PROOF.md) explain the completed
+arguments and their precise scope.
 The older interface in [Main.lean](../Laguerre/Main.lean) remains available.
 The [main README](../README.md) and [REVIEW.md](REVIEW.md) explain the scope of
 the completed theorems and the remaining constructions.
 
 ## Inspecting the mathematical statements
+
+The current endpoint contracts are checked automatically in `Statements.lean`.
+The following concise commands inspect the strongest results; the larger list
+below also records retained interfaces and intermediate theorems.
+
+```lean
+import Laguerre
+#check Laguerre.uniform_from_two_logarithmic_estimates
+#check Laguerre.odd_degree_uniform_from_matveev
+#check Laguerre.exists_subexponential_parameter_arithmetic
+#check Laguerre.root_modulus_theorem
+#print axioms Laguerre.uniform_from_two_logarithmic_estimates
+#print axioms Laguerre.root_modulus_theorem
+```
 
 After building, save the following in a temporary Lean file and run
 `lake env lean` on that file:
@@ -77,17 +99,23 @@ import Laguerre
 #check Laguerre.exists_subexponential_parameter_arithmetic_of_classification
 #check Laguerre.padeTable_subexponential_irreducible
 #check Laguerre.padeTable_cubic_parameter_arithmetic
+#check Laguerre.exists_polynomial_parameter_arithmetic
+#print axioms Laguerre.exists_polynomial_parameter_arithmetic
+#check Laguerre.padeTable_polynomial_parameter_arithmetic
+#check Laguerre.two_pretransitive_of_coprime_node
+#print axioms Laguerre.two_pretransitive_of_coprime_node
+#check Laguerre.exists_two_pretransitive_containsAlternating
 #check Laguerre.exists_small_parameter_arithmetic
 #print axioms Laguerre.exists_small_parameter_arithmetic
 #check Laguerre.padeTable_small_parameter_arithmetic
 
--- The exact remaining inputs to the current uniform reduction.
+-- Retained classification-based and earlier intermediate interfaces.
 #print Laguerre.MatveevRationalEstimate
-#print Laguerre.NondiagonalPrimitiveClassification
+#print Laguerre.InnerSoclePrimitiveClassification
 #print Laguerre.SimultaneousRationalLogarithmLowerBound
-#print Laguerre.HermiteOddJetSurjectivity
-#check Laguerre.uniform_from_matveev_nondiagonal_simultaneous_and_jet_surjectivity
-#print axioms Laguerre.uniform_from_matveev_nondiagonal_simultaneous_and_jet_surjectivity
+#check Laguerre.uniform_from_matveev_inner_socle_and_simultaneous
+#print axioms Laguerre.uniform_from_matveev_inner_socle_and_simultaneous
+#check Laguerre.padeTable_uniform_from_matveev_inner_socle_and_simultaneous
 #print Laguerre.BurnessGuralnickClassification
 #print Laguerre.BurnessGuralnickWreathClassification
 #print Laguerre.WeightedNearbyPowerEstimate
@@ -100,8 +128,20 @@ import Laguerre
 #print axioms Laguerre.generic_splittingField_galois_image_eq_top
 #check Laguerre.generic_root_adjoin_isAtom
 #check Laguerre.exists_bounded_integral_hermite_jet_representatives
-#check Laguerre.coarseIntegralHermiteJetInterpolation_of_surjectivity
-#print axioms Laguerre.coarseIntegralHermiteJetInterpolation_of_surjectivity
+
+-- The full odd rank and the actual integral jets are now proved.
+#print Laguerre.HermiteOddJetSurjectivity
+#check Laguerre.hermiteOddJetSurjectivity
+#print axioms Laguerre.hermiteOddJetSurjectivity
+#check Laguerre.coarseIntegralHermiteJetInterpolation
+#print axioms Laguerre.coarseIntegralHermiteJetInterpolation
+#check Laguerre.RootBlock.imaginary_block_height_sixth
+#print axioms Laguerre.RootBlock.imaginary_block_height_sixth
+
+-- The retained classification route is restricted to the actual simple socle.
+#check Laguerre.exists_rank_one_simple_socle_root_action
+#print axioms Laguerre.exists_rank_one_simple_socle_root_action
+#check Laguerre.exists_primitive_containsAlternating_of_inner_socle_classification
 
 -- Every surviving block has two translates; odd degree excludes this.
 #check Laguerre.exists_two_block_reduction_of_matveev
@@ -165,6 +205,16 @@ import Laguerre
 #check Laguerre.real_root_count_eq_negative_interval
 #check Laguerre.upper_half_plane_root_count_eq_negative_interval
 
+-- Sharp boundary support and a finite candidate, without a transform claim.
+#check Laguerre.upper_modulus_im_eq_zero_on_sharp_tail
+#check Laguerre.upper_modulus_boundary_im_support_subset
+#check Laguerre.exists_origin_root_holder_bound
+#check Laguerre.integrableOn_rootModulusBoundaryDensity
+#check Laguerre.rootBoundaryCandidateMeasure_isFinite
+#print axioms Laguerre.rootBoundaryCandidateMeasure_isFinite
+#check Laguerre.rootBoundaryCandidateMeasure_noAtoms
+#check Laguerre.real_derivative_ge_half_im_of_upperHalfPlane
+
 -- Actual degree-two representing measure and analytic consequences.
 #check Laguerre.quadraticRootMeasure_mass
 #check Laguerre.quadratic_root_modulus_measure_unique
@@ -179,24 +229,35 @@ does not discharge them.
 
 The cubic-range theorem has no unproved estimate among its arguments: it
 gives irreducibility and alternating containment for every positive integral
-`s≤n³/(10 log n)` beyond one degree threshold. The general theorem for all
-positive integral parameters remains conditional on the four inputs listed above.
+`s≤n³/(10 log n)` beyond one degree threshold. The new
+`exists_polynomial_parameter_arithmetic` proves both conclusions throughout
+`0<s≤n^A` for every fixed natural exponent `A`, with a threshold depending
+on `A`. It uses actual coprime-slope inertia packets and the elementary
+double-transitive small-support theorem, with no logarithmic-form or
+classification input. The exact quantifier order and Padé offsets are
+explained in [POLYNOMIAL_PARAMETER_PROOF.md](POLYNOMIAL_PARAMETER_PROOF.md).
+This does not give one threshold uniform in `A`. The general theorem for
+all positive integral parameters remains conditional on the two logarithmic inputs
+in `MainLogarithmic.lean`.
 
-The new finite group argument is also inspectable independently of the
+The exceptional-action exclusion is also inspectable independently of the
 arithmetic. Its sparse candidate set contains common fixed-subset counts for
 every finite group action satisfying the stated high common fixed fraction.
 Its proof uses orbit decompositions and a finite histogram count. The
 arithmetic theorem then constructs an actual inertia subgroup whose common
 fixed count avoids such a sparse set. Neither step assumes the universal
-primitive classification. Only the later alternating-containment theorem
-accepts that classification as an explicit argument.
+primitive classification. The final all-parameter primitive-to-alternating
+step of that route accepts the restricted classification as an explicit
+argument. The new double-transitive small-support route has a complete
+elementary proof and is used in the unconditional polynomial range.
 
 The two-block trace theorem derives the block-field membership, conjugate
 pair selection, integrality, and squared-norm conditions from an actual
-imaginary block. The current `coarseIntegralHermiteJetInterpolation_of_surjectivity`
-constructs bounded integer coefficient arrays and their actual analytic jets
-from `HermiteOddJetSurjectivity`; the finite matrix rank is the remaining
-geometric premise. The nearby-node witness constructs the actual independent
+imaginary block. The theorem `coarseIntegralHermiteJetInterpolation`
+constructs bounded integer coefficient arrays and their actual analytic jets,
+using the now-proved `hermiteOddJetSurjectivity`. The actual block bound is
+`log s<1000n⁶ log n`; the sharper fourth-power bound is not asserted by this
+construction. The nearby-node witness constructs the actual independent
 integers and controlled factorizations, and the quantitative basis and height
 arguments now derive `WeightedNearbyPowerEstimate` from the literal
 `SimultaneousRationalLogarithmLowerBound`. The latter universal estimate
@@ -223,8 +284,9 @@ certifies matrix ranks using nonzero minors modulo the prime `1000003`.
 The matrices for `n=4` and `n=6` have full row rank `34` and `111`.
 The `n=2` control has rank `4` with `5` rows; that degree is explicitly
 excluded from `HermiteOddJetSurjectivity`. These are independent finite
-calculations, not Lean proofs of the universal rank assertion. They are
-intentionally separate from the mandatory project build and axiom audit.
+calculations. The universal Lean proof is independently supplied by
+`hermiteOddJetSurjectivity`; it does not infer rank from these examples.
+The script remains separate from the mandatory project build and axiom audit.
 
 ## Mathematical coverage
 
@@ -234,7 +296,7 @@ Its prime-number-theorem proof is not replaced by an axiom. All fourteen
 vendored modules are included in the declaration audit, including declarations
 whose original namespace is global rather than `PrimeNumberTheoremAnd`.
 
-The two-module prime-cycle Jordan proof has its own [provenance record](../PrimeCycleJordan/PROVENANCE.md) and Apache 2.0 license. Every declaration is audited by source module, including declarations in the preserved `CFSG` namespace. No other part of the CFSG project is imported.
+The two-module prime-cycle Jordan proof has its own [provenance record](../PrimeCycleJordan/PROVENANCE.md) and Apache 2.0 license. Every declaration is audited by source module, including declarations in the preserved `CFSG` namespace. The local elementary commutator and conjugate-counting proofs have a separate [adaptation record](../third_party/DoubleTransitiveSupport_PROVENANCE.md). They are checked as `Laguerre` modules. No finite-simple-group classification theorem is imported from that external project.
 
 [REVIEW.md](REVIEW.md) gives the manuscript-to-code coverage and identifies
 the unfinished constructions. [AUDIT_2026-11-26.md](AUDIT_2026-11-26.md)

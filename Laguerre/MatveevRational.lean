@@ -15,7 +15,7 @@ this single rational-base statement by a proved specialization.
 Reference: E. M. Matveev, "An explicit lower bound for a homogeneous
 rational linear form in logarithms of algebraic numbers. II",
 Izvestiya: Mathematics 64 (2000), Corollary 2.3, p. 1219.
-https://www.mathnet.ru/links/5646f8921f46364ead641a660a874d86/im314_eng.pdf
+https://www.mathnet.ru/eng/im314
 For `D = κ = 1`, the second permitted constant is `2^(6t+20)`.
 Ordering the heights with the largest last bounds Matveev's weighted
 parameter `B_M` by `B* = max(1, max_i |c_i|)`; the coefficient hypothesis

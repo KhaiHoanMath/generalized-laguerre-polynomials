@@ -44,5 +44,6 @@ while IFS= read -r module; do
   lake build "$module"
 done <<< "$module_order"
 lake build
+lake env lean verification/Statements.lean
 lake env lean verification/Audit.lean
 python3 verification/appell_certificate.py

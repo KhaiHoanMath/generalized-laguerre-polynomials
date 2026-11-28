@@ -4,13 +4,18 @@ import Laguerre.HermiteJetSurjectivity
 import Laguerre.PadeTable
 
 /-!
-# Uniform arithmetic from the remaining universal and finite inputs
+# Uniform arithmetic from universal inputs and explicit finite-jet interfaces
 
-This is the assembly after constructing the nearby logarithmic
-coordinates and all analytic data of the imaginary quadratic argument.
-The four remaining inputs are stated independently of the target
-arithmetic conclusion. Each is an explicit theorem argument, so this
-file does not assert an unconditional proof of Theorem 1.1.
+This file preserves the fourth-power and sixth-power interpolation
+assemblies and the concrete rank interface. The rank argument appearing
+in the last two theorems is now supplied by `HermiteOddJetRank`; the
+sixth-power interpolation conclusion is consequently a theorem.
+`MainProvedJets` discharges that argument and restricts the remaining
+classification input to elements of a simple socle.
+
+The three universal logarithmic and classification inputs remain explicit.
+The stronger fourth-power interpolation budget is also kept as a separate
+interface. No unconditional proof of Theorem 1.1 is asserted here.
 -/
 
 namespace Laguerre
@@ -99,10 +104,11 @@ theorem padeTable_uniform_of_matveev_nondiagonal_simultaneous_and_coarse_finite_
     hMat hClass hSL hJets
   exact ⟨N, padeTable_uniform hN⟩
 
-/-- The strongest current uniform assembly. The entire quantitative and
-analytic imaginary-block construction is supplied by the proved reduction
-from surjectivity of the concrete finite odd-jet matrix. The four displayed
-inputs remain unproved; in particular, this is a conditional theorem. -/
+/-- The uniform assembly with an explicit concrete rank argument.
+The rank argument is proved by `Laguerre.hermiteOddJetSurjectivity` in
+`HermiteOddJetRank`; `MainProvedJets` supplies the resulting three-input
+assembly. The logarithmic and classification statements are still
+hypotheses, so this theorem is conditional. -/
 theorem uniform_from_matveev_nondiagonal_simultaneous_and_jet_surjectivity
     (hMat : MatveevRationalEstimate) (hClass : NondiagonalPrimitiveClassification)
     (hSL : SimultaneousRationalLogarithmLowerBound)
@@ -111,8 +117,9 @@ theorem uniform_from_matveev_nondiagonal_simultaneous_and_jet_surjectivity
   exact uniform_from_matveev_nondiagonal_simultaneous_and_coarse_finite_jets
     hMat hClass hSL (coarseIntegralHermiteJetInterpolation_of_surjectivity hRank)
 
-/-- Corollary 1.4 for both actual normalized Padé polynomials, reduced to
-the same four inputs as the strongest current Theorem 1.1 interface. -/
+/-- Corollary 1.4 for both actual normalized Padé polynomials with the
+explicit rank argument retained for compatibility. `MainProvedJets`
+discharges it using the proved concrete rank theorem. -/
 theorem padeTable_uniform_of_matveev_nondiagonal_simultaneous_and_jet_surjectivity
     (hMat : MatveevRationalEstimate) (hClass : NondiagonalPrimitiveClassification)
     (hSL : SimultaneousRationalLogarithmLowerBound)

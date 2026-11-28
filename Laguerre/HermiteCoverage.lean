@@ -1,4 +1,4 @@
-import Laguerre.HermiteRemainder
+import Laguerre.HermiteScalingLimit
 
 /-!
 # Every Laguerre root is represented by a Hermite branch
@@ -135,7 +135,7 @@ theorem modulus_remainder_of_hermite_matching {f Q : ℂ → ℂ} {ε : ℝ} {θ
 /-- Every prescribed Laguerre root at a positive parameter belongs to one
 of the global Hermite branches.  Its modulus continuation therefore has
 both the exact asymptotic constant and the uniform `O(1/s)` remainder. -/
-theorem exists_root_modulus_through_with_hermite_asymptotics {n : ℕ}
+theorem exists_root_modulus_through_with_hermite_asymptotics_and_scaling {n : ℕ}
     {s₀ : ℝ} (hs₀ : 0 < s₀) {z₀ : ℂ} (hz₀ : (H n (s₀:ℂ)).IsRoot z₀) :
     ∃ z : ℂ, ∃ F G Q : ℂ → ℂ,
       aeval z (Hermite.hermite n)=0 ∧
@@ -148,7 +148,8 @@ theorem exists_root_modulus_through_with_hermite_asymptotics {n : ℕ}
       Tendsto (fun s => Q s-s) (cocompact ℂ ⊓ 𝓟 Complex.slitPlane)
         (𝓝 ((((n:ℝ)-1)/3+z.im^2/6:ℝ):ℂ)) ∧
       (fun s => Q s-s-((((n:ℝ)-1)/3+z.im^2/6:ℝ):ℂ))
-        =O[cocompact ℂ ⊓ 𝓟 Complex.slitPlane] (fun s => (1:ℂ)/s) := by
+        =O[cocompact ℂ ⊓ 𝓟 Complex.slitPlane] (fun s => (1:ℂ)/s) ∧
+      Tendsto (fun s : ℝ => (F s+(s : ℂ))/(Real.sqrt s : ℂ)) atTop (𝓝 z) := by
   classical
   have hn : 0 < n := by
     by_contra h
@@ -206,10 +207,34 @@ theorem exists_root_modulus_through_with_hermite_asymptotics {n : ℕ}
       (hF i).continuousOn hF₀.continuousOn (fun s hs => (hr i s hs).1)
       (fun s hs => (hF₀r s hs).1) ht (congrArg Subtype.val hi)
   refine ⟨z i,F i,G i,Q i,hz i,hF i,hG i,hQ i,
-    (he hs₀slit).trans hF₀base,hr i,hreal i,?_,?_⟩
+    (he hs₀slit).trans hF₀base,hr i,hreal i,?_,?_,?_⟩
   · exact modulus_limit_of_hermite_matching (hε i)
       (fun v hv => (hmatch i v hv).2.2) (hlim i)
   · exact modulus_remainder_of_hermite_matching (hε i) (hf i)
       (fun v hv => (hmatch i v hv).2.2) (hlim i)
+
+  · simpa only [hf0 i] using root_scaling_limit_of_hermite_matching (hε i)
+      (hf i).continuousAt (fun v hv => (hmatch i v hv).1)
+
+/-- Compatibility wrapper for the modulus limit and remainder. The
+stronger theorem additionally identifies the actual root's Hermite zero
+by its first-order scaling limit. -/
+theorem exists_root_modulus_through_with_hermite_asymptotics {n : ℕ}
+    {s₀ : ℝ} (hs₀ : 0 < s₀) {z₀ : ℂ} (hz₀ : (H n (s₀:ℂ)).IsRoot z₀) :
+    ∃ z : ℂ, ∃ F G Q : ℂ → ℂ,
+      aeval z (Hermite.hermite n)=0 ∧
+      AnalyticOnNhd ℂ F Complex.slitPlane ∧
+      AnalyticOnNhd ℂ G Complex.slitPlane ∧
+      AnalyticOnNhd ℂ Q Complex.slitPlane ∧ F s₀=z₀ ∧
+      (∀ s ∈ Complex.slitPlane, (H n s).IsRoot (F s) ∧
+        (H n s).IsRoot (G s) ∧ Q s≠0 ∧ (Q s)^2=F s*G s) ∧
+      (∀ s : ℝ, 0 < s → Q s=(‖F s‖:ℂ)) ∧
+      Tendsto (fun s => Q s-s) (cocompact ℂ ⊓ 𝓟 Complex.slitPlane)
+        (𝓝 ((((n:ℝ)-1)/3+z.im^2/6:ℝ):ℂ)) ∧
+      (fun s => Q s-s-((((n:ℝ)-1)/3+z.im^2/6:ℝ):ℂ))
+        =O[cocompact ℂ ⊓ 𝓟 Complex.slitPlane] (fun s => (1:ℂ)/s) := by
+  obtain ⟨z,F,G,Q,hz,hF,hG,hQ,hbase,hr,hreal,hlim,hrem,_⟩ :=
+    exists_root_modulus_through_with_hermite_asymptotics_and_scaling hs₀ hz₀
+  exact ⟨z,F,G,Q,hz,hF,hG,hQ,hbase,hr,hreal,hlim,hrem⟩
 
 end Laguerre

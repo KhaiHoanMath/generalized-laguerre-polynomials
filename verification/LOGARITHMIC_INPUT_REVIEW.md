@@ -1,6 +1,6 @@
 # Review of candidate logarithmic-form dependencies
 
-Reviewed on **2026-11-27**. None of the external developments below has been
+Reviewed on **2026-11-27**, updated on **2026-11-28**. None of the external developments below has been
 imported into this repository. This is a source and parameter review, not a
 claim that all of their transitive dependencies have been rebuilt with this
 project's Lean version.
@@ -32,6 +32,47 @@ The dependence on the data matters in two distinct places.
 Thus an ineffective constant for each fixed family, a qualitative
 nonvanishing theorem, or an explicit estimate with unsuitable height
 dependence cannot simply replace the current hypothesis.
+
+The current uniform endpoint is
+`MainLogarithmic.uniform_from_two_logarithmic_estimates`. Its only external
+mathematical premises are `MatveevRationalEstimate` and
+`SimultaneousRationalLogarithmLowerBound`. The classification premise from
+the earlier endpoint has been removed using the proved coprime-inertia and
+width-counting arguments. Neither logarithmic premise is an axiom declaration.
+
+## Elementary logarithmic results proved in this repository
+
+`RationalLogGap.lean` now proves, for every finite family of positive natural
+numerators and denominators and arbitrary signed integral coefficients,
+
+```text
+Lambda = sum_i c_i (log a_i - log b_i) != 0,
+log a_i <= A_i, log b_i <= A_i
+  ==> log |Lambda| > -sum_i |c_i| A_i.
+```
+
+The theorem is `rational_log_form_elementary_lower_bound`. It permits
+cancellation and unreduced rational bases. Its proof writes the exponential
+of the form as a ratio of two positive integers, uses their integer
+separation, and bounds both logarithmic heights. It does not invoke a
+transcendence theorem.
+
+The same module proves the exact requested Matveev inequality whenever this
+elementary height sum fits within the Matveev budget, and supplies two concrete
+sufficient conditions. The strongest bounded-coefficient endpoint is
+`matveev_of_coefficient_bound_le_two_pow_twenty_six`: for arbitrary finite
+rank, the original height floor `A_i >= 4/25`, and
+`1 <= B <= 2^26`, the full inequality with the constant `2^(6*t+20)` holds,
+including cancellation. This uses
+`sum_i (64 A_i) <= product_i (64 A_i)` and the positive height floor.
+The other sufficient condition, `matveev_of_coefficient_budget`, assumes
+`A_i >= 1` and `B*t <= 2^(6*t+20)*(1+log B)`.
+
+All four public endpoints compile on this project's pinned Lean **4.33.1**.
+Their transitive axiom checks report only `propext`, `Classical.choice`, and
+`Quot.sound`. The unrestricted Matveev proposition remains open: the
+elementary bound depends linearly on the coefficient sizes, whereas the
+required uniform bound depends logarithmically on their maximum.
 
 ## Candidate sources and their exact limitations
 
@@ -275,20 +316,56 @@ No estimate is declared as an axiom.
 A further candidate was inspected at
 [`SkidanovAlex/leaneval-deepseek`](https://github.com/SkidanovAlex/leaneval-deepseek/tree/896822d055dbaee35de1ca04cf46c2bf203000c9/bakerWustholz_linearForms_logs),
 pinned to commit `896822d055dbaee35de1ca04cf46c2bf203000c9`.
-Its endpoint is `Work.BW.bw_holds`. The inspected dependency closure contains
-989 source modules. A lexical source audit found no explicit proof holes,
+Its internal endpoint is `Work.BW.bw_holds`, and its submitted endpoint is
+`Submission.bakerWustholz_linearForms_logs`. The complete recorded closure
+contains **991 candidate modules and one statement fixture**. The fixture is
+the unchanged mathematical statement from
+[`ChallengeDeps.lean`](https://github.com/leanprover/lean-eval/blob/f03b744959aac50ab1dd8ee2d4dd4397df5d4e6f/generated/bakerWustholz_linearForms_logs/ChallengeDeps.lean),
+with only a trailing newline added. Candidate files were compared with the
+pinned Git blobs; the upstream Apache-2.0 license and notice were preserved
+in the separate experiment. A lexical source audit found no explicit proof holes,
 added axioms, unsafe declarations, or evaluation-based proof bypasses.
 This source audit is not a kernel verification of the final theorem.
 
-The candidate targets Lean 4.35.0-rc3 and a later Mathlib. A separate scratch
-compatibility experiment on this repository's unchanged pins successfully
-compiled a prefix of 260 source modules. The final Baker–Wüstholz endpoint
-was not reached. The port and candidate are not imported, vendored, or counted
-in the project proof audit.
+The source targets Lean **4.35.0-rc3**, with Mathlib pinned in the experiment to
+`5e0c4e5239cb0a2d86d68a884bf52cfd963fce22`. The experiment is separate from this
+repository and does not change its Lean **4.33.1** or Mathlib pins. Deterministic
+amalgamation records the source hashes, injective private-name replacements,
+nineteen duplicate public-helper renamings, eight qualified `Finset` opens,
+and four explicit closures of original end-of-file scopes. None of these
+transformations changes a mathematical statement or supplies a proof hole.
+
+The newer resource-bounded checking route uses selective Mathlib imports and
+Lean's module visibility. At this update, `BWPublic000` through `BWPublic003`
+have completed successfully, covering the first **240 source modules** in
+the recorded dependency order. Later chunks are not certified by that
+prefix. Earlier non-module checkpoints and an interrupted tail run also
+do not establish the endpoint. In particular, there is **no successful
+kernel check or transitive axiom audit of the final Baker–Wüstholz theorem**
+to report from this experiment.
+
+The isolated backport check also identified a missing later-Mathlib symmetric
+polynomial evaluation module and older API differences, including
+`Multiset.esymm_of_card_lt` and `Polynomial.scaleRoots_aeval_smul`. That one
+evaluation module, with three elementary compatibility lemmas, and a selective
+import prelude have now compiled separately on 4.33.1. This is not a compatible
+build of the Baker–Wüstholz proof itself: a successful check on 4.35 would still
+require the complete port and a new endpoint audit on the project's pins.
+The candidate, transformed source, and
+research build artifacts are not imported, vendored, or counted in this
+repository's proof audit.
 
 The candidate's rank-dependent constant has different growth from the exact
-uniform `MatveevRationalEstimate` budget. Therefore even a completely checked
-port would not immediately prove that proposition. An at-most-eight-term
-application could use a larger absolute constant, and explicit conditional
-bridges for that application were checked separately, but no unconditional
-many-block bound or uniform theorem is claimed from this incomplete port.
+uniform `MatveevRationalEstimate` budget. Specifically its factor
+`18*(t+1)!*t^(t+1)*(32*d)^(t+2)*log(2*t*d)` has order
+`exp(O(t log t))` in the rank, rather than the exponential rank factor needed
+by the varying-prime argument. Therefore even a completely checked port
+would not immediately prove that proposition. An at-most-eight-term rational
+application could use the absolute constant `2^128` with height caps at least
+one. The rational specialization and finite constant comparison were checked
+as conditional lemmas in the separate experiment, but no unconditional
+many-block bound or uniform theorem is claimed from the incomplete endpoint
+verification. A single-form Baker–Wüstholz bound also does not supply the
+simultaneous estimate above: the nearby-node argument uses the eighth root
+of a product of several large heights, which cannot be recovered by simply
+applying a single-form bound to each row.
