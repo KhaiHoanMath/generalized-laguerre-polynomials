@@ -16,10 +16,10 @@ $$
 There is also an **unconditional subexponential parameter range** for both arithmetic conclusions: one absolute degree threshold works whenever
 
 $$
-\log s<n^{1/8}.
+\log s\le \frac{1}{16}n^{1/4}\log n.
 $$
 
-The threshold is chosen before both the degree and the positive integral parameter. This contains every fixed logarithmic-power and polynomial parameter range eventually; it still does not cover arbitrary `s`.
+The threshold is chosen before both the degree and the positive integral parameter. The sharper exact statement allows `log(s+n)/log n≤(n/4800)^(1/4)`. This enlarges the previous eighth-root range and contains every fixed logarithmic-power and polynomial parameter range eventually; it still does not cover arbitrary `s`.
 
 ## Main results
 
@@ -28,7 +28,8 @@ Declaration names are in namespace `Laguerre`. The linked source gives each exac
 | Manuscript result | Public Lean declaration | Scope |
 | --- | --- | --- |
 | Theorem 1.1: uniform irreducibility and alternating containment | `uniform_from_two_logarithmic_estimates` | [All positive integral parameters, conditional on the two logarithmic inputs below](Laguerre/MainLogarithmic.lean) |
-| Theorem 1.1: unconditional subexponential region | `exists_subexponential_parameter_arithmetic` | [One threshold for `log s<n^(1/8)`](Laguerre/SubexponentialParameterArithmetic.lean) |
+| Theorem 1.1: unconditional fourth-root height region | `exists_quarter_root_height_arithmetic`, `exists_quarter_parameter_arithmetic` | [One threshold for the exact quotient cutoff and the simpler bound above](Laguerre/QuarterRootParameterArithmetic.lean) |
+| Theorem 1.1: previous eighth-root region | `exists_subexponential_parameter_arithmetic` | [One threshold for `log s<n^(1/8)`](Laguerre/SubexponentialParameterArithmetic.lean) |
 | Theorem 1.1: explicit logarithmic-power region | `exists_polylog_parameter_arithmetic` | [One threshold for `log s≤(log n)^6`, without external inputs](Laguerre/PolylogParameterArithmetic.lean) |
 | Theorem 1.1: entire upper parameter range | `exists_arithmetic_of_logarithms_above_sixth` | [All `log s≥(log n)^6`, with no upper bound on `s`; only the two logarithmic estimates](Laguerre/HighParameterAlternating.lean) |
 | Theorem 1.1 in odd degree | `odd_degree_uniform_from_matveev` | [Rational Matveev alone; no simultaneous estimate or classification](Laguerre/PrimitiveMatveev.lean) |
@@ -38,7 +39,8 @@ Declaration names are in namespace `Laguerre`. The linked source gives each exac
 | Theorem 1.3: root-modulus representation, mass, and derivative signs | `root_modulus_theorem` | [Proved for every continuous actual root branch and every `n≥2`](Laguerre/RootModulusMain.lean) |
 | Exact root-modulus density, support, and mass bounds | `OrderedRootLogFamily.sharp_root_modulus_theorem` | [Explicit boundary density, exact support `[0,n−1−j]`, and both strict bounds for every ordered branch](Laguerre/RootModulusSharpMain.lean) |
 | Corollary 1.4: exponential Padé table | `padeTable_uniform_from_two_logarithmic_estimates` | [The same two logarithmic inputs as the unrestricted arithmetic theorem](Laguerre/MainLogarithmic.lean) |
-| Corollary 1.4: unconditional subexponential regions | `padeTable_subexponential_parameter_arithmetic` | [Both normalized polynomials, with the exact shifts `b+1` and `a+1`](Laguerre/SubexponentialParameterArithmetic.lean) |
+| Corollary 1.4: unconditional fourth-root regions | `padeTable_quarter_parameter_arithmetic` | [Both normalized polynomials, with exact shifts and the enlarged logarithmic bounds](Laguerre/QuarterRootParameterArithmetic.lean) |
+| Corollary 1.4: previous eighth-root regions | `padeTable_subexponential_parameter_arithmetic` | [Both normalized polynomials, with the exact shifts `b+1` and `a+1`](Laguerre/SubexponentialParameterArithmetic.lean) |
 | Generic Galois group | `generic_splittingField_galois_image_eq_top` | [Full symmetric action over the rational function field, in every characteristic-zero base field and `n≥2`](Laguerre/GenericGalois.lean) |
 | Small-degree irreducibility | `irreducible_H_three`, `irreducible_H_four` | [Every positive integral parameter, without an external arithmetic input](Laguerre/SmallDegree.lean) |
 
@@ -58,6 +60,8 @@ The current unrestricted endpoint has type
 | --- | --- |
 | `MatveevRationalEstimate` | [Rational linear forms in logarithms](Laguerre/MatveevRational.lean), with the stated dependence on the number of terms and unbounded integral coefficients. [Matveev, Corollary 2.3](https://www.mathnet.ru/eng/im314). The estimate is proved for coefficient bound `B≤2^26` in [RationalLogGap](Laguerre/RationalLogGap.lean); the unrestricted version has not been formalized here. |
 | `SimultaneousRationalLogarithmLowerBound` | [The precise simultaneous lower bound](Laguerre/SimultaneousLogarithmInput.lean) for independent rational bases and a full-row-rank rational coefficient matrix. The nearby-node bases, rank, denominator, height bounds, and final reduction are proved. [Primary statement used: Stewart, Lemma 1](https://uwaterloo.ca/pure-mathematics/sites/default/files/uploads/documents/aa133-2-01.pdf). The lower bound itself has not been formalized here. |
+
+The group-height proofs now also expose [a smaller fixed-rank interface](Laguerre/FixedRationalLogarithms.lean): an estimate for at most eight rational logarithms with any fixed positive coefficient. [FixedLogarithmGalois](Laguerre/FixedLogarithmGalois.lean) derives primitive alternating containment and the two-block reduction from that interface alone. [NearbyPairLogarithms](Laguerre/NearbyPairLogarithms.lean) cancels the reference term between two nodes and uses at most seven bases. This gives [primitivity and alternating containment for irreducible members with `log s≤n√n`, and excludes every real quadratic two-block](Laguerre/FixedLogarithmRealBlocks.lean), using the fixed-eight input alone. That estimate remains an explicit hypothesis; these reductions do not discharge the varying-rank estimate used for irreducibility.
 
 The earlier classification-based interfaces remain available for compatibility. Their classification propositions are not used as hypotheses of `uniform_from_two_logarithmic_estimates`.
 
@@ -99,7 +103,10 @@ which fits the proved nearby-node window `log s≤n^7`. The manuscript's sharper
 
 ### Coprime widths and unconditional arithmetic
 
-The main counting proof chooses widths coprime to every possible positive large-prime valuation. For bounded valuation exponent it uses the fixed-polynomial theorem. At moderate exponent it counts coprime residue classes modulo a primorial, using the elementary bound `primorial(E)≤2√E·φ(primorial(E))`. At larger exponent it counts distinct semiprime widths. Maximal-valuation deletion leaves an actual prime `p>n` at one of these nodes. This first proves the region `log s≤(log n)^6` and then `log s≤n^ε` for some absolute `ε>0`. Adding all prime widths above `n^(1/8)` to the semiprime widths leaves a proved surplus of `n/(2000 log n)` over the exact `π(n)` deletion budget. This extends both arithmetic conclusions to the full region `log s<n^(1/8)`. [Counting and assembly](Laguerre/PolylogParameterArithmetic.lean) · [Full subexponential proof](verification/SUBEXPONENTIAL_PARAMETER_PROOF.md)
+The new [fourth-root proof](verification/QUARTER_ROOT_PARAMETER_PROOF.md) uses the existing Farey factor-degree dichotomy at its full cutoff. The Padé tangent bound rules out its small-degree alternative. A larger prime-and-semiprime family, with all prime factors above `n^(1/4)`, leaves a surplus of `n/(2000 log n)` over the exact `π(n)` deletion budget. The actual ceiling on valuations stays below `n^(1/4)`, and the existing square-root primitivity theorem applies. This proves both conclusions without logarithmic-form or classification premises whenever `log(s+n)/log n≤(n/4800)^(1/4)`.
+
+
+The main counting proof chooses widths coprime to every possible positive large-prime valuation. For bounded valuation exponent it uses the fixed-polynomial theorem. At moderate exponent it counts coprime residue classes modulo a primorial, using the elementary bound `primorial(E)≤2√E·φ(primorial(E))`. At larger exponent it counts distinct semiprime widths. Maximal-valuation deletion leaves an actual prime `p>n` at one of these nodes. This first proves the region `log s≤(log n)^6` and then `log s≤n^ε` for some absolute `ε>0`. Adding all prime widths above `n^(1/8)` to the semiprime widths leaves a proved surplus of `n/(2000 log n)` over the exact `π(n)` deletion budget. That earlier construction proves both arithmetic conclusions for `log s<n^(1/8)`; the fourth-root construction above enlarges this region. [Counting and assembly](Laguerre/PolylogParameterArithmetic.lean) · [Full subexponential proof](verification/SUBEXPONENTIAL_PARAMETER_PROOF.md)
 
 ### A growing exponent with one threshold
 
@@ -137,10 +144,10 @@ The audit permits only `propext`, `Classical.choice`, and `Quot.sound`. Inspect 
 ```lean
 import Laguerre
 #check Laguerre.root_modulus_theorem
-#check Laguerre.exists_subexponential_parameter_arithmetic
+#check Laguerre.exists_quarter_parameter_arithmetic
 #check Laguerre.uniform_from_two_logarithmic_estimates
 #print axioms Laguerre.root_modulus_theorem
 #print axioms Laguerre.hermiteOddJetSurjectivity
 ```
 
-[Verification details](verification/README.md) · [Manuscript coverage](verification/REVIEW.md) · [Continuation record](verification/CONTINUATION_2026-11-28.md) · [PNT provenance](PrimeNumberTheoremAnd/PROVENANCE.md) · [Jordan provenance](PrimeCycleJordan/PROVENANCE.md) · [Finite-group source provenance](third_party/SocleProduct_PROVENANCE.md)
+[Verification details](verification/README.md) · [Manuscript coverage](verification/REVIEW.md) · [Latest arithmetic proof](verification/QUARTER_ROOT_PARAMETER_PROOF.md) · [Continuation record](verification/CONTINUATION_2026-11-28.md) · [PNT provenance](PrimeNumberTheoremAnd/PROVENANCE.md) · [Jordan provenance](PrimeCycleJordan/PROVENANCE.md) · [Finite-group source provenance](third_party/SocleProduct_PROVENANCE.md)

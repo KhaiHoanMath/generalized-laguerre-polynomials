@@ -1,13 +1,14 @@
 import Laguerre.BlockHeightLogForm
-import Laguerre.MatveevRational
+import Laguerre.FixedRationalLogarithms
 
 /-!
 # The many-block parameter bound from rational logarithmic forms
 
 The actual block action supplies the arithmetic witness, the audited PNT
 supplies its uniform degree cutoff, and the finite logarithmic-form
-calculation gives `log s ≤ C (log n)^9`. The only unproved input of this
-theorem is the explicitly stated universal rational-base Matveev bound.
+calculation gives `log s ≤ C (log n)^9`. The logarithmic input is isolated as an estimate for at most eight
+rational bases with an arbitrary fixed positive coefficient. The original
+Matveev-based API is retained as a specialization.
 -/
 
 noncomputable section
@@ -18,6 +19,9 @@ open scoped Classical
 /-- An absolute integer coefficient in the many-block parameter bound.
 No attempt is made to optimize the corollary's numerical constant. -/
 def blockHeightConstant : ℕ := 24000*2^68
+
+/-- The same height coefficient for an arbitrary fixed-eight estimate. -/
+def blockHeightConstantFor (C : ℕ) : ℕ := 24000*C
 
 namespace BlockHeightWitness
 
@@ -41,10 +45,11 @@ private theorem log_parameter_sum_le (hs : 0<s) (hu : 1≤Real.log (n:ℝ))
 
 /-- The nonzero logarithmic form gives the scalar inequality from which
 the degree-only absorption argument follows. -/
-theorem parameter_log_inequality (hMat : MatveevRationalEstimate)
+theorem parameter_log_inequality_of_eight {C : ℕ} (hC : 0 < C)
+    (hEight : FixedEightRationalLogarithmEstimate C)
     (hs : 0<s) (hu : 1≤Real.log (n:ℝ))
     (hL : 2*Real.log (n:ℝ)<Real.log s) :
-    Real.log s < (blockHeightConstant:ℝ)*(Real.log n)^9*
+    Real.log s < (blockHeightConstantFor C:ℝ)*(Real.log n)^9*
       max 1 (Real.log s/(n:ℝ)) := by
   let u := Real.log (n:ℝ)
   let L := Real.log (s:ℝ)
@@ -137,7 +142,7 @@ theorem parameter_log_inequality (hMat : MatveevRationalEstimate)
   have hprod : (∏ i : ι, A i) =
       1000*u^2*max 1 (2*L/(P:ℝ))*u^E.card := by
     simp [ι,Fintype.prod_option,A,mul_assoc]
-  have hform := hMat.eight a b c A (P:ℝ) hcard ha hb hA hP1 hc
+  have hform := hEight ι a b c A (P:ℝ) hcard ha hb hA hP1 hc
     (by rw [hsum]; exact (W.logForm_pos hs).ne')
   rw [hsum,abs_of_pos (W.logForm_pos hs),hprod] at hform
   have hupper := W.log_logForm_le hs
@@ -148,17 +153,17 @@ theorem parameter_log_inequality (hMat : MatveevRationalEstimate)
     linarith
   have hpow : u^E.card≤u^6 := pow_le_pow_right₀ hu W.exceptionalPrimes_card
   have hmax0 : 0≤max 1 (2*L/(P:ℝ)) := (show (0:ℝ)≤1 by norm_num).trans (le_max_left ..)
-  have hbound : (2:ℝ)^68*(1000*u^2*max 1 (2*L/(P:ℝ))*u^E.card)*
-      (1+Real.log P) ≤ (2:ℝ)^68*2000*u^9*max 1 (2*L/(P:ℝ)) := by
+  have hbound : (C:ℝ)*(1000*u^2*max 1 (2*L/(P:ℝ))*u^E.card)*
+      (1+Real.log P) ≤ (C:ℝ)*2000*u^9*max 1 (2*L/(P:ℝ)) := by
     have hlog0 : 0≤1+Real.log (P:ℝ) := by linarith [Real.log_nonneg hP1]
     have h₁ := mul_le_mul_of_nonneg_left hpow
-      (show 0≤(2:ℝ)^68*(1000*u^2*max 1 (2*L/(P:ℝ))) by positivity)
+      (show 0≤(C:ℝ)*(1000*u^2*max 1 (2*L/(P:ℝ))) by positivity)
     have h₂ := mul_le_mul h₁ hlogP hlog0
-      (show 0≤(2:ℝ)^68*(1000*u^2*max 1 (2*L/(P:ℝ)))*u^6 by positivity)
+      (show 0≤(C:ℝ)*(1000*u^2*max 1 (2*L/(P:ℝ)))*u^6 by positivity)
     calc
-      _ = ((2:ℝ)^68*(1000*u^2*max 1 (2*L/(P:ℝ)))*u^E.card)*
+      _ = ((C:ℝ)*(1000*u^2*max 1 (2*L/(P:ℝ)))*u^E.card)*
           (1+Real.log P) := by ring
-      _ ≤ ((2:ℝ)^68*(1000*u^2*max 1 (2*L/(P:ℝ)))*u^6)*(2*u) := h₂
+      _ ≤ ((C:ℝ)*(1000*u^2*max 1 (2*L/(P:ℝ)))*u^6)*(2*u) := h₂
       _ = _ := by ring
   have hmax : max 1 (2*L/(P:ℝ)) ≤ 6*max 1 (L/(n:ℝ)) := by
     apply max_le
@@ -171,29 +176,34 @@ theorem parameter_log_inequality (hMat : MatveevRationalEstimate)
       convert h using 1
       ring
   have hbound₂ := mul_le_mul_of_nonneg_left hmax
-    (show 0≤(2:ℝ)^68*2000*u^9 by positivity)
-  have hfinal : L < (24000*(2:ℝ)^68)*u^9*max 1 (L/(n:ℝ)) := by
+    (show 0≤(C:ℝ)*2000*u^9 by positivity)
+  have hfinal : L < (24000*(C:ℝ))*u^9*max 1 (L/(n:ℝ)) := by
     change 2*u<L at hL
     nlinarith only [hform,hupper,hbound,hbound₂,hL]
-  simpa only [blockHeightConstant,Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat,u,L] using hfinal
+  simpa only [blockHeightConstantFor,Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat,u,L] using hfinal
 
 /-- Absorbing the parameter on the right gives the actual logarithmic
 height bound once the degree dominates the fixed coefficient. -/
-theorem parameter_log_bound (hMat : MatveevRationalEstimate)
+theorem parameter_log_bound_of_eight {C : ℕ} (hC : 0 < C)
+    (hEight : FixedEightRationalLogarithmEstimate C)
     (hs : 0<s) (hu : 1≤Real.log (n:ℝ))
-    (hdegree : (blockHeightConstant:ℝ)*(Real.log n)^9 < n) :
-    Real.log s ≤ (blockHeightConstant:ℝ)*(Real.log n)^9 := by
-  let K := (blockHeightConstant:ℝ)*(Real.log n)^9
-  have hK : 0<K := by dsimp [K,blockHeightConstant]; positivity
+    (hdegree : (blockHeightConstantFor C:ℝ)*(Real.log n)^9 < n) :
+    Real.log s ≤ (blockHeightConstantFor C:ℝ)*(Real.log n)^9 := by
+  let K := (blockHeightConstantFor C:ℝ)*(Real.log n)^9
+  have hK : 0<K := by dsimp [K,blockHeightConstantFor]; positivity
   have hn : (0:ℝ)<n := hK.trans hdegree
   by_cases hsmall : Real.log s≤2*Real.log (n:ℝ)
   · have hp : Real.log (n:ℝ) ≤ (Real.log n)^9 := by
       simpa only [pow_one] using pow_le_pow_right₀ hu (by decide : 1≤9)
-    have hconst : (2:ℝ)≤blockHeightConstant := by norm_num [blockHeightConstant]
+    have hconst : (2:ℝ)≤blockHeightConstantFor C := by
+      have hC1 : (1:ℝ) ≤ C := by exact_mod_cast hC
+      dsimp [blockHeightConstantFor]
+      push_cast
+      linarith
     have h := mul_le_mul_of_nonneg_right hconst
       (pow_nonneg (show 0≤Real.log (n:ℝ) by linarith) 9)
     nlinarith
-  have h := W.parameter_log_inequality hMat hs hu (lt_of_not_ge hsmall)
+  have h := W.parameter_log_inequality_of_eight hC hEight hs hu (lt_of_not_ge hsmall)
   change Real.log s < K*max 1 (Real.log s/(n:ℝ)) at h
   by_cases hlarge : (n:ℝ)≤Real.log s
   · rw [max_eq_right ((one_le_div hn).mpr hlarge)] at h
@@ -205,36 +215,55 @@ theorem parameter_log_bound (hMat : MatveevRationalEstimate)
   · rw [max_eq_left ((div_le_one hn).mpr (le_of_not_ge hlarge)),mul_one] at h
     exact h.le
 
+/-- The original Matveev specialization of the fixed-rank inequality. -/
+theorem parameter_log_inequality (hMat : MatveevRationalEstimate)
+    (hs : 0<s) (hu : 1≤Real.log (n:ℝ))
+    (hL : 2*Real.log (n:ℝ)<Real.log s) :
+    Real.log s < (blockHeightConstant:ℝ)*(Real.log n)^9*
+      max 1 (Real.log s/(n:ℝ)) := by
+  simpa only [blockHeightConstant, blockHeightConstantFor] using
+    W.parameter_log_inequality_of_eight (by positivity : 0 < (2^68 : ℕ))
+      hMat.fixedEight hs hu hL
+
+/-- The original Matveev specialization of the absorbed height bound. -/
+theorem parameter_log_bound (hMat : MatveevRationalEstimate)
+    (hs : 0<s) (hu : 1≤Real.log (n:ℝ))
+    (hdegree : (blockHeightConstant:ℝ)*(Real.log n)^9 < n) :
+    Real.log s ≤ (blockHeightConstant:ℝ)*(Real.log n)^9 := by
+  exact W.parameter_log_bound_of_eight (by positivity : 0 < (2^68 : ℕ))
+    hMat.fixedEight hs hu hdegree
+
 end BlockHeightWitness
 
 /-- The coefficient in the many-block estimate is absolute; the threshold
 is independent of the parameter and the chosen Galois block. -/
-theorem exists_many_blocks_height_of_matveev (hMat : MatveevRationalEstimate) :
+theorem exists_many_blocks_height_of_eight {C : ℕ} (hC : 0 < C)
+    (hEight : FixedEightRationalLogarithmEstimate C) :
     ∃ N : ℕ, ∀ n s : ℕ, N≤n → 0<s →
       ∀ _hf : Irreducible (H n (s:ℚ)), ∀ B : RootBlock (H n (s:ℚ)),
         3≤B.size → 3*B.size≤n →
-        Real.log s ≤ (blockHeightConstant:ℝ)*(Real.log n)^9 := by
+        Real.log s ≤ (blockHeightConstantFor C:ℝ)*(Real.log n)^9 := by
   have hcast : Tendsto (fun n : ℕ => (n:ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
   have hslow : ∀ᶠ n : ℕ in atTop,
-      (blockHeightConstant:ℝ)*(Real.log n)^9 < n := by
+      (blockHeightConstantFor C:ℝ)*(Real.log n)^9 < n := by
     have h := (isLittleO_log_rpow_rpow_atTop (9:ℝ) (by norm_num : (0:ℝ)<1)).bound
-      (show (0:ℝ)<1/(2*blockHeightConstant) by norm_num [blockHeightConstant])
+      (show (0:ℝ)<1/(2*blockHeightConstantFor C) by dsimp [blockHeightConstantFor]; positivity)
     filter_upwards [hcast.eventually h,eventually_ge_atTop (2:ℕ)] with n hn hn2
     have hn0 : (0:ℝ)<n := by exact_mod_cast (show 0<n by omega)
     have hu : 0≤Real.log (n:ℝ) := Real.log_nonneg (by exact_mod_cast (show 1≤n by omega))
     rw [Real.rpow_ofNat,Real.rpow_one,Real.norm_of_nonneg (pow_nonneg hu 9),
       Real.norm_of_nonneg hn0.le] at hn
     have hmul := mul_le_mul_of_nonneg_left hn
-      (show (0:ℝ)≤blockHeightConstant by positivity)
-    have hK : (blockHeightConstant:ℝ)≠0 := by norm_num [blockHeightConstant]
-    have he : (blockHeightConstant:ℝ)*(1/(2*blockHeightConstant)*(n:ℝ))=(n:ℝ)/2 := by
+      (show (0:ℝ)≤blockHeightConstantFor C by positivity)
+    have hK : (blockHeightConstantFor C:ℝ)≠0 := by dsimp [blockHeightConstantFor]; positivity
+    have he : (blockHeightConstantFor C:ℝ)*(1/(2*blockHeightConstantFor C)*(n:ℝ))=(n:ℝ)/2 := by
       field_simp
     rw [he] at hmul
     linarith
   have hevent : ∀ᶠ n : ℕ in atTop, ∀ s : ℕ, 0<s →
       ∀ hf : Irreducible (H n (s:ℚ)), ∀ B : RootBlock (H n (s:ℚ)),
         3≤B.size → 3*B.size≤n →
-        Real.log s ≤ (blockHeightConstant:ℝ)*(Real.log n)^9 := by
+        Real.log s ≤ (blockHeightConstantFor C:ℝ)*(Real.log n)^9 := by
     filter_upwards [RootBlock.eventually_exists_blockHeightWitness,hslow,
       (Real.tendsto_log_atTop.comp hcast).eventually_ge_atTop 1] with n hw hdeg hu
     intro s hs hf B hb hbn
@@ -244,8 +273,16 @@ theorem exists_many_blocks_height_of_matveev (hMat : MatveevRationalEstimate) :
       have hsize := B.size_ge_two
       nlinarith
     obtain ⟨W⟩ := hw s hs hf B hb hc
-    exact W.parameter_log_bound hMat hs hu hdeg
+    exact W.parameter_log_bound_of_eight hC hEight hs hu hdeg
   obtain ⟨N,hN⟩ := eventually_atTop.1 hevent
   exact ⟨N,fun n s hn => hN n hn s⟩
+
+/-- Matveev's universal estimate implies the many-block height cap. -/
+theorem exists_many_blocks_height_of_matveev (hMat : MatveevRationalEstimate) :
+    ∃ N : ℕ, ∀ n s : ℕ, N≤n → 0<s →
+      ∀ _hf : Irreducible (H n (s:ℚ)), ∀ B : RootBlock (H n (s:ℚ)),
+        3≤B.size → 3*B.size≤n →
+        Real.log s ≤ (blockHeightConstant:ℝ)*(Real.log n)^9 := by
+  exact exists_many_blocks_height_of_eight (by positivity : 0 < (2^68 : ℕ)) hMat.fixedEight
 
 end Laguerre

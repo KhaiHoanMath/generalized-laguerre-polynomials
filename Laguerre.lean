@@ -57,6 +57,7 @@ import Laguerre.EnergyTaylor
 import Laguerre.ExceptionalPairs
 import Laguerre.ExceptionalPairsSearch
 import Laguerre.ExceptionalTraces
+import Laguerre.FactorInitialNodePowers
 import Laguerre.FactorOccupation
 import Laguerre.FactorPacketEnergy
 import Laguerre.FareyOccupation
@@ -64,6 +65,9 @@ import Laguerre.FiberBounds
 import Laguerre.FiberCases
 import Laguerre.Fibers
 import Laguerre.FiniteMatrixAnnihilator
+import Laguerre.FixedLogarithmGalois
+import Laguerre.FixedLogarithmRealBlocks
+import Laguerre.FixedRationalLogarithms
 import Laguerre.FormalRootMoments
 import Laguerre.FourFiberTheorem
 import Laguerre.FourFibers
@@ -179,6 +183,7 @@ import Laguerre.NearbyLogHeights
 import Laguerre.NearbyLoxtonBounds
 import Laguerre.NearbyLoxtonReduction
 import Laguerre.NearbyNodeSelection
+import Laguerre.NearbyPairLogarithms
 import Laguerre.NearbyPowerWindow
 import Laguerre.NearbySimultaneousData
 import Laguerre.NegativeFibers
@@ -224,6 +229,7 @@ import Laguerre.PrimeIntervals
 import Laguerre.PrimeNorms
 import Laguerre.PrimePacketCycles
 import Laguerre.PrimeReciprocalInterval
+import Laguerre.PrimeSemiprimeQuarterWidths
 import Laguerre.PrimeSemiprimeWidths
 import Laguerre.PrimeSquare
 import Laguerre.PrimeSupportSharp
@@ -298,6 +304,9 @@ import Laguerre.ProgressionSquareUniform
 import Laguerre.ProgressionSquares
 import Laguerre.QuadraticHeight
 import Laguerre.QuadraticHeightJets
+import Laguerre.QuarterRootIrreducibility
+import Laguerre.QuarterRootParameterArithmetic
+import Laguerre.QuarterRootWidthBounds
 import Laguerre.QuarticOddNodes
 import Laguerre.RationalLogGap
 import Laguerre.RealRoots
@@ -373,9 +382,11 @@ import Laguerre.RootRepSingular
 import Laguerre.RootRepresentation
 import Laguerre.ScaledFibers
 import Laguerre.SemiprimeEighthWidths
+import Laguerre.SemiprimeQuarterWidths
 import Laguerre.SemiprimeWidthCounting
 import Laguerre.SemiprimeWidthPrimes
 import Laguerre.SimultaneousLogarithmInput
+import Laguerre.SingleHighNodeValuation
 import Laguerre.SingularRootArguments
 import Laguerre.SingularRootBoundaryPhases
 import Laguerre.SingularRootMatching

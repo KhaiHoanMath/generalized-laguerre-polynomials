@@ -22,6 +22,7 @@ The improvements are substantive:
 - [RootModulusMain](../Laguerre/RootModulusMain.lean) proves the full root-modulus measure theorem, independently of the arithmetic inputs.
 - [HermiteOddJetRank](../Laguerre/HermiteOddJetRank.lean) proves the concrete odd-jet rank and supplies bounded integral analytic jets. The actual imaginary two-block height bound is `log s<1000n⁶ log n`; no interpolation hypothesis remains. This coarser sixth-power bound fits the proved seventh-power nearby-node window. The manuscript's sharper fourth-power bound is not claimed by this construction.
 - [PrimitiveTwoOrbitSmallSupport](../Laguerre/PrimitiveTwoOrbitSmallSupport.lean) proves the particular two-orbit group implication needed for the actual inertia packets. Its application and trimmed prime selection give a primitive height cap from Matveev, without a classification theorem.
+- [QuarterRootParameterArithmetic](../Laguerre/QuarterRootParameterArithmetic.lean) enlarges the unconditional arithmetic region to **`log s≤n^(1/4)*log n/16`**, with the sharper exact cutoff `log(s+n)/log n≤(n/4800)^(1/4)` also proved. The existing Farey and tangent bounds supply irreducibility; a new coprime-width surplus supplies alternating containment. No logarithmic estimate or classification premise remains in this restricted theorem.
 - [SubexponentialParameterArithmetic](../Laguerre/SubexponentialParameterArithmetic.lean) proves both arithmetic conclusions **unconditionally throughout `log s<n^(1/8)`**, with a single degree threshold independent of the parameter. Its counting theorem has a genuine surplus over the exact maximal-valuation deletion budget.
 - [PrimitiveMatveev](../Laguerre/PrimitiveMatveev.lean) proves the unrestricted odd-degree result from rational Matveev alone. The simultaneous estimate is not needed in odd degree.
 
@@ -72,7 +73,7 @@ The measure is constructed, not assumed. The proof checks the filled Cayley comp
 
 [PadeTable](../Laguerre/PadeTable.lean) defines the actual normalized numerator and denominator, proves their values at zero, exact degrees, and Taylor contact. [GaloisTransport](../Laguerre/GaloisTransport.lean) transports the actual root permutation images through nonzero scalar multiplication and reflection `X↦−X`.
 
-`padeTable_uniform_from_two_logarithmic_estimates` inherits exactly the two remaining inputs of the unrestricted arithmetic theorem. The unconditional endpoint `padeTable_subexponential_parameter_arithmetic` applies when `log(b+1)<a^(1/8)` for the numerator and `log(a+1)<b^(1/8)` for the denominator, after a common degree threshold. The odd-degree Padé endpoint needs Matveev alone. No parameter or normalization shift is suppressed.
+`padeTable_uniform_from_two_logarithmic_estimates` inherits exactly the two remaining inputs of the unrestricted arithmetic theorem. The strongest unconditional endpoint `padeTable_quarter_parameter_arithmetic` applies when `log(b+1)≤a^(1/4)*log a/16` for the numerator and `log(a+1)≤b^(1/4)*log b/16` for the denominator. The retained endpoint `padeTable_subexponential_parameter_arithmetic` applies when `log(b+1)<a^(1/8)` for the numerator and `log(a+1)<b^(1/8)` for the denominator, after a common degree threshold. The odd-degree Padé endpoint needs Matveev alone. No parameter or normalization shift is suppressed.
 
 ## Other proved results and remaining applications
 

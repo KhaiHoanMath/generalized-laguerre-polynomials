@@ -42,15 +42,16 @@ Finite-group classification and Hermite odd-jet rank are not hypotheses.
 The complete analytic representation and all derivative signs in
 [RootModulusMain.lean](../Laguerre/RootModulusMain.lean) are unconditional for
 continuous actual root branches. Both arithmetic conclusions are
-unconditional when `log s<n^(1/8)` by
-[SubexponentialParameterArithmetic.lean](../Laguerre/SubexponentialParameterArithmetic.lean).
+unconditional when `log s≤n^(1/4)*log n/16`, and throughout the sharper quotient cutoff, by
+[QuarterRootParameterArithmetic.lean](../Laguerre/QuarterRootParameterArithmetic.lean).
 The odd-degree unrestricted endpoint needs rational Matveev alone.
 
 [Statements.lean](Statements.lean) checks these mathematical types separately
 from the axiom traversal. The [continuation](CONTINUATION_2026-11-28.md),
 [Hermite rank proof](HERMITE_JET_PROOF.md),
 [measure proof](ROOT_MEASURE_PROOF.md), and
-[subexponential proof](SUBEXPONENTIAL_PARAMETER_PROOF.md) explain the completed
+[fourth-root proof](QUARTER_ROOT_PARAMETER_PROOF.md) and
+[earlier subexponential proof](SUBEXPONENTIAL_PARAMETER_PROOF.md) explain the completed
 arguments and their precise scope.
 The older interface in [Main.lean](../Laguerre/Main.lean) remains available.
 The [main README](../README.md) and [REVIEW.md](REVIEW.md) explain the scope of
@@ -66,7 +67,9 @@ below also records retained interfaces and intermediate theorems.
 import Laguerre
 #check Laguerre.uniform_from_two_logarithmic_estimates
 #check Laguerre.odd_degree_uniform_from_matveev
-#check Laguerre.exists_subexponential_parameter_arithmetic
+#check Laguerre.exists_quarter_parameter_arithmetic
+#check Laguerre.exists_quarter_root_height_arithmetic
+#check Laguerre.padeTable_quarter_parameter_arithmetic
 #check Laguerre.root_modulus_theorem
 #print axioms Laguerre.uniform_from_two_logarithmic_estimates
 #print axioms Laguerre.root_modulus_theorem

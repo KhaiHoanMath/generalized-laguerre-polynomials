@@ -11,6 +11,7 @@ only two logarithmic-form inputs, while the measure statement has none.
 open Laguerre Polynomial Set Filter MeasureTheory
 open scoped Topology ContDiff
 attribute [local instance] Measure.Subtype.measureSpace
+attribute [local instance] Polynomial.Gal.splits_ℚ_ℂ
 
 example (hMat : MatveevRationalEstimate)
     (hSL : SimultaneousRationalLogarithmLowerBound) :
@@ -36,6 +37,23 @@ example : ∃ N : ℕ, ∀ n s : ℕ, N≤n → 0<s →
     Real.log (s : ℝ)<(n : ℝ)^(1/8 : ℝ) →
     Irreducible (H n (s : ℚ)) ∧ ContainsAlternating (H n (s : ℚ)) :=
   exists_subexponential_parameter_arithmetic
+
+example : ∃ N : ℕ, ∀ n s : ℕ, N≤n → 0<s →
+    Real.log ((s : ℝ)+n)/Real.log n ≤ ((n : ℝ)/4800)^(1/4 : ℝ) →
+    Irreducible (H n (s : ℚ)) ∧ ContainsAlternating (H n (s : ℚ)) :=
+  exists_quarter_root_height_arithmetic
+
+example : ∃ N : ℕ, ∀ n s : ℕ, N≤n → 0<s →
+    Real.log (s : ℝ) ≤ (n : ℝ)^(1/4 : ℝ)*Real.log n/16 →
+    Irreducible (H n (s : ℚ)) ∧ ContainsAlternating (H n (s : ℚ)) :=
+  exists_quarter_parameter_arithmetic
+
+example {C : ℕ} (hC : 0 < C) (hEight : FixedEightRationalLogarithmEstimate C) :
+    ∃ N : ℕ, ∀ n s : ℕ, N≤n → 0<s →
+      Irreducible (H n (s : ℚ)) →
+      MulAction.IsPreprimitive (H n (s : ℚ)).Gal ((H n (s : ℚ)).rootSet ℂ) →
+      ContainsAlternating (H n (s : ℚ)) :=
+  exists_primitive_containsAlternating_of_eight hC hEight
 
 example (hMat : MatveevRationalEstimate) :
     ∃ N : ℕ, ∀ n s : ℕ, N≤n → Odd n → 0<s →
@@ -125,3 +143,25 @@ example {n : ℕ} (hn : 2≤n) {f : ℝ → ℂ}
 #print axioms Laguerre.OrderedRootLogFamily.candidate_map_support
 #print axioms Laguerre.OrderedRootLogFamily.tendsto_log_im_at_origin
 #print axioms Laguerre.exists_ordered_root_branch_eq
+
+#check Laguerre.padeTable_quarter_parameter_arithmetic
+#print axioms Laguerre.exists_quarter_root_height_arithmetic
+#print axioms Laguerre.exists_quarter_parameter_arithmetic
+#print axioms Laguerre.padeTable_quarter_parameter_arithmetic
+#print axioms Laguerre.exists_many_blocks_height_of_eight
+#print axioms Laguerre.exists_primitive_containsAlternating_of_eight
+
+#check Laguerre.Adelic.node_factor_occupation_lower
+#check Laguerre.Adelic.initial_node_factorial_valuation_dvd
+#print axioms Laguerre.Adelic.initial_node_valuation_dvd_of_coprime
+
+#check Laguerre.coeff_factorization_at_high_node
+
+example {C : ℕ} (hC : 0 < C) (hEight : FixedEightRationalLogarithmEstimate C) :
+    ∃ N : ℕ, ∀ n s : ℕ, N≤n → 0<s →
+      Irreducible (H n (s : ℚ)) → Real.log (s : ℝ) ≤ (n : ℝ)*Real.sqrt n →
+      ContainsAlternating (H n (s : ℚ)) :=
+  exists_containsAlternating_of_log_le_degree_sqrt_of_eight hC hEight
+
+#print axioms Laguerre.exists_no_real_quadratic_block_of_eight
+#print axioms Laguerre.exists_containsAlternating_of_log_le_degree_sqrt_of_eight
