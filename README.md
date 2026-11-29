@@ -28,6 +28,7 @@ Declaration names are in namespace `Laguerre`. Their exact types specify all hyp
 | Corollary 1.4: exponential Padé table | [`padeTable_uniform_from_prime_and_integral`](Laguerre/IntegralLogarithmConsequences.lean) | Both actual normalized polynomials, with the same two inputs and the exact shifts |
 | Generic Galois group | [`generic_splittingField_galois_image_eq_top`](Laguerre/GenericGalois.lean) | Full symmetric action over every characteristic-zero rational function field, for `n≥2` |
 | Small-degree irreducibility | [`quadratic_irreducible`](Laguerre/Irreducibility.lean), [`irreducible_H_three`, `irreducible_H_four`](Laguerre/SmallDegree.lean) | Every positive integral parameter; the quadratic theorem also permits positive rational parameters |
+| Two-scale Appell application | [`Appell.eventually_four_fibers_explicit_scale`](Laguerre/AppellUniformScales.lean) | Uniform rational trace separation for all nonexceptional scales `2≤c≤n^(1/3472)`; the full Appell irreducibility theorem remains unfinished |
 
 `ContainsAlternating` means containment in the image of the **actual Galois action on the complex roots**. `UniformFrom N` quantifies over every `n≥N` and every positive integral `s`. Earlier interfaces and the complete theorem inventory are retained in the [proof map](verification/PROOF_MAP.md).
 
@@ -74,6 +75,8 @@ The [counterexample-window theorem](Laguerre/BakerWustholzConsequences.lean) con
 
 In odd degree, irreducibility alone gives alternating containment above one absolute threshold; the unconditional upper interval already starts at `2n log n`. The [Padé consequences](Laguerre/BakerWustholzConsequences.lean) and [lower-region Padé theorem](Laguerre/QuarterRootParameterArithmetic.lean) use the actual shifts `b+1` and `a+1`.
 
+The new [`exists_arithmetic_counterexample_rank_obstructions`](Laguerre/ArithmeticRankObstructions.lean) strengthens both alternatives: it attaches the small-prime-rank bound to reducible members and a literal nine-dimensional quotient-independence condition to every surviving imaginary two-block witness.
+
 ## Further proved restrictions on the remaining cases
 
 ### Prime rank of a reducible specialization
@@ -88,6 +91,8 @@ r=\omega((s+i)(s+j)).
 $$
 In fact, the rank inequality holds for **every** such small-radical pair. Any fixed rank bound is therefore excluded eventually. The numerical inequality gives a necessary prime rank of order at least `log n/log log n`; it does not exclude the full varying-rank case.
 
+The [small-prime refinement](Laguerre/SmallPrimeSupport.lean) shows that at most five prime divisors of the pair can be at least `n`. Writing `q` for the number strictly below `n`, the strengthened endpoint `exists_reducible_four_fiber_small_prime_rank` proves `log n<4096(q+7)log(q+7)`. The necessarily growing support is therefore among the smaller primes.
+
 ### Exact denominators in the factor-degree argument
 
 Let `f` be an actual proper monic rational factor, with degree `d`, and write `d/n=a/b` in lowest terms. When `log n≥10000` and `s≥n^(5/2)`, [FactorDegreeDenominator](Laguerre/FactorDegreeDenominator.lean) proves
@@ -101,6 +106,20 @@ Thus a half-degree factor is impossible if `1200(log(s+n)/log n)^2≤n`. The pro
 ### Integral simultaneous coordinates
 
 The [actual nearby-node construction](Laguerre/NearbyIntegralLogarithms.lean) now retains one nonzero integer denominator `D` for all eight rows. Both `|D|` and the integer numerators satisfy the original coefficient bound. Passing from an integer-matrix estimate to these actual forms costs only `K+1`. The general rational-matrix conversion is also proved, with coefficient `33K+33` for `K≥0`.
+
+### Full symmetric action in two degree classes
+
+[PositiveDiscriminant](Laguerre/PositiveDiscriminant.lean) proves that Schur's discriminant is negative for every positive rational parameter when `n≡2` or `3 (mod 4)`. In these degrees, every alternating-containment result upgrades to the full symmetric action. The exported `exists_quarter_parameter_symmetric` gives this unconditionally in the fourth-root region. The unrestricted `uniform_symmetric_three_mod_four_from_prime` needs only the prime estimate in degree `3 (mod 4)`. More generally, `galois_image_dichotomy_of_containsAlternating` identifies the exact alternating or symmetric image from the discriminant square class.
+
+### Independence modulo the small logarithms
+
+For the actual nearby-node data, let `S` be the rational span of the cofactor and exceptional-prime logarithms. [NearbyQuotientRank](Laguerre/NearbyQuotientRank.lean) proves, uniformly for sufficiently large degree in `n≤log s≤n⁷`, that the reference logarithm and the eight extracted-root logarithms are linearly independent in `ℝ/S`. The proof uses the complete Baker–Wüstholz theorem at rank 25. [ArithmeticRankObstructions](Laguerre/ArithmeticRankObstructions.lean) constructs this data from every surviving actual root-block system. This excludes mixed dependencies involving a large base; the independent case still requires the simultaneous estimate.
+
+### Uniform Appell trace separation
+
+[PolynomialScaleSeparation](Laguerre/PolynomialScaleSeparation.lean) proves a uniform Cauchy-root bound for integral bivariate polynomials, including specializations whose degree drops. [AppellUniformScales](Laguerre/AppellUniformScales.lean) applies it separately to the two obstruction determinants. One degree threshold works for every integer scale `2≤c≤n^(1/3472)` outside the already proved finite exceptional set, and for every rational trace and proper rational degree parameter. This extends the previous result for each fixed scale and proves the numerical growing-scale separation needed by the manuscript.
+
+[AppellReciprocity](Laguerre/AppellReciprocity.lean) proves the missing proper-trace bounds through `c↦c⁻¹` and root scaling. The proper traces have reciprocal weights `14` and `62`; their coefficient degrees are therefore at most those weights. [AppellParameterDegrees](Laguerre/AppellParameterDegrees.lean) gives the Sylvester bound `14·62+62·14=1736`, and [AppellBivariateDegrees](Laguerre/AppellBivariateDegrees.lean) transfers it to the correct variable order. Cauchy's bound then permits the exact exponent `1/(2·1736)=1/3472`. The convolution root-strip theorem and the full Appell irreducibility argument are separate remaining tasks.
 
 [Proofs and precise scope of these additions](verification/ARITHMETIC_REFINEMENTS_2026-11-29.md)
 

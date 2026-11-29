@@ -320,3 +320,125 @@ example {n s : ℕ} (hn : 2 ≤ n) (hs : 0 < s)
 #print axioms Laguerre.no_half_degree_factor_of_height
 #print axioms Laguerre.exists_nonsquareEight_iff_integral
 #print axioms Laguerre.weightedNearbyPowerEstimate_of_integral
+
+example : ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → 0 < s →
+    ¬Irreducible (H n (s : ℚ)) →
+    ∃ i j : ℕ, i < j ∧ j ≤ 3 ∧
+      UniqueFactorizationMonoid.radical ((s+i)*(s+j)) < n^6 ∧
+      (((s+i)*(s+j)).primeFactors.filter (n ≤ ·)).card ≤ 5 ∧
+      (let q := (((s+i)*(s+j)).primeFactors.filter (· < n)).card
+       Real.log n < 4096*((q : ℝ)+7)*Real.log ((q : ℝ)+7)) :=
+  exists_reducible_four_fiber_small_prime_rank
+
+example {n s : ℕ} (hs : 0 < s) (hn : n % 4 = 2 ∨ n % 4 = 3)
+    (ha : ContainsAlternating (H n (s : ℚ))) :
+    (Gal.galActionHom (H n (s : ℚ)) ℂ).range = ⊤ :=
+  galois_image_eq_top_of_mod_four hs hn ha
+
+example : ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → 0 < s →
+    (n % 4 = 2 ∨ n % 4 = 3) →
+    Real.log (s : ℝ) ≤ (n : ℝ)^(1/4 : ℝ)*Real.log n/16 →
+    Irreducible (H n (s : ℚ)) ∧
+      (Gal.galActionHom (H n (s : ℚ)) ℂ).range = ⊤ :=
+  exists_quarter_parameter_symmetric
+
+#print axioms Laguerre.exists_reducible_four_fiber_small_prime_rank
+#print axioms Laguerre.galois_image_eq_top_of_mod_four
+
+example (hPrime : MatveevPrimeEstimate) {K : ℝ}
+    (hSL : IntegralNonsquareEightLogarithmEstimate K) :
+    ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → 0 < s →
+      (n % 4 = 2 ∨ n % 4 = 3) →
+      Irreducible (H n (s : ℚ)) ∧
+        (Gal.galActionHom (H n (s : ℚ)) ℂ).range = ⊤ :=
+  uniform_symmetric_from_prime_and_integral hPrime hSL
+
+example (hPrime : MatveevPrimeEstimate) :
+    ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → 0 < s → n % 4 = 3 →
+      Irreducible (H n (s : ℚ)) ∧
+        (Gal.galActionHom (H n (s : ℚ)) ℂ).range = ⊤ :=
+  uniform_symmetric_three_mod_four_from_prime hPrime
+
+#print axioms Laguerre.uniform_symmetric_from_prime_and_integral
+#print axioms Laguerre.uniform_symmetric_three_mod_four_from_prime
+#print axioms Laguerre.exists_quarter_parameter_symmetric
+
+-- Literal independence in a quotient by the actual cofactor/prime span.
+-- No logarithmic estimate is supplied as an argument of this contract.
+example : ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → 0 < s →
+    (n : ℝ) ≤ Real.log s → Real.log s ≤ (n : ℝ)^7 →
+    ∀ W : WeightedNearbyPowerData n s (1000*(Real.log n)^2),
+      LinearIndependent ℚ (fun i : Fin 9 =>
+        (Submodule.span ℚ (Set.range (fun a : W.SmallLogIndex =>
+          Real.log (W.smallLogBase a)))).mkQ
+            (Real.log ((Fin.cons (W.node 0) W.root) i))) :=
+  exists_nearby_large_log_quotient_independent
+
+example : ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → 0 < s →
+    ∀ _hf : Irreducible (H n (s : ℚ)), ∀ B : RootBlock (H n (s : ℚ)),
+      B.count = 2 ∧ ¬B.HasRealEmbedding ∧
+      bakerWustholzLogCutoff n < Real.log s ∧
+      Real.log s < 1000*(n : ℝ)^6*Real.log n ∧
+      ∃ W : NearbyBlockWitness n s,
+        LinearIndependent ℚ (fun i : Fin 9 =>
+          W.weightedPowerData.smallLogSpan.mkQ
+            (Real.log (W.weightedPowerData.largeLogBase i))) :=
+  exists_imaginary_two_block_quotient_obstruction
+
+#check Laguerre.exists_arithmetic_counterexample_rank_obstructions
+#print axioms Laguerre.exists_nearby_large_log_quotient_independent
+#print axioms Laguerre.exists_imaginary_two_block_quotient_obstruction
+#print axioms Laguerre.exists_arithmetic_counterexample_rank_obstructions
+
+-- Uniformity in a growing Appell scale, with the actual finite exceptional
+-- scale set and every rational trace/degree parameter explicitly quantified.
+example : ∃ η : ℝ, 0 < η ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∀ c : ℤ,
+    2 ≤ c → c ∉ Appell.exceptionalScales → (c : ℝ) ≤ (n : ℝ)^η →
+    ∀ z d : ℚ, 0 < d → d < n →
+      ∃ i j : ℕ, i < j ∧ j ≤ 3 ∧
+        Appell.fiberValue n c z d i ≠ 0 ∧ Appell.fiberValue n c z d j ≠ 0 :=
+  Appell.eventually_four_fibers_growing_scale
+
+#print axioms Laguerre.exists_uniform_small_scale_nonvanishing
+#print axioms Laguerre.Appell.eventually_obstructions_growing_scale
+#print axioms Laguerre.Appell.eventually_four_fibers_growing_scale
+
+-- General determinant arithmetic, followed by the actual no-premise
+-- reciprocal degree bounds for the Appell obstruction.
+example {R : Type*} [CommRing R] (N : R) (m k : ℕ) :
+    ((Appell.residualFamily (Polynomial.C N) m Polynomial.X).coeff k).natDegree
+      ≤ 2*m-k :=
+  Appell.residual_coefficient_parameter_degree N m k
+
+example {R : Type*} [CommRing R] (f g : R[X][X])
+    (hf : ∀ i, (f.coeff i).natDegree ≤ 14)
+    (hg : ∀ i, (g.coeff i).natDegree ≤ 62) :
+    (f.resultant g 14 62).natDegree ≤ 1736 :=
+  Appell.natDegree_resultant_le_1736 f g hf hg
+
+#print axioms Laguerre.Appell.residual_coefficient_parameter_degree
+#print axioms Laguerre.Appell.natDegree_resultant_le_parameter_bound
+
+example {R : Type*} [CommRing R] [IsDomain R] [CharZero R]
+    (N : R) (k l : ℕ) :
+    (Appell.obstruction (Polynomial.C N) Polynomial.X k l).natDegree ≤ 1736 :=
+  Appell.obstruction_parameter_degree N k l
+
+example (k l i : ℕ) :
+    ((Appell.obstruction (Polynomial.X : ℤ[X][X])
+      (Polynomial.C (Polynomial.X : ℤ[X])) k l).coeff i).natDegree ≤ 1736 :=
+  Appell.obstruction_bivariate_coefficient_degree k l i
+
+example : ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∀ c : ℤ,
+    2 ≤ c → c ∉ Appell.exceptionalScales → (c : ℝ) ≤ (n : ℝ)^(1/3472 : ℝ) →
+    ∀ z d : ℚ, 0 < d → d < n →
+      ∃ i j : ℕ, i < j ∧ j ≤ 3 ∧
+        Appell.fiberValue n c z d i ≠ 0 ∧ Appell.fiberValue n c z d j ≠ 0 :=
+  Appell.eventually_four_fibers_explicit_scale
+
+#print axioms Laguerre.Appell.traceAtScale_reciprocity
+#print axioms Laguerre.Appell.traceAtScale_coefficient_parameter_degree
+#print axioms Laguerre.Appell.obstruction_parameter_degree
+#print axioms Laguerre.Appell.obstruction_bivariate_coefficient_degree
+#print axioms Laguerre.Appell.eventually_obstructions_explicit_scale
+#print axioms Laguerre.Appell.eventually_four_fibers_explicit_scale

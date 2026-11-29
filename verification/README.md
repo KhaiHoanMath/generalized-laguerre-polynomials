@@ -25,6 +25,13 @@ dependency order, builds the library entry point, checks the public theorem cont
 certificate. The [GitHub Actions workflow](../.github/workflows/verify.yml)
 runs the same command on pushes and pull requests.
 
+The workflow restores the pinned dependency and project build cache before
+verification and saves it only after the whole job succeeds. The cache key
+includes the runner, toolchain, dependency manifest, and Lake configuration;
+Lean/Lake still check which modules need rebuilding after source changes.
+This placement matters because the verification command runs after
+`leanprover/lean-action`, whose internal cache step is disabled here.
+
 ### Additions and resource correction on 2026-11-29
 
 The new [arithmetic refinement note](ARITHMETIC_REFINEMENTS_2026-11-29.md)

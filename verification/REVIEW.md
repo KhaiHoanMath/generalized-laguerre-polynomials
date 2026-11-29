@@ -5,11 +5,11 @@ Khai-Hoan Nguyen-Dang, *Uniform irreducibility and Galois groups of generalized 
 ## Theorem 1.1: exact current boundary
 
 The strongest unrestricted endpoint is
-[`uniform_from_prime_and_nonsquare`](../Laguerre/BakerWustholzConsequences.lean):
+[`uniform_from_prime_and_integral`](../Laguerre/IntegralLogarithmConsequences.lean):
 
 ```lean
 (hPrime : MatveevPrimeEstimate) {K : ℝ}
-(hSL : NonsquareEightIntegerLogarithmEstimate K) :
+(hSL : IntegralNonsquareEightLogarithmEstimate K) :
   ∃ N : ℕ, UniformFrom N
 ```
 
@@ -18,6 +18,11 @@ The strongest unrestricted endpoint is
 The varying-rank prime estimate and the nonsquare eight-form estimate have not been proved in this repository. The fixed-eight rational single-form estimate is now proved from the complete checked Baker–Wüstholz development. They are known mathematical inputs whose formalization remains necessary; an axiom audit of this implication does not supply them. A complete effective, executable absolute cutoff is also not supplied. Consequently this is not yet a full unconditional formalization of Theorem 1.1 as stated in the paper.
 
 The improvements are substantive:
+
+- [ArithmeticRankObstructions](../Laguerre/ArithmeticRankObstructions.lean) now strengthens both possible exception classes in one unconditional theorem. A reducible member must have growing small-prime support. An irreducible member without alternating containment has an actual imaginary two-block system whose reference and eight extracted-root logarithms are independent modulo its small-logarithm span. The latter follows from the proved scalar Baker–Wüstholz theorem at rank 25; it excludes mixed dependencies but does not prove the remaining simultaneous estimate.
+
+- The [2026-11-29 refinements](ARITHMETIC_REFINEMENTS_2026-11-29.md) prove an unconditional lower bound on the growing number of small prime divisors in a reducible four-fiber obstruction, exact reduced-denominator and gcd bounds for actual factor degrees, and the bounded common determinant that reduces the simultaneous input to integer coefficient matrices. They preserve the two remaining analytic premises explicitly.
+- [PositiveDiscriminant](../Laguerre/PositiveDiscriminant.lean) proves negative discriminant for positive rational parameters in degrees `2` or `3 (mod 4)`. Every alternating-containment conclusion then gives the full symmetric action in these degrees; in the other degrees the actual image is determined by the discriminant square class once containment is known.
 
 - [BakerWustholzConsequences](../Laguerre/BakerWustholzConsequences.lean) discharges the fixed-eight input with coefficient `2^128`. Primitive irreducible members and all odd-degree irreducible members eventually contain the alternating group without a logarithmic premise. The near-quadratic and unbounded upper arithmetic ranges are unconditional. `exists_arithmetic_counterexample_windows` places every possible remaining failure into the two precise windows described in the [repository overview](../README.md).
 - [SquareSimultaneousLogarithms](../Laguerre/SquareSimultaneousLogarithms.lean) proves the square case by a determinant argument; only ranks 9–33 remain in the simultaneous input. [Proof note](FIXED_RANK_LOGARITHM_PROOF.md).
@@ -77,7 +82,7 @@ The measure is constructed, not assumed. The proof checks the filled Cayley comp
 
 [PadeTable](../Laguerre/PadeTable.lean) defines the actual normalized numerator and denominator, proves their values at zero, exact degrees, and Taylor contact. [GaloisTransport](../Laguerre/GaloisTransport.lean) transports the actual root permutation images through nonzero scalar multiplication and reflection `X↦−X`.
 
-`padeTable_uniform_from_prime_and_nonsquare` inherits exactly the two narrowed remaining inputs of the unrestricted arithmetic theorem. The unconditional lower-range endpoint `padeTable_quarter_parameter_arithmetic` applies when `log(b+1)≤a^(1/4)*log a/16` for the numerator and `log(a+1)≤b^(1/4)*log b/16` for the denominator. The new `padeTable_near_quadratic_parameter_arithmetic` and `padeTable_high_parameter_arithmetic` also supply the near-quadratic and unbounded upper regions, using the same exact shifts. The retained endpoint `padeTable_subexponential_parameter_arithmetic` applies when `log(b+1)<a^(1/8)` for the numerator and `log(a+1)<b^(1/8)` for the denominator, after a common degree threshold. The retained odd-degree Padé endpoint needs Matveev alone. No parameter or normalization shift is suppressed.
+`padeTable_uniform_from_prime_and_integral` inherits exactly the two narrowed remaining inputs of the unrestricted arithmetic theorem. The unconditional lower-range endpoint `padeTable_quarter_parameter_arithmetic` applies when `log(b+1)≤a^(1/4)*log a/16` for the numerator and `log(a+1)≤b^(1/4)*log b/16` for the denominator. The new `padeTable_near_quadratic_parameter_arithmetic` and `padeTable_high_parameter_arithmetic` also supply the near-quadratic and unbounded upper regions, using the same exact shifts. The retained endpoint `padeTable_subexponential_parameter_arithmetic` applies when `log(b+1)<a^(1/8)` for the numerator and `log(a+1)<b^(1/8)` for the denominator, after a common degree threshold. The retained odd-degree Padé endpoint needs Matveev alone. No parameter or normalization shift is suppressed.
 
 ## Other proved results and remaining applications
 
@@ -91,6 +96,7 @@ The detailed declaration map is in [PROOF_MAP](PROOF_MAP.md). In particular:
 | Local and finite-group arguments | Actual inertia root packets, prime-cycle Jordan theorem, coprime packet transitivity, pair-block exclusion, subpower block obstruction, many-block witness, real/imaginary quadratic block traces, and elementary two-orbit and small-support arguments. |
 | Generic Galois group | Full symmetric action over the rational function field for every characteristic-zero base field and `n≥2`, and primitivity of the actual generic root extension. |
 | Appendix B | Lean finite-field/resultant certificates and independent recomputation of all 28 printed residues modulo 479 and the two auxiliary resultant checks. |
+| Two-scale Appell family | Actual coefficient and negative-fiber identities, finite exceptional scales, nonzero obstruction determinants, reciprocity and exact coefficient-degree bounds, and uniform rational four-fiber separation for all `2≤c≤n^(1/3472)` outside that set. The convolution strip and full irreducibility application remain unfinished. |
 | Composita and Jacobian applications | Subdirect-product and sign-vector reductions and the relation to discriminant square classes are proved. The full compositum theorem and the Hodge, Tate, and Jacobian applications are not claimed as complete formalizations. |
 
 The energy constants use proved elementary prime estimates and can differ from the manuscript's sharper intermediate constants. They preserve the inequalities needed by the formal arithmetic deductions. The fixed-polynomial, lcm-budget, small-power, and full eighth-root parameter statements are separate exact theorems; none is described as unrestricted uniformity.

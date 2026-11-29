@@ -234,12 +234,18 @@ This is not a claim that no such formalization exists elsewhere.
 
 ## Simultaneous forms: the precise remaining Loxton input
 
-The checked primary source is C. L. Stewart, *On heights of multiplicatively
-dependent algebraic numbers*, Acta Arithmetica **133** (2008), 97–108:
-[author-hosted PDF](https://uwaterloo.ca/pure-mathematics/sites/default/files/uploads/documents/aa133-2-01.pdf),
-the setup on p. 102 and Lemma 1 on p. 103. Stewart attributes the estimate
-to Loxton. The original Loxton PDF endpoints returned HTTP 403 during this
-review; the original theorem was not independently retrieved.
+The checked primary sources are C. L. Stewart, *On heights of multiplicatively
+dependent algebraic numbers*, Acta Arithmetica **133** (2008), 97–108
+([author-hosted PDF](https://uwaterloo.ca/pure-mathematics/sites/default/files/uploads/documents/aa133-2-01.pdf),
+the setup on p. 102 and Lemma 1 on p. 103), and J. H. Loxton,
+*Some problems involving powers of integers*, Acta Arithmetica **46** (1986),
+113–123 ([original scanned PDF](https://matwbn.icm.edu.pl/ksiazki/aa/aa46/aa4622.pdf)).
+Loxton's original Theorem 4 and its setup on printed pp. 114–115 were
+retrieved and visually inspected. They give the same simultaneous bound
+with constant \((16nd)^{200n}\), allowing an additional algebraic constant
+term in each form; the homogeneous specialization is the estimate used
+here. Section 3 outlines a multivariable auxiliary-function argument.
+Retrieving this source does not supply its missing Lean formalization.
 
 Stewart assumes \(r\ge2\) multiplicatively independent nonzero algebraic
 bases, \(t\ge1\) forms, and an algebraic coefficient matrix of rank \(t\).

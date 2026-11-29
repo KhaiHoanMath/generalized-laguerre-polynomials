@@ -6,10 +6,15 @@ import Laguerre.AlternatingArithmeticReduction
 import Laguerre.AlternatingReduction
 import Laguerre.AnalyticTaylorSeries
 import Laguerre.Annulus
+import Laguerre.AppellBivariateDegrees
 import Laguerre.AppellFamily
 import Laguerre.AppellFibers
+import Laguerre.AppellParameterDegrees
+import Laguerre.AppellReciprocity
 import Laguerre.AppellResultants
+import Laguerre.AppellUniformScales
 import Laguerre.Applications
+import Laguerre.ArithmeticRankObstructions
 import Laguerre.BakerWustholzConsequences
 import Laguerre.Basic
 import Laguerre.BernsteinAnalysis
@@ -33,6 +38,7 @@ import Laguerre.BoundaryCayleyJacobian
 import Laguerre.BoundaryCircleMeasure
 import Laguerre.BoundaryDensitySupport
 import Laguerre.BoundedCoordinates
+import Laguerre.BoundedLogRelations
 import Laguerre.BoundedPrimeIrreducibility
 import Laguerre.BoundedPrimeLogarithms
 import Laguerre.BoundedRankSimultaneousLogarithms
@@ -204,6 +210,8 @@ import Laguerre.NearbyLoxtonReduction
 import Laguerre.NearbyNodeSelection
 import Laguerre.NearbyPairLogarithms
 import Laguerre.NearbyPowerWindow
+import Laguerre.NearbyQuotientRank
+import Laguerre.NearbyRelationElimination
 import Laguerre.NearbySimultaneousData
 import Laguerre.NegativeFibers
 import Laguerre.NegativeIntervalExact
@@ -242,6 +250,8 @@ import Laguerre.PolynomialParameterArithmetic
 import Laguerre.PolynomialParameterComparison
 import Laguerre.PolynomialParameterPrimitivity
 import Laguerre.PolynomialRootContinuation
+import Laguerre.PolynomialScaleSeparation
+import Laguerre.PositiveDiscriminant
 import Laguerre.PowerSeriesIntegralRoot
 import Laguerre.PrimeCountingDensity
 import Laguerre.PrimeIntervals
@@ -416,6 +426,7 @@ import Laguerre.SmallParameter
 import Laguerre.SmallParameterArithmetic
 import Laguerre.SmallParameterHeight
 import Laguerre.SmallPowerParameterArithmetic
+import Laguerre.SmallPrimeSupport
 import Laguerre.SmoothPowers
 import Laguerre.Specialization
 import Laguerre.SquareClasses

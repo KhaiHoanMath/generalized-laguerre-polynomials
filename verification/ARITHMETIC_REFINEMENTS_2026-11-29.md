@@ -1,4 +1,4 @@
-# Arithmetic refinements: prime rank, factor degrees, and integral logarithmic coordinates
+# Arithmetic refinements and uniform Appell trace separation
 
 These results strengthen the formal restrictions on a possible exception to
 Theorem 1.1. They do **not** complete its unrestricted Lean proof. The remaining
@@ -63,6 +63,27 @@ This identifies a necessary rank growth of order at least
 rank-exponential bound is still stronger in the way needed by the unrestricted
 radical argument; the existence of a fixed-rank Baker–Wüstholz theorem alone
 does not remove that distinction.
+
+[SmallPrimeSupport.lean](../Laguerre/SmallPrimeSupport.lean) sharpens the
+location of this rank. In general, if `n≥2` and `rad(k)<n^m`, fewer than
+`m` distinct prime divisors of `k` can be at least `n`: their product is
+at least `n` to the power of their number and divides the radical. In the
+four-fiber application there are at most five such primes. If
+
+$$
+q=\#\{p\mid(s+i)(s+j):p<n\},
+$$
+
+then the actual pair additionally satisfies
+
+$$
+\log n<4096(q+7)\log(q+7).
+$$
+
+Thus the growing support necessarily comes from primes smaller than the
+degree. The endpoint `exists_reducible_four_fiber_small_prime_rank`
+includes the small radical, the upper bound five, and this inequality in
+one witness. A stronger endpoint again applies to every eligible pair.
 
 ## 2. The reduced denominator of a factor degree matters
 
@@ -169,7 +190,165 @@ coefficient `K`, enlarging it internally to a nonnegative one. Their
 unrestricted conclusions retain the same degree/parameter quantifier order
 and the actual Padé normalizations.
 
-## 4. Verification and source checks
+## 4. Nine large logarithms are independent modulo the small logarithms
+
+The actual nearby-node data have a reference node `a₀`, eight extracted
+roots `γᵢ`, and at most 24 cofactor and exceptional-prime bases. Let `S`
+be the rational span of the logarithms of those small bases.
+[NearbyQuotientRank.lean](../Laguerre/NearbyQuotientRank.lean) proves,
+with one absolute degree threshold, that
+
+$$
+[\log a_0],[\log\gamma_1],\ldots,[\log\gamma_8]
+\quad\text{are linearly independent over }\mathbb Q
+\text{ in }\mathbb R/S
+$$
+
+whenever `n≤L=log s≤n⁷` and the cofactor budget is `1000(log n)²`.
+This is a literal `LinearIndependent` statement in a quotient vector space.
+No logarithmic estimate is a premise of the public theorem.
+
+[BoundedLogRelations.lean](../Laguerre/BoundedLogRelations.lean) first
+shows that a rational relation nonzero at a specified original coordinate
+has an integral relation nonzero at the same coordinate, with a uniform
+determinant bound. This avoids losing the relevant large base during a
+choice of dependence. Applied to the full powers, it gives coefficients
+bounded by `V=34(132L)³³`.
+
+Write the eight small forms as `Λᵢ=pᵢ log γᵢ+sᵢ−log a₀`, where `sᵢ`
+is the corresponding small-log combination. For a mixed relation with
+large coefficients `v₀,v₁,…,v₈`, put `U=v₀+Σvᵢ`.
+[NearbyRelationElimination.lean](../Laguerre/NearbyRelationElimination.lean)
+treats both cases. If `U=0`, a nonzero combination of the `Λᵢ` uses only
+small bases. If `U≠0`, a suitable combination
+`UΛⱼ−ΣvᵢΛᵢ` uses at most one extracted root and the small bases.
+Independence of the original eight forms supplies nonvanishing. In both
+cases the resulting coefficients are at most `18nV`, and the form has
+absolute value at most `80Vn/s`.
+
+The actual proved rank-25 scalar Baker–Wüstholz estimate applies. Its
+one large height is `O(L/n)` and its other heights have logarithmic size.
+Writing `u=log n`, `H=1000u²`, and
+`C₂₅=boundedRankBWConstant 25`, the resulting inequality is
+
+$$
+L<5000u+20000C_{25}H^8u^{17}\max(1,L/n).
+$$
+
+On `L≥n`, the maximum is `L/n`. After one threshold, each term on the
+right is at most half of `L`, contradicting the strict inequality. The
+proof checks this threshold using `u³³=o(n)` and retains uniformity over
+the parameter, the nearby data, and every proposed rational relation.
+Nonzero width scaling then passes from the full powers to the raw roots.
+
+[ArithmeticRankObstructions.lean](../Laguerre/ArithmeticRankObstructions.lean)
+connects the result to an actual surviving root-block system. The previous
+window `Q(n)<log s<1000n⁶log n` eventually lies inside `n≤log s≤n⁷`, and
+the existing nearby-block theorem constructs the required witness. The
+combined endpoint `exists_arithmetic_counterexample_rank_obstructions`
+attaches this quotient independence to the imaginary-block alternative
+and the small-prime-rank bound to the reducible alternative.
+
+The independent quotient case remains. This argument does not prove the
+general nonsquare simultaneous estimate or unrestricted Theorem 1.1.
+
+## 5. Exact symmetric action in the negative-sign degree classes
+
+[PositiveDiscriminant.lean](../Laguerre/PositiveDiscriminant.lean) retains
+the sign in Schur's discriminant formula. For positive rational `s`, all
+product factors apart from `(-1)^(n(n-1)/2)` are positive. The triangular
+exponent is odd when `n≡2` or `3 (mod 4)`. Hence the discriminant is
+negative and is not a rational square in those degrees.
+
+The existing Vandermonde and fixed-field proof identifies a square
+discriminant with containment of the actual Galois image in the alternating
+group. Together with a supplied alternating-containment conclusion, the
+image is exactly the alternating group in the square case and the full
+symmetric group in the nonsquare case. The new specialization exposes
+this dichotomy for the actual Laguerre polynomial.
+
+The full symmetric conclusion is therefore unconditional in both degree
+classes throughout the proved fourth-root region. For arbitrary positive
+integral parameters in degree `3 (mod 4)`, only the prime estimate remains;
+the already proved odd-degree argument supplies alternating containment.
+In degree `2 (mod 4)`, the general unrestricted endpoint retains both
+analytic inputs. These group refinements do not enlarge the proved
+irreducibility region.
+
+## 6. Appell trace separation has the explicit scale exponent 1/3472
+
+[PolynomialScaleSeparation.lean](../Laguerre/PolynomialScaleSeparation.lean)
+proves a general fact for `P∈ℤ[c][N]`. There are a positive integer
+coefficient budget `C` and a natural degree budget `K` such that every
+coefficient of `P(N,c)`, considered as a polynomial in `N`, has absolute
+value at most `Cc^K` whenever `c≥1`. Both budgets are constructed from
+finite sums of the original coefficients and their degrees.
+
+For a supplied positive degree bound `K`, choose `η=1/(2K)`. If
+`c≤n^η`, every specialized coefficient is at most `C√n`. Whenever
+the specialized polynomial is nonzero, its leading
+coefficient is a nonzero integer and has absolute value at least one.
+Cauchy's bound would therefore put any root at `N=n` below `C√n+1`.
+For `n>(C+2)²` that is impossible. This argument is uniform in `c` and
+tolerates every possible drop in specialization degree.
+
+[AppellParameterDegrees.lean](../Laguerre/AppellParameterDegrees.lean)
+proves the residual and Sylvester parameter-degree bounds.
+For every commutative coefficient ring and every size parameter `N`,
+the coefficient of `X^k` in the residual has `c`-degree at most `2m-k`.
+For arbitrary polynomials `f,g` with coefficient-degree bounds `df,dg`,
+the fixed-size Sylvester determinant satisfies
+
+$$
+\deg_c\operatorname{Res}_{m,n}(f,g)\le m\,dg+n\,df.
+$$
+
+The determinant proof adds column-wise polynomial degree bounds and
+allows specialization degree drops.
+
+[AppellReciprocity.lean](../Laguerre/AppellReciprocity.lean) proves the
+proper-trace coefficient bounds. Interchanging the two residual summation
+indices shows that replacing `c` by `c⁻¹` and scaling every root by `c`
+recovers the original residual. Subset sums scale with the roots. The
+proof uses multisets, so every subset is retained with its multiplicity;
+removing the empty and full subsets is justified even when their sums
+coincide. The resulting proper trace commutes with root scaling.
+
+After substituting `Z=(c+1)aX`, the proper trace has reciprocal weight
+`D=2^(2m)-2`. Each of its coefficient polynomials `P(c)` satisfies
+`P(c)=c^D P(c⁻¹)` for every nonzero field element `c`. If `e=deg P`,
+the reverse-polynomial identity gives
+
+$$
+P(c)c^e=c^D P^{\mathrm{rev}}(c).
+$$
+
+Over an infinite field this is a polynomial identity, and comparison of
+degrees yields `2e≤D+e`, hence `e≤D`. Descent through an injective
+fraction-field map gives the result over every characteristic-zero
+integral domain. In the actual two traces, `m=2,3`, so the bounds are
+`14,62`. Their Sylvester determinant therefore has parameter degree
+`14·62+62·14=1736`, with no degree premise supplied by the caller.
+
+[AppellBivariateDegrees.lean](../Laguerre/AppellBivariateDegrees.lean)
+uses coefficient transposition under variable swapping to put this bound
+in the variable order needed for Cauchy's argument.
+[AppellUniformScales.lean](../Laguerre/AppellUniformScales.lean) then
+applies the exact `1/(2K)` bound separately to the two obstruction
+determinants, with `K=1736`. The existing test at degree eleven makes each
+specialization nonzero outside `Appell.exceptionalScales`. Taking the
+larger threshold gives simultaneous nonvanishing throughout
+`2≤c≤n^(1/3472)` outside that finite exceptional set.
+
+The exported `Appell.eventually_four_fibers_explicit_scale` has one
+threshold independent of the scale and both rational parameters. It
+supplies two nonzero fiber evaluations for every rational centered trace
+`z` and every rational `0<d<n`. The existential-exponent interfaces remain
+available as direct corollaries. The convolution root-strip theorem and
+the full two-scale Appell irreducibility theorem remain separate tasks;
+the reciprocal degree calculation and numerical scale exponent are complete.
+
+## 7. Verification and source checks
 
 Run `bash verification/check.sh --fetch-cache`. The new modules are included
 in the umbrella library, the independent public theorem contracts in

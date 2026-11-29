@@ -1,14 +1,17 @@
 import Laguerre.BoundedPrimeLogarithms
 import Laguerre.UniformIrreducibility
+import Laguerre.SmallPrimeSupport
 
 /-!
 # The prime rank of a possible reducible specialization
 
-The four-fiber radical obstruction cannot have bounded prime rank along
-an unbounded sequence of reducible Laguerre degrees. This follows from
-the complete Baker–Wüstholz theorem and the proved low-height range.
-The degree threshold may depend on the prescribed rank bound. Thus this
-result does not discharge the varying-rank Matveev input.
+The complete Baker–Wüstholz theorem and the proved low-height range give
+an explicit necessary growing-rank bound at one absolute degree threshold.
+At most five primes in the small-radical pair can be at least the degree,
+so the required growing support already occurs among the smaller primes.
+Fixed-rank versions are also provided, with thresholds depending on the
+prescribed rank. These restrictions do not discharge the varying-rank
+Matveev input.
 -/
 
 namespace Laguerre
@@ -233,5 +236,51 @@ theorem exists_reducible_four_fiber_growing_rank :
   have hn2 : 2≤n := (le_max_right ..).trans hn
   obtain ⟨i,j,hij,hj,hrad⟩ := four_fiber_integral hn2 hs hred
   exact ⟨i,j,hij,hj,hrad,hN n s hnN hs hred i j hij hj hrad⟩
+
+/-- The required growing rank already occurs among primes strictly below
+the degree. Every small-radical pair of a sufficiently large reducible
+specialization satisfies this bound, with one absolute degree threshold. -/
+theorem exists_reducible_four_fiber_small_prime_rank_lower_bound :
+    ∃ N : ℕ, ∀ n s : ℕ, N≤n → 0<s → ¬Irreducible (H n (s:ℚ)) →
+      ∀ i j : ℕ, i<j → j≤3 → radical ((s+i)*(s+j)) < n^6 →
+      (let q := (((s+i)*(s+j)).primeFactors.filter (· < n)).card
+       log n < 4096*((q:ℝ)+7)*log ((q:ℝ)+7)) := by
+  obtain ⟨N,hN⟩ := exists_reducible_four_fiber_rank_lower_bound
+  refine ⟨max N 2,?_⟩
+  intro n s hn hs hred i j hij hj hrad
+  have hnN : N≤n := (le_max_left ..).trans hn
+  have hn2 : 2≤n := (le_max_right ..).trans hn
+  have h := hN n s hnN hs hred i j hij hj hrad
+  let r := ((s+i)*(s+j)).primeFactors.card
+  let q := (((s+i)*(s+j)).primeFactors.filter (· < n)).card
+  change log n < 4096*((r:ℝ)+2)*log ((r:ℝ)+2) at h
+  change log n < 4096*((q:ℝ)+7)*log ((q:ℝ)+7)
+  have hcard : r ≤ q+5 := (primeFactors_card_le_small_add_five hn2 hrad).2
+  have hcast : (r:ℝ) ≤ (q:ℝ)+5 := by exact_mod_cast hcard
+  have hr0 : (0:ℝ)<(r:ℝ)+2 := by positivity
+  have hrq : (r:ℝ)+2 ≤ (q:ℝ)+7 := by linarith
+  have hlog0 : 0≤log ((r:ℝ)+2) := Real.log_nonneg (by
+    linarith [Nat.cast_nonneg (α:=ℝ) r])
+  have hprod := mul_le_mul hrq (Real.log_le_log hr0 hrq) hlog0
+    (by positivity : (0:ℝ)≤(q:ℝ)+7)
+  exact h.trans_le (by nlinarith only [hprod])
+
+/-- A reducible member must have an actual first-four-node pair with
+small radical, at most five prime divisors at least the degree, and
+logarithmically growing support among the smaller primes. -/
+theorem exists_reducible_four_fiber_small_prime_rank :
+    ∃ N : ℕ, ∀ n s : ℕ, N≤n → 0<s → ¬Irreducible (H n (s:ℚ)) →
+      ∃ i j : ℕ, i<j ∧ j≤3 ∧ radical ((s+i)*(s+j)) < n^6 ∧
+      (((s+i)*(s+j)).primeFactors.filter (n ≤ ·)).card ≤ 5 ∧
+      (let q := (((s+i)*(s+j)).primeFactors.filter (· < n)).card
+       log n < 4096*((q:ℝ)+7)*log ((q:ℝ)+7)) := by
+  obtain ⟨N,hN⟩ := exists_reducible_four_fiber_small_prime_rank_lower_bound
+  refine ⟨max N 2,?_⟩
+  intro n s hn hs hred
+  have hnN : N≤n := (le_max_left ..).trans hn
+  have hn2 : 2≤n := (le_max_right ..).trans hn
+  obtain ⟨i,j,hij,hj,hrad⟩ := four_fiber_integral hn2 hs hred
+  exact ⟨i,j,hij,hj,hrad,(primeFactors_card_le_small_add_five hn2 hrad).1,
+    hN n s hnN hs hred i j hij hj hrad⟩
 
 end Laguerre
