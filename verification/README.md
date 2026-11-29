@@ -32,19 +32,37 @@ Lean/Lake still check which modules need rebuilding after source changes.
 This placement matters because the verification command runs after
 `leanprover/lean-action`, whose internal cache step is disabled here.
 
-### Fresh complete verification on 2026-11-29
+### Theorem 1.1 verification snapshot on 2026-11-29
 
-The [current audit report](AUDIT_2026-11-29.md) records a successful fresh
-dependency build and complete final gate, with all 515 Lean source files
+The [new audit report](AUDIT_2026-11-29_THEOREM_ONE_ONE.md) records the complete successful
+verification of the unconditional arithmetic theorem and both completed
+logarithm estimates. All **592 Lean source files** were unchanged during
+the full gate. The integrated audit checked **19,018 declarations**
+across **588 imported project and vendored modules**, with only
+`propext`, `Classical.choice`, and `Quot.sound`. Both library roots, every
+public statement contract, and the independent Appendix B certificate
+passed. The [source manifest](THEOREM_ONE_ONE_SOURCES.sha256) identifies
+this exact snapshot.
+
+The public endpoint `Laguerre.theorem_one_one : ∃ N, UniformFrom N` has
+no mathematical premise. The effective numerical cutoff remains a
+separate extraction task, detailed in the
+[quantitative review](EFFECTIVE_CUTOFF_STATUS.md).
+
+### Earlier verification snapshot on 2026-11-29
+
+The [recorded audit report](AUDIT_2026-11-29.md) describes the earlier source
+snapshot before the multiform and scalar continuation. Its fresh dependency
+build and complete final gate passed, with all 515 Lean source files
 unchanged during verification. The integrated audit checked **17,673
 declarations**: 7,723 in Laguerre, 8,815 in Baker–Wüstholz, 1,096 in the
 quantitative PNT library, and 39 in the Jordan library. Only `propext`,
 `Classical.choice`, and `Quot.sound` were permitted. Both library entry
 points, the independent contracts, and the Appendix B recomputation passed.
 
-### Additions and resource correction
+### Earlier additions and resource correction
 
-The new [arithmetic refinement note](ARITHMETIC_REFINEMENTS_2026-11-29.md)
+The earlier [arithmetic refinement note](ARITHMETIC_REFINEMENTS_2026-11-29.md)
 records the unconditional growing-prime-rank and quotient-independence
 obstructions, exact factor-degree bounds, integral simultaneous coefficient
 matrices, symmetric-group refinements, and the complete Appell reciprocal
@@ -57,9 +75,9 @@ the configured 3600 MB allowance. The vendor build remains sequential and
 now allows 4800 MB. This changes no theorem, proof source, or kernel trust
 setting. The new fresh rebuild passed that module in 1042 seconds and
 completed every later checkpoint. The historical build report below
-describes the earlier local verification; the current audit is the
-2026-11-29 report linked above. Local success is distinct from the current
-GitHub Actions run status.
+describes the earlier local verification. The complete subsequent
+Theorem 1.1 gate is recorded above. Local success is distinct from the
+GitHub Actions outcome for a particular published commit.
 
 ### Baker–Wüstholz integration checked on 2026-11-28
 
@@ -89,22 +107,15 @@ comment cleanup before publication. CI rebuilds the published source files.
 only `propext`, `Classical.choice`, and `Quot.sound`. A proof depending on
 `sorryAx` or a newly introduced mathematical axiom fails this check.
 
-A theorem may still be conditional on an explicit mathematical hypothesis.
-That hypothesis belongs to the theorem's type and is not an axiom dependency.
-For this reason, a successful axiom audit does not establish that Theorem 1.1
-has been proved unconditionally. The strongest current reduction is in
-[IntegralLogarithmConsequences.lean](../Laguerre/IntegralLogarithmConsequences.lean). Its two inputs are
-`MatveevPrimeEstimate` and `IntegralNonsquareEightLogarithmEstimate K`.
-The latter requires integer coefficient matrices at ranks 9–33; the actual
-nearby-node construction has one bounded denominator for all eight rows.
-The fixed-eight input is supplied by the proved Baker–Wüstholz theorem.
-Finite-group classification and Hermite odd-jet rank are not hypotheses.
-The complete analytic representation and all derivative signs in
-[RootModulusMain.lean](../Laguerre/RootModulusMain.lean) are unconditional for
-continuous actual root branches. Both arithmetic conclusions are
-unconditional when `log s≤n^(1/4)*log n/16`, and throughout the sharper quotient cutoff, by
-[QuarterRootParameterArithmetic.lean](../Laguerre/QuarterRootParameterArithmetic.lean).
-Both arithmetic conclusions also hold on `2n log n≤log s≤Q(n)`, where `Q(n)=n²/(128000·2^128·(log n)^7)`, and on `1000n⁶ log n≤log s`, with no logarithmic hypotheses. The odd-degree unrestricted endpoint now needs only the prime estimate.
+A theorem may still be conditional on an explicit mathematical hypothesis. That hypothesis belongs to its type and is not an axiom dependency. Conversely, the existence of a named predicate is not evidence that its instance remains unproved: inspect the theorem that supplies it.
+
+The simultaneous predicate needed by the current application is now supplied unconditionally by `Multiform.exists_weak_integral_eight_logarithm_estimate` in [MultiformRankReduction.lean](../Laguerre/MultiformRankReduction.lean). It proves one constant for eight forms at ranks 9–33 with logarithmic exponent 132. [MultiformGaloisConsequences.lean](../Laguerre/MultiformGaloisConsequences.lean) therefore proves alternating containment from irreducibility, uniformly for every positive integral parameter. The sharper original Loxton/Stewart signatures remain optional historical interfaces; their exact exponents are not the new theorem.
+
+The varying-rank scalar estimate is now supplied by `Slab.exponential_prime_logarithm_estimate_proved` in [SlabScalarEstimate.lean](../Laguerre/SlabScalarEstimate.lean), with an absolute exponential rank constant and fourth-power logarithmic budget. [TheoremOneOne.lean](../Laguerre/TheoremOneOne.lean) applies it internally and proves `theorem_one_one : ∃N, UniformFrom N` with no mathematical premise. The older prime-only, two-input, and classification-based lemmas remain inspectable historical assembly interfaces. Their hypotheses must not be mistaken for remaining assumptions of the new theorem.
+
+The paper's effectively computable cutoff is a separate claim from `∃N, UniformFrom N`. Neither an axiom audit nor the use of quantitative intermediate estimates extracts such a cutoff. A numerical or formally computable threshold, arithmetic Runge effectivity, and the complete exceptional enumeration are not supplied by the current existence interfaces.
+
+The complete root-modulus representation and derivative signs in [RootModulusMain.lean](../Laguerre/RootModulusMain.lean) are unconditional. Both arithmetic conclusions are unconditional in the square-root lower region of [SquareRootArithmetic.lean](../Laguerre/SquareRootArithmetic.lean), and for `2n log n≤log s` by the new all-parameter Galois implication. The earlier fourth-root, near-quadratic, and high-parameter theorems remain valid specializations.
 
 [BakerWustholz/BenchmarkStatement.lean](../BakerWustholz/BenchmarkStatement.lean) defines the complete expected number-field proposition without importing the candidate. The independently compiled contract must inhabit that proposition directly.
 
@@ -127,17 +138,20 @@ below also records retained interfaces and intermediate theorems.
 
 ```lean
 import Laguerre
-#check Laguerre.uniform_from_prime_and_integral
-#check Laguerre.exists_reducible_four_fiber_growing_rank
-#check Laguerre.factor_degree_gcd_bound
-#check Laguerre.odd_degree_uniform_from_prime
-#check Laguerre.exists_arithmetic_counterexample_windows
-#print axioms Laguerre.fixedEightRationalLogarithmEstimate_proved
-#check Laguerre.exists_quarter_parameter_arithmetic
-#check Laguerre.exists_quarter_root_height_arithmetic
-#check Laguerre.padeTable_quarter_parameter_arithmetic
+#check Laguerre.Multiform.exists_rational_multiform_estimate
+#check Laguerre.Multiform.exists_weak_integral_eight_logarithm_estimate
+#print axioms Laguerre.Multiform.exists_weak_integral_eight_logarithm_estimate
+#check Laguerre.exists_containsAlternating_of_irreducible
+#print axioms Laguerre.exists_containsAlternating_of_irreducible
+#check Laguerre.Slab.exponential_prime_logarithm_estimate_proved
+#print axioms Laguerre.Slab.exponential_prime_logarithm_estimate_proved
+#check Laguerre.theorem_one_one
+#print axioms Laguerre.theorem_one_one
+#check Laguerre.padeTable_uniform_proved
+#check Laguerre.reducible_pairs_finite
+#check Laguerre.exists_square_root_parameter_arithmetic
+#check Laguerre.exists_arithmetic_counterexample_reducible_window
 #check Laguerre.root_modulus_theorem
-#print axioms Laguerre.uniform_from_prime_and_integral
 #print axioms Laguerre.root_modulus_theorem
 ```
 
@@ -305,9 +319,7 @@ on `A`. It uses actual coprime-slope inertia packets and the elementary
 double-transitive small-support theorem, with no logarithmic-form or
 classification input. The exact quantifier order and Padé offsets are
 explained in [POLYNOMIAL_PARAMETER_PROOF.md](POLYNOMIAL_PARAMETER_PROOF.md).
-This does not give one threshold uniform in `A`. The general theorem for
-all positive integral parameters remains conditional on the two logarithmic inputs
-in `BakerWustholzConsequences.lean`.
+This does not give one threshold uniform in `A`. The current all-parameter Galois implication is unconditional under irreducibility. Uniform irreducibility and the full arithmetic existence statement are now proved in `TheoremOneOne.lean`, using the actual scalar theorem internally.
 
 The exceptional-action exclusion is also inspectable independently of the
 arithmetic. Its sparse candidate set contains common fixed-subset counts for
@@ -329,8 +341,7 @@ using the now-proved `hermiteOddJetSurjectivity`. The actual block bound is
 construction. The nearby-node witness constructs the actual independent
 integers and controlled factorizations, and the quantitative basis and height
 arguments now derive `WeightedNearbyPowerEstimate` from the literal
-`SimultaneousRationalLogarithmLowerBound`. The latter universal estimate
-remains unproved.
+`SimultaneousRationalLogarithmLowerBound`. The sharper literal universal estimate remains an optional historical input. The current `MultiformRankReduction` proof supplies the weaker exponent 132 bound, and `WeakIntegralLogarithms` applies it to exclude the actual block window unconditionally.
 
 ## Independent finite calculations
 

@@ -4,38 +4,42 @@ Khai-Hoan Nguyen-Dang, *Uniform irreducibility and Galois groups of generalized 
 
 ## Theorem 1.1: exact current boundary
 
-The strongest unrestricted endpoint is
-[`uniform_from_prime_and_integral`](../Laguerre/IntegralLogarithmConsequences.lean):
+The simultaneous-logarithm step is now proved. The unconditional theorem
+[`exists_containsAlternating_of_irreducible`](../Laguerre/MultiformGaloisConsequences.lean) states
 
 ```lean
-(hPrime : MatveevPrimeEstimate) {K : ℝ}
-(hSL : IntegralNonsquareEightLogarithmEstimate K) :
-  ∃ N : ℕ, UniformFrom N
+∃ N : ℕ, ∀ n s : ℕ, N ≤ n → 0 < s →
+  Irreducible (H n (s : ℚ)) → ContainsAlternating (H n (s : ℚ))
 ```
 
-`UniformFrom N` quantifies over **every** `n≥N` and **every** positive integral `s`. It asserts irreducibility of the actual rational polynomial `H n s` and containment of the alternating group in the image of its actual Galois action on the complex roots. No classification or Hermite interpolation assertion is a hypothesis of this endpoint.
+Its threshold is independent of the positive integral parameter. The conclusion concerns the actual Galois action on the complex roots. It applies in every sufficiently large degree, of either parity, and `exists_symmetric_of_irreducible` strengthens the conclusion to the full symmetric action in degrees `2` or `3 (mod 4)`.
 
-The varying-rank prime estimate and the nonsquare eight-form estimate have not been proved in this repository. The fixed-eight rational single-form estimate is now proved from the complete checked Baker–Wüstholz development. They are known mathematical inputs whose formalization remains necessary; an axiom audit of this implication does not supply them. A complete effective, executable absolute cutoff is also not supplied. Consequently this is not yet a full unconditional formalization of Theorem 1.1 as stated in the paper.
+The unrestricted arithmetic existence statement is now proved in
+[TheoremOneOne](../Laguerre/TheoremOneOne.lean):
 
-The improvements are substantive:
+```lean
+theorem theorem_one_one : ∃ N : ℕ, UniformFrom N
+```
 
-- [ArithmeticRankObstructions](../Laguerre/ArithmeticRankObstructions.lean) now strengthens both possible exception classes in one unconditional theorem. A reducible member must have growing small-prime support. An irreducible member without alternating containment has an actual imaginary two-block system whose reference and eight extracted-root logarithms are independent modulo its small-logarithm span. The latter follows from the proved scalar Baker–Wüstholz theorem at rank 25; it excludes mixed dependencies but does not prove the remaining simultaneous estimate.
+`theorem_one_one_explicit` writes the actual irreducibility and alternating-group inclusion directly. The proof invokes the unconditional varying-rank scalar theorem in [SlabScalarEstimate](../Laguerre/SlabScalarEstimate.lean), whose absolute exponential-rank constant and fourth-power logarithmic budget suffice through [ExponentialPrimeConsequences](../Laguerre/ExponentialPrimeConsequences.lean). No logarithmic, classification, interpolation, or proposed cycle is left as a theorem parameter. The older `uniform_from_prime`, `uniform_from_exponential_prime`, and two-input endpoints remain compatible assembly lemmas with their original hypotheses.
 
-- The [2026-11-29 refinements](ARITHMETIC_REFINEMENTS_2026-11-29.md) prove an unconditional lower bound on the growing number of small prime divisors in a reducible four-fiber obstruction, exact reduced-denominator and gcd bounds for actual factor degrees, and the bounded common determinant that reduces the simultaneous input to integer coefficient matrices. They preserve the two remaining analytic premises explicitly.
-- [PositiveDiscriminant](../Laguerre/PositiveDiscriminant.lean) proves negative discriminant for positive rational parameters in degrees `2` or `3 (mod 4)`. Every alternating-containment conclusion then gives the full symmetric action in these degrees; in the other degrees the actual image is determined by the discriminant square class once containment is known.
+### The uniform existence statement and effective computability
 
-- [BakerWustholzConsequences](../Laguerre/BakerWustholzConsequences.lean) discharges the fixed-eight input with coefficient `2^128`. Primitive irreducible members and all odd-degree irreducible members eventually contain the alternating group without a logarithmic premise. The near-quadratic and unbounded upper arithmetic ranges are unconditional. `exists_arithmetic_counterexample_windows` places every possible remaining failure into the two precise windows described in the [repository overview](../README.md).
-- [SquareSimultaneousLogarithms](../Laguerre/SquareSimultaneousLogarithms.lean) proves the square case by a determinant argument; only ranks 9–33 remain in the simultaneous input. [Proof note](FIXED_RANK_LOGARITHM_PROOF.md).
-- The new [local factor constraints](HIGH_NODE_FACTOR_PROOF.md) include the full factorial valuation correction and an arbitrary-digit residue-gap criterion. They do not yet control the global exceptional-prime contribution.
+The manuscript explicitly says that the degree cutoff is effectively computable. `UniformFrom N` asserts both arithmetic conclusions for **every** `n≥N` and **every** positive integral `s`. A theorem `∃ N, UniformFrom N` formalizes that uniform existence assertion. The current development proves the uniform arithmetic existence statement, but does not extract a numerical cutoff or give a formal computability theorem for it. The effective-computability clause still requires a separate account of all eventual thresholds. It should not be silently inferred from a classical existential theorem or an axiom audit. The [quantitative extraction review](EFFECTIVE_CUTOFF_STATUS.md) traces the actual dependencies and distinguishes elementary threshold calculations from the substantial numerical prime-distribution task.
 
-- [RootModulusMain](../Laguerre/RootModulusMain.lean) proves the full root-modulus measure theorem, independently of the arithmetic inputs.
-- [HermiteOddJetRank](../Laguerre/HermiteOddJetRank.lean) proves the concrete odd-jet rank and supplies bounded integral analytic jets. The actual imaginary two-block height bound is `log s<1000n⁶ log n`; no interpolation hypothesis remains. This coarser sixth-power bound fits the proved seventh-power nearby-node window. The manuscript's sharper fourth-power bound is not claimed by this construction.
-- [PrimitiveTwoOrbitSmallSupport](../Laguerre/PrimitiveTwoOrbitSmallSupport.lean) proves the particular two-orbit group implication needed for the actual inertia packets. Its application and trimmed prime selection give a primitive height cap from the now-proved fixed-eight estimate, without a classification theorem.
-- [QuarterRootParameterArithmetic](../Laguerre/QuarterRootParameterArithmetic.lean) enlarges the unconditional arithmetic region to **`log s≤n^(1/4)*log n/16`**, with the sharper exact cutoff `log(s+n)/log n≤(n/4800)^(1/4)` also proved. The existing Farey and tangent bounds supply irreducibility; a new coprime-width surplus supplies alternating containment. No logarithmic estimate or classification premise remains in this restricted theorem.
-- [SubexponentialParameterArithmetic](../Laguerre/SubexponentialParameterArithmetic.lean) proves both arithmetic conclusions **unconditionally throughout `log s<n^(1/8)`**, with a single degree threshold independent of the parameter. Its counting theorem has a genuine surplus over the exact maximal-valuation deletion budget.
-- [BakerWustholzConsequences](../Laguerre/BakerWustholzConsequences.lean) proves the unrestricted odd-degree result from the prime estimate alone. The simultaneous estimate is not needed in odd degree.
+### Completed ingredients and stronger unconditional ranges
 
-The older classifications and their family-specific exclusions remain as compatible alternative interfaces. The proposition `InnerSoclePrimitiveClassification` is still unformalized, but it is not a remaining premise of the strongest theorem. The [group and counting proof note](DOUBLE_TRANSITIVITY_ROUTE.md) explains the new route.
+- [SlabScalarEstimate](../Laguerre/SlabScalarEstimate.lean) proves the varying-rank scalar bound with absolute constant `C` and logarithmic power 4. The pure torus construction retains the exact binomial equation count, uses multiquadratic separation at half-integers, and halves torus degrees until a nonzero constant would vanish. [Detailed proof](SCALAR_LOGARITHM_PROOF.md).
+- [MultiformRankReduction](../Laguerre/MultiformRankReduction.lean) proves the positive-rational multiform estimate with height factor `Ω^(1/t)` and logarithmic exponent `4r`, for every `1≤t≤r`. The finite rank range 9–33 gives `WeakIntegralEightLogarithmEstimate C 132` for one absolute `C>0`. Its proof constructs a Siegel auxiliary polynomial, propagates mixed vanishing analytically, applies the generic algebraic zero estimate, and descends through a bounded character system. Square systems and unbalanced heights are handled explicitly.
+- [WeakIntegralLogarithms](../Laguerre/WeakIntegralLogarithms.lean) applies that weaker logarithmic factor to the actual nearby-node data and excludes the entire surviving imaginary two-block window. The sharper literal Loxton/Stewart proposition remains an optional historical interface; its exact numerical form is not asserted by the new theorem.
+- [SquareRootArithmetic](../Laguerre/SquareRootArithmetic.lean) proves both arithmetic conclusions for `log s≤sqrt n*log n/5000`, and at the sharper exact cutoff `4915200*(log(s+n)/log n)^2≤n`. The denominator-sensitive Farey argument improves the earlier fourth-root region.
+- [MultiformGaloisConsequences](../Laguerre/MultiformGaloisConsequences.lean) combines the unconditional Galois implication with the elementary reducible-parameter cap. Both conclusions therefore hold when `2n log n≤log s`, in every sufficiently large degree of either parity. The retained counterexample-window theorem confines a hypothetical exception to reducibility in `sqrt n*log n/5000<log s<2n log n`; the completed scalar argument now excludes this last interval beyond one common threshold.
+- [BakerWustholzConsequences](../Laguerre/BakerWustholzConsequences.lean) supplies the fixed-eight rational estimate with coefficient `2^128` from the complete checked Baker–Wüstholz proof. The prime-rank and quotient-independence results in [ArithmeticRankObstructions](../Laguerre/ArithmeticRankObstructions.lean) remain proved refinements; their former imaginary two-block alternative is now impossible above a common threshold.
+- [HermiteOddJetRank](../Laguerre/HermiteOddJetRank.lean) proves the odd-jet rank and constructs bounded integral analytic jets. The actual imaginary block-height bound is `log s<1000n⁶ log n`. The manuscript's sharper fourth-power intermediate bound is not claimed, because the proved sixth-power bound already suffices.
+- [PositiveDiscriminant](../Laguerre/PositiveDiscriminant.lean) proves negative discriminant in degrees `2` or `3 (mod 4)` for every positive rational parameter. Once alternating containment is known, the discriminant square class determines the exact alternating or symmetric image.
+- [RootModulusMain](../Laguerre/RootModulusMain.lean) proves the full root-modulus measure theorem independently of the arithmetic inputs.
+
+The retained classification interfaces and their family-specific exclusions are compatible alternatives. `InnerSoclePrimitiveClassification` and the sharper historical logarithmic propositions are not assumptions of the current all-parameter Galois result. The [group proof note](DOUBLE_TRANSITIVITY_ROUTE.md) and [logarithmic review](LOGARITHMIC_INPUT_REVIEW.md) explain the distinction.
 
 ## Corollary 1.2: finite and effective exceptions
 
@@ -47,7 +51,7 @@ $$
  s<\left\lfloor n^2/4\right\rfloor^n.
 $$
 
-[ExceptionalPairsSearch](../Laguerre/ExceptionalPairsSearch.lean) gives a terminating Boolean search for proper integral factors and an exact finite set of reducible positive parameters in each fixed degree. [ReducibleExceptions](../Laguerre/ReducibleExceptions.lean) assembles those rows below a supplied uniform cutoff. Conditional on Matveev's prime-logarithm estimate, it proves finiteness of all reducible positive integral pairs and existence of an exact finite list. It does not compute the cutoff or execute the enormous global search.
+[ExceptionalPairsSearch](../Laguerre/ExceptionalPairsSearch.lean) gives a terminating Boolean search for proper integral factors and an exact finite set of reducible positive parameters in each fixed degree. [ReducibleExceptions](../Laguerre/ReducibleExceptions.lean) assembles those rows below a supplied uniform cutoff. [TheoremOneOne](../Laguerre/TheoremOneOne.lean) now supplies uniform irreducibility internally: `reducible_pairs_finite` proves finiteness of all reducible positive integral pairs without an analytic premise, and `exists_exact_reducible_pairs` gives an existential cutoff at which the bounded search is exactly the full reducible-pair set. It does not compute that cutoff or execute the enormous global search.
 
 The full corollary also includes irreducible specializations whose Galois group does not contain the alternating group. [Effective](../Laguerre/Effective.lean) proves the relevant finite-group orbit and decomposition criteria and the finite-list assembly. The passage from places at infinity to effectively bounded integral points requires arithmetic Runge theory, which is not formalized here. Neither the complete Galois exception rows nor the final exceptional set have been enumerated.
 
@@ -82,7 +86,7 @@ The measure is constructed, not assumed. The proof checks the filled Cayley comp
 
 [PadeTable](../Laguerre/PadeTable.lean) defines the actual normalized numerator and denominator, proves their values at zero, exact degrees, and Taylor contact. [GaloisTransport](../Laguerre/GaloisTransport.lean) transports the actual root permutation images through nonzero scalar multiplication and reflection `X↦−X`.
 
-`padeTable_uniform_from_prime_and_integral` inherits exactly the two narrowed remaining inputs of the unrestricted arithmetic theorem. The unconditional lower-range endpoint `padeTable_quarter_parameter_arithmetic` applies when `log(b+1)≤a^(1/4)*log a/16` for the numerator and `log(a+1)≤b^(1/4)*log b/16` for the denominator. The new `padeTable_near_quadratic_parameter_arithmetic` and `padeTable_high_parameter_arithmetic` also supply the near-quadratic and unbounded upper regions, using the same exact shifts. The retained endpoint `padeTable_subexponential_parameter_arithmetic` applies when `log(b+1)<a^(1/8)` for the numerator and `log(a+1)<b^(1/8)` for the denominator, after a common degree threshold. The retained odd-degree Padé endpoint needs Matveev alone. No parameter or normalization shift is suppressed.
+[`padeTable_uniform_proved`](../Laguerre/TheoremOneOne.lean) is unconditional for both actual normalized polynomials, with one degree threshold uniform in the other table index. The retained prime-only and two-input corollaries still have their original hypotheses, but those assembly interfaces no longer describe the proof boundary. The unconditional lower-range endpoint `padeTable_quarter_parameter_arithmetic` applies when `log(b+1)≤a^(1/4)*log a/16` for the numerator and `log(a+1)≤b^(1/4)*log b/16` for the denominator. The new `padeTable_near_quadratic_parameter_arithmetic` and `padeTable_high_parameter_arithmetic` also supply the near-quadratic and unbounded upper regions, using the same exact shifts. The retained endpoint `padeTable_subexponential_parameter_arithmetic` applies when `log(b+1)<a^(1/8)` for the numerator and `log(a+1)<b^(1/8)` for the denominator, after a common degree threshold. The current unconditional endpoint applies in every sufficiently large degree, of either parity. The earlier odd-degree specialization remains available. No parameter or normalization shift is suppressed.
 
 ## Other proved results and remaining applications
 
@@ -104,7 +108,7 @@ The energy constants use proved elementary prime estimates and can differ from t
 ## Primary references and proof trust
 
 - [Matveev, *An explicit lower bound for a homogeneous rational linear form in the logarithms of algebraic numbers. II*, Corollary 2.3](https://www.mathnet.ru/eng/im314): source of the unrestricted rational linear-form premise.
-- [Stewart, *On heights of multiplicatively dependent algebraic numbers*, Lemma 1](https://uwaterloo.ca/pure-mathematics/sites/default/files/uploads/documents/aa133-2-01.pdf): the precise simultaneous lower bound used by the remaining nearby-node input.
+- [Stewart, *On heights of multiplicatively dependent algebraic numbers*, Lemma 1](https://uwaterloo.ca/pure-mathematics/sites/default/files/uploads/documents/aa133-2-01.pdf): source for the sharper historical simultaneous interface. The current application uses the independently proved weaker logarithmic exponent in `MultiformRankReduction`.
 - [Hajir, *Algebraic properties of a family of generalized Laguerre polynomials*](https://arxiv.org/abs/math/0406307): fixed-parameter and small-degree context, distinct from uniformity in arbitrary growing parameters.
 - [Burness–Guralnick](https://doi.org/10.1016/j.aim.2022.108778): reference for the retained classification-based route; not a premise of the strongest new endpoint.
 - [Schomburg's account of Bochert's argument](https://arxiv.org/abs/2209.12049): source context for the elementary doubly transitive support proof; see [provenance](../third_party/DoubleTransitiveSupport_PROVENANCE.md).

@@ -1,25 +1,53 @@
 # Review of candidate logarithmic-form dependencies
 
-Reviewed on **2026-11-27**, updated on **2026-11-29**. The complete Baker–Wüstholz development described at the end of this review is now imported and checked on the project's pinned Lean version. The other candidate developments below are source and parameter reviews; they are not imported or represented as fully rebuilt here.
+Source review begun on **2026-11-27** and updated during the **2026-11-29** continuation. The complete Baker–Wüstholz development is imported and checked on the pinned Lean version. Its generic auxiliary-function and zero-estimate infrastructure also supports the new unconditional multiform proof. Other external candidates below are historical source and parameter reviews; they are not represented as imported or fully rebuilt here.
 
-## Current refinement
+## Current formal boundary
 
-The strongest endpoint is now `uniform_from_prime_and_integral` in
-[IntegralLogarithmConsequences](../Laguerre/IntegralLogarithmConsequences.lean).
-It accepts `MatveevPrimeEstimate` and
-`IntegralNonsquareEightLogarithmEstimate K`. A bounded common determinant
-clears every actual nearby coefficient, with transfer `K↦K+1`; the generic
-rational-matrix transfer is also proved, with `K↦33K+33` for `K≥0`.
-Neither conversion proves the simultaneous analytic inequality itself.
+The simultaneous-logarithm blocker has been removed. The theorem
+`Multiform.exists_weak_integral_eight_logarithm_estimate` in
+[MultiformRankReduction](../Laguerre/MultiformRankReduction.lean) proves
 
-The complete Baker–Wüstholz theorem now supplies a rank-sensitive
-unconditional four-fiber estimate. Every sufficiently large reducible
-specialization must have a small-radical pair whose prime rank satisfies
-`log n<4096(r+2)log(r+2)`. This excludes bounded ranks and certain growing
-ranks while leaving the full varying-rank problem open. The
-[refinement proof note](ARITHMETIC_REFINEMENTS_2026-11-29.md) records the
-constants and exact quantifier order. The source reviews below retain the
-earlier interfaces where useful for comparison.
+```lean
+∃ C : ℝ, 0 < C ∧ WeakIntegralEightLogarithmEstimate C 132
+```
+
+It is an unconditional instance of the exact predicate used by the application, not a renaming of an assumed lower bound. The fixed-eight scalar Baker–Wüstholz estimate is also proved. Consequently [MultiformGaloisConsequences](../Laguerre/MultiformGaloisConsequences.lean) proves that every sufficiently large irreducible member with positive integral parameter contains the alternating group, uniformly in that parameter.
+
+The varying-prime scalar estimate is now proved as well. The arithmetic interface is
+[ExponentialPrimeLogarithmEstimate](../Laguerre/ExponentialPrimeLogarithms.lean): for absolute `C≥1` and fixed `k`,
+
+$$
+\log\left|\sum_i b_i\log p_i\right|
+>-C^r\left(\prod_i\log p_i\right)
+\left(1+\log B+\sum_i\log p_i\right)^k
+$$
+
+for distinct primes, bounded integral coefficients, and a nonzero form. [SlabScalarEstimate](../Laguerre/SlabScalarEstimate.lean) proves an instance with `k=4` and one absolute `C`, including the actual analytic cycle and terminal contradiction. [ExponentialPrimeConsequences](../Laguerre/ExponentialPrimeConsequences.lean) and [TheoremOneOne](../Laguerre/TheoremOneOne.lean) use it to prove unrestricted uniform irreducibility and alternating containment. The sharper numerical `MatveevPrimeEstimate` remains a retained interface; its exact constant is not asserted by this new proof. [Full scalar proof note](SCALAR_LOGARITHM_PROOF.md).
+
+The original `uniform_from_prime_and_integral` and `uniform_from_prime_and_nonsquare` theorems retain their stronger inputs for compatibility. Their displayed hypotheses no longer describe the current simultaneous proof boundary. The bounded common denominator and transfers `K↦K+1` for actual forms and `K↦33K+33` for general rational matrices remain proved arithmetic lemmas.
+
+## The completed multiform proof
+
+For every `1≤t≤r`, [MultiformRankReduction](../Laguerre/MultiformRankReduction.lean) supplies `C>0` such that every `RationalLogSystem r t` has a form satisfying
+
+$$
+|\Lambda_i|>\exp\!\left(-C\,\Omega^{1/t}(\log(B\Omega))^{4r}\right).
+$$
+
+The system contains positive rational bases with independent real logarithms, independent integer coefficient rows, logarithmic height bounds `A_j≥2`, and an entry bound `B≥4`; `Ω=∏A_j`. The constant depends on the fixed ranks, not on the bases, coefficients, or height caps. A finite maximum yields one constant at `t=8`, `9≤r≤33`, with exponent 132.
+
+The proof uses the following checked constructions.
+
+1. [IntegerKernelProjection](../Laguerre/IntegerKernelProjection.lean) constructs bounded integer directions in the common kernel of the form rows and an exact nearby projection of the logarithm vector. [MultiformSiegel](../Laguerre/MultiformSiegel.lean) supplies primitive integer auxiliary coefficients with a quantitative height bound. The actual derivative equations and their row heights are assembled in [MultiformAuxiliary](../Laguerre/MultiformAuxiliary.lean) and [MultiformAuxiliaryRows](../Laguerre/MultiformAuxiliaryRows.lean).
+2. The analytic modules prove coefficient-mass bounds, denominator-based discreteness on the rational orbit, perturbation estimates, mixed-derivative algebra, and Taylor bounds. [MultiformPropagation](../Laguerre/MultiformPropagation.lean) uses the generic checked contour interpolation theorem to propagate exact vanishing. No simultaneous estimate is assumed at this step.
+3. [MultiformZeroEstimate](../Laguerre/MultiformZeroEstimate.lean) invokes the arbitrary-direction algebraic zero estimate from the vendored Baker–Wüstholz development. [MultiformProperRank](../Laguerre/MultiformProperRank.lean) and [MultiformConstruction](../Laguerre/MultiformConstruction.lean) rule out the full-rank alternative with the chosen numerical parameters and retain a primitive proper character system.
+4. [MultiformQuotientForms](../Laguerre/MultiformQuotientForms.lean) reconstructs the reduced form rows with exact integer identities and bounds. [MultiformReducedSystem](../Laguerre/MultiformReducedSystem.lean), [MultiformQuotientBudgets](../Laguerre/MultiformQuotientBudgets.lean), and [MultiformBalancedReduction](../Laguerre/MultiformBalancedReduction.lean) control the rational monomial bases, height product, coefficients, and smallness. Unbalanced heights use a separate column elimination; square systems use the elementary determinant estimate. Strong induction on rank gives the exponent `4r`.
+5. [WeakIntegralLogarithms](../Laguerre/WeakIntegralLogarithms.lean) removes the actual common denominator and proves that any fixed logarithmic power suffices on `n≤log s≤n⁷`. The exponent 132 instance therefore excludes the full actual imaginary two-block window, giving the unconditional Galois implication.
+
+This is weaker than the precise Loxton/Stewart logarithmic factor quoted below, but it retains the essential `Ω^(1/t)` dependence. The exact historical constants and sharper logarithmic exponents have not been claimed as consequences. In particular, the new theorem does not silently identify `WeakIntegralEightLogarithmEstimate` with `IntegralNonsquareEightLogarithmEstimate` or the fully general algebraic-coefficient theorem.
+
+The complete Baker–Wüstholz theorem also supplies the unconditional prime-rank restrictions in [BoundedPrimeIrreducibility](../Laguerre/BoundedPrimeIrreducibility.lean). Those restrictions exclude any prescribed fixed rank but do not by themselves provide the scalar varying-rank estimate above; that estimate is supplied by the separate dyadic torus construction. The [earlier refinement note](ARITHMETIC_REFINEMENTS_2026-11-29.md) preserves their constants and quantifier order.
 
 ## The original interface and the dependence needed by the argument
 
@@ -47,16 +75,17 @@ The dependence on the data matters in two distinct places.
 
 Thus an ineffective constant for each fixed family, a qualitative
 nonvanishing theorem, or an explicit estimate with unsuitable height
-dependence cannot simply replace the current hypothesis.
+dependence cannot simply replace those quantitative interfaces.
 
-The earlier `uniform_from_two_logarithmic_estimates` endpoint retains the
-full rational and simultaneous interfaces. The stronger current endpoint,
-`uniform_from_prime_and_nonsquare` in
-[BakerWustholzConsequences](../Laguerre/BakerWustholzConsequences.lean), uses
-only `MatveevPrimeEstimate` and `NonsquareEightIntegerLogarithmEstimate K`.
-The fixed-eight rational estimate is now an actual theorem, with coefficient
-`2^128`. Classification has already been removed using the proved inertia
-and width-counting arguments. No logarithmic estimate is declared as an axiom.
+The earlier `uniform_from_two_logarithmic_estimates` and
+`uniform_from_prime_and_nonsquare` endpoints retain their original inputs.
+The retained `uniform_from_prime` and `uniform_from_exponential_prime`
+assembly lemmas need only a scalar prime estimate. `TheoremOneOne` now
+supplies the proved flexible instance internally. The fixed-eight rational
+estimate is a theorem with coefficient `2^128`, and the sufficient
+simultaneous estimate is proved by the multiform construction above.
+Classification is removed by the proved inertia and width-counting
+arguments. No logarithmic estimate is declared as an axiom.
 
 ## Elementary logarithmic results proved in this repository
 
@@ -88,9 +117,12 @@ The other sufficient condition, `matveev_of_coefficient_budget`, assumes
 
 All four public endpoints compile on this project's pinned Lean **4.33.1**.
 Their transitive axiom checks report only `propext`, `Classical.choice`, and
-`Quot.sound`. The unrestricted Matveev proposition remains open: the
-elementary bound depends linearly on the coefficient sizes, whereas the
-required uniform bound depends logarithmically on their maximum.
+`Quot.sound`. The exact historical `MatveevRationalEstimate` is not
+proved with its stated sharp constant and logarithmic factor. The elementary
+bound in this section depends linearly on the coefficient sizes, whereas
+that interface requires logarithmic dependence on their maximum. The
+separate dyadic torus proof does prove the flexible varying-rank prime
+bound used by `theorem_one_one`.
 
 ## Candidate sources and their exact limitations
 
@@ -232,7 +264,7 @@ The searches also covered the primary `openai/math` and `LeanPool/lean-pool`
 repositories. No compatible endpoint was found in this bounded review.
 This is not a claim that no such formalization exists elsewhere.
 
-## Simultaneous forms: the precise remaining Loxton input
+## Historical sharper interface: the Loxton/Stewart bound
 
 The checked primary sources are C. L. Stewart, *On heights of multiplicatively
 dependent algebraic numbers*, Acta Arithmetica **133** (2008), 97–108
@@ -245,7 +277,7 @@ retrieved and visually inspected. They give the same simultaneous bound
 with constant $(16nd)^{200n}$, allowing an additional algebraic constant
 term in each form; the homogeneous specialization is the estimate used
 here. Section 3 outlines a multivariable auxiliary-function argument.
-Retrieving this source does not supply its missing Lean formalization.
+Retrieving the source does not formalize its exact statement. The current application is instead discharged by the weaker, independently proved multiform estimate above.
 
 Stewart assumes $r\ge2$ multiplicatively independent nonzero algebraic
 bases, $t\ge1$ forms, and an algebraic coefficient matrix of rank $t$.
@@ -265,8 +297,7 @@ rank-loss problem in the perfect-power application on p. 101.
 
 ### Check of the specialized arithmetic and constants
 
-The following is a **mathematical derivation checked against that source,
-not a Lean proof** of `WeightedNearbyPowerEstimate`.
+The following records the derivation for the **sharper historical interface**. Its arithmetic and numerical reduction is checked in Lean, conditional on the literal Loxton/Stewart input. It is distinct from the now-completed weaker multiform proof.
 Put $L=\log s$, $u=\log n$, $U=\max(1,L/n)$, and $T=\log(nL)$.
 The hypothesis has $n\ge3$, $2u\le L$, and $2\le H\le L$, hence
 $L>2$ and $T>1$. Its eight forms use at most 33 original integer bases:
@@ -311,7 +342,7 @@ $C=132\cdot64000^8\cdot528^{52800}$. This numerical expression is now kernel che
 `NearbyLoxtonReduction.lean`; the only remaining premise of that reduction is
 `SimultaneousRationalLogarithmLowerBound`.
 
-### Exact formal boundary
+### Exact retained conditional interface
 
 `NearbyBlockWitness.lean` proves the actual nine-node arithmetic witness.
 `NearbyLogForms.lean` proves the independent log ratios, their exact expansions,
@@ -329,10 +360,11 @@ weightedNearbyPowerEstimate_of_simultaneous_logarithms
   (hSL : SimultaneousRationalLogarithmLowerBound) : WeightedNearbyPowerEstimate
 ```
 
-The simultaneous lower bound itself remains unproved. The newer block
-exclusion works up to `log s≤n⁷`; both the previous and enlarged windows use
-only this literal lower-bound input after all arithmetic data are constructed.
-No estimate is declared as an axiom.
+The precise sharper `SimultaneousRationalLogarithmLowerBound` proposition
+is still an optional input to this retained route. It is not a remaining
+premise of the current Laguerre conclusion: the new `WeakIntegralLogarithms`
+route applies the proved exponent 132 bound throughout the enlarged
+`log s≤n⁷` window. No estimate is declared as an axiom.
 
 
 ## Complete Baker–Wüstholz proof and compatible integration
@@ -395,8 +427,9 @@ rational height conversion, rounds the cutoff to a natural number, and
 checks the finite constant comparison. The positive slack converts the
 upstream non-strict inequality to the strict bound above.
 
-This proves alternating containment for primitive irreducible members and
-for all irreducible odd-degree members, without a supplied logarithmic premise.
+In sufficiently large degree, uniformly in the positive parameter, this
+proves alternating containment for primitive irreducible members and for
+all irreducible odd-degree members, without a supplied logarithmic premise.
 It also excludes real quadratic block fields of irreducible members and
 proves the near-quadratic and unbounded upper arithmetic ranges.
 See [BakerWustholzConsequences](../Laguerre/BakerWustholzConsequences.lean)
@@ -406,9 +439,12 @@ The rank-dependent upstream constant still contains
 `18*(t+1)!*t^(t+1)*(32*d)^(t+2)*log(2*t*d)`. Its rank loss has order
 `exp(O(t log t))`. This does not supply the exponential rank dependence
 used to absorb the varying-prime product into an arbitrarily small power
-of the radical. Thus the required `MatveevPrimeEstimate` remains open here.
+of the radical. The sharper numerical `MatveevPrimeEstimate` is therefore
+not obtained from this scalar Baker–Wüstholz endpoint. It is no longer
+required by the application: the separate dyadic torus proof supplies
+`ExponentialPrimeLogarithmEstimate C 4`.
 
-### The exact varying-rank bottleneck
+### Why the scalar Baker–Wüstholz rank factor was insufficient
 
 [FourFiberTheorem](../Laguerre/FourFiberTheorem.lean) supplies nearby integers
 `x=s+i`, `y=s+j`, with `0≤i<j≤3` and `R=rad(x*y)<n^6`, from an actual reducible
@@ -418,7 +454,7 @@ bounded by an absolute constant. Its proved `prime_log_product_bound`
 absorbs the Matveev product into `C_eta*R^eta` for every `eta>0`, uniformly
 in that rank.
 
-The present [irreducibility assembly](../Laguerre/UniformIrreducibility.lean)
+The retained [Matveev-based irreducibility assembly](../Laguerre/UniformIrreducibility.lean)
 uses the resulting height bound with exponent `epsilon=1/8`. The intermediate
 choice is `eta=epsilon/24=1/192`, leading to `R^(2*eta)≤n^(1/16)`. A bound
 with only an unspecified fixed positive power of `R` is insufficient for
@@ -426,17 +462,18 @@ that step. The BW rank factor has logarithm `2*r*log r+O(r)`; even the
 radical-implied estimate `r=O(log n/log log n)` only makes this loss polynomial
 in `n`, without the arbitrary-small-power control the proof uses.
 
-This diagnoses the current reduction. It does not rule out another proof
-using additional structure of the actual nearby pair. The new [local factor
-constraints](HIGH_NODE_FACTOR_PROOF.md) provide necessary valuation relations
-under explicit residue gaps, but do not yet bound the total contribution
-of primes outside those conditions.
+This explains why the direct scalar Baker–Wüstholz application did not close
+the argument. The completed dyadic torus construction avoids that rank loss
+and supplies the needed absolute exponential dependence. The [local factor
+constraints](HIGH_NODE_FACTOR_PROOF.md) remain separate necessary valuation
+relations under explicit residue gaps; they are not used as a replacement
+for the new scalar theorem.
 
-## The remaining simultaneous input can be restricted to ranks 9–33
+## Historical rank restriction and what the new proof adds
 
-The application now needs only eight independent rational-coefficient
+The earlier sharp interface was narrowed to eight independent rational-coefficient
 forms in independent logarithms of positive integers, with `9≤r≤33`.
-One fixed coefficient `K` suffices. With logarithmic height caps `A_j≥2`,
+One fixed coefficient `K` suffices for that retained interface. With logarithmic height caps `A_j≥2`,
 coefficient height cutoff `B≥4`, and `Omega=product A_j`, the requested
 conclusion is
 
@@ -450,15 +487,16 @@ actual chosen basis spans all nine independent node logarithms, not only
 the eight form rows. [SquareSimultaneousLogarithms](../Laguerre/SquareSimultaneousLogarithms.lean)
 also proves the square rank-eight case unconditionally, with coefficient
 100, by clearing row denominators and using the integer determinant and
-adjugate. These results remove unnecessary rank and base generality but do
-not prove the nonsquare estimate.
+adjugate. These elementary results alone did not prove the nonsquare estimate. The subsequent multiform construction now proves the sufficient weaker bound in all of these ranks.
 
 The ordinary Baker–Wüstholz endpoint bounds one form using the full product
 of its heights. Applying it row by row does not produce the eighth root
-of the joint height product. The source's analytic construction concerns
-one distinguished linear form; its algebraic zero estimates alone do not
-provide the required simultaneous analytic construction. This is the
-remaining mathematical step, not a missing constant adjustment.
+of the joint height product. The new proof therefore uses the generic
+Siegel, contour-interpolation, and arbitrary-direction zero-estimate
+infrastructure, together with separately proved multiform projection,
+analytic propagation, character reconstruction, and rank induction.
+These additional arguments are essential; the simultaneous conclusion is
+not a constant adjustment of the scalar theorem.
 
 ## Additional bounded source search on 2026-11-28
 
@@ -485,5 +523,7 @@ bounded source search, not a proof that no other formalization exists.
 
 The useful complete external proof found in this review is the pinned
 Baker–Wüstholz development actually incorporated and checked here. The
-remaining prime-rank and nonsquare simultaneous estimates remain visible
-proof obligations in the public endpoint.
+subsequent multiform and scalar dyadic constructions remove both logarithmic
+obligations from the application. The unrestricted arithmetic existence
+statement is proved in `TheoremOneOne`; cutoff computability and full
+exception enumeration remain additional, separate claims.

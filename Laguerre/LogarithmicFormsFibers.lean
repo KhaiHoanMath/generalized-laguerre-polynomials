@@ -25,9 +25,12 @@ private theorem eventually_rpow_exceeds {t M : ℝ} (ht : 0<t) (hM : 0<M) :
   rw [Real.rpow_def_of_pos hn']
   exact (Real.log_lt_iff_lt_exp hM).mp h
 
-/-- The polynomial-denominator large-parameter conclusion of Corollary 2.16.
-Matveev's external prime-log estimate is the only unproved hypothesis. -/
-theorem rational_large_parameter_of_matveev (hMat : MatveevPrimeEstimate)
+/-- The polynomial-denominator large-parameter argument uses only a
+uniform subpolynomial height bound for nearby integers. This interface
+allows different proved scalar estimates and absolute constants. -/
+theorem rational_large_parameter_of_nearby_height
+    (hHeight : ∀ η : ℝ,0<η → ∃ D : ℝ,1≤D ∧ ∀ x h : ℕ,0<x → 0<h →
+      log x≤2*log h+2+D*((radical (x*(x+h)) : ℕ) : ℝ)^(2*η))
     {A ε : ℝ} (hA : 0≤A) (hε : 0<ε) :
     ∃ N : ℕ, 2≤N ∧ ∀ n a b : ℕ, N≤n → 0<a → 0<b → a.Coprime b →
       (b:ℝ)≤(n:ℝ)^A → (n:ℝ)^ε≤log a → Irreducible (scaledH n (a:ℚ) b) := by
@@ -39,7 +42,7 @@ theorem rational_large_parameter_of_matveev (hMat : MatveevPrimeEstimate)
   have hη : 0<η := div_pos ht (by positivity)
   have hdη : d*(2*η)=t := by dsimp [η]; field_simp
   have htt : t+t=ε := by dsimp [t]; ring
-  obtain ⟨D,hD,hheight⟩ := nearby_height_of_matveev hMat hη
+  obtain ⟨D,hD,hheight⟩ := hHeight η hη
   let M := 10+2*A/t+D
   have hM : 0 < M := by dsimp [M]; positivity
   obtain ⟨N,hN,hcut⟩ := eventually_rpow_exceeds ht hM
@@ -103,6 +106,14 @@ theorem rational_large_parameter_of_matveev (hMat : MatveevPrimeEstimate)
     linarith
   have hcontra : log a < Z*Z := hbnd.trans_lt (mul_lt_mul_of_pos_right hZbig hZpos)
   exact hcontra.not_ge (hZ2 ▸ hlarge)
+
+/-- The polynomial-denominator large-parameter conclusion of Corollary 2.16
+from the original numerical Matveev input. -/
+theorem rational_large_parameter_of_matveev (hMat : MatveevPrimeEstimate)
+    {A ε : ℝ} (hA : 0≤A) (hε : 0<ε) :
+    ∃ N : ℕ, 2≤N ∧ ∀ n a b : ℕ, N≤n → 0<a → 0<b → a.Coprime b →
+      (b:ℝ)≤(n:ℝ)^A → (n:ℝ)^ε≤log a → Irreducible (scaledH n (a:ℚ) b) :=
+  rational_large_parameter_of_nearby_height (fun _ hη=>nearby_height_of_matveev hMat hη) hA hε
 
 /-- The height input used in the uniform irreducibility proof, simultaneously
 for all positive integral specializations and for every exponent. -/

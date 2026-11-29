@@ -5,8 +5,9 @@ import BakerWustholz.BenchmarkContract
 # Public theorem contracts
 
 These examples check the intended mathematical types independently of the
-axiom traversal. In particular, the unrestricted arithmetic statement has
-only two logarithmic-form inputs, while the measure statement has none.
+axiom traversal. Historical conditional interfaces are retained below;
+the final contracts check the unrestricted arithmetic and measure
+statements with no additional mathematical hypothesis.
 -/
 
 open Laguerre Polynomial Set Filter MeasureTheory
@@ -461,3 +462,108 @@ example (R : ℕ) : ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → n % 4 = 3 → 0 < s 
 
 #print axioms Laguerre.exists_odd_arithmetic_of_bounded_four_fiber_rank
 #print axioms Laguerre.exists_symmetric_three_mod_four_of_bounded_four_fiber_rank
+
+-- The simultaneous input is now a proved theorem. Its literal type retains
+-- integer coefficients, independent rows and bases, and the eighth-root
+-- height product. The fixed logarithmic exponent is 132.
+example : ∃ C : ℝ, 0 < C ∧
+    ∀ r : ℕ, 9 ≤ r → r ≤ 33 →
+      ∀ a : Fin r → ℕ, (∀ j, 0 < a j) →
+        LinearIndependent ℚ (fun j => Real.log (a j : ℝ)) →
+      ∀ b : Fin 8 → Fin r → ℤ,
+        LinearIndependent ℚ (fun i j => (b i j : ℚ)) →
+      ∀ A : Fin r → ℝ, ∀ B : ℝ,
+        (∀ j, 2 ≤ A j) → 4 ≤ B →
+        (∀ j, Real.log (a j : ℝ) ≤ A j) →
+        (∀ i j, |(b i j : ℝ)| ≤ B) →
+        ∃ i : Fin 8,
+          Real.exp (-(C*(∏ j,A j)^(1/(8 : ℝ))*
+            (Real.log (B*∏ j,A j))^132)) <
+            |∑ j,(b i j : ℝ)*Real.log (a j : ℝ)| :=
+  Multiform.exists_weak_integral_eight_logarithm_estimate
+
+example {r t : ℕ} (ht : 1 ≤ t) (htr : t ≤ r) :
+    ∃ C : ℝ, 0 < C ∧ Multiform.RationalMultiformEstimate r t C (4*r) :=
+  Multiform.exists_rational_multiform_estimate ht htr
+
+-- Actual root-action containment for every irreducible positive integral
+-- specialization, with one degree threshold independent of its parameter.
+example : ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → 0 < s →
+    Irreducible (H n (s : ℚ)) →
+      alternatingGroup ((H n (s : ℚ)).rootSet ℂ) ≤
+        (Gal.galActionHom (H n (s : ℚ)) ℂ).range :=
+  exists_containsAlternating_of_irreducible
+
+example : ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → 0 < s →
+    (n % 4 = 2 ∨ n % 4 = 3) → Irreducible (H n (s : ℚ)) →
+      (Gal.galActionHom (H n (s : ℚ)) ℂ).range = ⊤ :=
+  exists_symmetric_of_irreducible
+
+example : ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → 0 < s →
+    2*(n : ℝ)*Real.log n ≤ Real.log s →
+      Irreducible (H n (s : ℚ)) ∧ ContainsAlternating (H n (s : ℚ)) :=
+  exists_arithmetic_of_log_ge_twice_degree
+
+example : ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → 0 < s →
+    ¬(Irreducible (H n (s : ℚ)) ∧ ContainsAlternating (H n (s : ℚ))) →
+      ¬Irreducible (H n (s : ℚ)) ∧
+        Real.sqrt n*Real.log n/5000 < Real.log s ∧
+        Real.log s < 2*(n : ℝ)*Real.log n :=
+  exists_arithmetic_counterexample_reducible_window
+
+#print axioms Laguerre.Multiform.rational_rank_reduction
+#print axioms Laguerre.Multiform.exists_rational_multiform_estimate
+#print axioms Laguerre.Multiform.exists_weak_integral_eight_logarithm_estimate
+#print axioms Laguerre.exists_containsAlternating_of_irreducible
+#print axioms Laguerre.exists_symmetric_of_irreducible
+#print axioms Laguerre.exists_arithmetic_of_log_ge_twice_degree
+#print axioms Laguerre.exists_arithmetic_counterexample_reducible_window
+
+-- A genuinely varying-rank scalar estimate: the constant precedes every
+-- prime set, coefficient family and height bound in the quantifier order.
+example : ∃ C : ℝ, 2 ≤ C ∧
+    ∀ P : Finset ℕ, ∀ b : ℕ → ℤ, ∀ B : ℝ,
+      (∀ p ∈ P, p.Prime) → 1 ≤ B → (∀ p ∈ P, |(b p : ℝ)| ≤ B) →
+      (∑ p ∈ P, (b p : ℝ)*Real.log p) ≠ 0 →
+      -(C^P.card*(∏ p ∈ P, Real.log p)*
+        (1+Real.log B+∑ p ∈ P, Real.log p)^4) <
+        Real.log |∑ p ∈ P, (b p : ℝ)*Real.log p| :=
+  ⟨Slab.scalarEstimateConstant,Slab.scalarEstimateConstant_ge_two,
+    Slab.exponential_prime_logarithm_estimate_proved⟩
+
+-- Theorem 1.1's existential arithmetic conclusion, with the actual root
+-- action and no imported analytic proposition left as a parameter.
+example : ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → 0 < s →
+    Irreducible (H n (s : ℚ)) ∧
+      alternatingGroup ((H n (s : ℚ)).rootSet ℂ) ≤
+        (Gal.galActionHom (H n (s : ℚ)) ℂ).range :=
+  theorem_one_one_explicit
+
+example : ∃ N : ℕ,
+    (∀ a b : ℕ, N ≤ a → Irreducible (padeNumerator a b) ∧
+      ContainsAlternating (padeNumerator a b)) ∧
+    (∀ a b : ℕ, N ≤ b → Irreducible (padeDenominator a b) ∧
+      ContainsAlternating (padeDenominator a b)) :=
+  padeTable_uniform_proved
+
+example : ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → 0 < s → (n % 4 = 2 ∨ n % 4 = 3) →
+    Irreducible (H n (s : ℚ)) ∧
+      (Gal.galActionHom (H n (s : ℚ)) ℂ).range = ⊤ :=
+  uniform_symmetric_mod_four
+
+example : {p : ℕ × ℕ | 0 < p.1 ∧ 0 < p.2 ∧
+    ¬Irreducible (H p.1 (p.2 : ℚ))}.Finite := reducible_pairs_finite
+
+example : ∃ N : ℕ, ∀ n s : ℕ, (n,s) ∈ reduciblePairsBelow N ↔
+    0 < n ∧ 0 < s ∧ ¬Irreducible (H n (s : ℚ)) := exists_exact_reducible_pairs
+
+#print axioms Laguerre.Slab.scalar_descent_cycle
+#print axioms Laguerre.Slab.prime_scalar_logarithm_bound_rank_ge_two
+#print axioms Laguerre.Slab.exponential_prime_logarithm_estimate_proved
+#print axioms Laguerre.theorem_one_one
+#print axioms Laguerre.theorem_one_one_explicit
+#print axioms Laguerre.uniform_irreducibility
+#print axioms Laguerre.padeTable_uniform_proved
+#print axioms Laguerre.uniform_symmetric_mod_four
+#print axioms Laguerre.reducible_pairs_finite
+#print axioms Laguerre.exists_exact_reducible_pairs

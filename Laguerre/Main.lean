@@ -7,17 +7,21 @@ import Laguerre.AlternatingArithmeticReduction
 import Laguerre.RootModulusGap
 
 /-!
-# The uniform theorem and its remaining mathematical hypotheses
+# Historical assembly interfaces for the uniform theorem
 
-The newest entry point is `uniform_from_matveev_and_three_group_estimates`.
+This file retains earlier assembly interfaces, including
+`uniform_from_matveev_and_three_group_estimates`.
 The root gap, actual boundary sign, both parameter ranges of irreducibility,
 pair-block exclusion, many-block height bound, cubic alternating containment,
 full subpower block obstruction, and real quadratic block bound are supplied
 internally. The universal rational Matveev estimate and three residual group
 estimates remain explicit mathematical hypotheses.
 
-The earlier interfaces are retained for compatibility. Their thresholds are
-explicit expressions in common thresholds for the supplied estimates.
+Their thresholds are explicit expressions in common thresholds for the
+supplied estimates. The unconditional existential arithmetic endpoint is
+`theorem_one_one` in `TheoremOneOne`: its import graph supplies both the
+scalar and simultaneous logarithm estimates. The declarations in this
+file remain useful compatibility and intermediate assembly interfaces.
 -/
 namespace Laguerre
 

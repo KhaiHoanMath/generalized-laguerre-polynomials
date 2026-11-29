@@ -9,121 +9,81 @@ $$
 
 [Revised manuscript](paper/Generalized_Laguerre_Revised.tex) · [Public preprint](https://hexagonmath.org/pdf/2611.00087v1) · [Verification guide](verification/README.md) · [Detailed proof map](verification/PROOF_MAP.md)
 
-**The Lean formalization of Theorem 1.1 remains conditional for arbitrary positive integral parameters.** The current endpoint requires a varying-rank prime-logarithm estimate and an eight-form simultaneous estimate with **integer coefficient matrices**, at ranks 9–33. The fixed-rank Baker–Wüstholz theorem is proved in the repository. A complete effective numerical cutoff and the full exceptional-pair enumeration are still unfinished.
+**The uniform arithmetic conclusion of Theorem 1.1 is proved in Lean.** One absolute degree threshold works for every positive integral parameter, with no remaining logarithmic-form or classification hypothesis. The proof supplies `∃ N, UniformFrom N`; the paper's additional effective-computability clause for the cutoff and the complete exceptional-pair enumeration remain separate unfinished parts.
 
 **Theorem 1.3 is proved for every degree `n≥2` and every continuous actual root branch.** Its representing measure, uniqueness, exact Hermite mass, explicit density, branch-dependent support, and strict derivative signs are constructed without an additional analytic premise.
 
 ## Main results
 
-Declaration names are in namespace `Laguerre`. Their exact types specify all hypotheses.
+Names below are in namespace `Laguerre`, unless shown otherwise. Their exact Lean types specify the quantifiers and hypotheses.
 
-| Manuscript result | Public Lean declaration | Scope |
+| Manuscript result | Public Lean declaration | Current scope |
 | --- | --- | --- |
-| Theorem 1.1: uniform irreducibility and alternating containment | [`uniform_from_prime_and_integral`](Laguerre/IntegralLogarithmConsequences.lean) | All positive integral parameters, with the two explicit inputs below |
-| Theorem 1.1: unconditional lower region | [`exists_quarter_root_height_arithmetic`, `exists_quarter_parameter_arithmetic`](Laguerre/QuarterRootParameterArithmetic.lean) | One absolute threshold for the fourth-root logarithmic region |
-| Theorem 1.1: unconditional middle and upper regions | [`exists_near_quadratic_parameter_arithmetic`, `exists_high_parameter_arithmetic`](Laguerre/BakerWustholzConsequences.lean) | Both conclusions on the parameter intervals below |
-| Corollary 1.2: exceptional pairs | [`reducibleParameterRow`](Laguerre/ExceptionalPairsSearch.lean), [`Effective.exceptionalPairsBelow_spec`](Laguerre/Effective.lean) | Exact fixed-degree reducibility search and finite-list assembly; the complete effective uniform enumeration remains unfinished |
-| Theorem 1.3: root-modulus representation | [`root_modulus_theorem`](Laguerre/RootModulusMain.lean) | Complete representing measure, uniqueness, Hermite limit, mass, and derivative signs |
-| Theorem 1.3: exact density and support | [`OrderedRootLogFamily.sharp_root_modulus_theorem`](Laguerre/RootModulusSharpMain.lean) | Explicit density, exact support, and strict mass bounds for every ordered branch |
-| Corollary 1.4: exponential Padé table | [`padeTable_uniform_from_prime_and_integral`](Laguerre/IntegralLogarithmConsequences.lean) | Both actual normalized polynomials, with the same two inputs and the exact shifts |
+| Theorem 1.1: uniform arithmetic | [`theorem_one_one`, `theorem_one_one_explicit`](Laguerre/TheoremOneOne.lean) | Unconditional uniform irreducibility and actual alternating containment; existential cutoff |
+| Theorem 1.1: Galois implication | [`exists_containsAlternating_of_irreducible`](Laguerre/MultiformGaloisConsequences.lean) | Unconditional, one degree threshold for every positive integral parameter |
+| Theorem 1.1: unconditional lower and upper regions | [`exists_square_root_parameter_arithmetic`](Laguerre/SquareRootArithmetic.lean), [`exists_arithmetic_of_log_ge_twice_degree`](Laguerre/MultiformGaloisConsequences.lean) | Both irreducibility and alternating containment on the regions below |
+| Corollary 1.2: reducibility part | [`reducible_pairs_finite`, `exists_exact_reducible_pairs`](Laguerre/TheoremOneOne.lean) | Unconditional finiteness and existence of an exact finite reducibility list; extracted cutoff and full Galois-exception enumeration unfinished |
+| Theorem 1.3: root modulus | [`root_modulus_theorem`](Laguerre/RootModulusMain.lean), [`OrderedRootLogFamily.sharp_root_modulus_theorem`](Laguerre/RootModulusSharpMain.lean) | Complete representation, uniqueness, density, exact support, Hermite mass, and derivative signs |
+| Corollary 1.4: exponential Padé table | [`padeTable_uniform_proved`](Laguerre/TheoremOneOne.lean) | Unconditional for both actual normalized polynomials, uniformly in the other table index |
 | Generic Galois group | [`generic_splittingField_galois_image_eq_top`](Laguerre/GenericGalois.lean) | Full symmetric action over every characteristic-zero rational function field, for `n≥2` |
-| Small-degree irreducibility | [`quadratic_irreducible`](Laguerre/Irreducibility.lean), [`irreducible_H_three`, `irreducible_H_four`](Laguerre/SmallDegree.lean) | Every positive integral parameter; the quadratic theorem also permits positive rational parameters |
-| Two-scale Appell application | [`Appell.eventually_four_fibers_explicit_scale`](Laguerre/AppellUniformScales.lean) | Uniform rational trace separation for all nonexceptional scales `2≤c≤n^(1/3472)`; the full Appell irreducibility theorem remains unfinished |
+| Two-scale Appell application | [`Appell.eventually_four_fibers_explicit_scale`](Laguerre/AppellUniformScales.lean) | Uniform rational trace separation for nonexceptional scales `2≤c≤n^(1/3472)`; full Appell irreducibility unfinished |
 
-`ContainsAlternating` means containment in the image of the **actual Galois action on the complex roots**. `UniformFrom N` quantifies over every `n≥N` and every positive integral `s`. Earlier interfaces and the complete theorem inventory are retained in the [proof map](verification/PROOF_MAP.md).
+`ContainsAlternating` concerns the image of the **actual Galois action on the complex roots**. `UniformFrom N` quantifies over every `n≥N` and every positive integral `s`.
 
-## What remains for unrestricted Theorem 1.1
+## Theorem 1.1: exact statement and effectivity
 
-The strongest current endpoint is
+The public theorem has no mathematical premise:
 
 ```lean
-(hPrime : MatveevPrimeEstimate) {K : ℝ}
-(hSL : IntegralNonsquareEightLogarithmEstimate K) :
-  ∃ N : ℕ, UniformFrom N
+theorem theorem_one_one : ∃ N : ℕ, UniformFrom N
 ```
 
-| Explicit input | Required content |
+The independently exposed `theorem_one_one_explicit` writes out the conclusion:
+
+```lean
+∃ N : ℕ, ∀ n s : ℕ, N ≤ n → 0 < s →
+  Irreducible (H n (s : ℚ)) ∧
+    alternatingGroup ((H n (s : ℚ)).rootSet ℂ) ≤
+      (Polynomial.Gal.galActionHom (H n (s : ℚ)) ℂ).range
+```
+
+The varying-rank [scalar logarithm theorem](Laguerre/SlabScalarEstimate.lean) is now supplied internally. For an absolute constant `C`, distinct primes, `B≥1`, integral coefficients `|b_i|≤B`, and a nonzero form, it proves
+
+$$
+\log\left|\sum_i b_i\log p_i\right|
+>-C^r\left(\prod_i\log p_i\right)
+\left(1+\log B+\sum_i\log p_i\right)^4.
+$$
+
+The [scalar proof note](verification/SCALAR_LOGARITHM_PROOF.md) explains the thin-slab count, pure torus auxiliary polynomial, actual integer and half-integer extrapolation, multiquadratic norm bound, Kummer parity descent, and terminal constant contradiction. The [arithmetic adapter](Laguerre/ExponentialPrimeConsequences.lean) uses this larger logarithmic factor to prove the required uniform irreducibility. The sharper historical `MatveevPrimeEstimate` constant is not asserted or needed.
+
+The paper explicitly asserts an **effectively computable** degree cutoff. The theorem above formalizes the uniform arithmetic existence statement. It does not by itself provide an extracted numerical cutoff or a formal computability result for that cutoff. The [cutoff review](verification/EFFECTIVE_CUTOFF_STATUS.md) identifies the precise extraction work, especially the prime-distribution constants currently hidden behind eventual estimates. The separate Runge and enumeration tasks for the full Corollary 1.2 are recorded in the [manuscript review](verification/REVIEW.md).
+
+## Completed simultaneous bound and unconditional regions
+
+[MultiformRankReduction](Laguerre/MultiformRankReduction.lean) proves, for every `1≤t≤r`, a bound of the form
+
+$$
+\max_i|\Lambda_i|>
+\exp\!\left(-C_{r,t}\,\Omega^{1/t}\bigl(\log(B\Omega)\bigr)^{4r}\right)
+$$
+
+for independent integer form rows in independent logarithms of positive rational numbers, with the explicit height hypotheses in `RationalLogSystem`. One constant covers the eight-form application at ranks 9–33 with logarithmic exponent **132**. This weaker logarithmic factor suffices for the actual nearby-node window and removes the imaginary two-block obstruction. The sharper historical Loxton/Stewart signatures remain available as optional interfaces; the new proof does not assert their exact constants or logarithmic exponents.
+
+For sufficiently large degree, both arithmetic conclusions hold unconditionally when
+
+| Region | Parameter condition |
 | --- | --- |
-| [`MatveevPrimeEstimate`](Laguerre/LogarithmicForms.lean) | A nonzero form in a varying number of distinct prime logarithms, with exponential rank dependence and logarithmic dependence on the coefficient bound. This is the prime specialization of [Matveev, Corollary 2.3](https://www.mathnet.ru/eng/im314). |
-| [`IntegralNonsquareEightLogarithmEstimate K`](Laguerre/IntegralSimultaneousLogarithms.lean) | Eight independent forms with integer coefficients in 9–33 independent positive integer logarithms, with the essential eighth-root height-product bound. The source is [Stewart, Lemma 1](https://uwaterloo.ca/pure-mathematics/sites/default/files/uploads/documents/aa133-2-01.pdf), following Loxton. |
+| Lower | `log s ≤ sqrt n * log n / 5000`; the exact stronger cutoff is `4915200*(log(s+n)/log n)^2 ≤ n` |
+| Upper | `2n log n ≤ log s` |
 
-Both are theorem parameters, not additional axioms. A successful axiom audit checks the implications proved from them; it does not supply the missing estimates.
+These quantitative restricted theorems remain available independently of the unrestricted existence theorem. The earlier counterexample-window theorem confines a hypothetical failure to a reducible member between the two bounds; the completed scalar argument now excludes that possibility beyond a common threshold. In degrees `2` or `3 (mod 4)`, [`uniform_symmetric_mod_four`](Laguerre/TheoremOneOne.lean) gives the full symmetric action for every positive integral parameter above one threshold, using the proved [negative discriminant](Laguerre/PositiveDiscriminant.lean). The earlier fourth-root, fixed-polynomial, near-quadratic, and high-parameter endpoints remain compatible theorems.
 
-The [complete Baker–Wüstholz proof](BakerWustholz/README.md) supplies the fixed-eight rational estimate with coefficient `2^128`. Its general fixed-rank consequence now also gives a quantitative restriction on every possible reducible example. Its rank dependence has not been shown to imply the required varying-rank Matveev bound. The square eight-form case is proved separately; the actual nearby-node basis has rank at least nine.
+## Further proved results
 
-## Unconditional parameter regions
+The [detailed proof map](verification/PROOF_MAP.md) records the exact declarations and their dependencies. These include growing small-prime support in a reducible four-fiber obstruction, reduced-denominator and gcd bounds for actual factor degrees, exact integral logarithmic coordinates, and the earlier quotient-independence refinements. The imaginary two-block alternative in those retained obstruction theorems is now excluded by the completed simultaneous argument.
 
-Write
-$$
-Q(n)=\frac{n^2}{128000\cdot2^{128}(\log n)^7}.
-$$
-
-For sufficiently large degree, **both irreducibility and alternating containment** are proved on each of these regions, with thresholds independent of the positive integral parameter:
-
-| Region | Bound |
-| --- | --- |
-| Lower | `log s ≤ n^(1/4) log n / 16`; the sharper exact cutoff is `log(s+n)/log n ≤ (n/4800)^(1/4)` |
-| Middle | `2n log n ≤ log s ≤ Q(n)` |
-| Upper | `1000n⁶ log n ≤ log s` |
-
-The [counterexample-window theorem](Laguerre/BakerWustholzConsequences.lean) confines every remaining possibility to:
-
-| Possible failure | Necessary location and structure |
-| --- | --- |
-| Reducibility | `n^(1/4) log n / 16 < log s < 2n log n` |
-| Irreducibility with failure of alternating containment | An actual system of two blocks with imaginary quadratic block field, and `Q(n) < log s < 1000n⁶ log n` |
-
-In odd degree, irreducibility alone gives alternating containment above one absolute threshold; the unconditional upper interval already starts at `2n log n`. The [Padé consequences](Laguerre/BakerWustholzConsequences.lean) and [lower-region Padé theorem](Laguerre/QuarterRootParameterArithmetic.lean) use the actual shifts `b+1` and `a+1`.
-
-The new [`exists_arithmetic_counterexample_rank_obstructions`](Laguerre/ArithmeticRankObstructions.lean) strengthens both alternatives: it attaches the small-prime-rank bound to reducible members and a literal nine-dimensional quotient-independence condition to every surviving imaginary two-block witness.
-
-## Further proved restrictions on the remaining cases
-
-### Prime rank of a reducible specialization
-
-The [bounded-rank logarithm argument](Laguerre/BoundedPrimeLogarithms.lean) is unconditional. Its [four-fiber consequence](Laguerre/BoundedPrimeIrreducibility.lean) proves that a sufficiently large reducible specialization has indices `0≤i<j≤3` such that
-$$
-\operatorname{rad}((s+i)(s+j))<n^6,
-\qquad
-\log n<4096(r+2)\log(r+2),
-\quad
-r=\omega((s+i)(s+j)).
-$$
-In fact, the rank inequality holds for **every** such small-radical pair. Any fixed rank bound is therefore excluded eventually. The numerical inequality gives a necessary prime rank of order at least `log n/log log n`; it does not exclude the full varying-rank case.
-
-The [small-prime refinement](Laguerre/SmallPrimeSupport.lean) shows that at most five prime divisors of the pair can be at least `n`. Writing `q` for the number strictly below `n`, the strengthened endpoint `exists_reducible_four_fiber_small_prime_rank` proves `log n<4096(q+7)log(q+7)`. The necessarily growing support is therefore among the smaller primes.
-
-For each fixed `R`, [ArithmeticRankObstructions](Laguerre/ArithmeticRankObstructions.lean) gives one threshold `N(R)` such that bounding the prime rank of every eligible small-radical pair by `R` proves both arithmetic conclusions in odd degree. In degree `3 (mod 4)` it proves the full symmetric action. These criteria have no analytic premise; their thresholds depend on the prescribed rank bound.
-
-### Exact denominators in the factor-degree argument
-
-Let `f` be an actual proper monic rational factor, with degree `d`, and write `d/n=a/b` in lowest terms. When `log n≥10000` and `s≥n^(5/2)`, [FactorDegreeDenominator](Laguerre/FactorDegreeDenominator.lean) proves
-$$
-n<1200a(b-a)\left(\frac{\log(s+n)}{\log n}\right)^2,
-\qquad
-\gcd(d,n)^2<300n\left(\frac{\log(s+n)}{\log n}\right)^2.
-$$
-Thus a half-degree factor is impossible if `1200(log(s+n)/log n)^2≤n`. The proof retains the exact reduced denominator through the [packet-energy calculation](Laguerre/RationalDensityEnergy.lean).
-
-### Integral simultaneous coordinates
-
-The [actual nearby-node construction](Laguerre/NearbyIntegralLogarithms.lean) now retains one nonzero integer denominator `D` for all eight rows. Both `|D|` and the integer numerators satisfy the original coefficient bound. Passing from an integer-matrix estimate to these actual forms costs only `K+1`. The general rational-matrix conversion is also proved, with coefficient `33K+33` for `K≥0`.
-
-### Full symmetric action in two degree classes
-
-[PositiveDiscriminant](Laguerre/PositiveDiscriminant.lean) proves that Schur's discriminant is negative for every positive rational parameter when `n≡2` or `3 (mod 4)`. In these degrees, every alternating-containment result upgrades to the full symmetric action. The exported `exists_quarter_parameter_symmetric` gives this unconditionally in the fourth-root region. The unrestricted `uniform_symmetric_three_mod_four_from_prime` needs only the prime estimate in degree `3 (mod 4)`. More generally, `galois_image_dichotomy_of_containsAlternating` identifies the exact alternating or symmetric image from the discriminant square class.
-
-### Independence modulo the small logarithms
-
-For the actual nearby-node data, let `S` be the rational span of the cofactor and exceptional-prime logarithms. [NearbyQuotientRank](Laguerre/NearbyQuotientRank.lean) proves, uniformly for sufficiently large degree in `n≤log s≤n⁷`, that the reference logarithm and the eight extracted-root logarithms are linearly independent in `ℝ/S`. The proof uses the complete Baker–Wüstholz theorem at rank 25. [ArithmeticRankObstructions](Laguerre/ArithmeticRankObstructions.lean) constructs this data from every surviving actual root-block system. This excludes mixed dependencies involving a large base; the independent case still requires the simultaneous estimate.
-
-### Uniform Appell trace separation
-
-[PolynomialScaleSeparation](Laguerre/PolynomialScaleSeparation.lean) proves a uniform Cauchy-root bound for integral bivariate polynomials, including specializations whose degree drops. [AppellUniformScales](Laguerre/AppellUniformScales.lean) applies it separately to the two obstruction determinants. One degree threshold works for every integer scale `2≤c≤n^(1/3472)` outside the already proved finite exceptional set, and for every rational trace and proper rational degree parameter. This extends the previous result for each fixed scale and proves the numerical growing-scale separation needed by the manuscript.
-
-[AppellReciprocity](Laguerre/AppellReciprocity.lean) proves the missing proper-trace bounds through `c↦c⁻¹` and root scaling. The proper traces have reciprocal weights `14` and `62`; their coefficient degrees are therefore at most those weights. [AppellParameterDegrees](Laguerre/AppellParameterDegrees.lean) gives the Sylvester bound `14·62+62·14=1736`, and [AppellBivariateDegrees](Laguerre/AppellBivariateDegrees.lean) transfers it to the correct variable order. Cauchy's bound then permits the exact exponent `1/(2·1736)=1/3472`. The convolution root-strip theorem and the full Appell irreducibility argument are separate remaining tasks.
-
-[Proofs and precise scope of these additions](verification/ARITHMETIC_REFINEMENTS_2026-11-29.md)
+The Appell trace-separation proof includes the reciprocal weights `14,62`, the resultant degree bound `1736`, and the exact growing-scale exponent `1/3472`. Its convolution root-strip and full irreducibility applications remain separate tasks. See the [arithmetic refinement note](verification/ARITHMETIC_REFINEMENTS_2026-11-29.md) for that earlier stage of the development.
 
 ## Build and verification
 
@@ -133,21 +93,19 @@ The project pins **Lean 4.33.1** and Mathlib commit **`0df444a360eaa60ab8c11dca5
 bash verification/check.sh --fetch-cache
 ```
 
-With the dependency cache present, omit `--fetch-cache`. The script builds every project and vendored proof module in dependency order, checks the public theorem contracts, runs the transitive axiom audit, and independently recomputes the Appendix B Appell certificate. [GitHub Actions](.github/workflows/verify.yml) runs the same command. The large Baker–Wüstholz modules use a sequential build and a 4800 MB Lean memory allowance.
+With the dependency cache present, omit `--fetch-cache`. The script builds all project and vendored proof modules, checks independent public theorem contracts, audits transitive axiom dependencies, and recomputes the Appendix B Appell certificate. [GitHub Actions](.github/workflows/verify.yml) runs the same command. The large Baker–Wüstholz modules build sequentially with a 4800 MB Lean memory allowance.
 
-The audit permits only `propext`, `Classical.choice`, and `Quot.sound`.
-
-The [2026-11-29 audit](verification/AUDIT_2026-11-29.md) passed the complete build, independent contracts, all-declaration axiom audit, and Appendix B recomputation. It checked **17,673 declarations** across **511 imported modules**, with all 515 Lean source files unchanged during the final gate. The report distinguishes these local verification results from the live GitHub Actions status.
-
-Inspect mathematical types as well as logical axioms:
+The audit permits only `propext`, `Classical.choice`, and `Quot.sound`. Explicit hypotheses must also be inspected: an axiom audit does not prove a theorem parameter. The [Theorem 1.1 audit report](verification/AUDIT_2026-11-29_THEOREM_ONE_ONE.md) records the complete successful gate: **19,018 declarations** across **588 imported project and vendored modules**, all public contracts, and the independent finite certificate. All **592 Lean files** remained unchanged; their [source fingerprints](verification/THEOREM_ONE_ONE_SOURCES.sha256) identify the checked snapshot.
 
 ```lean
 import Laguerre
-#check Laguerre.uniform_from_prime_and_integral
-#check Laguerre.exists_reducible_four_fiber_growing_rank
-#check Laguerre.factor_degree_gcd_bound
+#check Laguerre.Multiform.exists_weak_integral_eight_logarithm_estimate
+#check Laguerre.exists_containsAlternating_of_irreducible
+#check Laguerre.theorem_one_one
+#print axioms Laguerre.theorem_one_one
+#check Laguerre.padeTable_uniform_proved
+#check Laguerre.exists_square_root_parameter_arithmetic
 #print axioms Laguerre.root_modulus_theorem
-#print axioms Laguerre.fixedEightRationalLogarithmEstimate_proved
 ```
 
-[Verification details](verification/README.md) · [Full proof map](verification/PROOF_MAP.md) · [Root-measure proof](verification/ROOT_MEASURE_PROOF.md) · [Hermite-jet proof](verification/HERMITE_JET_PROOF.md) · [High-node factor constraints](verification/HIGH_NODE_FACTOR_PROOF.md) · [Baker–Wüstholz provenance](BakerWustholz/README.md) · [PNT provenance](PrimeNumberTheoremAnd/PROVENANCE.md) · [Jordan provenance](PrimeCycleJordan/PROVENANCE.md) · [Finite-group provenance](third_party/SocleProduct_PROVENANCE.md)
+[Verification guide](verification/README.md) · [Proof map](verification/PROOF_MAP.md) · [Root-measure proof](verification/ROOT_MEASURE_PROOF.md) · [Logarithmic inputs and provenance](verification/LOGARITHMIC_INPUT_REVIEW.md) · [Baker–Wüstholz provenance](BakerWustholz/README.md) · [PNT provenance](PrimeNumberTheoremAnd/PROVENANCE.md) · [Jordan provenance](PrimeCycleJordan/PROVENANCE.md)

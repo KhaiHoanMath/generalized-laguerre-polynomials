@@ -41,10 +41,16 @@ print("\n".join(TopologicalSorter(graph).static_order()))
 PYORDER
 )
 while IFS= read -r module; do
-  lake build "$module"
+  printf 'Building %s\n' "$module"
+  # Cached dependencies replay their warnings on every Lake invocation.
+  # Keep the complete sequential gate readable; errors still fail normally.
+  lake --log-level=error build "$module"
 done <<< "$module_order"
-lake build BakerWustholz
-lake build
+lake --log-level=error build BakerWustholz
+lake --log-level=error build
+printf 'Checking public theorem contracts\n'
 lake env lean verification/Statements.lean
+printf 'Auditing every declaration and its transitive axioms\n'
 lake env lean verification/Audit.lean
+printf 'Recomputing the independent Appendix B certificate\n'
 python3 verification/appell_certificate.py
