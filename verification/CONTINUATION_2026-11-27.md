@@ -1,6 +1,8 @@
 # Continuation: logarithmic coordinates, primitive groups, and finite Hermite jets
 
-## Status of Theorem 1.1
+**Historical snapshot (2026-11-27).** The status statements below describe that earlier development. The unrestricted effective Theorem 1.1 is now proved by [`theorem_one_one_effective`](../Laguerre/TheoremOneOne.lean), with a specified computable cutoff and no additional logarithmic or classification premise. See the [current proof map](PROOF_MAP.md) and [completed verification report](AUDIT_2026-11-29_EFFECTIVE_THEOREM_ONE_ONE.md). The full arithmetic Runge and Galois-exception construction remains separate unfinished work.
+
+## Status of Theorem 1.1 at this snapshot
 
 **Theorem 1.1 is still conditional for unrestricted positive integral parameters.**
 This continuation proves substantial parts of the four previously identified

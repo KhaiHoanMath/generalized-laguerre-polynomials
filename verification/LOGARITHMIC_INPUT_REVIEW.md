@@ -27,6 +27,8 @@ for distinct primes, bounded integral coefficients, and a nonzero form. [SlabSca
 
 The original `uniform_from_prime_and_integral` and `uniform_from_prime_and_nonsquare` theorems retain their stronger inputs for compatibility. Their displayed hypotheses no longer describe the current simultaneous proof boundary. The bounded common denominator and transfers `K↦K+1` for actual forms and `K↦33K+33` for general rational matrices remain proved arithmetic lemmas.
 
+The natural coefficients and all downstream degree thresholds have now been extracted. [TheoremOneOne](../Laguerre/TheoremOneOne.lean) proves `UniformFrom theoremOneOneCutoff`, with the actual [explicit Chebyshev estimate](../Laguerre/ExplicitChebyshev.lean) supplied internally. The [cutoff proof note](EFFECTIVE_CUTOFF_STATUS.md) records the complete natural expression; the historical source reviews below remain unchanged in scope.
+
 ## The completed multiform proof
 
 For every `1≤t≤r`, [MultiformRankReduction](../Laguerre/MultiformRankReduction.lean) supplies `C>0` such that every `RationalLogSystem r t` has a form satisfying
@@ -525,5 +527,6 @@ The useful complete external proof found in this review is the pinned
 Baker–Wüstholz development actually incorporated and checked here. The
 subsequent multiform and scalar dyadic constructions remove both logarithmic
 obligations from the application. The unrestricted arithmetic existence
-statement is proved in `TheoremOneOne`; cutoff computability and full
-exception enumeration remain additional, separate claims.
+statement and its computable cutoff are proved in `TheoremOneOne`.
+The exact reducibility search is specified; the separate fixed-degree
+Runge argument for the full Galois-exception enumeration remains unfinished.

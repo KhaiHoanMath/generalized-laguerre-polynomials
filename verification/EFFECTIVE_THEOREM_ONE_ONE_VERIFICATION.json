@@ -1,0 +1,137 @@
+{
+  "format_version": 1,
+  "scope": "Recorded local verification of the exact Lean source manifest; GitHub Actions is a separate check.",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib_head": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "core": {
+    "source_checkpoint_commit": "e51761b4e0265232b28e6c0c5c281900fbff3a25",
+    "command": "bash verification/check.sh (original sequential build loop)",
+    "started_utc": "2026-11-29T11:01:17.473346+00:00",
+    "source_manifest_sha256": "0fea47d4230e3d9a3f25bfaf1e829e7b6fb75195804f11d68feb0fc9799237ea",
+    "module_targets": 1257,
+    "verification_control_sha256": {
+      "verification/check.sh": "fc0e27e4d67c52e8422e1aa286f39f1cdf43987e9603b50de81a4b7c49b3eaef",
+      "verification/source_modules.py": "fec602e9304b03bd3a1db3055e9936ced5cb1d45b5f955b9812a09047dabed7a",
+      "lakefile.toml": "4e8f016f144b3fe63b5b49b58b2c283821336daa11300cfc6ef1ed6aebcad791",
+      "lake-manifest.json": "624acc9e8d3dc3d3307e4785105888a180d5000f47f84b24c6b17d2eba310df3",
+      "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+      "verification/appell_certificate.py": "f2863117a049064601ecf460bbe2455efd3897941b71b465871143fca94eeaab",
+      ".github/workflows/verify.yml": "110379990427b49e8c7d4bac31619f1241e641ac1cdd47f3e54bc15d801af1b8"
+    },
+    "result": {
+      "finished_utc": "2026-11-29T12:14:45.909271+00:00",
+      "exit_code": 0,
+      "checks": {
+        "gate_exit_zero": true,
+        "proof_sources_unchanged": true,
+        "verification_controls_unchanged": true,
+        "mathlib_pin_and_clean_tree_unchanged": true,
+        "all_sequential_targets_built": true,
+        "source_manifest_matches_frozen_files": true,
+        "all_five_axiom_counts_present": true,
+        "audit_covers_all_proof_modules": true,
+        "appendix_certificate_completed": true,
+        "no_error_diagnostics": true
+      },
+      "complete": true,
+      "counts": {
+        "LAG": [
+          9643,
+          571
+        ],
+        "BW": [
+          8815,
+          37
+        ],
+        "PNT": [
+          1096,
+          14
+        ],
+        "JORDAN": [
+          39,
+          2
+        ],
+        "RG": [
+          14197,
+          635
+        ]
+      },
+      "declarations": 33790,
+      "imported_modules": 1259,
+      "source_files": 1261,
+      "log_sha256": "2c6f87b69db3b509e96c0479f82d542c3728247e48eba3f327c9838aae12b31c"
+    }
+  },
+  "final": {
+    "command": "bash verification/check.sh",
+    "description": "Complete ordinary incremental verification: all local targets and both roots current, then contracts, axiom audit, and finite certificate.",
+    "started_utc": "2026-11-29T12:16:12.054539+00:00",
+    "source_manifest": "verification/EFFECTIVE_THEOREM_ONE_ONE_SOURCES.sha256",
+    "source_manifest_sha256": "3dd086c8235555f6ecd23634300353c8f5a908b72fae3f48fb9c9d66245e3bcc",
+    "module_targets": 1264,
+    "verification_control_sha256": {
+      "verification/check.sh": "ef9a5540b186e88abcc8ec40957fee88a9a2ae1b52ed6f8f8f5ab4b14834fb67",
+      "verification/source_modules.py": "fec602e9304b03bd3a1db3055e9936ced5cb1d45b5f955b9812a09047dabed7a",
+      "verification/build_modules.py": "2d6f8afef637ae2645d6733234605ddcd33451dfc82a537dbf51d8291796de0d",
+      "lakefile.toml": "4e8f016f144b3fe63b5b49b58b2c283821336daa11300cfc6ef1ed6aebcad791",
+      "lake-manifest.json": "624acc9e8d3dc3d3307e4785105888a180d5000f47f84b24c6b17d2eba310df3",
+      "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+      "verification/appell_certificate.py": "f2863117a049064601ecf460bbe2455efd3897941b71b465871143fca94eeaab",
+      ".github/workflows/verify.yml": "110379990427b49e8c7d4bac31619f1241e641ac1cdd47f3e54bc15d801af1b8"
+    },
+    "result": {
+      "finished_utc": "2026-11-29T12:17:45.249616+00:00",
+      "exit_code": 0,
+      "public_gate_exit_code": 0,
+      "checks": {
+        "public_gate_exit_zero": true,
+        "all_source_target_traces_current": true,
+        "proof_sources_unchanged": true,
+        "verification_controls_unchanged": true,
+        "verifier_script_unchanged": true,
+        "mathlib_pin_and_clean_tree_unchanged": true,
+        "all_five_axiom_counts_present": true,
+        "audit_covers_all_proof_modules": true,
+        "appendix_certificate_completed": true,
+        "no_error_diagnostics": true
+      },
+      "complete": true,
+      "counts": {
+        "LAG": [
+          9771,
+          578
+        ],
+        "BW": [
+          8815,
+          37
+        ],
+        "PNT": [
+          1096,
+          14
+        ],
+        "JORDAN": [
+          39,
+          2
+        ],
+        "RG": [
+          14197,
+          635
+        ]
+      },
+      "declarations": 33918,
+      "imported_modules": 1266,
+      "source_files": 1268,
+      "rebuilt_modules": [
+        "Laguerre.TrimmedNodes",
+        "Laguerre.EffectiveRungeGroups",
+        "Laguerre.LowDegreeArithmetic",
+        "Laguerre.TrimmedNewton",
+        "Laguerre.TrimmedSeparable",
+        "Laguerre.TrimmedInertia",
+        "Laguerre.TrimmedDiscriminant",
+        "Laguerre"
+      ],
+      "log_sha256": "fa44d52c2fe929902f0a6429359b4d5c569e854bb18beb8995925329f5f3c439"
+    }
+  }
+}

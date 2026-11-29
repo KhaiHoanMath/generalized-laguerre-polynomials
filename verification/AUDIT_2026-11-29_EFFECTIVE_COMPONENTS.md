@@ -1,5 +1,7 @@
 # Explicit constants and component cutoffs — 2026-11-29
 
+> Historical source snapshot at [commit ad04f91](https://github.com/KhaiHoanMath/generalized-laguerre-polynomials/commit/ad04f911a5c91c08526ebbb43c8e852bdc42edb6). Its 599-file manifest and remaining-work statements apply to that revision. Its [GitHub Actions run](https://github.com/KhaiHoanMath/generalized-laguerre-polynomials/actions/runs/46232076135) succeeded. See the [complete effective Theorem 1.1 audit](AUDIT_2026-11-29_EFFECTIVE_THEOREM_ONE_ONE.md) for the later proof and source snapshot.
+
 This verification snapshot strengthens the quantitative content of the
 unconditional arithmetic proof of Theorem 1.1. The public theorem still has
 no mathematical premise. Its actual proof now uses a natural scalar

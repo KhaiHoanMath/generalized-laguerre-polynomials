@@ -349,7 +349,7 @@ It supplies the estimate directly, with no existential height constant.
 For the unconditional application, the input is the proved estimate at
 $C=C_{\mathrm{nat}}$ and $k=4$.
 
-## 9. Explicit large parameters and the remaining small-parameter cutoff
+## 9. Explicit large and small parameter cutoffs
 
 [EffectiveLargeParameter](../Laguerre/EffectiveLargeParameter.lean)
 combines this height inequality with the actual four-fiber obstruction.
@@ -383,9 +383,9 @@ $n\ge N_L$, $s>0$, and $\log s\ge n^{1/8}$.
 Equivalently, `reducible_height_explicit` bounds every reducible
 specialization by $\log s<n^{1/8}$ in that degree range.
 
-The proved wrapper
+The retained wrapper
 `EffectiveCutoff.uniform_irreducible_with_explicit_large_cutoff` obtains
-only one remaining existential cutoff $N_s$, from the already proved
+an existential cutoff $N_s$ from the proved
 small-parameter theorem. It proves irreducibility for every positive
 integral parameter when
 
@@ -398,21 +398,26 @@ The small-parameter source theorem applies to $s<n^{5/2}$; the existing
 reducible-height bound. No new scalar logarithm estimate, finite-product
 constant, or large-parameter threshold is a premise of this wrapper.
 
-The independent [multiform Galois proof](MULTIFORM_LOGARITHM_PROOF.md)
-uses the specified natural coefficient $C_{33}$ and explicit elementary
-window cutoffs. Its three remaining structural cutoff witnesses concern
-primitive alternating containment, the imaginary two-block reduction,
-and actual nearby-node selection. Together with $N_s$, these are the
-remaining top-level quantitative extraction tasks on the uniform
-arithmetic path.
+The fully quantitative successor is
+[`uniform_irreducible_explicit_of_theta`](../Laguerre/EffectiveIrreducibilityFromTheta.lean).
+With the actual certificate from
+[`ExplicitChebyshev`](../Laguerre/ExplicitChebyshev.lean), its small-parameter
+cutoff is the specified natural number $N_s=3^{50000002}$. This already
+dominates the elementary $3^{10000}$ gate, so the irreducibility cutoff is
+$\max\{N_L,N_s\}$.
 
-The unrestricted arithmetic existence theorem is proved. A complete
-numerical or closed executable cutoff still requires quantitative prime
-estimates and the propagation of their constants through those structural
-arguments. The [cutoff status](EFFECTIVE_CUTOFF_STATUS.md) separates the
-completed constants from this remaining work; it also distinguishes the
-proved pure exponential-decay lemma from the external, unintegrated PNT
-port investigation.
+The independent [multiform Galois proof](MULTIFORM_LOGARITHM_PROOF.md)
+uses the specified natural coefficient $C_{33}$ and explicit window
+cutoffs. The structural prime counts, imaginary-block reduction,
+primitivity, and primitive alternating containment also have complete
+natural cutoffs. The [cutoff proof note](EFFECTIVE_CUTOFF_STATUS.md)
+gives their formulas and the final three-way maximum.
+
+[`theorem_one_one_effective`](../Laguerre/TheoremOneOne.lean) supplies
+the entire numerical prime certificate internally and proves the actual
+uniform arithmetic conclusion at `theoremOneOneCutoff`. The remaining
+fixed-degree Runge and Galois-exception enumeration tasks belong to the
+separate full Corollary 1.2.
 
 ## Source and verification discipline
 
@@ -424,5 +429,5 @@ and parity descent in Section 18:
 
 The proof above changes constants and uses a weaker logarithmic power,
 so it is checked through its own inequalities. It is not a citation used
-as a Lean axiom. The completed [audit](AUDIT_2026-11-29_EFFECTIVE_COMPONENTS.md) covers every new
+as a Lean axiom. The completed [audit](AUDIT_2026-11-29_EFFECTIVE_THEOREM_ONE_ONE.md) covers every new
 declaration and permits only `propext`, `Classical.choice`, and `Quot.sound`.

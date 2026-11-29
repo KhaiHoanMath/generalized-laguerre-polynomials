@@ -140,9 +140,7 @@ The proof uses the existing `rank_loss_budget` and contains no finite
 choice of real coefficients. All definitions of these natural constants
 are executable arithmetic, finite sums, factorials, and recursion.
 
-Thus the eight-form constant is the specified natural number $C_{33}$.
-An explicit logarithmic coefficient is one part of effectivity; it does
-not by itself give the final degree threshold for the Laguerre theorem.
+Thus the eight-form constant is the specified natural number $C_{33}$. It is used by the complete [explicit primitivity cutoff](../Laguerre/EffectivePrimitivity.lean) and ultimately by `theoremOneOneCutoff`; the [cutoff proof note](EFFECTIVE_CUTOFF_STATUS.md) records the remaining constituent formulas.
 
 ## Construction of the smaller system
 
@@ -306,7 +304,7 @@ n\le\frac{n^2}{128000\cdot2^{128}(\log n)^7},\qquad
 1000n^6\log n\le n^7.
 $$
 
-The current `exists_containsAlternating_of_weak_nat` therefore combines
+The retained `exists_containsAlternating_of_weak_nat` therefore combines
 these two explicit cutoffs with only the following three structural
 threshold-producing theorems:
 
@@ -316,12 +314,7 @@ threshold-producing theorems:
 | $N_b$: imaginary quadratic two-block reduction and height window | [`exists_imaginary_two_block_obstruction`](../Laguerre/BakerWustholzConsequences.lean) |
 | $N_w$: actual nearby-node witness | [`exists_nearbyBlockWitness`](../Laguerre/NearbyBlockWitness.lean) |
 
-The assembled threshold is $\max\{N_g,N_b,N_w,N_h,N_e\}$.
-[MultiformGaloisConsequences](../Laguerre/MultiformGaloisConsequences.lean)
-uses this wrapper with the proved $C_{33}$ estimate. The three structural
-thresholds still contain eventual arithmetic and prime-distribution
-bounds; their numerical values have not been extracted. The
-[cutoff status](EFFECTIVE_CUTOFF_STATUS.md) records the remaining work.
+The retained assembly has threshold $\max\{N_g,N_b,N_w,N_h,N_e\}$ and remains a proved existential interface. The effective successor uses [EffectiveImaginaryWindow](../Laguerre/EffectiveImaginaryWindow.lean), [EffectivePrimeCounting](../Laguerre/EffectivePrimeCounting.lean), [EffectivePrimitivity](../Laguerre/EffectivePrimitivity.lean), and [EffectivePrimitiveGalois](../Laguerre/EffectivePrimitiveGalois.lean). All structural starting degrees are specified natural expressions. [ExplicitChebyshev](../Laguerre/ExplicitChebyshev.lean) supplies their common numerical prime input, so the final `theorem_one_one_effective` has no additional mathematical premise. The [cutoff proof note](EFFECTIVE_CUTOFF_STATUS.md) gives the complete construction.
 
 ## Consequences and scalar completion
 
@@ -368,5 +361,5 @@ The public analytic and Galois endpoints have passed normal builds on
 the pinned Lean 4.33.1/mathlib toolchain. Their actual imported transitive
 axiom checks report only `propext`, `Classical.choice`, and `Quot.sound`.
 The complete repository-wide gate and independent literal statements
-passed; their results are recorded in the [audit report](AUDIT_2026-11-29_EFFECTIVE_COMPONENTS.md).
+passed; their results are recorded in the [audit report](AUDIT_2026-11-29_EFFECTIVE_THEOREM_ONE_ONE.md).
 No new logarithmic axiom or admitted proof is used.

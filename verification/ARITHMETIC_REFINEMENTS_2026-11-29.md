@@ -1,5 +1,7 @@
 # Arithmetic refinements and uniform Appell trace separation
 
+**Historical snapshot (an earlier stage of 2026-11-29).** The status statements below describe that earlier development. The unrestricted effective Theorem 1.1 is now proved by [`theorem_one_one_effective`](../Laguerre/TheoremOneOne.lean), with a specified computable cutoff and no additional logarithmic or classification premise. See the [current proof map](PROOF_MAP.md) and [completed verification report](AUDIT_2026-11-29_EFFECTIVE_THEOREM_ONE_ONE.md). The full arithmetic Runge and Galois-exception construction remains separate unfinished work.
+
 These results strengthen the formal restrictions on a possible exception to
 Theorem 1.1. They do **not** complete its unrestricted Lean proof. The remaining
 analytic inputs are the varying-rank prime estimate and the nonsquare eight-form

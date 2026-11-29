@@ -761,3 +761,290 @@ example (n s : ℕ) : (n, s) ∈ effectiveReduciblePairs ↔
 #print axioms Laguerre.mem_effectiveReduciblePairs
 
 end EffectiveTheoremOneOneContracts
+
+/-! Additional small-degree, finite-group, and trimmed-polynomial contracts. -/
+
+section LowDegreeArithmeticContracts
+open Laguerre Polynomial
+attribute [local instance] Polynomial.Gal.splits_ℚ_ℂ
+
+-- Degree zero is excluded from the positive-degree arithmetic theorem:
+-- its polynomial is the unit 1, which is not irreducible.
+example (s : ℚ) : ¬Irreducible (H 0 s) := by simp
+
+example {n s : ℕ} (hn : 0 < n) (hn4 : n ≤ 4) (hs : 0 < s) :
+    Irreducible (H n (s : ℚ)) ∧
+      alternatingGroup ((H n (s : ℚ)).rootSet ℂ) ≤
+        (Gal.galActionHom (H n (s : ℚ)) ℂ).range :=
+  arithmetic_degree_le_four hn hn4 hs
+
+example {n s : ℕ} (hn : 0 < n) (hs : 0 < s)
+    (hbad : ¬Irreducible (H n (s : ℚ)) ∨
+      ¬(alternatingGroup ((H n (s : ℚ)).rootSet ℂ) ≤
+        (Gal.galActionHom (H n (s : ℚ)) ℂ).range)) :
+    5 ≤ n :=
+  five_le_degree_of_arithmetic_exception hn hs hbad
+
+example {n s : ℕ} (hn : n = 2 ∨ n = 3) (hs : 0 < s) :
+    Irreducible (H n (s : ℚ)) ∧
+      (Gal.galActionHom (H n (s : ℚ)) ℂ).range = ⊤ :=
+  symmetric_image_degree_two_or_three hn hs
+
+example {s : ℚ} (hs : 0 < s) : Irreducible (H 2 s) :=
+  irreducible_H_two hs
+
+example {s : ℕ} (hs : 0 < s) :
+    (Gal.galActionHom (H 4 (s : ℚ)) ℂ).range =
+        alternatingGroup ((H 4 (s : ℚ)).rootSet ℂ) ↔
+      ∃ u : ℕ, (s+1)^2 = 3*u^2+1 :=
+  quartic_galois_image_eq_alternating_iff_pell hs
+
+example {s : ℕ} (hs : 0 < s) :
+    (Gal.galActionHom (H 4 (s : ℚ)) ℂ).range = ⊤ ↔
+      ¬IsSquare (3*(s : ℚ)*((s : ℚ)+2)) :=
+  quartic_galois_image_eq_top_iff hs
+
+#print axioms Laguerre.arithmetic_degree_le_four
+#print axioms Laguerre.five_le_degree_of_arithmetic_exception
+#print axioms Laguerre.symmetric_image_degree_two_or_three
+#print axioms Laguerre.quartic_galois_image_eq_alternating_iff_pell
+#print axioms Laguerre.quartic_galois_image_eq_top_iff
+
+end LowDegreeArithmeticContracts
+
+/-!
+Independent literal type checks for the two public finite-group endpoints.
+The first contract expands `JordanPrimeCycle`; neither contract supplies a
+Jordan theorem premise or an arithmetic Runge conclusion.
+-/
+
+open MulAction
+universe u
+
+namespace Laguerre.EffectiveRungeContracts
+
+example {X : Type u} [Fintype X] [DecidableEq X]
+    {p : ℕ} (hp : p.Prime) (hgap : p + 3 ≤ Fintype.card X) :
+    ∀ H : Subgroup (Equiv.Perm X), IsPreprimitive H X →
+      (∃ σ ∈ H, Equiv.Perm.IsCycle σ ∧ orderOf σ = p) →
+      alternatingGroup X ≤ H :=
+  Laguerre.Effective.jordanPrimeCycle_proved hp hgap
+
+example {X : Type u} [Fintype X] [DecidableEq X]
+    (hn : 5 ≤ Fintype.card X) (σ : Equiv.Perm X)
+    (D H : Subgroup (Equiv.Perm X)) [IsPretransitive H X]
+    (hD : D ≤ Subgroup.normalizer
+      (Subgroup.zpowers σ : Set (Equiv.Perm X)))
+    (hσ : σ.cycleType = Multiset.replicate (Fintype.card X / 2) 2)
+    (hmiss : ¬ alternatingGroup X ≤ H) :
+    1 < Nat.card (MulAction.orbitRel.Quotient D (Equiv.Perm X ⧸ H)) :=
+  Laguerre.Effective.multiple_orbits_hermite_inertia_proved
+    hn σ D H hD hσ hmiss
+
+end Laguerre.EffectiveRungeContracts
+
+#print axioms Laguerre.Effective.jordanPrimeCycle_proved
+#print axioms Laguerre.Effective.multiple_orbits_hermite_inertia_proved
+
+section TrimmedNodesContracts
+open Polynomial
+
+example (n u N p : ℕ) (hN : N ≤ n) (hnode : p ∣ u+N) :
+    (Laguerre.Trimmed.polynomial n u).map (Int.castRingHom (ZMod p)) =
+      X^N * (Laguerre.Trimmed.polynomial (n-N) 0).map
+        (Int.castRingHom (ZMod p)) :=
+  Laguerre.Trimmed.node_reduction n u N p hN hnode
+
+example (n u N p : ℕ) (hp : p.Prime) (hnp : n < p)
+    (hN : N ≤ n) (hnode : p ∣ u+N) :
+    let R := (Laguerre.Trimmed.polynomial (n-N) 0).map
+      (Int.castRingHom (ZMod p))
+    (Laguerre.Trimmed.polynomial n u).map (Int.castRingHom (ZMod p)) = X^N*R ∧
+      R.Separable ∧ IsCoprime (X^N) R ∧ R.natDegree = n-N ∧
+      R.coeff 0 = ((n-N).factorial : ZMod p) ∧ R.coeff 0 ≠ 0 :=
+  Laguerre.Trimmed.node_reduction_separable_residual n u N p hp hnp hN hnode
+
+example (n u N p : ℕ) (hp : p.Prime) (hnp : n < p)
+    (hN0 : 0 < N) (hN : N ≤ n) (hnode : p ∣ u+N) :
+    0 < padicValNat p (u+N) ∧
+      ∀ j ≤ n, 0 < (Laguerre.Trimmed.polynomial n u).coeff j ∧
+        padicValInt p ((Laguerre.Trimmed.polynomial n u).coeff j) =
+          if j < N then padicValNat p (u+N) else 0 :=
+  Laguerre.Trimmed.node_coefficient_data n u N p hp hnp hN0 hN hnode
+
+example (n u N p j : ℕ) (hp : p.Prime) (hnp : n < p)
+    (hN : N ≤ n) (hnode : p ∣ u+N) (hj : j < N) :
+    padicValInt p ((Laguerre.Trimmed.polynomial n u).coeff j) =
+      padicValNat p (u+N) := by
+  simpa only [if_pos hj] using
+    Laguerre.Trimmed.node_coefficient_valuation n u N p j hp hnp hN hnode
+      (hj.le.trans hN)
+
+example (n u N p j : ℕ) (hp : p.Prime) (hnp : n < p)
+    (hN : N ≤ n) (hnode : p ∣ u+N) (hNj : N ≤ j) (hjn : j ≤ n) :
+    padicValInt p ((Laguerre.Trimmed.polynomial n u).coeff j) = 0 := by
+  simpa only [if_neg (not_lt.mpr hNj)] using
+    Laguerre.Trimmed.node_coefficient_valuation n u N p j hp hnp hN hnode hjn
+
+#print axioms Laguerre.Trimmed.map_polynomial_at_node
+#print axioms Laguerre.Trimmed.node_reduction
+#print axioms Laguerre.Trimmed.zero_parameter_sub_derivative
+#print axioms Laguerre.Trimmed.zero_parameter_reduction_separable
+#print axioms Laguerre.Trimmed.node_reduction_separable_residual
+#print axioms Laguerre.Trimmed.node_coefficient_valuation
+#print axioms Laguerre.Trimmed.node_coefficient_data
+
+end TrimmedNodesContracts
+
+section TrimmedNewtonContracts
+open Polynomial
+
+example (n u N p : ℕ) [Fact p.Prime]
+    (hnp : n < p) (hN0 : 0 < N) (hN : N ≤ n) (hnode : p ∣ u+N) :
+    ∃ r : ℝ, 0 < r ∧ r < 1 ∧
+      r^N = ((p : ℝ)⁻¹)^(padicValNat p (u+N)) ∧
+      Laguerre.Newton.Endpoint (Laguerre.Newton.integerPadic p) r false
+        (Laguerre.Trimmed.polynomial n u) 0 ∧
+      Laguerre.Newton.Endpoint (Laguerre.Newton.integerPadic p) r true
+        (Laguerre.Trimmed.polynomial n u) N ∧
+      Laguerre.Newton.Endpoint (Laguerre.Newton.integerPadic p) 1 false
+        (Laguerre.Trimmed.polynomial n u) N ∧
+      Laguerre.Newton.Endpoint (Laguerre.Newton.integerPadic p) 1 true
+        (Laguerre.Trimmed.polynomial n u) n :=
+  Laguerre.Trimmed.node_newton_endpoints n u N p hnp hN0 hN hnode
+
+example (n u N p : ℕ) (hp : p.Prime) (hnp : n < p)
+    (hN0 : 0 < N) (hN : N ≤ n) (hnode : p ∣ u+N)
+    (f g : ℤ[X]) (hf : f.Monic) (hg : g.Monic)
+    (hfg : f*g = Laguerre.Trimmed.polynomial n u) :
+    ∃ k : ℕ, f.natDegree-(n-N) ≤ k ∧ k ≤ f.natDegree ∧
+      N ∣ padicValNat p (u+N)*k :=
+  Laguerre.Trimmed.node_factor_occupation n u N p hp hnp hN0 hN hnode hf hg hfg
+
+example (n u N p : ℕ) (hp : p.Prime) (hnp : n < p)
+    (hN0 : 0 < N) (hN : N ≤ n) (hnode : p ∣ u+N)
+    (hc : N.Coprime (padicValNat p (u+N)))
+    (f g : ℤ[X]) (hf : f.Monic) (hg : g.Monic)
+    (hfg : f*g = Laguerre.Trimmed.polynomial n u) :
+    f.natDegree ≤ n-N ∨ N ≤ f.natDegree :=
+  Laguerre.Trimmed.node_factor_degree_gap n u N p hp hnp hN0 hN hnode hc hf hg hfg
+
+#print axioms Laguerre.Trimmed.node_coefficient_norm
+#print axioms Laguerre.Trimmed.node_newton_endpoints
+#print axioms Laguerre.Trimmed.node_factor_occupation
+#print axioms Laguerre.Trimmed.node_factor_degree_gap
+
+end TrimmedNewtonContracts
+
+example (n u N p : ℕ) (hp : p.Prime) (hnp : n < p)
+    (hN0 : 0 < N) (hN : N ≤ n) (hnode : p ∣ u+N) :
+    ((Laguerre.Trimmed.polynomial n u).map (Int.castRingHom ℚ)).Separable :=
+  Laguerre.Trimmed.separable_of_large_prime_node n u N p hp hnp hN0 hN hnode
+
+#print axioms Laguerre.Trimmed.node_derivative_valuation
+#print axioms Laguerre.Trimmed.node_derivative_ne_zero
+#print axioms Laguerre.Trimmed.separable_of_large_prime_node
+
+section TrimmedInertiaContracts
+open Polynomial NumberField IsDedekindDomain MulAction
+open scoped Classical
+attribute [local instance] Polynomial.Gal.splits_ℚ_ℂ
+
+example (n u N p : ℕ)
+    [NumberField ((Laguerre.Trimmed.polynomial n u).map (Int.castRingHom ℚ)).SplittingField]
+    (hNp : N.Prime) (hp : p.Prime)
+    (w : HeightOneSpectrum
+      (𝓞 ((Laguerre.Trimmed.polynomial n u).map (Int.castRingHom ℚ)).SplittingField))
+    [w.asIdeal.LiesOver (Ideal.span {(p : ℤ)})]
+    (hnp : n < p) (hN : N ≤ n) (hnode : p ∣ u+N)
+    (hval : ¬N ∣ padicValNat p (u+N)) :
+    let f := (Laguerre.Trimmed.polynomial n u).map (Int.castRingHom ℚ)
+    ∃ g ∈ w.asIdeal.inertia f.Gal,
+      (toPerm g : Equiv.Perm (f.rootSet f.SplittingField)).IsCycle ∧
+      (toPerm g : Equiv.Perm (f.rootSet f.SplittingField)).support.card = N ∧
+      (toPerm g : Equiv.Perm (f.rootSet f.SplittingField)).support =
+        Laguerre.Trimmed.inertiaPacket n u w :=
+  Laguerre.Trimmed.exists_inertia_prime_cycle n u N p hNp hp w hnp hN hnode hval
+
+example (n u N p : ℕ)
+    (hNp : N.Prime) (hp : p.Prime) (hnp : n < p) (hN : N ≤ n)
+    (hnode : p ∣ u+N) (hval : ¬N ∣ padicValNat p (u+N)) :
+    let f := (Laguerre.Trimmed.polynomial n u).map (Int.castRingHom ℚ)
+    ∃ g : f.Gal,
+      (toPerm g : Equiv.Perm (f.rootSet f.SplittingField)).IsCycle ∧
+      (toPerm g : Equiv.Perm (f.rootSet f.SplittingField)).support.card = N :=
+  Laguerre.Trimmed.exists_galois_prime_cycle n u N p hNp hp hnp hN hnode hval
+
+example (n u N p : ℕ)
+    (hf : Irreducible ((Laguerre.Trimmed.polynomial n u).map (Int.castRingHom ℚ)))
+    (hNp : N.Prime) (hp : p.Prime) (hnp : n < p)
+    (hlarge : n < 2*N) (hfixed : N+3 ≤ n)
+    (hnode : p ∣ u+N) (hval : ¬N ∣ padicValNat p (u+N)) :
+    let f := (Laguerre.Trimmed.polynomial n u).map (Int.castRingHom ℚ)
+    alternatingGroup (f.rootSet ℂ) ≤ (Gal.galActionHom f ℂ).range :=
+  Laguerre.Trimmed.containsAlternating_of_prime_node n u N p
+    hf hNp hp hnp hlarge hfixed hnode hval
+
+example (n u N p : ℕ)
+    (hf : Irreducible ((Laguerre.Trimmed.polynomial n u).map (Int.castRingHom ℚ)))
+    (hNp : N.Prime) (hp : p.Prime) (hnp : n < p)
+    (hlarge : n < 2*N) (hfixed : N+3 ≤ n)
+    (hnode : p ∣ u+N) (hval : ¬N ∣ padicValNat p (u+N))
+    (hdiscr : ¬IsSquare ((Laguerre.Trimmed.polynomial n u).map (Int.castRingHom ℚ)).discr) :
+    let f := (Laguerre.Trimmed.polynomial n u).map (Int.castRingHom ℚ)
+    (Gal.galActionHom f ℂ).range = ⊤ :=
+  Laguerre.Trimmed.symmetric_image_of_prime_node n u N p
+    hf hNp hp hnp hlarge hfixed hnode hval hdiscr
+
+#print axioms Laguerre.Trimmed.inertia_fixes_unit_root
+#print axioms Laguerre.Trimmed.inertiaPacket_card
+#print axioms Laguerre.Trimmed.inertia_transitive_packet
+#print axioms Laguerre.Trimmed.exists_inertia_prime_cycle
+#print axioms Laguerre.Trimmed.exists_galois_prime_cycle
+#print axioms Laguerre.Trimmed.prime_node_dvd_galois_order
+#print axioms Laguerre.Trimmed.containsAlternating_of_prime_node
+#print axioms Laguerre.Trimmed.symmetric_image_of_prime_node
+
+end TrimmedInertiaContracts
+
+section TrimmedDiscriminantContracts
+open Polynomial
+open scoped Classical
+attribute [local instance] Polynomial.Gal.splits_ℚ_ℂ
+
+example (n u N p : ℕ) (hp : p.Prime) (hnp : n < p)
+    (hN0 : 0 < N) (hN : N ≤ n) (hnode : p ∣ u+N) :
+    padicValInt p (Laguerre.Trimmed.polynomial n u).discr =
+      padicValNat p (u+N)*(N-1) :=
+  Laguerre.Trimmed.node_discriminant_valuation n u N p hp hnp hN0 hN hnode
+
+example (n u N p : ℕ) (hp : p.Prime) (hnp : n < p)
+    (hN0 : 0 < N) (hN : N ≤ n) (hnode : p ∣ u+N)
+    (hodd : Odd (padicValNat p (u+N)*(N-1))) :
+    ¬IsSquare ((Laguerre.Trimmed.polynomial n u).map (Int.castRingHom ℚ)).discr :=
+  Laguerre.Trimmed.discriminant_not_isSquare_of_odd_node n u N p hp hnp hN0 hN hnode hodd
+
+example (n u N p : ℕ) (hp : p.Prime) (hnp : n < p)
+    (hN0 : 0 < N) (hN : N ≤ n) (hnode : p ∣ u+N)
+    (hEven : Even N) (hOdd : Odd (padicValNat p (u+N))) :
+    ¬IsSquare ((Laguerre.Trimmed.polynomial n u).map (Int.castRingHom ℚ)).discr :=
+  Laguerre.Trimmed.discriminant_not_isSquare_of_even_node n u N p hp hnp hN0 hN hnode hEven hOdd
+
+example (n u N p M q : ℕ)
+    (hf : Irreducible ((Laguerre.Trimmed.polynomial n u).map (Int.castRingHom ℚ)))
+    (hNp : N.Prime) (hp : p.Prime) (hnp : n < p)
+    (hlarge : n < 2*N) (hfixed : N+3 ≤ n)
+    (hnode : p ∣ u+N) (hval : ¬N ∣ padicValNat p (u+N))
+    (hq : q.Prime) (hnq : n < q) (hM0 : 0 < M) (hM : M ≤ n)
+    (hnode' : q ∣ u+M) (hEven : Even M) (hOdd : Odd (padicValNat q (u+M))) :
+    let f := (Laguerre.Trimmed.polynomial n u).map (Int.castRingHom ℚ)
+    (Gal.galActionHom f ℂ).range = ⊤ :=
+  Laguerre.Trimmed.symmetric_image_of_prime_and_even_nodes n u N p M q
+    hf hNp hp hnp hlarge hfixed hnode hval hq hnq hM0 hM hnode' hEven hOdd
+
+#print axioms Laguerre.Trimmed.node_discriminant_valuation
+#print axioms Laguerre.Trimmed.discriminant_not_isSquare_of_odd_node
+#print axioms Laguerre.Trimmed.discriminant_not_isSquare_of_even_node
+#print axioms Laguerre.Trimmed.symmetric_image_of_prime_and_even_nodes
+
+end TrimmedDiscriminantContracts

@@ -85,6 +85,7 @@ import Laguerre.EffectivePrimeIntervals
 import Laguerre.EffectivePrimitiveGalois
 import Laguerre.EffectivePrimitivePolylog
 import Laguerre.EffectivePrimitivity
+import Laguerre.EffectiveRungeGroups
 import Laguerre.EffectiveSemiprimeWidths
 import Laguerre.EffectiveSmallParameter
 import Laguerre.EffectiveSmallSupport
@@ -220,6 +221,7 @@ import Laguerre.LogarithmSlabCounting
 import Laguerre.LogarithmicForms
 import Laguerre.LogarithmicFormsFibers
 import Laguerre.LogarithmicFormsNodes
+import Laguerre.LowDegreeArithmetic
 import Laguerre.LowSlopeFactorCriterion
 import Laguerre.Main
 import Laguerre.MainClassification
@@ -552,6 +554,11 @@ import Laguerre.TheoremOneOne
 import Laguerre.TraceProjection
 import Laguerre.Traces
 import Laguerre.Trimmed
+import Laguerre.TrimmedDiscriminant
+import Laguerre.TrimmedInertia
+import Laguerre.TrimmedNewton
+import Laguerre.TrimmedNodes
+import Laguerre.TrimmedSeparable
 import Laguerre.TwoBlockReduction
 import Laguerre.TwoCluster
 import Laguerre.TwoDigitHighNodeGeometry

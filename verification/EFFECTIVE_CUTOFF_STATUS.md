@@ -1,250 +1,499 @@
-# Numerical cutoff: current formal status
+# Effective absolute cutoff for Theorem 1.1
 
-The checked endpoint [`Laguerre.theorem_one_one`](../Laguerre/TheoremOneOne.lean)
-proves `∃ N : ℕ, UniformFrom N`. Its explicit version quantifies over every
-`n ≥ N` and every positive integral parameter, and concludes rational
-irreducibility and containment of the alternating group in the actual
-Galois permutation image. The development does **not currently provide a
-named numerical value or a closed executable definition of the entire
-absolute degree cutoff**.
+[`TheoremOneOne`](../Laguerre/TheoremOneOne.lean) supplies a closed computable
+natural degree cutoff and proves the full uniform arithmetic conclusion:
 
-The quantitative continuation now proves considerably more than an
-unspecified logarithmic constant: it supplies a natural scalar coefficient,
-a computable natural multiform recurrence, explicit prime-product and
-nearby-height constants, a closed large-parameter cutoff, and explicit
-cutoffs for both elementary Galois windows. The remaining top-level
-witnesses are the small-parameter irreducibility cutoff and three structural
-Galois cutoffs. Their source theorems are proved; extracting numerical
-values from them is additional work.
+```lean
+def theoremOneOneCutoff : ℕ :=
+  EffectiveCutoff.uniformArithmeticCutoff 2000000
 
-This distinction concerns formal quantitative extraction, not a claim that
-the mathematical theorem is ineffective. The reviewed path uses ordinary
-Riemann-zeta prime distribution, explicit logarithmic estimates, and finite
-arithmetic/group arguments. No Siegel-type ineffective estimate was found
-on this path. Some prime-distribution constants are nevertheless obtained
-by compactness and qualitative limit arguments; their positivity alone does
-not supply a numerical lower bound or a computable modulus.
+theorem theorem_one_one_effective : UniformFrom theoremOneOneCutoff
+```
 
-## Quantitative ingredients now proved
+The conclusion is rational irreducibility of the actual generalized
+Laguerre polynomial and containment of the alternating group in its
+actual Galois permutation image, for every `n ≥ theoremOneOneCutoff`
+and every positive integral parameter `s`. No further analytic,
+logarithmic-form, factor, interpolation, or group-theoretic premise remains.
 
-| Component | Checked declarations | Quantitative output |
-| --- | --- | --- |
-| Scalar logarithms | [`scalarNaturalCoefficient`, `exponential_prime_logarithm_estimate_nat`](../Laguerre/ScalarNaturalCoefficient.lean) | The natural coefficient `2^65 * 50000^4`, with logarithmic exponent `4`, majorizes the proved dyadic-descent constant. |
-| Prime products and nearby heights | [`constant_prime_log_product_bound_explicit`, `prime_logarithmic_budget_explicit`, `nearby_height_explicit`](../Laguerre/EffectivePrimeHeights.lean) | Closed natural coefficients for every reciprocal natural exponent; no finite-product constant is selected existentially. |
-| Large integral and rational parameters | [`rational_large_parameter_explicit`, `integral_large_parameter_explicit`, `reducible_height_explicit`](../Laguerre/EffectiveLargeParameter.lean) | A specified natural cutoff proves irreducibility in the large-parameter range, including `log s ≥ n^(1/8)` for the integral family. |
-| Multiform coefficient | [`multiformCoefficientNat`, `rational_multiform_estimate_up_to`, `weak_integral_eight_explicit`](../Laguerre/ExplicitMultiformCoefficient.lean) | A computable natural recursion supplies `C33 = multiformCoefficientNat 33` and the eight-form exponent `132`. |
-| Elementary log-power comparisons | [`logPowerThreshold`, `constant_log_pow_lt_rpow_of_threshold`](../Laguerre/EffectiveLogThresholds.lean) | `n ≥ 3^(K*(m+1)!*d^(m+1)+1)` implies `K*(log n)^m < n^(1/d)` for natural `K,m` and positive natural `d`. |
-| Nearby-node and Baker–Wüstholz windows | [`weakNearbyWindowThreshold`, `bakerWustholzWindowThreshold_bounds`, `exists_containsAlternating_of_weak_nat`](../Laguerre/EffectiveNearbyWindow.lean) | Both elementary window cutoffs are closed natural expressions. The Galois assembly uses these formulas with the proved `C33` coefficient. |
-| Pure exponential decay | [`ExplicitPNTDecay.exponential_budget`](../Laguerre/ExplicitPNTDecay.lean) | A fully numerical inequality for real `r ≥ 1000`, proved using only Mathlib. It is not a prime-number theorem. |
-
-### Scalar coefficients and the large-parameter cutoff
-
-The original scalar constant is
+The common analytic input is
+[`ThetaLogSquareBound T`](../Laguerre/EffectivePrimeIntervals.lean):
 
 $$
-C=2^{65}\bigl[1000(1+49\log2)\bigr]^4.
+\forall x\ge e^T,\qquad
+|\vartheta(x)-x|\le\frac{5x}{(\log x)^2}.
 $$
 
-`ScalarNaturalCoefficient` proves $C\le C_{\mathrm{nat}}$, where
-$C_{\mathrm{nat}}=2^{65}50000^4$, and supplies the scalar estimate with this
-natural coefficient.
-
-For positive natural $d$ and natural $C\ge1$, the explicit height
-adapters define
+[`ExplicitPNT.theta_error`](../Laguerre/ExplicitChebyshev.lean) proves this
+literal bound for Mathlib's Chebyshev function at $T=2000000$. The
+generic assembly [`uniformFrom_explicit_of_theta`](../Laguerre/EffectiveTheoremOneOne.lean)
+then gives the specified absolute threshold
 
 $$
-M(C,d)=(2dC)^{2d},\qquad A(C,d)=(CM(C,d))^{M(C,d)},
+\boxed{N=\texttt{uniformArithmeticCutoff}\;2000000.}
 $$
 
+The existing existential theorem uses this natural expression as its
+witness. The complete [normal verification report](AUDIT_2026-11-29_EFFECTIVE_THEOREM_ONE_ONE.md)
+and [source manifest](EFFECTIVE_THEOREM_ONE_ONE_SOURCES.sha256) identify the
+checked source snapshot. This note records the constituent formulas;
+the decimal cutoff and its enormous global reducibility search are not evaluated.
+
+## The complete downstream route
+
+The following sixteen modules replace the former qualitative threshold
+extractions. Their reusable analytic premise is the same numerical theta
+certificate above, which the public theorem supplies internally.
+
+| Modules | Quantitative task |
+| --- | --- |
+| [`EffectivePrimeIntervals`](../Laguerre/EffectivePrimeIntervals.lean), [`EffectiveSmallParameter`](../Laguerre/EffectiveSmallParameter.lean), [`EffectiveIrreducibilityFromTheta`](../Laguerre/EffectiveIrreducibilityFromTheta.lean) | Shrinking prime intervals, the small-parameter proof with the actual root gap, and all-parameter irreducibility. |
+| [`EffectiveCubeProgressions`](../Laguerre/EffectiveCubeProgressions.lean), [`EffectiveCubicGalois`](../Laguerre/EffectiveCubicGalois.lean) | Unconditional rough-prime noncube progressions and the cubic-range prime-cycle argument. |
+| [`EffectivePrimeCounting`](../Laguerre/EffectivePrimeCounting.lean), [`EffectiveSemiprimeWidths`](../Laguerre/EffectiveSemiprimeWidths.lean) | The $1.01n/\log n$ prime-counting bound, finite node allocations, and explicit semiprime coprimality budgets. |
+| [`EffectiveSubpowerBlocks`](../Laguerre/EffectiveSubpowerBlocks.lean), [`EffectiveBlockReduction`](../Laguerre/EffectiveBlockReduction.lean), [`EffectiveImaginaryWindow`](../Laguerre/EffectiveImaginaryWindow.lean) | Exclusion of subpower and pair blocks, reduction to imaginary quadratic blocks, and their explicit height window. |
+| [`EffectiveSmallSupport`](../Laguerre/EffectiveSmallSupport.lean), [`EffectivePolynomialOddNodes`](../Laguerre/EffectivePolynomialOddNodes.lean), [`EffectivePrimitivePolylog`](../Laguerre/EffectivePrimitivePolylog.lean), [`EffectivePrimitiveGalois`](../Laguerre/EffectivePrimitiveGalois.lean) | Small support, coprime odd inertia packets, the polynomial/polylogarithmic regimes, and alternating containment for every primitive action. |
+| [`EffectivePrimitivity`](../Laguerre/EffectivePrimitivity.lean), [`EffectiveTheoremOneOne`](../Laguerre/EffectiveTheoremOneOne.lean) | Elimination of the remaining root block and assembly of the full natural cutoff. |
+
+Their literal contracts concern the actual polynomial $H_n^{(s)}$, its
+rational irreducibility, and the alternating subgroup of its Galois action
+on its complex roots. The proofs use the already checked scalar and
+multiform estimates; those estimates are not additional assumptions.
+
+## Fixed numerical coefficients
+
+Write
+
+$$
+\mathcal L(K,m,d)=3^{K(m+1)!\,d^{m+1}+1}.
+$$
+
+This is exactly
+[`logPowerThreshold K m d`](../Laguerre/EffectiveLogThresholds.lean).
+For natural $K,m$, positive natural $d$, and $n\ge\mathcal L(K,m,d)$,
+the proved comparison is
+
+$$
+K(\log n)^m<n^{1/d}.
+$$
+
+The scalar coefficient is the natural number
+
+$$
+C_s=2^{65}50000^4,
+$$
+
+defined by [`Slab.scalarNaturalCoefficient`](../Laguerre/ScalarNaturalCoefficient.lean).
+The actual theorem `exponential_prime_logarithm_estimate_nat` supplies the
+prime-logarithm estimate with coefficient $C_s$ and logarithmic exponent
+$4$. The fixed-eight rational coefficient used in the group-height
+arguments is $C_8=2^{128}$, supplied by
+[`fixedEightRationalLogarithmEstimate_proved`](../Laguerre/BakerWustholzConsequences.lean).
+
+For the simultaneous estimate, put
+$C_{33}=\texttt{Multiform.Explicit.weakEightCoefficient}$.
+This is [`multiformCoefficientNat 33`](../Laguerre/ExplicitMultiformCoefficient.lean).
+If $K_r=\texttt{rankReductionUniformNat}\;r$ and $Q_r=r\,r!+r+2$, the
+literal natural recurrence is
+
+$$
+C_0=1,\qquad
+C_{r+1}=C_r+Q_{r+1}+C_rK_{r+1}^{\,4(r+1)+1}+K_{r+1}+1.
+$$
+
+The finite sums defining $K_r$, the short-basis majorants, and the natural
+construction constants are specified in that module and its imported
+[parameter](../Laguerre/MultiformParameterChoice.lean) and
+[balanced-construction](../Laguerre/MultiformBalancedConstruction.lean)
+modules. `weak_integral_eight_explicit` supplies the actual eight-form
+estimate with coefficient $C_{33}$ and exponent $132$.
+
+## Irreducibility: a specified small and large cutoff
+
+The [prime-height adapters](../Laguerre/EffectivePrimeHeights.lean) define
+
+$$
+M(C,d)=(2dC)^{2d},\qquad
+A(C,d)=(CM(C,d))^{M(C,d)},
+$$
 $$
 B(C,k,d)=A(C,2d)(1+2kd)^k,\qquad
 D(C,k,d)=8\bigl[B(C,k,d)(1+2k)^k\bigr]^2.
 $$
 
-For the nearby-height and irreducibility conclusions, the generic adapter
-takes `ExponentialPrimeLogarithmEstimate (C : ℝ) k` as an explicit input.
-The actual application supplies the proved instance at
-$C=C_{\mathrm{nat}}$, $k=4$. Its nearby-height inequality is
+These are respectively `primeLogCutoff`, `primeLogProductConstant`,
+`primeLogBudgetConstant`, and `nearbyHeightConstant`. Put
 
 $$
-\log x\le2\log h+2+D(C,k,d)\,
-  \operatorname{rad}(x(x+h))^{2/d}\qquad(x,h\ge1).
+D_*=D(C_s,4,192),\qquad N_L=\max\{2,(11+D_*)^{16}\}.
 $$
 
-For positive coprime $a,b$, a denominator bound $b\le n^A$ with natural
-$A$, and $\log a\ge n^{1/e}$ with positive natural $e$, the rational
-large-parameter theorem uses the explicit cutoff
+[`EffectiveLargeParameter`](../Laguerre/EffectiveLargeParameter.lean) proves
+that a reducible member past $N_L$ would satisfy
+$\log s<n^{1/8}$. The actual nearby-height exponent is $1/96$.
+
+The shrinking-interval cutoff is
 
 $$
-N_{\mathrm{large}}(C,k,A,e)=
-\max\!\left\{2,
-  \bigl(11+4Ae+D(C,k,4e(3A+6))\bigr)^{2e}\right\}.
+\texttt{primeIntervalCutoff}(T,C)=3^{\max\{T+1,125C+2\}}.
 $$
 
-In the integral application, $C=C_{\mathrm{nat}}$, $k=4$, $A=0$, and
-$e=8$. Put $D_*=D(C_{\mathrm{nat}},4,192)$. Then
+The factor-support proof uses $C=400000$. Its other elementary gates
+are dominated by the same bound, and the actual `quarter_root_gap_nat`
+supplies the geometric input. Thus
 
 $$
-N_L=\max\{2,(11+D_*)^{16}\}
+N_s(T)=\texttt{smallParameterCutoff}(T)
+      =3^{\max\{T+1,50000002\}}.
 $$
 
-is the closed large-parameter cutoff. The proved wrapper
-`uniform_irreducible_with_explicit_large_cutoff` leaves only the
-small-parameter witness $N_s$ existential and gives irreducibility for
+In particular,
 
 $$
-n\ge\max\{N_L,N_s,3^{10000}\},\qquad s>0.
+\boxed{N_s(2000000)=3^{50000002}.}
 $$
 
-### The multiform coefficient and elementary Galois windows
-
-The short-basis factor is bounded by the natural expression
-$2(\rho!)^2r^\rho$. Natural majorants then cover the quotient constants and
-every `rankReductionConstant r t`. Let $K_r$ be one plus the sum of those
-natural bounds for $0\le t\le r$, and let $Q_r=r\,r!+r+2$. The checked
-recursion is
+[`uniformIrreducibilityCutoff`](../Laguerre/EffectiveIrreducibilityFromTheta.lean)
+is exactly
 
 $$
-C_0=1,\qquad
-C_{r+1}=C_r+Q_{r+1}+C_rK_{r+1}^{4(r+1)+1}+K_{r+1}+1.
+N_i(T)=\max\{N_L,N_s(T)\}.
 $$
 
-It supplies the actual eight-form coefficient $C_{33}$ without choosing
-real constants from existential statements. The
-[multiform proof note](MULTIFORM_LOGARITHM_PROOF.md) gives the exact theorem
-interfaces and the rank-loss argument.
+The proof uses `irreducible_from_two_estimates`: the small-parameter
+argument handles $s<n^{5/2}$, while the reducible-height bound, Farey
+dichotomy, and tangent lower bound rule out reducibility in the remaining
+range. It is not merely a union of the two inequalities
+$s<n^{5/2}$ and $\log s\ge n^{1/8}$. The small cutoff also supplies
+$n\ge3^{10000}$, so no additional eventual comparison remains.
 
-Write
+## Prime counts and finite allocations
 
-$$
-\mathcal T(K,m,d)=3^{K(m+1)!d^{m+1}+1}.
-$$
-
-For the weak estimate with natural coefficient $C$ and exponent $E$, put
-
-$$
-m=8(E+1),\quad J=512(C+1)^8\,16^8\,2000^m,\quad
-K=J\,1000^8\,8^m,\quad P=32+m.
-$$
-
-The explicit nearby-node cutoff is
+The following formulas are the literal definitions in
+[`EffectivePrimeCounting`](../Laguerre/EffectivePrimeCounting.lean):
 
 $$
-N_e=\max\{3^{11},\mathcal T(1,6,1),\mathcal T(K,P,1)\}.
+R(T)=3^{\max\{T,100\}},
+\qquad
+\Pi(T)=\max\{R(T),\mathcal L(1000,1,201)\},
+$$
+$$
+W(T)=\max\{1000,3R(T),\Pi(T)\},
+\qquad
+N_w(T)=\max\{W(T),\mathcal L(20(5^8+1),1,1)\}.
 $$
 
-The actual application uses $C=C_{33}$, $E=132$, $m=1064$, and
-$P=1096$. No qualitative log-power limit remains in this window argument.
-The companion comparison uses
+Their Lean names are `thetaRelativeCutoff`, `primeCountingCutoff`,
+`widthPrimeCutoff`, and `nearbyWitnessCutoff`. The resulting finite
+budgets supply the primitive-height witness, block-height witness, and
+actual nine-node nearby witness.
+
+For the semiprime width theorem, define
 
 $$
-N_h=\max\{3,\mathcal T(128000\cdot2^{128},7,1)\}.
+d(C)=4\cdot3^{32C+10},
+$$
+$$
+N_{\mathrm{semi}}(T,C,k)=
+\max\!\left\{
+3^{d(C)(\max\{T,100\}+1)},
+[4(R(T)+101)]^4,
+\mathcal L(1,k,d(C))
+\right\}.
 $$
 
-It gives $(\log n)^6\le n$, the lower near-quadratic window comparison,
-and $1000n^6\log n\le n^7$. Both $N_e$ and $N_h$ lie on the actual
-Galois proof path through `exists_containsAlternating_of_weak_nat`.
+These are
+[`semiprimeExponentDenominator` and `semiprimeWidthCutoff`](../Laguerre/EffectiveSemiprimeWidths.lean).
+The theorem `many_semiprime_coprime_widths_explicit` provides at least
+$Cn/\log n$ proper widths, all coprime to every possible positive
+valuation up to the prescribed logarithmic power. The primitive-action
+application uses $C=1000$, $k=10$; its exponent $1/d(C)$ is specified,
+rather than chosen from an eventual statement.
 
-## The remaining structural thresholds
+## Primitivity through the earlier $n\sqrt n$ window
 
-The current explicit assemblies isolate the following four top-level
-witnesses. Each source theorem is already proved, with the displayed
-uniform quantifier order. The remaining task is a numerical bound for its
-threshold, including the eventual estimates in its dependencies.
+The structural proof deliberately uses the already sufficient earlier
+window. It does not require extracting the sharper near-quadratic
+boundary.
 
-| Witness | Source theorem | Remaining quantitative work |
-| --- | --- | --- |
-| $N_s$: small positive parameters | [`exists_small_parameter_irreducible`](../Laguerre/UniformIrreducibility.lean), using [`exists_small_parameter_irreducible_of_gap`](../Laguerre/SmallParameter.lean) | Quantify the shrinking-interval prime bound `eventually_prime_interval_lower 400000` and its elementary degree comparisons. The uniform `quarter_root_gap_nat` is already proved and adds no unknown threshold. |
-| $N_g$: primitive alternating containment | [`exists_primitive_containsAlternating`](../Laguerre/BakerWustholzConsequences.lean) | Quantify the primitive-action arithmetic, width budgets, and the eventual prime-distribution estimates they invoke. |
-| $N_b$: the remaining imaginary quadratic block and height window | [`exists_imaginary_two_block_obstruction`](../Laguerre/BakerWustholzConsequences.lean) | Quantify the block exclusions and near-quadratic primitivity cutoff. The final Hermite-jet height cap is already a finite theorem and introduces no further eventual threshold. |
-| $N_w$: actual nearby-node witness | [`exists_nearbyBlockWitness`](../Laguerre/NearbyBlockWitness.lean) | Give numerical prime-counting and node-allocation budgets for the actual witness, then bound its elementary comparisons. |
+For a hypothetical nontrivial root block, the explicit pair and subpower
+exclusions, followed by the fixed-eight height argument, give exactly
+two translates. The real quadratic height estimate rules out a real
+embedding. The checked endpoint
+[`imaginary_two_block_obstruction_explicit`](../Laguerre/EffectiveImaginaryWindow.lean)
+therefore gives
 
-The alternating-group cutoff is now assembled as
-$\max\{N_g,N_b,N_w,N_h,N_e\}$. The irreducibility cutoff is
-$\max\{N_L,N_s,3^{10000}\}$. Their maximum yields the full uniform
-arithmetic cutoff once the four remaining witnesses have numerical bounds.
-These are top-level dependency packages, not a claim that only four
-individual inequalities remain to be quantified.
+$$
+B.\mathrm{count}=2,\qquad \neg B.\mathrm{HasRealEmbedding},\qquad
+n\sqrt n<\log s<1000n^6\log n.
+$$
 
-## Where the prime-distribution constants are hidden
+The nearby witness and the actual simultaneous estimate exclude that
+remaining interval. In particular, the finite comparisons
+$(\log n)^6\le n$ and $1000n^6\log n\le n^7$ place the witness
+inside the interval required by `no_weighted_nearby_of_weak_nat`.
 
-The vendored [`MediumPNT`](../PrimeNumberTheoremAnd/MediumPNT.lean) proves
+For exact component formulas, let
+$G(A)=3^{10000000000(A+1)}$, namely
+[`galoisComparisonThreshold A`](../Laguerre/Alternating.lean), and let
 
-```text
-∃ c > 0, (ψ - id) =O[atTop]
-  (fun x => x * exp (-c * (log x)^(1/10))).
+$$
+N_c(T)=3^{\max\{T+1,2001\}}.
+$$
+
+The named structural definitions are:
+
+| Lean definition | Exact formula |
+| --- | --- |
+| `highPrimeReciprocalCutoff T` | $3^{2(T+1000)}$ |
+| `subpowerBlockCutoff T` | $\max\{3^{2(T+1000)},\Pi(T),3^{20001},\mathcal L(10,1,1000),\mathcal L(2000,0,100)\}$ |
+| `pairBlockCutoff` | $\max\{144,12\,\texttt{roughCubeCutoff}(6,13),\mathcal L(60,1,2)\}$ |
+| `manyBlocksHeightCutoff T C` | $\max\{W(T),\mathcal L(24000C,9,1)\}$ |
+| `twoBlockCutoff T C` | The maximum of `manyBlocksHeightCutoff T C`, `pairBlockCutoff`, `subpowerBlockCutoff T`, and $G(24000C)$. |
+| `sqrtPrimitiveCutoff T` | $\max\{N_c(T),\texttt{subpowerBlockCutoff}(T),G(0)\}$ |
+| `degreeSqrtPrimitiveCutoff T C` | The maximum of `sqrtPrimitiveCutoff T`, $N_w(T)$, $\mathcal L(64000C,7,2)$, and $\mathcal L(1,6,2)$. |
+| `realQuadraticBlockCutoff T C` | $\max\{\texttt{degreeSqrtPrimitiveCutoff}(T,C),\mathcal L(2,1,2)\}$ |
+| `imaginaryBlockCutoff T C` | The maximum of `twoBlockCutoff T C`, `realQuadraticBlockCutoff T C`, `degreeSqrtPrimitiveCutoff T C`, and $N_c(T)$. |
+
+The first five definitions are in
+[`EffectiveSubpowerBlocks`](../Laguerre/EffectiveSubpowerBlocks.lean) and
+[`EffectiveBlockReduction`](../Laguerre/EffectiveBlockReduction.lean);
+the remaining definitions are in
+[`EffectiveImaginaryWindow`](../Laguerre/EffectiveImaginaryWindow.lean).
+
+For the weak eight-form comparison, put
+
+$$
+m=8(E+1),\quad
+J=512(C+1)^8\,16^8\,2000^m,\quad
+K=J\,1000^8\,8^m.
+$$
+
+Then [`EffectiveNearbyWindow`](../Laguerre/EffectiveNearbyWindow.lean) defines
+
+$$
+N_e(C,E)=\texttt{weakNearbyWindowThreshold}(C,E)
+=\max\{3^{11},\mathcal L(1,6,1),\mathcal L(K,32+m,1)\},
+$$
+$$
+N_h=\texttt{bakerWustholzWindowThreshold}
+=\max\{3,\mathcal L(128000\cdot2^{128},7,1)\}.
+$$
+
+Consequently [`primitiveCutoff T`](../Laguerre/EffectivePrimitivity.lean) is
+
+$$
+N_p(T)=
+\max\{\texttt{imaginaryBlockCutoff}(T,C_8),\,N_w(T),\,N_h,\,N_e(C_{33},132)\}.
+$$
+
+`galois_primitive_explicit` proves actual primitivity past this bound,
+assuming only the theta certificate and the actual irreducibility of
+the specialization.
+
+## From a primitive action to the alternating group
+
+The [primitive height theorem](../Laguerre/EffectivePrimitiveGalois.lean)
+shows that a primitive action without alternating containment would have
+
+$$
+\log s\le24000C_8(\log n)^9.
+$$
+
+The cutoff $n\ge3^{24000C_8}$ makes this at most $(\log n)^{10}$.
+The new [primitive polylogarithmic proof](../Laguerre/EffectivePrimitivePolylog.lean)
+retains the actual irreducibility and primitivity hypotheses throughout.
+It divides the common node-valuation bound $E$ into three cases:
+
+- $E\le10^8$: the explicit fixed-polynomial theorem uses a factorial-step
+  progression to obtain a coprime odd inertia packet.
+- $E>10^8$ and $E\le\log n/100$: the already pointwise primorial width
+  theorem supplies the required mass.
+- $E>\log n/100$: the specified semiprime width budget applies, because
+  $E\le(\log n)^{10}$.
+
+The packet criteria give double transitivity; the actual small-support
+theorem then gives alternating containment. This route avoids the old
+unspecified small positive exponent and does not invoke an eventual
+primitivity theorem.
+
+For completeness, the finite progression and support cutoffs are the
+following exact natural expressions:
+
+$$
+\mathcal R(D,C)=\texttt{roughCubeCutoff}(D,C)
+=\max\{64001^5,\,(65536D^3+1)^2,\,3^{5000C+1000}\},
+$$
+$$
+S(c)=\texttt{smallSupportCutoff}(c)
+=\max\{3^{481},\,3c[1+\max\{\mathcal R(3,3c+1),3c\}]\},
+$$
+$$
+S_{\rm all}(T,c)=\max\{S(c),N_c(T),3c\},
+\quad D_2(T)=\max\{S(10),N_c(T)\},
+$$
+$$
+Q(T)=\max\{S_{\rm all}(T,100),D_2(T),10\}.
+$$
+
+The last three are `allSmallSupportCutoff`,
+`twoTransitiveAlternatingCutoff`, and `oneOrTwoPrimeNodeCutoff` in
+[`EffectiveSmallSupport`](../Laguerre/EffectiveSmallSupport.lean).
+The noncube progression bound itself is unconditional.
+
+With $\delta=6a!$ and $m=\delta c$, set
+
+$$
+O(a,c)=\texttt{polynomialOddNodeCutoff}(a,c)
+=\max\{3^{481},\,m[1+\max\{\mathcal R(\delta,m+1),m\}]\}.
+$$
+
+[`EffectivePolynomialOddNodes`](../Laguerre/EffectivePolynomialOddNodes.lean)
+proves the required odd width, small relative support, positive valuation
+strictly less than $a$, and coprimality. The remaining definitions are
+
+$$
+P(T,A)=\texttt{primitivePolynomialCutoff}(T,A)
+=\max\{2,O(A+2,2),D_2(T)\},
+$$
+$$
+P_{\log}(T)=\texttt{primitivePolylogCutoff}(T)
+=\max\{3^{1000},P(T,10^8),\Pi(T),N_{\mathrm{semi}}(T,1000,10)\},
+$$
+$$
+H_p(T,C)=\texttt{primitiveHeightCutoff}(T,C)
+=\max\{Q(T),W(T),G(24000C),3\},
+$$
+$$
+N_g(T,C)=\texttt{primitiveGaloisCutoff}(T,C)
+=\max\{H_p(T,C),P_{\log}(T),3^{24000C}\}.
+$$
+
+The actual fixed-eight specialization is
+
+$$
+N_a(T)=\texttt{primitiveAlternatingCutoff}(T)=N_g(T,2^{128}).
+$$
+
+## The final expression and its computational content
+
+The top-level definition in
+[`EffectiveTheoremOneOne`](../Laguerre/EffectiveTheoremOneOne.lean) is exactly
+
+```lean
+def uniformArithmeticCutoff (T : ℕ) : ℕ :=
+  max (uniformIrreducibilityCutoff T)
+    (max (primitiveCutoff T) (primitiveAlternatingCutoff T))
 ```
 
-The statement does not give a numerical `c`, the Big-O multiplier, or its
-starting point. Its proof obtains zero-free-region and logarithmic-derivative
-constants from `LogDerivZetaBoundedAndHolo`, as well as smoothing and contour
-integral constants. In particular:
+Thus $N(T)=\max\{N_i(T),N_p(T),N_a(T)\}$. The earlier formulas give every
+structural threshold explicitly; $C_{33}$ is supplied by a specified
+finite natural recursion. No threshold in this data expression is selected
+with `Classical.choose`, no real ceiling occurs, and no unspecified
+eventual witness is an input. The temporary ceiling `heightExponent n s`
+appears only inside a proof, not in the data defining $N$.
 
-- [`ZetaNoZerosInBox`, `LogDerivZetaHolcSmallT`, `LogDerivZetaHolcLargeT`](../PrimeNumberTheoremAnd/ZetaBounds.lean)
-  obtain a strip width using nonvanishing and compactness. The present
-  result `σ < 1` does not give a numerical lower bound for `1 - σ`.
-- `I5Bound` in [`MediumPNT.lean`](../PrimeNumberTheoremAnd/MediumPNT.lean)
-  uses `IsCompact.exists_bound_of_continuousOn` for a zeta logarithmic
-  derivative. Other bounds are also existential.
-- [`PrimeIntervals`](../Laguerre/PrimeIntervals.lean) composes Big-O/little-o
-  estimates and extracts eventual witnesses. The prime-counting upper
-  bound in [`BlockHeightPrimes`](../Laguerre/BlockHeightPrimes.lean) also
-  uses `Chebyshev.integral_theta_div_log_sq_isLittleO`. These statements
-  prove the required prime counts but do not supply numerical starting
-  points.
+This assertion concerns the computational data, not the absence of
+classical reasoning in the proofs. A transitive `#print axioms` probe can
+also traverse erased proof arguments and typeclass laws. The observed
+axioms remain the standard three: `propext`, `Classical.choice`, and
+`Quot.sound`. That is distinct from defining the numerical threshold by
+choosing a witness from an existential theorem.
 
-A numerical prime-distribution certificate is therefore a substantial
-remaining analytic task. One can quantify the existing proof or formally
-prove a suitable explicit Chebyshev-error theorem. Choosing a witness from
-`MediumPNT` or from an eventuality is not numerical extraction.
+The natural expression is deliberately extremely coarse. Its meaning is a
+specified finite recipe with a checked uniform implication, rather than
+a practically useful decimal bound.
 
-The same input is used in the Galois branch and the small-parameter
-irreducibility argument. The primitive-action route also passes through
-[`exists_small_power_parameter_arithmetic`](../Laguerre/SmallPowerParameterArithmetic.lean)
-and semiprime width counts. Their exponent is not an unspecified ineffective
-constant: [`exists_semiprimeWidthPrimes_reciprocal_budget`](../Laguerre/SemiprimeWidthPrimes.lean)
-chooses `a = (1/4) * exp (-(2*B + 10))`. The degree at which its prime-error
-bounds apply still needs a numerical bound. Some arithmetic comparisons
-already have numerical endpoints, including
-[`galoisComparisonThreshold`, `alternatingComparisons_of_threshold`](../Laguerre/Alternating.lean).
+## Numerical prime estimate
 
-## The proved decay lemma and the prospective PNT port
+The actual analytic endpoint is
 
-[`ExplicitPNTDecay`](../Laguerre/ExplicitPNTDecay.lean) imports only the
-pinned Mathlib and proves, for real $r\ge1000$,
+```lean
+theorem ExplicitPNT.theta_error {x : ℝ}
+    (hx : Real.exp 2000000 ≤ x) :
+    |Chebyshev.theta x - x| ≤ 5*x/(Real.log x)^2
+```
+
+The selected upstream dependency contains exactly **635** source modules
+from [`dbsanfte/RiemannGaussian`](https://github.com/dbsanfte/RiemannGaussian/tree/bbcc0615a14ece5e6dcc8f80714e7a1e1cdd77b6)
+at `bbcc0615a14ece5e6dcc8f80714e7a1e1cdd77b6`, totaling **8,915,382 pristine
+source bytes**. The [provenance record](../third_party/ExplicitPNT/PROVENANCE.md)
+contains its exact source selection, pinned Git blobs, compatibility patches,
+licenses, and completed isolated replay. The separate normal repository gate
+checks the packaged sources and every consuming proof.
+
+Nine separately named project adapters in
+[`Laguerre/CoarsePNT`](../Laguerre/CoarsePNT) prove the sufficient full-zero
+mass bound
 
 $$
-\frac{463}{10000}e^{-4r/15}
+\sum_\rho\frac{m_\rho}{|\rho|^2}
+\le\frac43\left(2+\gamma-2\log2-\log\pi\right)<\frac1{16}.
+$$
+
+The proof retains the exact Poisson identity, all actual nontrivial zeros,
+analytic multiplicities, and both signs of the imaginary part. Its low-height
+input is the proved elementary inequality
+$(\operatorname{Im}\rho)^2>3$. The rational comparison has positive slack
+
+$$
+\frac1{16}-\frac43\frac{2311}{50000}=\frac{131}{150000}.
+$$
+
+The Laplace-transform argument identifies the spectral expression with the
+original literal finite von Mangoldt primitive. The full high-zero tail is
+retained. The separate half-logarithm strip, derived using the classical
+three-frequency square, has width
+
+$$
+\frac{1}{24\log(|\operatorname{Im}\rho|+22)}.
+$$
+
+This proof graph needs no finite Hardy or height-fourteen/fifty-four
+completeness certificate, LeanCert module, or high-frequency ExactDivision
+certificate. The contact-root certificate remains an upstream dependency
+and is kernel-checked normally. The sharper excluded upstream theorem
+statements are unchanged. The analytic endpoint assumes neither RH nor
+simple zeros.
+
+The numerical lemma
+[`CoarsePNTDecay.exponential_budget`](../Laguerre/CoarsePNTDecay.lean)
+proves, for $r\ge1000$,
+
+$$
+\frac1{16}e^{-r/10}
 +\left(8+\frac34r\right)e^{-3r/8}
-+e^{-r^2}\le\frac1{r^{12}}.
++e^{-r^2}\le r^{-12}.
 $$
 
-The proof checks monotonicity and numerical Taylor lower bounds at the
-anchor. It contains no asymptotic threshold, but it also makes **no claim
-about primes, the Chebyshev functions, or zeros of zeta**. It is a reusable
-numerical component for a possible explicit PNT argument.
+At $H=e^{3r/8}$, one has $H\ge22$ and
+$24\log(H+22)\le9r+24\le10r$. Thus the proved strip supplies the
+first decay rate $1/(10r)$ with exactly this tail cutoff. Setting
+$r=\sqrt t$ gives smoothed error $e^t/t^6$ for $t\ge1000000$.
 
-The prospective external PNT development remains outside the Laguerre
-import graph and is not integrated into the theorem. Its precise isolated
-replay and provenance status is recorded separately. The decay lemma must
-not be treated as a completed port or as an explicit prime-error certificate.
+The desmoothing proof pays both moving endpoints $t\pm t^{-2}$ and the
+linear term involving $\log(2\pi)$, giving $4e^t/t^2$ for $\psi$.
+The actual proper-prime-power bound supplies one further unit, giving
+$5e^t/t^2$ for $\vartheta$ at $t\ge2000000$. Substituting $t=\log x$
+gives the stated literal theta certificate. Its independent contract and
+the main theorem's contract allow only `propext`, `Classical.choice`, and
+`Quot.sound` as transitive axioms.
 
-## Work needed to finish the absolute cutoff
+## Consequences and the remaining fixed-degree task
 
-1. Supply a checked numerical Chebyshev-error estimate, either by quantifying
-   the existing PNT proof or by completing and auditing a suitable explicit
-   replacement.
-2. Propagate it through the actual prime-counting, shrinking-interval,
-   reciprocal-prime, semiprime, and node-allocation budgets. Replace the
-   remaining elementary eventualities inside the four structural packages
-   by explicit bounds, using `logPowerThreshold` where applicable.
-3. Give specified natural majorants for $N_s,N_g,N_b,N_w$, combine them
-   with the already explicit constants above, and prove `UniformFrom Nexplicit`
-   for that closed expression. Only then should a complete executable
-   absolute cutoff be claimed.
+The main theorem supplies `UniformFrom theoremOneOneCutoff` and therefore
+both normalized Padé-table statements and the symmetric image in degrees
+two or three modulo four at that same cutoff.
 
-The full effective Galois-exception enumeration additionally requires the
-fixed-degree Runge argument and finite searches. Those tasks remain
-separate from extracting the uniform cutoff itself. The earlier audit and
-continuation reports preserve their historical source snapshots; this
-note records the quantitative progress beyond them.
+The computable finite set `effectiveReduciblePairs` also has the exact
+membership theorem
+
+```lean
+(n, s) ∈ effectiveReduciblePairs ↔
+  0 < n ∧ 0 < s ∧ ¬Irreducible (H n (s : ℚ))
+```
+
+This completes the reducibility part of Corollary 1.2 with a specified
+finite-set witness. Its huge enumeration has not been executed. The
+separate fixed-degree arithmetic Runge analysis is still needed for the
+full set of irreducible specializations with exceptional Galois image;
+that task is distinct from the completed uniform degree threshold.

@@ -19,11 +19,7 @@ For subsequent runs with the dependency cache already present:
 bash verification/check.sh
 ```
 
-The script checks that [Laguerre.lean](../Laguerre.lean) imports every project
-module, builds the project and vendored quantitative PNT, Jordan, and Baker–Wüstholz modules in
-dependency order, builds the library entry point, checks the public theorem contracts, runs the transitive axiom audit, and recomputes the Appendix B
-certificate. The [GitHub Actions workflow](../.github/workflows/verify.yml)
-runs the same command on pushes and pull requests.
+The script checks that [Laguerre.lean](../Laguerre.lean) imports every project module and that the axiom audit reaches every local proof module and both library entry points. It validates every module in all five proof-library roots and both entry points through ordinary Lake source/dependency traces, rebuilds stale modules sequentially, checks the public theorem contracts, runs the transitive axiom audit, and recomputes the Appendix B certificate. The [GitHub Actions workflow](../.github/workflows/verify.yml) runs the same command on pushes and pull requests.
 
 The workflow restores the pinned dependency and project build cache before
 verification and saves it only after the whole job succeeds. The cache key
@@ -35,21 +31,25 @@ The last fallback recognizes the preceding cache-key format.
 This placement matters because the verification command runs after
 `leanprover/lean-action`, whose internal cache step is disabled here.
 
-### Explicit constants and component-cutoff snapshot on 2026-11-29
+### Complete effective Theorem 1.1 snapshot on 2026-11-29
 
-The [current audit report](AUDIT_2026-11-29_EFFECTIVE_COMPONENTS.md) records the full successful gate after
+The [current audit report](AUDIT_2026-11-29_EFFECTIVE_THEOREM_ONE_ONE.md) records two successful stages: the original full sequential gate for the effective theorem, and complete ordinary incremental verification after adding the small-degree, finite-group, and trimmed-polynomial results. In the final stage, all **1268 Lean proof and verification files** stayed unchanged. The audit checked **33918 declarations** across **1266 local proof modules**, including the selected analytic PNT sources. Both roots, every literal contract, all transitive axiom checks, and the independent Appendix B certificate passed. The [current source manifest](EFFECTIVE_THEOREM_ONE_ONE_SOURCES.sha256) identifies this final snapshot.
+
+`Laguerre.theorem_one_one_effective` proves `UniformFrom theoremOneOneCutoff`, where the cutoff is a closed computable natural expression. [ExplicitChebyshev](../Laguerre/ExplicitChebyshev.lean) supplies the numerical prime estimate internally; all sixteen downstream quantitative arithmetic modules use specified degree bounds. The [cutoff proof note](EFFECTIVE_CUTOFF_STATUS.md) records the formulas.
+
+The analytic proof uses a selected, pinned RiemannGaussian import closure and nine separately named coarse adapters. Its [provenance record](../third_party/ExplicitPNT/PROVENANCE.md) retains the original source fingerprints, exact compatibility patches, license, and completed isolated replay evidence. That preliminary replay is separate from both repository verification stages reported here. Large vendor proofs are built sequentially with the resource allowances in [lakefile.toml](../lakefile.toml); the kernel trust settings are unchanged.
+
+### Historical explicit-components snapshot on 2026-11-29
+
+The [component audit report](AUDIT_2026-11-29_EFFECTIVE_COMPONENTS.md) records the full successful gate after
 integrating seven quantitative modules. All **599 Lean files** stayed
 unchanged. The audit checked **19,148 declarations** across **595
 imported project and vendored modules**, permitting only the three standard
 axioms. Both roots, all literal contracts, and the independent Appendix B
-certificate passed. The [current source manifest](EFFECTIVE_COMPONENTS_SOURCES.sha256)
+certificate passed. The [component source manifest](EFFECTIVE_COMPONENTS_SOURCES.sha256)
 identifies this snapshot.
 
-The main proof now uses the natural scalar coefficient, explicit scalar
-height and large-parameter constants, the natural multiform recurrence,
-and both elementary Galois-window cutoffs. Four top-level structural
-thresholds remain to be quantified; no such threshold is a hypothesis
-of the unconditional public theorem.
+At that published snapshot, the proof used the natural scalar coefficient, explicit scalar height and large-parameter constants, the natural multiform recurrence, and both elementary Galois-window cutoffs. Four top-level structural thresholds still needed quantitative extraction. The current effective proof supplies all four.
 
 ### Historical Theorem 1.1 snapshot on 2026-11-29
 
@@ -63,10 +63,7 @@ public statement contract, and the independent Appendix B certificate
 passed. The [source manifest](THEOREM_ONE_ONE_SOURCES.sha256) identifies
 this exact snapshot.
 
-The public endpoint `Laguerre.theorem_one_one : ∃ N, UniformFrom N` has
-no mathematical premise. The effective numerical cutoff remains a
-separate extraction task, detailed in the
-[quantitative review](EFFECTIVE_CUTOFF_STATUS.md).
+That snapshot proved `Laguerre.theorem_one_one : ∃ N, UniformFrom N` with no mathematical premise. The later effective theorem supplies a specified computable witness, as detailed in the [quantitative proof note](EFFECTIVE_CUTOFF_STATUS.md).
 
 ### Earlier verification snapshot on 2026-11-29
 
@@ -122,7 +119,7 @@ comment cleanup before publication. CI rebuilds the published source files.
 ## What the axiom audit establishes
 
 [Audit.lean](Audit.lean) traverses every declaration in every imported
-`Laguerre`, `PrimeNumberTheoremAnd`, `PrimeCycleJordan`, and `BakerWustholz` module and examines its transitive axiom dependencies. It permits
+`Laguerre`, `PrimeNumberTheoremAnd`, `PrimeCycleJordan`, `BakerWustholz`, and `RiemannGaussian` module and examines its transitive axiom dependencies. It permits
 only `propext`, `Classical.choice`, and `Quot.sound`. A proof depending on
 `sorryAx` or a newly introduced mathematical axiom fails this check.
 
@@ -132,7 +129,7 @@ The simultaneous predicate needed by the current application is supplied uncondi
 
 The varying-rank scalar estimate is now supplied by `Slab.exponential_prime_logarithm_estimate_proved` in [SlabScalarEstimate.lean](../Laguerre/SlabScalarEstimate.lean), with an absolute exponential rank constant and fourth-power logarithmic budget. Its [natural majorant](../Laguerre/ScalarNaturalCoefficient.lean), [explicit height constants](../Laguerre/EffectivePrimeHeights.lean), and [large-parameter cutoff](../Laguerre/EffectiveLargeParameter.lean) are used internally by [TheoremOneOne.lean](../Laguerre/TheoremOneOne.lean), which proves `theorem_one_one : ∃N, UniformFrom N` with no mathematical premise. The older prime-only, two-input, and classification-based lemmas remain inspectable historical assembly interfaces. Their hypotheses must not be mistaken for remaining assumptions of the new theorem.
 
-The paper's effectively computable cutoff is a separate claim from `∃N, UniformFrom N`. Neither an axiom audit nor the use of quantitative intermediate estimates extracts such a cutoff. A numerical or formally computable threshold, arithmetic Runge effectivity, and the complete exceptional enumeration are not supplied by the current existence interfaces.
+The paper's effectively computable cutoff is stronger than a bare existential statement. Here [TheoremOneOne](../Laguerre/TheoremOneOne.lean) defines `theoremOneOneCutoff` before the noncomputable proof section and proves the full implication at that value. The data expression uses natural arithmetic and finite recursions, with no chosen asymptotic witness. The computable finite set `effectiveReduciblePairs` then has the exact reducibility specification. The decimal cutoff and huge search are not evaluated; the arithmetic Runge and specialization bridges and computable fixed-degree Galois-exception rows remain separate tasks.
 
 The complete root-modulus representation and derivative signs in [RootModulusMain.lean](../Laguerre/RootModulusMain.lean) are unconditional. Both arithmetic conclusions are unconditional in the square-root lower region of [SquareRootArithmetic.lean](../Laguerre/SquareRootArithmetic.lean), and for `2n log n≤log s` by the new all-parameter Galois implication. The earlier fourth-root, near-quadratic, and high-parameter theorems remain valid specializations.
 
@@ -164,6 +161,9 @@ import Laguerre
 #print axioms Laguerre.exists_containsAlternating_of_irreducible
 #check Laguerre.Slab.exponential_prime_logarithm_estimate_proved
 #print axioms Laguerre.Slab.exponential_prime_logarithm_estimate_proved
+#check Laguerre.theoremOneOneCutoff
+#check Laguerre.theorem_one_one_effective_explicit
+#print axioms Laguerre.theorem_one_one_effective
 #check Laguerre.theorem_one_one
 #print axioms Laguerre.theorem_one_one
 #check Laguerre.padeTable_uniform_proved

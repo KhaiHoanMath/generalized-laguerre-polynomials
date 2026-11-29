@@ -1,6 +1,6 @@
 # The proved route through double transitivity and coprime widths
 
-The strongest current uniform arithmetic assembly no longer assumes a finite primitive-group classification. The general theorem still has the two explicit logarithmic-form inputs `MatveevRationalEstimate` and `SimultaneousRationalLogarithmLowerBound`. In odd degree, the rational Matveev input alone suffices. Neither logarithmic estimate is asserted to have been proved here.
+The current [`theorem_one_one_effective`](../Laguerre/TheoremOneOne.lean) proves uniform irreducibility and alternating containment at a specified computable cutoff, with no additional classification or logarithmic-form hypothesis. This note explains the elementary group route that removed classification from the arithmetic proof. Its historical assembly lemmas retain the displayed Matveev and simultaneous logarithm premises; the current endpoint uses the proved weaker estimates described in the [logarithmic review](LOGARITHMIC_INPUT_REVIEW.md) and [explicit-cutoff note](EFFECTIVE_CUTOFF_STATUS.md).
 
 This note records the elementary group and arithmetic arguments that removed the classification premise, including the treatment of the parameter interval that was previously left open.
 
@@ -173,7 +173,7 @@ Consequently `SubexponentialParameterArithmetic.lean` proves the unconditional e
 
 The exported theorem is `exists_subexponential_parameter_arithmetic`; the actual normalized Padé polynomials inherit the same range in `padeTable_subexponential_parameter_arithmetic`. The inequality at the eighth-root boundary is strict, matching the proved irreducibility theorem. These remain existential uniform degree thresholds; the code does not supply a practical numerical cutoff.
 
-## 6. Removing classification from the remaining assemblies
+## 6. Historical assemblies after removing classification
 
 `PrimitiveMatveev.lean` applies the unconditional power range to the primitive exceptional cap. Every fixed multiple of `(log n)^9` is eventually below `n^ε`. Hence `exists_primitive_containsAlternating_of_matveev` needs the rational Matveev estimate alone. The odd-degree two-block obstruction then gives `odd_degree_uniform_from_matveev` and its normalized Padé counterparts with the same single external input.
 
@@ -181,4 +181,4 @@ For arbitrary degree, `HighParameterAlternating.lean` proves alternating contain
 
 `MainLogarithmic.lean` combines the unconditional lower range with this complementary upper range. Its `uniform_from_two_logarithmic_estimates` proves the unrestricted `UniformFrom` conclusion from precisely the two displayed logarithmic estimates.
 
-The legacy `InnerSoclePrimitiveClassification` statement itself remains unproved. It is still available as a premise of the older classification route, but it is not a dependency of the strongest arithmetic endpoints described here. The outstanding transcendence inputs remain explicit proposition parameters; a standard-axiom audit of the conditional endpoints does not discharge those parameters.
+The legacy `InnerSoclePrimitiveClassification` statement itself remains unproved. It is available as a premise of the older classification route and is not a dependency of the current effective theorem. The historical Matveev and sharper simultaneous signatures also retain their explicit hypotheses. Separate proved scalar and simultaneous estimates discharge all logarithmic inputs needed by the current theorem; the audit of the older conditional interfaces alone would not establish that fact. The [current public contracts](Statements.lean) independently check the unrestricted effective endpoint.
