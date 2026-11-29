@@ -1,0 +1,47 @@
+{
+  "Laguerre/CoarsePNT/ZeroGap.lean": {
+    "isolated_source_sha256": "c088c34361e32328eca0650e18792e3c976aa55d16fe509441d778a8123cba6c",
+    "integrated_source_sha256": "c088c34361e32328eca0650e18792e3c976aa55d16fe509441d778a8123cba6c",
+    "only_change": "Local import module paths CoarsePNT.* to Laguerre.CoarsePNT.*; declaration namespaces and proof text retained."
+  },
+  "Laguerre/CoarsePNT/ZeroMass.lean": {
+    "isolated_source_sha256": "3d543e447fdfd3071122413854cf8f96a691931b472b7b645bfd318308664a84",
+    "integrated_source_sha256": "619f3f0c35a6b02cb1a42fb92304e826c505870157cfd84be767c15f7377a4ac",
+    "only_change": "Local import module paths CoarsePNT.* to Laguerre.CoarsePNT.*; declaration namespaces and proof text retained."
+  },
+  "Laguerre/CoarsePNT/ZeroPrimitive.lean": {
+    "isolated_source_sha256": "3f973e2cd4f65ea092db83b6815f4d824625b754272dacf528bc8a69881b5777",
+    "integrated_source_sha256": "477ff7717048f9da31986f933b99e19c7021e3b9388ea30005ffe0753cec8613",
+    "only_change": "Local import module paths CoarsePNT.* to Laguerre.CoarsePNT.*; declaration namespaces and proof text retained."
+  },
+  "Laguerre/CoarsePNT/TrivialPrimitive.lean": {
+    "isolated_source_sha256": "ff742090df1418ae8db2042b9a753163e6a29709337d477148e3e64512f69d5a",
+    "integrated_source_sha256": "a994ccc33a3ac280f810a9a9bbcc1f53f120887f7a912df031efed9caa77ceaa",
+    "only_change": "Local import module paths CoarsePNT.* to Laguerre.CoarsePNT.*; declaration namespaces and proof text retained."
+  },
+  "Laguerre/CoarsePNT/ExplicitFormula.lean": {
+    "isolated_source_sha256": "d02caab4f0982e5cc3ef50dd62553efc4970ae86a585297d4d2a003947e98041",
+    "integrated_source_sha256": "1cffd5c512ee4c2843cf3a28c3040e088ec9377e1b81113973cc80788ac83d02",
+    "only_change": "Local import module paths CoarsePNT.* to Laguerre.CoarsePNT.*; declaration namespaces and proof text retained."
+  },
+  "Laguerre/CoarsePNT/ZeroTail.lean": {
+    "isolated_source_sha256": "ea906e5bb993a7d476533123419f9928ab68d80dbbd6ffb2e8300c2b59fa7526",
+    "integrated_source_sha256": "a75210070dd41af3b558c86cb341a5fd294be9826cc98a10b638f1fac6328ec2",
+    "only_change": "Local import module paths CoarsePNT.* to Laguerre.CoarsePNT.*; declaration namespaces and proof text retained."
+  },
+  "Laguerre/CoarsePNT/SmoothedError.lean": {
+    "isolated_source_sha256": "65b443d45482e92fa409c15ecfc7af0ae8616ea9ea336d61bb82ed0ae6ba1394",
+    "integrated_source_sha256": "c84a6e3d0464ff6513cb69a6bb51bcd3a1ba6e438eda605928092a511e402793",
+    "only_change": "Local import module paths CoarsePNT.* to Laguerre.CoarsePNT.*; declaration namespaces and proof text retained."
+  },
+  "Laguerre/CoarsePNT/HalfLogStrip.lean": {
+    "isolated_source_sha256": "094ff9b3034bc1ae351a82caded78797dbd0a2c39d468421f5976334973eb15b",
+    "integrated_source_sha256": "094ff9b3034bc1ae351a82caded78797dbd0a2c39d468421f5976334973eb15b",
+    "only_change": "Local import module paths CoarsePNT.* to Laguerre.CoarsePNT.*; declaration namespaces and proof text retained."
+  },
+  "Laguerre/CoarsePNT/HalfLogError.lean": {
+    "isolated_source_sha256": "9dec8f8f878182ea04aa7654724e925cb81cea3e71dafc604a062fb012d03153",
+    "integrated_source_sha256": "87c9ebca3d6b549cc95dcb9412378809d86cc3f396e0802860383c4a390d8159",
+    "only_change": "Local import module paths CoarsePNT.* to Laguerre.CoarsePNT.*; declaration namespaces and proof text retained."
+  }
+}

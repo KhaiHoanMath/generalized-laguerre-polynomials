@@ -1,0 +1,9 @@
+{
+  "exit_code": 0,
+  "seconds": 5.413769721984863,
+  "source_sha256": "9dec8f8f878182ea04aa7654724e925cb81cea3e71dafc604a062fb012d03153",
+  "log": "/workspace/scratch/b91abf527ab6/pnt_coarse_contingency/logs/HalfLogError.log",
+  "olean_sha256": "0229ef83028e75e48885f0d22cb7ba25e01fc1a0ba461ea3baa0a971af88ba88",
+  "olean_bytes": 313992,
+  "output_hash_record": "Recorded from the unchanged successful build output before project promotion; output mtime precedes the original successful build report."
+}

@@ -1,0 +1,381 @@
+{
+  "RiemannGaussian.ComplexResolventCircleAverage": {
+    "ite_eq_left -> if_pos": 1,
+    "ite_eq_right -> if_neg": 1
+  },
+  "RiemannGaussian.EtaAlternatingReal": {
+    "ite_eq_left -> if_pos": 1,
+    "ite_eq_right -> if_neg": 1
+  },
+  "RiemannGaussian.EtaCurrentAdjacentMidpoint": {
+    "ite_eq_right -> if_neg": 1
+  },
+  "RiemannGaussian.EtaCurrentEulerEstimate": {
+    "ite_eq_left -> if_pos": 3,
+    "ite_eq_right -> if_neg": 4
+  },
+  "RiemannGaussian.EtaCurrentHeadMidpoint": {
+    "ite_eq_left -> if_pos": 1
+  },
+  "RiemannGaussian.EtaCurrentPrincipalDominance": {
+    "ite_eq_left -> if_pos": 1,
+    "ite_eq_right -> if_neg": 1
+  },
+  "RiemannGaussian.EtaCurrentPrincipalEndpoints": {
+    "ite_eq_left -> if_pos": 1,
+    "ite_eq_right -> if_neg": 1
+  },
+  "RiemannGaussian.EtaCurrentReturnGrowth": {
+    "ite_eq_left -> if_pos": 1,
+    "ite_eq_right -> if_neg": 1
+  },
+  "RiemannGaussian.EtaEnergyLeadingFluxKernel": {
+    "ite_eq_left -> if_pos": 1,
+    "ite_eq_right -> if_neg": 1
+  },
+  "RiemannGaussian.EtaLeadingCurrentReconstruction": {
+    "ite_eq_left -> if_pos": 1,
+    "ite_eq_right -> if_neg": 1
+  },
+  "RiemannGaussian.EtaMoebiusEndpointPhase": {
+    "ite_eq_left -> if_pos": 2,
+    "ite_eq_right -> if_neg": 2
+  },
+  "RiemannGaussian.EtaMoebiusFinitePrefix": {
+    "ite_eq_left -> if_pos": 1
+  },
+  "RiemannGaussian.EtaMoebiusParityInverse": {
+    "ite_eq_left -> if_pos": 3,
+    "ite_eq_right -> if_neg": 2
+  },
+  "RiemannGaussian.EtaMoebiusParityRecurrence": {
+    "ite_eq_left -> if_pos": 1,
+    "ite_eq_right -> if_neg": 1
+  },
+  "RiemannGaussian.EtaOverlapWallis": {
+    "ite_eq_left -> if_pos": 1
+  },
+  "RiemannGaussian.FiniteToEntireHeatWindowRemainder": {
+    "ite_eq_right -> if_neg": 1
+  },
+  "RiemannGaussian.FiniteToEntireProperTimeLarge": {
+    "ite_eq_left -> if_pos": 2,
+    "ite_eq_right -> if_neg": 2
+  },
+  "RiemannGaussian.FiniteToEntireRadialRootCount": {
+    "ite_eq_left -> if_pos": 1,
+    "ite_eq_right -> if_neg": 1
+  },
+  "RiemannGaussian.FiniteToEntireRadialShellTransport": {
+    "ite_eq_left -> if_pos": 1,
+    "ite_eq_right -> if_neg": 1
+  },
+  "RiemannGaussian.FiniteToEntireRouche": {
+    "logDeriv_fun_div -> logDeriv_div": 1
+  },
+  "RiemannGaussian.FiniteToEntireSeparableApproximation": {
+    "ite_eq_left -> if_pos": 1,
+    "ite_eq_right -> if_neg": 1
+  },
+  "RiemannGaussian.GaussianCompletedLogDerivative": {
+    "logDeriv_fun_mul -> logDeriv_mul": 4
+  },
+  "RiemannGaussian.GaussianDigammaGauss": {
+    "logDeriv_fun_div -> logDeriv_div": 1,
+    "logDeriv_fun_mul -> logDeriv_mul": 1,
+    "logDeriv_fun_prod -> logDeriv_prod": 1
+  },
+  "RiemannGaussian.GaussianExplicitFormula": {
+    "ite_eq_right -> if_neg": 1
+  },
+  "RiemannGaussian.GaussianXiCompleteMassFiniteness": {
+    "ite_eq_left -> if_pos": 1,
+    "ite_eq_right -> if_neg": 1
+  },
+  "RiemannGaussian.GaussianXiDivisorContour": {
+    "logDeriv_fun_mul -> logDeriv_mul": 2
+  },
+  "RiemannGaussian.GaussianXiGrowth": {
+    "ite_eq_left -> if_pos": 1
+  },
+  "RiemannGaussian.GaussianXiLogDerivativeGrowth": {
+    "ite_eq_right -> if_neg": 1,
+    "logDeriv_fun_div -> logDeriv_div": 1,
+    "logDeriv_fun_mul -> logDeriv_mul": 1,
+    "logDeriv_fun_prod -> logDeriv_prod": 1
+  },
+  "RiemannGaussian.Hybrid.EtaSupportGapPhaseCoercivity": {
+    "ite_eq_right -> if_neg": 1
+  },
+  "RiemannGaussian.PairedEtaCompletionDomain": {
+    "logDeriv_fun_div -> logDeriv_div": 1,
+    "logDeriv_fun_mul -> logDeriv_mul": 2
+  },
+  "RiemannGaussian.RectangularPoleIntegral": {
+    "ite_eq_left -> if_pos": 2,
+    "ite_eq_right -> if_neg": 2
+  },
+  "RiemannGaussian.RiemannXiBlaschkeDerivativeVariation": {
+    "ite_eq_left -> if_pos": 3,
+    "ite_eq_right -> if_neg": 3
+  },
+  "RiemannGaussian.RiemannXiBlaschkeLogDerivativeCancellation": {
+    "ite_eq_left -> if_pos": 2,
+    "ite_eq_right -> if_neg": 2,
+    "logDeriv_fun_prod -> logDeriv_prod": 1
+  },
+  "RiemannGaussian.RiemannXiBlaschkeLogDerivativeSummability": {
+    "ite_eq_left -> if_pos": 2,
+    "ite_eq_right -> if_neg": 2
+  },
+  "RiemannGaussian.RiemannXiBoundaryBlaschkeRigidity": {
+    "ite_eq_left -> if_pos": 5,
+    "ite_eq_right -> if_neg": 5
+  },
+  "RiemannGaussian.RiemannXiBoundaryFixedTimeHeat": {
+    "ite_eq_left -> if_pos": 8,
+    "ite_eq_right -> if_neg": 7
+  },
+  "RiemannGaussian.RiemannXiBoundaryGaussianGram": {
+    "ite_eq_left -> if_pos": 5,
+    "ite_eq_right -> if_neg": 5
+  },
+  "RiemannGaussian.RiemannXiBoundaryHeatIntegration": {
+    "ite_eq_left -> if_pos": 3,
+    "ite_eq_right -> if_neg": 2
+  },
+  "RiemannGaussian.RiemannXiBoundaryPoissonLimit": {
+    "ite_eq_left -> if_pos": 3,
+    "ite_eq_right -> if_neg": 3
+  },
+  "RiemannGaussian.RiemannXiBoundarySpatialHeat": {
+    "ite_eq_left -> if_pos": 3,
+    "ite_eq_right -> if_neg": 3
+  },
+  "RiemannGaussian.RiemannXiCompletePhaseDispersion": {
+    "ite_eq_left -> if_pos": 1,
+    "ite_eq_right -> if_neg": 3
+  },
+  "RiemannGaussian.RiemannXiCriticalLineDeviation": {
+    "ite_eq_left -> if_pos": 2,
+    "ite_eq_right -> if_neg": 4
+  },
+  "RiemannGaussian.RiemannXiHyperbolicDefectHeight": {
+    "ite_eq_left -> if_pos": 2,
+    "ite_eq_right -> if_neg": 2
+  },
+  "RiemannGaussian.RiemannXiHyperbolicDefectPoissonEquivalence": {
+    "ite_eq_left -> if_pos": 2,
+    "ite_eq_right -> if_neg": 2
+  },
+  "RiemannGaussian.RiemannXiHyperbolicHeat": {
+    "ite_eq_left -> if_pos": 7,
+    "ite_eq_right -> if_neg": 6
+  },
+  "RiemannGaussian.RiemannXiHyperbolicHeatAction": {
+    "ite_eq_left -> if_pos": 5,
+    "ite_eq_right -> if_neg": 5
+  },
+  "RiemannGaussian.RiemannXiHyperbolicHeatWindow": {
+    "ite_eq_left -> if_pos": 2,
+    "ite_eq_right -> if_neg": 2
+  },
+  "RiemannGaussian.RiemannXiHyperbolicPoissonDefect": {
+    "ite_eq_left -> if_pos": 4,
+    "ite_eq_right -> if_neg": 4
+  },
+  "RiemannGaussian.RiemannXiResolventScrewGrowth": {
+    "ite_eq_left -> if_pos": 4,
+    "ite_eq_right -> if_neg": 4
+  },
+  "RiemannGaussian.RiemannXiScrewWickBridge": {
+    "ite_eq_left -> if_pos": 6,
+    "ite_eq_right -> if_neg": 5
+  },
+  "RiemannGaussian.RiemannXiSpectralReflectionPairing": {
+    "ite_eq_left -> if_pos": 3,
+    "ite_eq_right -> if_neg": 6
+  },
+  "RiemannGaussian.RiemannXiSuzukiCarrierArithmeticDensity": {
+    "ite_eq_left -> if_pos": 1,
+    "ite_eq_right -> if_neg": 1
+  },
+  "RiemannGaussian.RiemannXiSuzukiCarrierCayleyCoefficientGram": {
+    "ite_eq_left -> if_pos": 6,
+    "ite_eq_right -> if_neg": 4
+  },
+  "RiemannGaussian.RiemannXiSuzukiCarrierCayleyLaplaceEnergy": {
+    "ite_eq_left -> if_pos": 26,
+    "ite_eq_right -> if_neg": 20
+  },
+  "RiemannGaussian.RiemannXiSuzukiCarrierCayleyNodeCoefficients": {
+    "ite_eq_left -> if_pos": 1,
+    "ite_eq_right -> if_neg": 1
+  },
+  "RiemannGaussian.RiemannXiSuzukiCarrierCayleyNodeEnergy": {
+    "ite_eq_left -> if_pos": 1,
+    "ite_eq_right -> if_neg": 1
+  },
+  "RiemannGaussian.RiemannXiSuzukiCarrierCayleySpectralKernel": {
+    "ite_eq_left -> if_pos": 4,
+    "ite_eq_right -> if_neg": 4
+  },
+  "RiemannGaussian.RiemannXiSuzukiCarrierCayleySynthesisOperator": {
+    "ite_eq_left -> if_pos": 1,
+    "ite_eq_right -> if_neg": 1
+  },
+  "RiemannGaussian.RiemannXiSuzukiCarrierCayleyTimeResponse": {
+    "ite_eq_left -> if_pos": 4,
+    "ite_eq_right -> if_neg": 4
+  },
+  "RiemannGaussian.RiemannXiSuzukiCarrierCayleyTimeResponseBoundary": {
+    "ite_eq_left -> if_pos": 4,
+    "ite_eq_right -> if_neg": 3
+  },
+  "RiemannGaussian.RiemannXiSuzukiCarrierCayleyTimeResponseCollarPositivity": {
+    "ite_eq_left -> if_pos": 2,
+    "ite_eq_right -> if_neg": 1
+  },
+  "RiemannGaussian.RiemannXiSuzukiCarrierCayleyTimeResponseLogDefect": {
+    "ite_eq_left -> if_pos": 2,
+    "ite_eq_right -> if_neg": 3
+  },
+  "RiemannGaussian.RiemannXiSuzukiCarrierCayleyTimeTrace": {
+    "ite_eq_left -> if_pos": 12,
+    "ite_eq_right -> if_neg": 10
+  },
+  "RiemannGaussian.RiemannXiSuzukiCarrierCayleyTimeTraceSpectral": {
+    "ite_eq_left -> if_pos": 5,
+    "ite_eq_right -> if_neg": 8
+  },
+  "RiemannGaussian.RiemannXiSuzukiCarrierHerglotzAnalytic": {
+    "ite_eq_left -> if_pos": 1,
+    "ite_eq_right -> if_neg": 1
+  },
+  "RiemannGaussian.RiemannXiSuzukiCarrierNevanlinnaMeasure": {
+    "ite_eq_right -> if_neg": 1
+  },
+  "RiemannGaussian.RiemannXiSuzukiCoefficientBridge": {
+    "ite_eq_right -> if_neg": 1
+  },
+  "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceBoundaryHeat": {
+    "ite_eq_left -> if_pos": 3,
+    "ite_eq_right -> if_neg": 2
+  },
+  "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceBoundaryHeatSelectedFinite": {
+    "ite_eq_left -> if_pos": 1,
+    "ite_eq_right -> if_neg": 1
+  },
+  "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceBoundaryHeatSelectedHalfStripLimit": {
+    "ite_eq_left -> if_pos": 3,
+    "ite_eq_right -> if_neg": 2
+  },
+  "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceHeat": {
+    "ite_eq_left -> if_pos": 2,
+    "ite_eq_right -> if_neg": 2
+  },
+  "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaBoundaryHeatFlux": {
+    "ite_eq_left -> if_pos": 2
+  },
+  "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaCompletedSymmetry": {
+    "logDeriv_fun_div -> logDeriv_div": 1,
+    "logDeriv_fun_mul -> logDeriv_mul": 2
+  },
+  "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaCompletionReflectionLogSlope": {
+    "logDeriv_fun_div -> logDeriv_div": 1,
+    "logDeriv_fun_mul -> logDeriv_mul": 1
+  },
+  "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaDerivative": {
+    "logDeriv_fun_mul -> logDeriv_mul": 1
+  },
+  "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaFiniteRouche": {
+    "logDeriv_fun_div -> logDeriv_div": 1
+  },
+  "RiemannGaussian.RiemannXiSuzukiRealAxisCompletedLog": {
+    "logDeriv_fun_mul -> logDeriv_mul": 3
+  },
+  "RiemannGaussian.RiemannXiSuzukiSpectralHardyProjection": {
+    "ite_eq_left -> if_pos": 2,
+    "ite_eq_right -> if_neg": 2
+  },
+  "RiemannGaussian.RiemannXiSuzukiSpectralSignedContourProjection": {
+    "ite_eq_left -> if_pos": 2,
+    "ite_eq_right -> if_neg": 2
+  },
+  "RiemannGaussian.RiemannXiSuzukiSpectralUpperContourProjection": {
+    "ite_eq_left -> if_pos": 2,
+    "ite_eq_right -> if_neg": 2
+  },
+  "RiemannGaussian.RiemannXiSuzukiWeilArithmetic": {
+    "ite_eq_left -> if_pos": 1,
+    "ite_eq_right -> if_neg": 1
+  },
+  "RiemannGaussian.RiemannXiUpperHeightTrace": {
+    "ite_eq_left -> if_pos": 8,
+    "ite_eq_right -> if_neg": 8
+  },
+  "RiemannGaussian.SuzukiCarrierCircleAverage": {
+    "ite_eq_left -> if_pos": 2
+  },
+  "RiemannGaussian.SuzukiCarrierFiniteContour": {
+    "ite_eq_left -> if_pos": 1,
+    "ite_eq_right -> if_neg": 4
+  },
+  "RiemannGaussian.SuzukiCarrierFinitePoles": {
+    "ite_eq_left -> if_pos": 2,
+    "ite_eq_right -> if_neg": 4
+  },
+  "RiemannGaussian.SuzukiCarrierLocalCancellation": {
+    "ite_eq_right -> if_neg": 1
+  },
+  "RiemannGaussian.SuzukiCarrierRealBoundary": {
+    "ite_eq_left -> if_pos": 1,
+    "ite_eq_right -> if_neg": 1
+  },
+  "RiemannGaussian.SuzukiProperPrimePowerWork": {
+    "ite_eq_right -> if_neg": 1
+  },
+  "RiemannGaussian.ZetaAdaptiveCanonical": {
+    "ite_eq_right -> if_neg": 1
+  },
+  "RiemannGaussian.ZetaAdaptiveSigned": {
+    "logDeriv_fun_mul -> logDeriv_mul": 1
+  },
+  "RiemannGaussian.ZetaLocalCanonical": {
+    "ite_eq_right -> if_neg": 1
+  },
+  "RiemannGaussian.ZetaLocalJensen": {
+    "ite_eq_right -> if_neg": 1
+  },
+  "RiemannGaussian.ZetaLocalLogDerivative": {
+    "logDeriv_fun_mul -> logDeriv_mul": 1
+  },
+  "RiemannGaussian.ZetaMoebiusTailConvolution": {
+    "ite_eq_left -> if_pos": 2,
+    "ite_eq_right -> if_neg": 2
+  },
+  "RiemannGaussian.ZetaPhaseContactCertificate": {
+    "ite_eq_right -> if_neg": 4
+  },
+  "RiemannGaussian.ZetaPhaseContactJacobian": {
+    "ite_eq_right -> if_neg": 2
+  },
+  "RiemannGaussian.ZetaPhaseContactSparsity": {
+    "ite_eq_left -> if_pos": 1,
+    "ite_eq_right -> if_neg": 2
+  },
+  "RiemannGaussian.ZetaPhaseExactDuality": {
+    "ite_eq_left -> if_pos": 1,
+    "ite_eq_right -> if_neg": 1
+  },
+  "RiemannGaussian.ZetaPhaseExactFamily": {
+    "ite_eq_right -> if_neg": 1
+  },
+  "RiemannGaussian.ZetaPhaseExactPenalty": {
+    "ite_eq_right -> if_neg": 3
+  },
+  "RiemannGaussian.ZetaPrimeMomentBand": {
+    "ite_eq_left -> if_pos": 3,
+    "ite_eq_right -> if_neg": 3
+  }
+}

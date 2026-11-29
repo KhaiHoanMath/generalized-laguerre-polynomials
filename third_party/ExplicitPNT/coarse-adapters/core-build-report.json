@@ -1,0 +1,63 @@
+{
+  "CoarsePNT.ZeroGap": {
+    "module": "CoarsePNT.ZeroGap",
+    "exit": 0,
+    "seconds": 7.48,
+    "source_sha256": "c088c34361e32328eca0650e18792e3c976aa55d16fe509441d778a8123cba6c",
+    "log": "/workspace/scratch/b91abf527ab6/pnt_coarse_contingency/logs/ZeroGap.log",
+    "olean_sha256": "8745e3fe31287e3716059536d019334b9595daad06c8a89586f4af6cf3d22c8d"
+  },
+  "CoarsePNT.ZeroMass": {
+    "module": "CoarsePNT.ZeroMass",
+    "exit": 0,
+    "seconds": 5.05,
+    "source_sha256": "3d543e447fdfd3071122413854cf8f96a691931b472b7b645bfd318308664a84",
+    "log": "/workspace/scratch/b91abf527ab6/pnt_coarse_contingency/logs/ZeroMass.log",
+    "olean_sha256": "a988413b661e5ce6d1b17ddf191179e0d058d5a302ff9c44835134a7beed26bf"
+  },
+  "CoarsePNT.ZeroPrimitive": {
+    "module": "CoarsePNT.ZeroPrimitive",
+    "exit_code": 0,
+    "seconds": 5.254,
+    "source_sha256": "3f973e2cd4f65ea092db83b6815f4d824625b754272dacf528bc8a69881b5777",
+    "source_unchanged": true,
+    "log": "/workspace/scratch/b91abf527ab6/pnt_coarse_contingency/logs/ZeroPrimitive.log",
+    "olean_sha256": "ea9f7a6d81273f83037c1fb0bfa5d20d807c4b707151edc07f80d8be55e6dbbe"
+  },
+  "CoarsePNT.TrivialPrimitive": {
+    "module": "CoarsePNT.TrivialPrimitive",
+    "exit_code": 0,
+    "seconds": 5.145,
+    "source_sha256": "ff742090df1418ae8db2042b9a753163e6a29709337d477148e3e64512f69d5a",
+    "source_unchanged": true,
+    "log": "/workspace/scratch/b91abf527ab6/pnt_coarse_contingency/logs/TrivialPrimitive.log",
+    "olean_sha256": "e9667b6842041b8d18f67387c67b5e2d5f4e2b9853118360a9ae06a9af0defd4"
+  },
+  "CoarsePNT.ExplicitFormula": {
+    "module": "CoarsePNT.ExplicitFormula",
+    "exit_code": 0,
+    "seconds": 5.337,
+    "source_sha256": "d02caab4f0982e5cc3ef50dd62553efc4970ae86a585297d4d2a003947e98041",
+    "source_unchanged": true,
+    "log": "/workspace/scratch/b91abf527ab6/pnt_coarse_contingency/logs/ExplicitFormula.log",
+    "olean_sha256": "368c8467b8ee11ef2336c7aa518c89606fe7a26fde79864379f8913c12bcadda"
+  },
+  "CoarsePNT.ZeroTail": {
+    "module": "CoarsePNT.ZeroTail",
+    "exit_code": 0,
+    "seconds": 6.276,
+    "source_sha256": "ea906e5bb993a7d476533123419f9928ab68d80dbbd6ffb2e8300c2b59fa7526",
+    "source_unchanged": true,
+    "log": "/workspace/scratch/b91abf527ab6/pnt_coarse_contingency/logs/ZeroTail.log",
+    "olean_sha256": "4699cb84c8ba37196ba41b32efc5f5f3333c29e9c251d72702791c102bc71073"
+  },
+  "CoarsePNT.SmoothedError": {
+    "module": "CoarsePNT.SmoothedError",
+    "exit_code": 0,
+    "seconds": 3.705,
+    "source_sha256": "65b443d45482e92fa409c15ecfc7af0ae8616ea9ea336d61bb82ed0ae6ba1394",
+    "source_unchanged": true,
+    "log": "/workspace/scratch/b91abf527ab6/pnt_coarse_contingency/logs/SmoothedError.log",
+    "olean_sha256": "35e53381bb2d77924c136c84bbc86e2fc5139aa782344a90a5858549d3335a27"
+  }
+}

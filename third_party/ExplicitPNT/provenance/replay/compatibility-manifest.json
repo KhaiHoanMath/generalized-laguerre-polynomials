@@ -1,0 +1,50 @@
+{
+  "source_edits": [
+    {
+      "kind": "token rename",
+      "scope": "isolated copied sources only",
+      "replacements": {
+        "ite_eq_left": "if_pos",
+        "ite_eq_right": "if_neg"
+      },
+      "per_module_counts": "compatibility-token-replacements.json",
+      "reason": "The 4.34 conditional simplification names are absent in Lean4.33.1; old equivalent lemmas are used and each affected source must be recompiled."
+    },
+    {
+      "kind": "token rename",
+      "scope": "isolated copied sources only",
+      "replacements": {
+        "logDeriv_fun_mul": "logDeriv_mul",
+        "logDeriv_fun_div": "logDeriv_div",
+        "logDeriv_fun_prod": "logDeriv_prod"
+      },
+      "per_module_counts": "compatibility-token-replacements.json",
+      "reason": "Pinned Mathlib Analysis.Calculus.LogDeriv has identical old product, quotient and finite-product logarithmic-derivative lemmas under these names. Every affected module will be recompiled."
+    }
+  ],
+  "reason": "Upstream 4.34.1 LeanCert/RiemannGaussian import path absent from pinned 4.33.1 mathlib.",
+  "upstream_source_root": "/workspace/scratch/b91abf527ab6/pnt_effective_inventory_bbcc0615/source",
+  "upstream_source_root_edited": false,
+  "original_snapshot": "source-sha256.json",
+  "effective_snapshot": "effective-source-sha256.json",
+  "published_checkout_edited": false,
+  "file_specific_patches": "compatibility-file-patches.json",
+  "file_specific_patch_status": {
+    "RiemannGaussian.GaussianZetaGeometry": "compiled successfully",
+    "RiemannGaussian.FiniteHardyInnerMultiplier": "compiled successfully",
+    "RiemannGaussian.RosserSchoenfeldSmoothingBudget": "queued; exact local derivative adaptation independently checked by prime agent; complete upstream module not yet compiled",
+    "RiemannGaussian.AnalyticDiscBoundaryMoment": "compiled successfully",
+    "RiemannGaussian.RiemannXiSuzukiRealAxisElementaryL2": "compiled successfully",
+    "RiemannGaussian.RiemannXiSuzukiZeroFunctionL2": "queued; use old MemLp.mul' with the correct argument order",
+    "RiemannGaussian.RiemannXiSuzukiRealAxisDigammaL2": "queued; use old MemLp.mul' with the correct argument order",
+    "RiemannGaussian.RiemannXiSuzukiRealAxisLerchL2": "queued; use old MemLp.mul' with the correct argument order",
+    "RiemannGaussian.RiemannXiSuzukiCarrierCayleyUnitary": "queued; same previously checked eLpNorm API adaptation",
+    "LeanCert.Core.Dyadic": "pending required import-path replay",
+    "LeanCert.Core.IntervalRat.LogReduction": "pending required import-path replay"
+  },
+  "retired_shims": {
+    "Mathlib.Basic.Real.Basic": "import Mathlib.Data.Real.Basic"
+  },
+  "added_shims": {},
+  "shim_status": "Removed. The two import lines present in this864-module closure now use the genuine Mathlib.Data.Real.Basic module. CertifiedBoxCover is outside this closure. All55 affected modules are invalidated."
+}

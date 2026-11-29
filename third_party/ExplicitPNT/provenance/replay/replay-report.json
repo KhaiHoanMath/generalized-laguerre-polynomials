@@ -1,0 +1,3292 @@
+{
+  "targets": [
+    "RiemannGaussian.EtaCenteredEulerExpansion",
+    "RiemannGaussian.RiemannXiGlobalLogDerivative",
+    "RiemannGaussian.RiemannXiSuzukiWeilArchimedean",
+    "RiemannGaussian.RosserSchoenfeldDesmoothing",
+    "RiemannGaussian.RosserSchoenfeldEulerConstant",
+    "RiemannGaussian.RosserSchoenfeldLaplace",
+    "RiemannGaussian.RosserSchoenfeldPrimePrimitive",
+    "RiemannGaussian.SuzukiGammaShift",
+    "RiemannGaussian.ZetaCompletionHalfLogBound",
+    "RiemannGaussian.ZetaGlobalSignedBudget"
+  ],
+  "source_root": "/workspace/scratch/b91abf527ab6/pnt_effective_inventory_bbcc0615/source",
+  "modules": 635,
+  "missing_local": [],
+  "external_imports": 155,
+  "external_import_modules": [
+    "Mathlib.Algebra.Order.Floor.Semiring",
+    "Mathlib.Algebra.Order.Round",
+    "Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree",
+    "Mathlib.Algebra.Polynomial.PartialFractions",
+    "Mathlib.Analysis.Analytic.ChangeOrigin",
+    "Mathlib.Analysis.Analytic.IsolatedZeros",
+    "Mathlib.Analysis.Analytic.Order",
+    "Mathlib.Analysis.Analytic.Uniqueness",
+    "Mathlib.Analysis.Calculus.ContDiff.Operations",
+    "Mathlib.Analysis.Calculus.ContDiff.RCLike",
+    "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+    "Mathlib.Analysis.Calculus.Deriv.Polynomial",
+    "Mathlib.Analysis.Calculus.Deriv.Star",
+    "Mathlib.Analysis.Calculus.Deriv.ZPow",
+    "Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic",
+    "Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas",
+    "Mathlib.Analysis.Calculus.IteratedDeriv.WithinZpow",
+    "Mathlib.Analysis.Calculus.LocalExtr.Basic",
+    "Mathlib.Analysis.Calculus.MeanValue",
+    "Mathlib.Analysis.Calculus.ParametricIntervalIntegral",
+    "Mathlib.Analysis.Calculus.SmoothSeries",
+    "Mathlib.Analysis.Calculus.Taylor",
+    "Mathlib.Analysis.Complex.AbsMax",
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Analysis.Complex.BorelCaratheodory",
+    "Mathlib.Analysis.Complex.CanonicalDecomposition",
+    "Mathlib.Analysis.Complex.CauchyIntegral",
+    "Mathlib.Analysis.Complex.Convex",
+    "Mathlib.Analysis.Complex.ExponentialBounds",
+    "Mathlib.Analysis.Complex.HasPrimitives",
+    "Mathlib.Analysis.Complex.JensenFormula",
+    "Mathlib.Analysis.Complex.Liouville",
+    "Mathlib.Analysis.Complex.LocallyUniformLimit",
+    "Mathlib.Analysis.Complex.MeanValue",
+    "Mathlib.Analysis.Complex.Order",
+    "Mathlib.Analysis.Complex.PhragmenLindelof",
+    "Mathlib.Analysis.Complex.Polynomial.Basic",
+    "Mathlib.Analysis.Complex.RealDeriv",
+    "Mathlib.Analysis.Complex.RemovableSingularity",
+    "Mathlib.Analysis.Complex.Schwarz",
+    "Mathlib.Analysis.Complex.TaylorSeries",
+    "Mathlib.Analysis.Complex.Trigonometric",
+    "Mathlib.Analysis.Convex.Deriv",
+    "Mathlib.Analysis.Fourier.AddCircle",
+    "Mathlib.Analysis.Fourier.Inversion",
+    "Mathlib.Analysis.InnerProductSpace.Adjoint",
+    "Mathlib.Analysis.InnerProductSpace.NormDet",
+    "Mathlib.Analysis.InnerProductSpace.ProdL2",
+    "Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional",
+    "Mathlib.Analysis.InnerProductSpace.l2Space",
+    "Mathlib.Analysis.Matrix.Hermitian",
+    "Mathlib.Analysis.Matrix.Order",
+    "Mathlib.Analysis.Matrix.PosDef",
+    "Mathlib.Analysis.MeanInequalities",
+    "Mathlib.Analysis.Meromorphic.LogDeriv",
+    "Mathlib.Analysis.Normed.Field.Approximation",
+    "Mathlib.Analysis.Normed.Field.Lemmas",
+    "Mathlib.Analysis.Normed.Group.FunctionSeries",
+    "Mathlib.Analysis.Normed.Group.Tannery",
+    "Mathlib.Analysis.PSeries",
+    "Mathlib.Analysis.Polynomial.Basic",
+    "Mathlib.Analysis.Real.Pi.Bounds",
+    "Mathlib.Analysis.Real.Pi.Wallis",
+    "Mathlib.Analysis.SpecialFunctions.Arsinh",
+    "Mathlib.Analysis.SpecialFunctions.Complex.LogBounds",
+    "Mathlib.Analysis.SpecialFunctions.FrullaniIntegral",
+    "Mathlib.Analysis.SpecialFunctions.Gamma.Beta",
+    "Mathlib.Analysis.SpecialFunctions.Gamma.Digamma",
+    "Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform",
+    "Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral",
+    "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals",
+    "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+    "Mathlib.Analysis.SpecialFunctions.JapaneseBracket",
+    "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Deriv",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Integral",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp",
+    "Mathlib.Analysis.SpecificLimits.Basic",
+    "Mathlib.Analysis.SpecificLimits.RCLike",
+    "Mathlib.Analysis.SumIntegralComparisons",
+    "Mathlib.Data.Finset.Lattice.Fold",
+    "Mathlib.Data.Fintype.EquivFin",
+    "Mathlib.Data.Nat.Choose.Cast",
+    "Mathlib.Data.Nat.Prime.Infinite",
+    "Mathlib.Data.Nat.Prime.Int",
+    "Mathlib.FieldTheory.IsAlgClosed.Basic",
+    "Mathlib.FieldTheory.RatFunc.Basic",
+    "Mathlib.FieldTheory.Separable",
+    "Mathlib.LinearAlgebra.Determinant",
+    "Mathlib.LinearAlgebra.Dimension.Finrank",
+    "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+    "Mathlib.LinearAlgebra.Lagrange",
+    "Mathlib.LinearAlgebra.LinearIndependent.Defs",
+    "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+    "Mathlib.LinearAlgebra.Matrix.Notation",
+    "Mathlib.LinearAlgebra.Matrix.PosDef",
+    "Mathlib.LinearAlgebra.Matrix.Rank",
+    "Mathlib.LinearAlgebra.Vandermonde",
+    "Mathlib.MeasureTheory.Function.ContinuousMapDense",
+    "Mathlib.MeasureTheory.Function.Floor",
+    "Mathlib.MeasureTheory.Function.JacobianOneDim",
+    "Mathlib.MeasureTheory.Function.L2Space",
+    "Mathlib.MeasureTheory.Group.Integral",
+    "Mathlib.MeasureTheory.Integral.Asymptotics",
+    "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+    "Mathlib.MeasureTheory.Integral.Bochner.SumMeasure",
+    "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+    "Mathlib.MeasureTheory.Integral.ExpDecay",
+    "Mathlib.MeasureTheory.Integral.IntegralEqImproper",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic",
+    "Mathlib.MeasureTheory.Integral.Prod",
+    "Mathlib.MeasureTheory.Measure.Haar.NormedSpace",
+    "Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls",
+    "Mathlib.MeasureTheory.Measure.ResolventTransform",
+    "Mathlib.NumberTheory.AbelSummation",
+    "Mathlib.NumberTheory.ArithmeticFunction.Moebius",
+    "Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt",
+    "Mathlib.NumberTheory.Chebyshev",
+    "Mathlib.NumberTheory.Harmonic.Bounds",
+    "Mathlib.NumberTheory.Harmonic.EulerMascheroni",
+    "Mathlib.NumberTheory.Harmonic.ZetaAsymp",
+    "Mathlib.NumberTheory.LSeries.Deriv",
+    "Mathlib.NumberTheory.LSeries.Dirichlet",
+    "Mathlib.NumberTheory.LSeries.Linearity",
+    "Mathlib.NumberTheory.LSeries.Nonvanishing",
+    "Mathlib.NumberTheory.LSeries.RiemannZeta",
+    "Mathlib.NumberTheory.LSeries.SumCoeff",
+    "Mathlib.NumberTheory.LSeries.ZetaZeros",
+    "Mathlib.NumberTheory.SumPrimeReciprocals",
+    "Mathlib.Order.Filter.AtTopBot.Basic",
+    "Mathlib.Probability.Moments.ComplexMGF",
+    "Mathlib.Probability.Moments.MGFAnalytic",
+    "Mathlib.RingTheory.MvPolynomial.Symmetric.NewtonIdentities",
+    "Mathlib.RingTheory.Polynomial.DegreeLT",
+    "Mathlib.RingTheory.Polynomial.Resultant.Basic",
+    "Mathlib.RingTheory.Polynomial.Vieta",
+    "Mathlib.RingTheory.Polynomial.Wronskian",
+    "Mathlib.Tactic",
+    "Mathlib.Tactic.NormNum.Prime",
+    "Mathlib.Tactic.NormNum.RealSqrt",
+    "Mathlib.Topology.Algebra.InfiniteSum.TsumUniformlyOn",
+    "Mathlib.Topology.Algebra.Module.Cardinality",
+    "Mathlib.Topology.LocallyConstant.Basic",
+    "Mathlib.Topology.MetricSpace.Contracting",
+    "Mathlib.Topology.MetricSpace.Infsep",
+    "Mathlib.Topology.MetricSpace.Thickening",
+    "Mathlib.Topology.UniformSpace.UniformApproximation"
+  ],
+  "external_cache_coverage": 200,
+  "external_cache_coverage_modules": [
+    "Mathlib.Algebra.BigOperators.Intervals",
+    "Mathlib.Algebra.FiniteSupport.Basic",
+    "Mathlib.Algebra.Order.Field.Basic",
+    "Mathlib.Algebra.Order.Floor.Defs",
+    "Mathlib.Algebra.Order.Floor.Ring",
+    "Mathlib.Algebra.Order.Floor.Semiring",
+    "Mathlib.Algebra.Order.Round",
+    "Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree",
+    "Mathlib.Algebra.Polynomial.FieldDivision",
+    "Mathlib.Algebra.Polynomial.PartialFractions",
+    "Mathlib.Analysis.Analytic.ChangeOrigin",
+    "Mathlib.Analysis.Analytic.IsolatedZeros",
+    "Mathlib.Analysis.Analytic.Order",
+    "Mathlib.Analysis.Analytic.Uniqueness",
+    "Mathlib.Analysis.Calculus.ContDiff.Operations",
+    "Mathlib.Analysis.Calculus.ContDiff.RCLike",
+    "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+    "Mathlib.Analysis.Calculus.Deriv.Polynomial",
+    "Mathlib.Analysis.Calculus.Deriv.Pow",
+    "Mathlib.Analysis.Calculus.Deriv.Star",
+    "Mathlib.Analysis.Calculus.Deriv.ZPow",
+    "Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic",
+    "Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas",
+    "Mathlib.Analysis.Calculus.IteratedDeriv.WithinZpow",
+    "Mathlib.Analysis.Calculus.LocalExtr.Basic",
+    "Mathlib.Analysis.Calculus.MeanValue",
+    "Mathlib.Analysis.Calculus.ParametricIntervalIntegral",
+    "Mathlib.Analysis.Calculus.SmoothSeries",
+    "Mathlib.Analysis.Calculus.Taylor",
+    "Mathlib.Analysis.Complex.AbsMax",
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Analysis.Complex.BorelCaratheodory",
+    "Mathlib.Analysis.Complex.CanonicalDecomposition",
+    "Mathlib.Analysis.Complex.CauchyIntegral",
+    "Mathlib.Analysis.Complex.Convex",
+    "Mathlib.Analysis.Complex.ExponentialBounds",
+    "Mathlib.Analysis.Complex.Harmonic.Poisson",
+    "Mathlib.Analysis.Complex.HasPrimitives",
+    "Mathlib.Analysis.Complex.JensenFormula",
+    "Mathlib.Analysis.Complex.Liouville",
+    "Mathlib.Analysis.Complex.LocallyUniformLimit",
+    "Mathlib.Analysis.Complex.MeanValue",
+    "Mathlib.Analysis.Complex.OpenMapping",
+    "Mathlib.Analysis.Complex.Order",
+    "Mathlib.Analysis.Complex.PhragmenLindelof",
+    "Mathlib.Analysis.Complex.Polynomial.Basic",
+    "Mathlib.Analysis.Complex.RealDeriv",
+    "Mathlib.Analysis.Complex.RemovableSingularity",
+    "Mathlib.Analysis.Complex.Schwarz",
+    "Mathlib.Analysis.Complex.TaylorSeries",
+    "Mathlib.Analysis.Complex.Trigonometric",
+    "Mathlib.Analysis.Convex.Deriv",
+    "Mathlib.Analysis.Fourier.AddCircle",
+    "Mathlib.Analysis.Fourier.Inversion",
+    "Mathlib.Analysis.InnerProductSpace.Adjoint",
+    "Mathlib.Analysis.InnerProductSpace.NormDet",
+    "Mathlib.Analysis.InnerProductSpace.ProdL2",
+    "Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional",
+    "Mathlib.Analysis.InnerProductSpace.l2Space",
+    "Mathlib.Analysis.Matrix.Hermitian",
+    "Mathlib.Analysis.Matrix.Order",
+    "Mathlib.Analysis.Matrix.PosDef",
+    "Mathlib.Analysis.MeanInequalities",
+    "Mathlib.Analysis.Meromorphic.LogDeriv",
+    "Mathlib.Analysis.Meromorphic.NormalForm",
+    "Mathlib.Analysis.Meromorphic.TrailingCoefficient",
+    "Mathlib.Analysis.Normed.Field.Approximation",
+    "Mathlib.Analysis.Normed.Field.Lemmas",
+    "Mathlib.Analysis.Normed.Group.FunctionSeries",
+    "Mathlib.Analysis.Normed.Group.Tannery",
+    "Mathlib.Analysis.PSeries",
+    "Mathlib.Analysis.Polynomial.Basic",
+    "Mathlib.Analysis.Real.Pi.Bounds",
+    "Mathlib.Analysis.Real.Pi.Wallis",
+    "Mathlib.Analysis.SpecialFunctions.Arsinh",
+    "Mathlib.Analysis.SpecialFunctions.Complex.Arctan",
+    "Mathlib.Analysis.SpecialFunctions.Complex.LogBounds",
+    "Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv",
+    "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+    "Mathlib.Analysis.SpecialFunctions.FrullaniIntegral",
+    "Mathlib.Analysis.SpecialFunctions.Gamma.Basic",
+    "Mathlib.Analysis.SpecialFunctions.Gamma.Beta",
+    "Mathlib.Analysis.SpecialFunctions.Gamma.Digamma",
+    "Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform",
+    "Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral",
+    "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals",
+    "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+    "Mathlib.Analysis.SpecialFunctions.JapaneseBracket",
+    "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+    "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+    "Mathlib.Analysis.SpecialFunctions.Log.PosLog",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Complex",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Deriv",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Integral",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc",
+    "Mathlib.Analysis.SpecificLimits.Basic",
+    "Mathlib.Analysis.SpecificLimits.Normed",
+    "Mathlib.Analysis.SpecificLimits.RCLike",
+    "Mathlib.Analysis.SumIntegralComparisons",
+    "Mathlib.Data.Finset.Lattice.Fold",
+    "Mathlib.Data.Fintype.EquivFin",
+    "Mathlib.Data.Int.Interval",
+    "Mathlib.Data.List.Forall2",
+    "Mathlib.Data.List.Range",
+    "Mathlib.Data.Nat.ChineseRemainder",
+    "Mathlib.Data.Nat.Choose.Cast",
+    "Mathlib.Data.Nat.Choose.Vandermonde",
+    "Mathlib.Data.Nat.Dist",
+    "Mathlib.Data.Nat.Log",
+    "Mathlib.Data.Nat.Periodic",
+    "Mathlib.Data.Nat.Prime.Infinite",
+    "Mathlib.Data.Nat.Prime.Int",
+    "Mathlib.Data.Rat.Cast.Order",
+    "Mathlib.Data.Rat.Defs",
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.FieldTheory.IsAlgClosed.Basic",
+    "Mathlib.FieldTheory.RatFunc.Basic",
+    "Mathlib.FieldTheory.Separable",
+    "Mathlib.LinearAlgebra.Determinant",
+    "Mathlib.LinearAlgebra.Dimension.Finrank",
+    "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+    "Mathlib.LinearAlgebra.Lagrange",
+    "Mathlib.LinearAlgebra.LinearIndependent.Defs",
+    "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+    "Mathlib.LinearAlgebra.Matrix.Notation",
+    "Mathlib.LinearAlgebra.Matrix.PosDef",
+    "Mathlib.LinearAlgebra.Matrix.Rank",
+    "Mathlib.LinearAlgebra.Vandermonde",
+    "Mathlib.MeasureTheory.Function.ContinuousMapDense",
+    "Mathlib.MeasureTheory.Function.Floor",
+    "Mathlib.MeasureTheory.Function.JacobianOneDim",
+    "Mathlib.MeasureTheory.Function.L2Space",
+    "Mathlib.MeasureTheory.Group.Integral",
+    "Mathlib.MeasureTheory.Integral.Asymptotics",
+    "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+    "Mathlib.MeasureTheory.Integral.Bochner.SumMeasure",
+    "Mathlib.MeasureTheory.Integral.CircleAverage",
+    "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+    "Mathlib.MeasureTheory.Integral.ExpDecay",
+    "Mathlib.MeasureTheory.Integral.IntegralEqImproper",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic",
+    "Mathlib.MeasureTheory.Integral.Prod",
+    "Mathlib.MeasureTheory.Measure.Haar.NormedSpace",
+    "Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls",
+    "Mathlib.MeasureTheory.Measure.ResolventTransform",
+    "Mathlib.NumberTheory.AbelSummation",
+    "Mathlib.NumberTheory.ArithmeticFunction.Moebius",
+    "Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt",
+    "Mathlib.NumberTheory.BernoulliPolynomials",
+    "Mathlib.NumberTheory.Chebyshev",
+    "Mathlib.NumberTheory.EulerProduct.DirichletLSeries",
+    "Mathlib.NumberTheory.Harmonic.Bounds",
+    "Mathlib.NumberTheory.Harmonic.EulerMascheroni",
+    "Mathlib.NumberTheory.Harmonic.ZetaAsymp",
+    "Mathlib.NumberTheory.LSeries.Deriv",
+    "Mathlib.NumberTheory.LSeries.Dirichlet",
+    "Mathlib.NumberTheory.LSeries.Linearity",
+    "Mathlib.NumberTheory.LSeries.Nonvanishing",
+    "Mathlib.NumberTheory.LSeries.RiemannZeta",
+    "Mathlib.NumberTheory.LSeries.SumCoeff",
+    "Mathlib.NumberTheory.LSeries.ZetaZeros",
+    "Mathlib.NumberTheory.SumPrimeReciprocals",
+    "Mathlib.NumberTheory.ZetaValues",
+    "Mathlib.Order.Filter.AtTopBot.Basic",
+    "Mathlib.Probability.Moments.ComplexMGF",
+    "Mathlib.Probability.Moments.MGFAnalytic",
+    "Mathlib.RingTheory.Coprime.Lemmas",
+    "Mathlib.RingTheory.MvPolynomial.Symmetric.NewtonIdentities",
+    "Mathlib.RingTheory.Polynomial.Bernstein",
+    "Mathlib.RingTheory.Polynomial.DegreeLT",
+    "Mathlib.RingTheory.Polynomial.Resultant.Basic",
+    "Mathlib.RingTheory.Polynomial.Vieta",
+    "Mathlib.RingTheory.Polynomial.Wronskian",
+    "Mathlib.Tactic",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.NormNum.Prime",
+    "Mathlib.Tactic.NormNum.RealSqrt",
+    "Mathlib.Topology.Algebra.InfiniteSum.Basic",
+    "Mathlib.Topology.Algebra.InfiniteSum.Group",
+    "Mathlib.Topology.Algebra.InfiniteSum.TsumUniformlyOn",
+    "Mathlib.Topology.Algebra.Module.Cardinality",
+    "Mathlib.Topology.LocallyConstant.Basic",
+    "Mathlib.Topology.MetricSpace.Contracting",
+    "Mathlib.Topology.MetricSpace.Infsep",
+    "Mathlib.Topology.MetricSpace.Thickening",
+    "Mathlib.Topology.Order.Basic",
+    "Mathlib.Topology.UniformSpace.UniformApproximation"
+  ],
+  "external_cache_coverage_path": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/external-cache-coverage-original-200.json",
+  "external_cache_coverage_sha256": "64bb1824a42c5e2729fceb307a804029e5bb848614b1d7b431b7a40d585c405d",
+  "missing_external_olean": [],
+  "source_bytes": 8915382,
+  "read_only_cache_dirs": [
+    "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/mathlib-cache-overlay/.lake/build/lib/lean",
+    "/workspace/scratch/b91abf527ab6/generalized-laguerre-polynomials/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+    "/workspace/scratch/b91abf527ab6/generalized-laguerre-polynomials/.lake/packages/Qq/.lake/build/lib/lean",
+    "/workspace/scratch/b91abf527ab6/generalized-laguerre-polynomials/.lake/packages/aesop/.lake/build/lib/lean",
+    "/workspace/scratch/b91abf527ab6/generalized-laguerre-polynomials/.lake/packages/batteries/.lake/build/lib/lean",
+    "/workspace/scratch/b91abf527ab6/generalized-laguerre-polynomials/.lake/packages/importGraph/.lake/build/lib/lean",
+    "/workspace/scratch/b91abf527ab6/generalized-laguerre-polynomials/.lake/packages/mathlib/.lake/build/lib/lean",
+    "/workspace/scratch/b91abf527ab6/generalized-laguerre-polynomials/.lake/packages/plausible/.lake/build/lib/lean",
+    "/workspace/scratch/b91abf527ab6/generalized-laguerre-polynomials/.lake/packages/proofwidgets/.lake/build/lib/lean"
+  ],
+  "results": [
+    {
+      "module": "RiemannGaussian.GaussianHeat",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GramWeilBlockDefect",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.UpperHalfPlaneIntegral",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaPhaseChebyshevBounds",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GaussianMellinVertical",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.PositiveLaplaceLandau",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.Hybrid.GeometricPhaseRigidity",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.AnalyticHorizontalBoundary",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ComplexResolventCircleAverage",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RosserSchoenfeldLaplace",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RosserSchoenfeldEulerConstant",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GaussianDigammaGrowth",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GaussianSpectral",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GramWeilMetricPencil",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RosserSchoenfeldPrimeKernel",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GaussianDigammaStripGrowth",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GaussianEnvelopeSeparation",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GramWeilOnePair",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GaussianZetaBridge",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteOnePair",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GaussianZetaGeometry",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteEAux",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GaussianZetaCounting",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteRootFactorization",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GaussianXiGrowth",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteKreinLanger",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GaussianComplexHeat",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GaussianXiMellinSubquadratic",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.PairHyperbolicEnergy",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteNegConjSymmetry",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteKernelDecomposition",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GaussianExplicitFormula",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GaussianXiSubquadraticGrowth",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.HyperbolicEnergySuperadditive",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteZeroVectorSplit",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GaussianCompletedLogDerivative",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GaussianXiSubquadraticCounting",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.SymmetricQuartetEnergy",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.WeightedHyperbolicEnergy",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteModelSpace",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GaussianExplicitContour",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GaussianXiInverseSquareSummability",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.SymmetricPickDisk",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteModelGeometry",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GaussianArchimedeanContour",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteBlaschkePick",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteAlgebraicHilbert",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteHardyBoundary",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GaussianXiDivisorContour",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.SymmetricPickSchur",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteRootCountBridge",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteHardyInnerMultiplier",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GaussianXiQuantitativeContour",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.TwoNodePickSchur",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteERootContinuity",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteHardyOrthogonality",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GaussianXiLogDerivativeGrowth",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.SymmetricTwoNodePick",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteERootMoments",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteHardyProjection",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GaussianPositivityCertificate",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireBoundaryLowerBound",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.SymmetricQuartetPickDefect",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteHardySchwarzPick",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteERootCountContinuity",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ScrewTransport",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GaussianPrimeDiscrepancy",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireRadialBoundary",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.SymmetricPickMetricDeterminant",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteHardyMultipointScalar",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteERootCountEndpoint",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.SuzukiTransportBarrier",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GaussianPrimeAbel",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteHardyResidualGram",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.SuzukiTransportTail",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GaussianScrewBridge",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteHardyMetricDeterminant",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GaussianDigammaTransform",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteHardyCauchyBasis",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteHardySylvesterProjection",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GaussianDigammaGauss",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.SymmetricQuartetHardyMetric",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteHardyConfluentBasis",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.DigammaLogarithmicBound",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.SymmetricQuartetFiniteRoots",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteHardyResidualCoordinateDeterminant",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteRealRootDecomposition",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteHardyConfluentDeterminant",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteHardyRootPickBridge",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteHardyInsideCoreBridge",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteHardyMultipointRational",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteHardyRationalMaximum",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteHardyMultipointDenominator",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteHardyMultipointFactor",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteHardyMultipointConclusion",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireHomotopy",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteHardyCanonicalConclusion",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireRootPinning",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteHardySingletonFrontier",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.HyperbolicHeatBridge",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireRealApproximation",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireSeparableApproximation",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireHardyFrontier",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireHardyReductio",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireTheta",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiHyperbolicHeat",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireHeatFrontier",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireHomotopyNoncollision",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiHyperbolicHeatWindow",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireFullDivisorHeat",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireLogDerivative",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.PolynomialLogDerivativeCircle",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireRootCountCircle",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireLocalDivisor",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireBoundedHeat",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireHeatWindowRemainder",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireGaussianTail",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireDegreeControl",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireExpandingTaylor",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireFastSeparable",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireExpandingPinned",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireRadialApproximation",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireRouche",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireRadialDivisor",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireRadialRootCount",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireRadialHeatTail",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireRadialCrossStage",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireRadialAnnulus",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireRadialShellTransport",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireRadialShellSummability",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireRadialHeatLimit",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireProperTimeCompact",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireProperTimeEscape",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireProperTimeLarge",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireProperTimeSmall",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireProperTimeSmallBound",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireProperTimeHeightVariation",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiUpperHeightTrace",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiHyperbolicHeatAction",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireProperTimeActionTransfer",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiHyperbolicDefectHeight",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiCriticalLineDeviation",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSpectralWindowMass",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiHyperbolicPoissonDefect",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSpectralLogDerivativeWindow",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiBlaschkeDerivativeVariation",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiBlaschkeLogDerivativeCancellation",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSpectralReflectionPairing",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiHyperbolicDefectPoissonEquivalence",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntirePoissonBlaschkeTransfer",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GaussianXiCompleteMassFiniteness",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireBlaschkeCancellationFrontier",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FiniteToEntireBlaschkeRigidityTrichotomy",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiBlaschkePhaseDispersion",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiBlaschkePhaseGeometry",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiFiniteVariationFrontier",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiBlaschkeLogDerivativeSummability",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiCompletePhaseDispersion",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiBoundaryBlaschkeRigidity",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiBoundaryPoissonLimit",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiBoundaryHeatActionLimit",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiBoundaryFixedTimeHeat",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiBoundaryHeatIntegration",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiBoundaryHeatResidues",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiBoundaryGaussianGram",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiBoundarySpatialHeat",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiScrewWickBridge",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiResolventScrewGrowth",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiScrewResolventConvolution",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiCoefficientBridge",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiFiniteExpansion",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiCoefficientHilbert",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiSafeEvaluation",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiUpperHalfPlane",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiHolomorphic",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiArithmeticLerch",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiArithmeticFormula",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiWeilTest",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseArithmetic",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiWeilArithmetic",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseLocalPositivity",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiWeilArchimedean",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseCurvature",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiWeilGlobal",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.TrigammaHalfPlane",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseTailNormalization",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiWeilSafeLine",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseFirstTail",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiWeilSafeLinePrime",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseFirstTailReserve",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiWeilSafeLineArchimedean",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseFirstTailBarrier",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiWeilVertical",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevLegendre",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiWeilVerticalLimit",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevError",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiArithmeticSpectralBridge",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevKernel",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiRealAxisCancellation",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevCumulative",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiRealAxisCompletedLog",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevEnvelope",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiRealAxisDigamma",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevCumulativeEnvelope",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiRealAxisZetaTail",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevBaseline",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiRealAxisZetaL2",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevCoupling",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiRealAxisElementaryL2",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevEntropy",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiRealAxisDigammaL2",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevQuadratic",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiRealAxisLerchL2",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevDrift",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.SuzukiQuadraticMassObstruction",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiRealAxisSignalL2",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevLogAverage",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiZeroFunctionL2",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevLogAverageDrift",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiFiniteGram",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevLogAverageMellinKernel",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiCoefficientWindow",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevLogAverageMellinTransform",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiBoundedSynthesis",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevLogAverageMellinXiBridge",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RosserSchoenfeldPrimePrimitive",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiGramSchur",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevLogAverageLaplace",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RosserSchoenfeldDesmoothing",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiZeroFunctionNormBound",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceComplex",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiRealZeroNormBound",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceContinuation",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiCoefficientTailGram",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceHeat",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiArithmeticBoundaryIdentification",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceBoundaryHeat",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiBoundaryCompactTests",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceBoundaryHeatPuncture",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ComplexCauchyGreenAlgebra",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiCarrierGramKernel",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ComplexSmoothQuotient",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiCarrierArithmeticDensity",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiCarrierHerglotz",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.SuzukiCarrierPhase",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiCarrierHerglotzAnalytic",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiCarrierNevanlinnaMeasure",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiCarrierNevanlinnaGram",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiCarrierCayleyUnitary",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiCarrierCayleyDefect",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiCarrierCayleyHardy",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiCarrierCayleyMoments",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiCarrierCayleyMomentDecay",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiCarrierCayleyMomentBound",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiCarrierCayleySynthesisOperator",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiCarrierCayleyNodeCoefficients",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiCarrierCayleyNodeEnergy",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiCarrierCayleyBoundarySplit",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiCarrierCayleyCoefficientGram",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiCarrierCayleyTailGram",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiCarrierCayleySpectralKernel",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiCarrierCayleyLaplaceEnergy",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiCarrierCayleyTimeTrace",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiCarrierCayleyTimeTraceSpectral",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiCarrierCayleyTimeResponse",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiCarrierCayleyTimeResponseBoundary",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiCarrierCayleyTimeResponseRigidity",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiCarrierCayleyTimeResponseCollarPositivity",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiCarrierCayleyTimeResponseLogDefect",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiSpectralHardyProjection",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiSpectralUpperContourProjection",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiSpectralSignedContourProjection",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceBoundaryHeatExcision",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiSpectralSignedContourTimeDerivative",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceBoundaryHeatSimplePoleExcision",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiSpectralStaticContourDeformation",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceBoundaryHeatFiniteRegularization",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiSpectralStaticContourSymmetry",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceBoundaryHeatFiniteExcision",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiSpectralStaticContourCancellation",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceBoundaryHeatFiniteAreaIntegrability",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiSpectralStaticContourEndpoint",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceBoundaryHeatFiniteBallExcision",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiSpectralStaticContourArchimedean",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceBoundaryHeatCommonHoleComparison",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiSpectralStaticContourZetaReduction",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceBoundaryHeatSelectedFinite",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiSpectralStaticContourSafeZeta",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceBoundaryHeatSelectedExpanding",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiSpectralStaticContourCriticalZetaUpper",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceBoundaryHeatSelectedScalar",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEta",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiSpectralStaticContourCriticalZetaLowerSubquadratic",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiSpectralStaticContourLocalEtaJensen",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceBoundaryHeatSelectedHalfStrip",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaDerivative",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiCanonicalLogVariation",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceBoundaryHeatSelectedHalfStripLimit",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiCanonicalCauchy",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceBoundaryHeatSelectedHalfStripDecomposition",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiGlobalLogDerivative",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceBoundaryHeatSelectedHalfStripHorizontal",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaGlobalPoisson",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceBoundaryHeatSelectedHalfStripRegularCorrection",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaStechkinComparison",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceBoundaryHeatSelectedHalfStripXiLogDerivative",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceBoundaryHeatSelectedHalfStripXiScalar",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceBoundaryHeatSelectedHalfStripXiLogNormGradient",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceBoundaryHeatSelectedHalfStripXiLogNormReflection",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceBoundaryHeatSelectedHalfStripXiLogNormPositiveHalfStrip",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaXiGradient",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaEnergy",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaFlux",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaBoundaryHeatFlux",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaBoundaryHeatFluxDiagonal",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaBoundaryHeatLogNorm",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaFiniteApproximation",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaFiniteArithmeticFlux",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaFiniteGaussianGram",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaFiniteLogNormFlux",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaFiniteRouche",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaFiniteZeroPersistence",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaFiniteLaplacePartition",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaFiniteLaplaceHalfTurn",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaFiniteGaussianLaplaceGram",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaInfiniteLaplaceMeasure",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaGaussianSigmaMoments",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaInfiniteLaplaceRigidity",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaInfiniteLaplaceQuadraticRigidity",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaComplementaryTiltRigidity",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaHorizontalDefectGap",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaCompletedSymmetry",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaHorizontalDefectGapArithmetic",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaCompletedGaussianCoupling",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMoments",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.PairedEtaCompletionDomain",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaLogSupportShift",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaHorizontalDefectGapFinite",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaInfiniteGaussianLaplaceGram",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMomentGapDefect",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaAlternatingReal",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaLogSupportCritical",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaHorizontalDefectGapEuler",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaZetaPoleBounds",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaInfiniteGaussianLaplaceGramMonotonicity",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMomentGapBound",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaOverlapWallis",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaOverlapAveraging",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaSupportGapGaussianProfile",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaLogBoundaryQuadrature",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaHorizontalDefectGapEulerBound",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaZetaDyadicRectangle",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaInfiniteGaussianLaplaceGramLocalized",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMomentGapComparison",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaOverlapTail",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaSupportGapGaussian",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaLogWeightedBoundary",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaLogBoundaryFinitePart",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaHorizontalDefectGapEulerAsymptotic",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaCenteredEulerExpansion",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaZetaStripDerivative",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaThinStripFactor",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaInfiniteGaussianLaplaceGramLocalizedPhaseControl",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMomentFiniteLower",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaLogTailWallis",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaSupportGapGaussianCross",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.Hybrid.EtaSupportGapPhaseGram",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaNormalizedHeatKernel",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaPhaseMismatchBounds",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaLogWeightedBoundaryLimit",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaZetaPrimeProduct",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaSignedPrimeSeries",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaInfiniteGaussianLaplaceGramLocalizedLargeTime",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMomentFiniteCompletedResidual",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaLogFinitePart",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaSupportGapGaussianSpectral",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.Hybrid.EtaSupportGapPhaseCoercivity",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.Hybrid.EtaSupportGapHeatCommutator",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaSupportGapGaussianCutoff",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaCubicBoundaryTest",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaZetaMultiplicitySchwarz",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.SuzukiPositivityRH",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaInfiniteGaussianLaplaceGramLocalizedLargeTimeCoefficient",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMomentFiniteOptimizedTail",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaLogWeightedTail",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaSupportGapGaussianLimit",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaCubicPhaseIncrement",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaPrimeProductMultiplicityGap",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaLocalDiscBounds",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaInfiniteGaussianLaplaceGramLocalizedLargeTimeAsymptotic",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMomentFiniteCenteredTail",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaLogWeightedEndpoint",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaCubicMismatchLimit",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaLocalCanonical",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaCompletionReflectionMultiplier",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMomentFiniteCenteredCompletedResidual",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaLogEndpointControl",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaCubicHeatProfile",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaMovingTiltGaussianBound",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaLocalResidualBounds",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaCompletionReflectionLogSlope",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMomentFiniteCenteredShiftedCoupling",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaLogTwoEndpoint",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaCubicHeatLimit",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaCompletionReflectionHighOrdinateRigidity",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMomentFiniteCenteredShiftedInterference",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaLogTwoEndpointLimit",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.Hybrid.EtaCubicHeatGram",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMomentFiniteCenteredShiftedTransport",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaPolynomialBoundaryTest",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaWeightedFinitePartBound",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMomentFiniteCenteredShiftedHierarchy",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaPolynomialPhaseIncrement",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMomentFiniteCenteredTailSharpAsymptotic",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaPolynomialMismatchFinitePart",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMomentFiniteCenteredResidualSharpAsymptotic",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMomentFiniteCenteredTailQuantitativeAsymptotic",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.Hybrid.EtaGeometricPhaseSampling",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaPolynomialHeatProfile",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaPolynomialFinitePartDomination",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMomentFiniteCenteredResidualCriticalScaleRigidity",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMomentFiniteCenteredResidualComplexAsymptotic",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.Hybrid.EtaGeometricModeSeparation",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaPolynomialHeatFinitePart",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMomentFiniteCenteredResidualFiniteWorkTail",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.Hybrid.EtaGeometricDecayVandermonde",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaPolynomialHeatReflection",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMomentFiniteCenteredResidualFiniteWorkSharpAsymptotic",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.Hybrid.EtaPolynomialHeatMatrix",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMomentFiniteCenteredResidualFiniteWorkCriticalScaleRigidity",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMomentFiniteCenteredResidualFiniteWorkTopPrefixReduction",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMomentFiniteCenteredResidualFiniteWorkTopPrefixInterference",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMomentFiniteCenteredResidualFiniteWorkTopPrefixGram",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMomentFiniteCenteredResidualFiniteWorkTopPrefixComponentGram",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMomentFiniteCenteredResidualFiniteWorkTopPrefixAmplitudeAsymptotic",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMomentFiniteCenteredResidualFiniteWorkTopPrefixAmplitudeSummability",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMomentFiniteCenteredResidualFiniteWorkTopPrefixFiniteEnergy",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMomentFiniteCenteredResidualFiniteWorkTopPrefixFiniteEnergyGram",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMomentFiniteCenteredResidualFiniteWorkTopPrefixFiniteEnergyTransport",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMomentFiniteCenteredResidualFiniteWorkTopPrefixFiniteEnergyArithmeticTransport",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMomentFiniteCenteredResidualFiniteWorkTopPrefixFiniteEnergyWorkSummability",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMomentFiniteCenteredResidualFiniteWorkTopPrefixFiniteEnergyWorkWeightedSummability",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMomentFiniteCenteredResidualFiniteWorkTopPrefixFiniteEnergyFluxWeightedSummability",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMomentFiniteCenteredResidualFiniteWorkTopPrefixFiniteEnergyFluxGram",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaEnergyLeadingFlux",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaEnergyLeadingFluxKernel",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaEnergyLeadingFluxKernelFactorization",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaSignedHeatCurrentAudit",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaCompletedGapReturnPairing",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaIntegratedGapReturn",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaBroadGapReturn",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaLeadingCurrentReconstruction",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaGapReturnMultiplier",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaCurrentReconstructionError",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaFiniteCurrentMeasureBounds",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaCurrentKernelEnvelope",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaCurrentKernelMass",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaCurrentReconstructionSchedule",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaCurrentWeightedReconstruction",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaTiltedHeatComposition",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaCurrentFullHeatComparison",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaDecreasingGapMass",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaGaussianGapMass",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaZeroTiltGapMultiplier",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaZeroTiltCurrentReconstruction",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaZeroTiltWeightedReconstruction",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaLogColourPrimitive",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaGaussianColourRemainder",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaGaussianGapExpansion",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaZeroTiltFirstCorrection",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaCurrentMidpointCorrection",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaCurrentFiniteMomentPair",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaCurrentHeadMidpoint",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaCurrentAdjacentMidpoint",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaCurrentMidpointReflection",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaCurrentMomentBounds",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaCurrentMidpointBounds",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaCurrentEndpointSeries",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaCurrentLinearHeatSchedule",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaCurrentEulerMoments",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.SuzukiTransportCellCost",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaCurrentLinearHeatReconstruction",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaCurrentEulerPairs",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.SuzukiTransportRH",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaCurrentEulerArithmetic",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.SuzukiBoundedWork",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaCurrentEulerEstimate",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.SuzukiBilinearWork",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaCurrentArithmeticEnvelope",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.SuzukiMassLogWork",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaCurrentPowerSum",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.SuzukiProperPrimePowerWork",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaCurrentReturnGrowth",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaPrimeProductZeroMargin",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaCurrentHeadHalfWidth",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaPrimeProductMultiplicityMargin",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaCurrentHalfStepHead",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaPrimeProductMultiplicityComparison",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaCurrentHalfStepPairs",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaCurrentPrincipalEndpoints",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaCurrentPrincipalDominance",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaCurrentPrincipalLowerBound",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaCurrentReturnSharpGrowth",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaMoebiusDivisor",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaMoebiusFinitePrefix",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaThinStripPrefix",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaMoebiusCompletedTail",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaThinStripRectangle",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaMoebiusTermBounds",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaLogarithmicStrip",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaMoebiusQuadratic",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaLogarithmicPrimeProduct",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaLocalResidualLog",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaMoebiusEndpointPhase",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaLogarithmicZeroMargin",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaLocalJensen",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaAdaptiveCanonical",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaMoebiusDyadicPhase",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaLogarithmicMarginComparison",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaLocalLogDerivative",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaMoebiusDyadicCorrelation",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaSignedPoleControl",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaMoebiusParityRecurrence",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaSignedLocalEstimate",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaMoebiusParityBound",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaSignedLogarithmicGap",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaCanonicalSign",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaMoebiusParityBlocks",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaSignedZeroMargin",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaSignedExactPole",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaMoebiusParityInverse",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaSignedMarginComparison",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaSignedQuadraticMargin",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaAdaptiveSigned",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaMoebiusInverseWeights",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaSignedQuadraticComparison",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaHalfStripSource",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaCurrentMoebiusInverse",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaReciprocalGeometry",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.EtaOddPowerQuadrature",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaSignedFiveHeight",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaReciprocalLowHeight",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaLocalReciprocal",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaSignedInfiniteHeight",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaPhaseContactCertificate",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaReciprocalDirichlet",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaReciprocalBox",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaPhaseContactSparsity",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaPhaseContactSystem",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaReciprocalGaussianContour",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaPhaseArithmetic",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaPhaseContactJacobian",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaPhaseContactRootData",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GaussianMoebiusMellin",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaGlobalSignedBudget",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaPrimeGram",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaPhaseContactRoot",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GaussianMoebiusContourBound",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaRegularCorrectionVariation",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaPrimeLogMoments",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaPhaseContactPrimal",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaPhaseExactPenalty",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaMoebiusMassBound",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaHorizontalBudget",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaCanonicalMoments",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaPrimeMomentEnvelope",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaPhaseExactDuality",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GaussianMoebiusScaleConstants",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaPhaseHorizontalBudget",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaStechkinBudget",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaZeroModeFilter",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaPhaseExactFamily",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GaussianMoebiusScaleEnvelope",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaPrimePowerMoments",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaPhaseShiftEnvelope",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GaussianMoebiusCancellation",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaPrimeMomentBand",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaPhaseZeroBudget",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GaussianMoebiusHeatScale",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GaussianMoebiusNormalized",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaPrimeFilterCalculus",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaGlobalPhaseBudget",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.MoebiusFiniteCutoff",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GaussianMoebiusCutoffKernel",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GaussianMoebiusPrimitive",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaPrimeFilterPoleCancellation",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaStechkinPhaseBudget",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.GaussianMoebiusCumulativeAtoms",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaMomentPoleJet",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaCompletionHalfLogBound",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.MoebiusGaussianCutoff",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.MoebiusFiniteCancellation",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.MoebiusFiniteMellin",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaMoebiusHeadRegular",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaMoebiusPoleJetFilter",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaMoebiusTailConvolution",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.ZetaMoebiusTailMoments",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.AnalyticDoublePoleMoments",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.SuzukiCarrierLocalCancellation",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.SuzukiCarrierSafeHalfPlane",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.SuzukiCarrierPrincipalValue",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.SuzukiCarrierPoleResidues",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.SuzukiCarrierSafeContour",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.FinitePoleRegularization",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.RectangularPoleIntegral",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.SuzukiCarrierFinitePoles",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 4.59,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiCarrierFinitePoles.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.RectangularRemovableBoundary",
+      "status": "cached"
+    },
+    {
+      "module": "RiemannGaussian.SuzukiCarrierFiniteContour",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 3.57,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiCarrierFiniteContour.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiEtaCarrier",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 3.57,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiEtaCarrier.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiCarrierFiniteGram",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 3.08,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiCarrierFiniteGram.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiEtaExtendedCarrier",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 3.27,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiEtaExtendedCarrier.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiEtaCarrierLimit",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 3.69,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiEtaCarrierLimit.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.EtaDyadicPhaseBounds",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 6.84,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.EtaDyadicPhaseBounds.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiCarrierRealBoundary",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 3.67,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiCarrierRealBoundary.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiEtaExtendedLimit",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 2.96,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiEtaExtendedLimit.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiEtaPhaseEnergy",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 5.62,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiEtaPhaseEnergy.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiCarrierRealContour",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 3.88,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiCarrierRealContour.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiEtaClearedDenominator",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 3.66,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiEtaClearedDenominator.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiCarrierContourStrip",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 4.81,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiCarrierContourStrip.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiEtaContourGeometry",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 4.08,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiEtaContourGeometry.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiEtaClearedPoleOrder",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 3.87,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiEtaClearedPoleOrder.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiCarrierReflectionContrast",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 3.56,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiCarrierReflectionContrast.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiCarrierParameter",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 4.26,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiCarrierParameter.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiCarrierReflectionBounds",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 5.76,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiCarrierReflectionBounds.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiReflectionWeightSector",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 8.46,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiReflectionWeightSector.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiCarrierCircleAverage",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 4.41,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiCarrierCircleAverage.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiCarrierReflectionComparison",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 4.99,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiCarrierReflectionComparison.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiCarrierProjectedStrip",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 5.12,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiCarrierProjectedStrip.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiCarrierSmooth",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 5.71,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiCarrierSmooth.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiCarrierSmoothFlux",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 3.88,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiCarrierSmoothFlux.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiCarrierSmoothHeatBound",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 5.41,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiCarrierSmoothHeatBound.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiCarrierSmoothReflection",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 4.8,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiCarrierSmoothReflection.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiCarrierSmoothExcision",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 5.7,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiCarrierSmoothExcision.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiEtaSmoothSource",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 4.09,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiEtaSmoothSource.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiGammaShift",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 5.91,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiGammaShift.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    }
+  ],
+  "external_cache_digest": "7b9a9ebc52832db137c902660f0d8d60b3431bfe830065b04a8b3497543a9ce9",
+  "attempts": [
+    {
+      "module": "RiemannGaussian.SuzukiCarrierFinitePoles",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 4.59,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiCarrierFinitePoles.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiCarrierFiniteContour",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 3.57,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiCarrierFiniteContour.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiEtaCarrier",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 3.57,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiEtaCarrier.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiCarrierFiniteGram",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 3.08,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiCarrierFiniteGram.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiEtaExtendedCarrier",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 3.27,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiEtaExtendedCarrier.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiEtaCarrierLimit",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 3.69,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiEtaCarrierLimit.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.EtaDyadicPhaseBounds",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 6.84,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.EtaDyadicPhaseBounds.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiCarrierRealBoundary",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 3.67,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiCarrierRealBoundary.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiEtaExtendedLimit",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 2.96,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiEtaExtendedLimit.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiEtaPhaseEnergy",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 5.62,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiEtaPhaseEnergy.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiCarrierRealContour",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 3.88,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiCarrierRealContour.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiEtaClearedDenominator",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 3.66,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiEtaClearedDenominator.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiCarrierContourStrip",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 4.81,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiCarrierContourStrip.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiEtaContourGeometry",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 4.08,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiEtaContourGeometry.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiEtaClearedPoleOrder",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 3.87,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiEtaClearedPoleOrder.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiCarrierReflectionContrast",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 3.56,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiCarrierReflectionContrast.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiCarrierParameter",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 4.26,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiCarrierParameter.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiCarrierReflectionBounds",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 5.76,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiCarrierReflectionBounds.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiReflectionWeightSector",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 8.46,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiReflectionWeightSector.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiCarrierCircleAverage",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 4.41,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiCarrierCircleAverage.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiCarrierReflectionComparison",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 4.99,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiCarrierReflectionComparison.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiCarrierProjectedStrip",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 5.12,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiCarrierProjectedStrip.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiCarrierSmooth",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 5.71,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiCarrierSmooth.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiCarrierSmoothFlux",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 3.88,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiCarrierSmoothFlux.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiCarrierSmoothHeatBound",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 5.41,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiCarrierSmoothHeatBound.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiCarrierSmoothReflection",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 4.8,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiCarrierSmoothReflection.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiCarrierSmoothExcision",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 5.7,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiCarrierSmoothExcision.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiEtaSmoothSource",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 4.09,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiEtaSmoothSource.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    },
+    {
+      "module": "RiemannGaussian.SuzukiGammaShift",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 5.91,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_lean433_replay_bbcc0615/logs/RiemannGaussian.SuzukiGammaShift.38ba3b574dad.attempt1.log",
+      "attempt": 1
+    }
+  ],
+  "resource_events": [],
+  "jobs_requested": 1,
+  "running": [],
+  "jobs_effective": 1,
+  "attempted": 29,
+  "complete": true
+}

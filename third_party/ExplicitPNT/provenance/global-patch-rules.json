@@ -1,0 +1,22 @@
+[
+  [
+    "ite_eq_left",
+    "if_pos"
+  ],
+  [
+    "ite_eq_right",
+    "if_neg"
+  ],
+  [
+    "logDeriv_fun_mul",
+    "logDeriv_mul"
+  ],
+  [
+    "logDeriv_fun_div",
+    "logDeriv_div"
+  ],
+  [
+    "logDeriv_fun_prod",
+    "logDeriv_prod"
+  ]
+]

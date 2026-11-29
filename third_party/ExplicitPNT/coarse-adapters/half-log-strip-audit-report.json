@@ -1,0 +1,9 @@
+{
+  "exit": 0,
+  "seconds": 4.177,
+  "source_sha256": "656dddcf118375f9974b8c48839372fd9162b335d1089810b8f19896bf13197b",
+  "source_unchanged": true,
+  "log": "/workspace/scratch/b91abf527ab6/pnt_coarse_contingency/logs/HalfLogStripAudit.log",
+  "axiom_probes": 14,
+  "literal_contracts": 2
+}

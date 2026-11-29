@@ -1,0 +1,11 @@
+[
+  "CoarsePNT.ZeroGap",
+  "CoarsePNT.ZeroMass",
+  "CoarsePNT.ZeroPrimitive",
+  "CoarsePNT.TrivialPrimitive",
+  "CoarsePNT.ExplicitFormula",
+  "CoarsePNT.ZeroTail",
+  "CoarsePNT.SmoothedError",
+  "CoarsePNT.HalfLogStrip",
+  "CoarsePNT.HalfLogError"
+]

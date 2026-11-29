@@ -1,0 +1,28 @@
+'RiemannGaussian.CoarsePNT.ZeroGap.nontrivialZetaZero_im_sq_gt_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RiemannGaussian.CoarsePNT.ZeroGap.nontrivialZetaZero_one_lt_abs_im' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RiemannGaussian.CoarsePNT.ZeroMass.hasSum_poisson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannGaussian.CoarsePNT.ZeroMass.poisson_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannGaussian.CoarsePNT.ZeroMass.ordinate_point_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannGaussian.CoarsePNT.ZeroMass.ordinate_mass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannGaussian.CoarsePNT.ZeroMass.ordinate_mass_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannGaussian.CoarsePNT.ZeroMass.norm_square_mass_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RiemannGaussian.CoarsePNT.ZeroMass.norm_square_mass_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannGaussian.CoarsePNT.ZeroPrimitive.norm_value_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannGaussian.CoarsePNT.ZeroPrimitive.integrable_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannGaussian.CoarsePNT.ZeroPrimitive.transform_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannGaussian.CoarsePNT.TrivialPrimitive.norm_value_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannGaussian.CoarsePNT.TrivialPrimitive.transform_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannGaussian.CoarsePNT.ExplicitFormula.prime_eq_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannGaussian.CoarsePNT.ExplicitFormula.finite_prime_explicitFormula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RiemannGaussian.CoarsePNT.ZeroTail.value_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannGaussian.CoarsePNT.SmoothedError.norm_prime_sub_main_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

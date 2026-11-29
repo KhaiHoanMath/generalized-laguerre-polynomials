@@ -1,0 +1,7 @@
+{
+  "exit_code": 0,
+  "seconds": 3.84,
+  "source_sha256": "5ff595346ecc2847bbd736a6e0d78bf854e83aa9ce86bbe032ed7661e832a08e",
+  "log_sha256": "b7fe037217adf16bbe658a4995fad597f87259c15bf95d2dc85a572b5c5aa96b",
+  "log": "/workspace/scratch/b91abf527ab6/pnt_coarse_contingency/logs/CoarseCoreAudit.log"
+}

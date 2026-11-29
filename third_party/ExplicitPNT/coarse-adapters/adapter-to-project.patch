@@ -1,0 +1,83 @@
+--- a/CoarsePNT/ZeroMass.lean
++++ b/Laguerre/CoarsePNT/ZeroMass.lean
+@@ -6,7 +6,7 @@
+ import RiemannGaussian.RosserSchoenfeldEulerConstant
+ import RiemannGaussian.RiemannXiGlobalLogDerivative
+ import RiemannGaussian.SuzukiGammaShift
+-import CoarsePNT.ZeroGap
++import Laguerre.CoarsePNT.ZeroGap
+ 
+ /-!
+ # A coarse reciprocal-square bound without finite zero certificates
+--- a/CoarsePNT/ZeroPrimitive.lean
++++ b/Laguerre/CoarsePNT/ZeroPrimitive.lean
+@@ -10,7 +10,7 @@
+ mass coefficient below is `1/16`.
+ -/
+ import RiemannGaussian.RosserSchoenfeldLaplace
+-import CoarsePNT.ZeroMass
++import Laguerre.CoarsePNT.ZeroMass
+ 
+ /-!
+ # The complete logarithmically smoothed zero sum
+--- a/CoarsePNT/TrivialPrimitive.lean
++++ b/Laguerre/CoarsePNT/TrivialPrimitive.lean
+@@ -9,7 +9,7 @@
+ chain are distinct from the sharp upstream statements. Any reciprocal-zero
+ mass coefficient below is `1/16`.
+ -/
+-import CoarsePNT.ZeroPrimitive
++import Laguerre.CoarsePNT.ZeroPrimitive
+ import RiemannGaussian.RiemannXiSuzukiWeilArchimedean
+ import Mathlib.NumberTheory.ZetaValues
+ 
+--- a/CoarsePNT/ExplicitFormula.lean
++++ b/Laguerre/CoarsePNT/ExplicitFormula.lean
+@@ -10,7 +10,7 @@
+ mass coefficient below is `1/16`.
+ -/
+ import RiemannGaussian.RosserSchoenfeldPrimePrimitive
+-import CoarsePNT.TrivialPrimitive
++import Laguerre.CoarsePNT.TrivialPrimitive
+ import RiemannGaussian.ZetaGlobalSignedBudget
+ 
+ /-!
+--- a/CoarsePNT/ZeroTail.lean
++++ b/Laguerre/CoarsePNT/ZeroTail.lean
+@@ -9,7 +9,7 @@
+ chain are distinct from the sharp upstream statements. Any reciprocal-zero
+ mass coefficient below is `1/16`.
+ -/
+-import CoarsePNT.ZeroMass
++import Laguerre.CoarsePNT.ZeroMass
+ import RiemannGaussian.ZetaGlobalSignedBudget
+ 
+ /-!
+--- a/CoarsePNT/SmoothedError.lean
++++ b/Laguerre/CoarsePNT/SmoothedError.lean
+@@ -8,8 +8,8 @@
+ explicit, so different proved margins can share this analytic argument.
+ The sharp upstream statements are unchanged.
+ -/
+-import CoarsePNT.ExplicitFormula
+-import CoarsePNT.ZeroTail
++import Laguerre.CoarsePNT.ExplicitFormula
++import Laguerre.CoarsePNT.ZeroTail
+ 
+ /-!
+ # Smoothed prime error from the coarse mass and a pointwise zero edge
+--- a/CoarsePNT/HalfLogError.lean
++++ b/Laguerre/CoarsePNT/HalfLogError.lean
+@@ -7,9 +7,9 @@
+ at RiemannGaussian commit bbcc0615a14ece5e6dcc8f80714e7a1e1cdd77b6.
+ The upstream zero-free theorem and all its assumptions are retained.
+ -/
+-import CoarsePNT.SmoothedError
+-import CoarsePNT.HalfLogStrip
+-import CoarsePNT.ZeroGap
++import Laguerre.CoarsePNT.SmoothedError
++import Laguerre.CoarsePNT.HalfLogStrip
++import Laguerre.CoarsePNT.ZeroGap
+ 
+ namespace RiemannGaussian.CoarsePNT.HalfLogError
+ noncomputable section

@@ -1,0 +1,1430 @@
+--- adapted/RiemannGaussian/EtaCurrentReturnGrowth.lean
++++ staged/RiemannGaussian/EtaCurrentReturnGrowth.lean
+@@ -144,3 +144,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/EtaCurrentEulerEstimate.lean
++++ staged/RiemannGaussian/EtaCurrentEulerEstimate.lean
+@@ -198,3 +198,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/EtaCurrentHeadMidpoint.lean
++++ staged/RiemannGaussian/EtaCurrentHeadMidpoint.lean
+@@ -189,3 +189,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/EtaOverlapWallis.lean
++++ staged/RiemannGaussian/EtaOverlapWallis.lean
+@@ -198,3 +198,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/EtaAlternatingReal.lean
++++ staged/RiemannGaussian/EtaAlternatingReal.lean
+@@ -300,3 +300,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiSuzukiPositiveCriticalStripEtaFiniteRouche.lean
++++ staged/RiemannGaussian/RiemannXiSuzukiPositiveCriticalStripEtaFiniteRouche.lean
+@@ -219,3 +219,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiSuzukiPositiveCriticalStripEtaBoundaryHeatFlux.lean
++++ staged/RiemannGaussian/RiemannXiSuzukiPositiveCriticalStripEtaBoundaryHeatFlux.lean
+@@ -382,3 +382,10 @@
+ 
+ end
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/GaussianXiLogDerivativeGrowth.lean
++++ staged/RiemannGaussian/GaussianXiLogDerivativeGrowth.lean
+@@ -1259,3 +1259,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/GaussianXiDivisorContour.lean
++++ staged/RiemannGaussian/GaussianXiDivisorContour.lean
+@@ -2311,3 +2311,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/GaussianCompletedLogDerivative.lean
++++ staged/RiemannGaussian/GaussianCompletedLogDerivative.lean
+@@ -205,3 +205,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/GaussianExplicitFormula.lean
++++ staged/RiemannGaussian/GaussianExplicitFormula.lean
+@@ -341,3 +341,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/GaussianXiGrowth.lean
++++ staged/RiemannGaussian/GaussianXiGrowth.lean
+@@ -588,3 +588,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/GaussianZetaGeometry.lean
++++ staged/RiemannGaussian/GaussianZetaGeometry.lean
+@@ -965,3 +965,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiSuzukiRealAxisCompletedLog.lean
++++ staged/RiemannGaussian/RiemannXiSuzukiRealAxisCompletedLog.lean
+@@ -340,3 +340,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/GaussianDigammaGauss.lean
++++ staged/RiemannGaussian/GaussianDigammaGauss.lean
+@@ -847,3 +847,10 @@
+     gaussianDigammaScrewTransform
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiSuzukiWeilArithmetic.lean
++++ staged/RiemannGaussian/RiemannXiSuzukiWeilArithmetic.lean
+@@ -622,3 +622,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/FiniteToEntireSeparableApproximation.lean
++++ staged/RiemannGaussian/FiniteToEntireSeparableApproximation.lean
+@@ -501,3 +501,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/FiniteHardyInnerMultiplier.lean
++++ staged/RiemannGaussian/FiniteHardyInnerMultiplier.lean
+@@ -144,3 +144,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiSuzukiCoefficientBridge.lean
++++ staged/RiemannGaussian/RiemannXiSuzukiCoefficientBridge.lean
+@@ -157,3 +157,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiResolventScrewGrowth.lean
++++ staged/RiemannGaussian/RiemannXiResolventScrewGrowth.lean
+@@ -709,3 +709,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiScrewWickBridge.lean
++++ staged/RiemannGaussian/RiemannXiScrewWickBridge.lean
+@@ -458,3 +458,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiBoundarySpatialHeat.lean
++++ staged/RiemannGaussian/RiemannXiBoundarySpatialHeat.lean
+@@ -409,3 +409,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiUpperHeightTrace.lean
++++ staged/RiemannGaussian/RiemannXiUpperHeightTrace.lean
+@@ -352,3 +352,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/FiniteToEntireProperTimeLarge.lean
++++ staged/RiemannGaussian/FiniteToEntireProperTimeLarge.lean
+@@ -587,3 +587,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/FiniteToEntireRadialShellTransport.lean
++++ staged/RiemannGaussian/FiniteToEntireRadialShellTransport.lean
+@@ -622,3 +622,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/FiniteToEntireHeatWindowRemainder.lean
++++ staged/RiemannGaussian/FiniteToEntireHeatWindowRemainder.lean
+@@ -448,3 +448,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiHyperbolicHeat.lean
++++ staged/RiemannGaussian/RiemannXiHyperbolicHeat.lean
+@@ -268,3 +268,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiHyperbolicHeatWindow.lean
++++ staged/RiemannGaussian/RiemannXiHyperbolicHeatWindow.lean
+@@ -199,3 +199,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/FiniteToEntireRadialRootCount.lean
++++ staged/RiemannGaussian/FiniteToEntireRadialRootCount.lean
+@@ -352,3 +352,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/FiniteToEntireRouche.lean
++++ staged/RiemannGaussian/FiniteToEntireRouche.lean
+@@ -183,3 +183,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiBoundaryGaussianGram.lean
++++ staged/RiemannGaussian/RiemannXiBoundaryGaussianGram.lean
+@@ -368,3 +368,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiBoundaryHeatIntegration.lean
++++ staged/RiemannGaussian/RiemannXiBoundaryHeatIntegration.lean
+@@ -209,3 +209,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiBoundaryFixedTimeHeat.lean
++++ staged/RiemannGaussian/RiemannXiBoundaryFixedTimeHeat.lean
+@@ -567,3 +567,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiBoundaryPoissonLimit.lean
++++ staged/RiemannGaussian/RiemannXiBoundaryPoissonLimit.lean
+@@ -291,3 +291,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiBoundaryBlaschkeRigidity.lean
++++ staged/RiemannGaussian/RiemannXiBoundaryBlaschkeRigidity.lean
+@@ -455,3 +455,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiCompletePhaseDispersion.lean
++++ staged/RiemannGaussian/RiemannXiCompletePhaseDispersion.lean
+@@ -284,3 +284,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiBlaschkeLogDerivativeSummability.lean
++++ staged/RiemannGaussian/RiemannXiBlaschkeLogDerivativeSummability.lean
+@@ -281,3 +281,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiHyperbolicDefectPoissonEquivalence.lean
++++ staged/RiemannGaussian/RiemannXiHyperbolicDefectPoissonEquivalence.lean
+@@ -245,3 +245,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiSpectralReflectionPairing.lean
++++ staged/RiemannGaussian/RiemannXiSpectralReflectionPairing.lean
+@@ -220,3 +220,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiBlaschkeLogDerivativeCancellation.lean
++++ staged/RiemannGaussian/RiemannXiBlaschkeLogDerivativeCancellation.lean
+@@ -285,3 +285,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiBlaschkeDerivativeVariation.lean
++++ staged/RiemannGaussian/RiemannXiBlaschkeDerivativeVariation.lean
+@@ -188,3 +188,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiHyperbolicPoissonDefect.lean
++++ staged/RiemannGaussian/RiemannXiHyperbolicPoissonDefect.lean
+@@ -328,3 +328,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiCriticalLineDeviation.lean
++++ staged/RiemannGaussian/RiemannXiCriticalLineDeviation.lean
+@@ -170,3 +170,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiHyperbolicDefectHeight.lean
++++ staged/RiemannGaussian/RiemannXiHyperbolicDefectHeight.lean
+@@ -238,3 +238,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiHyperbolicHeatAction.lean
++++ staged/RiemannGaussian/RiemannXiHyperbolicHeatAction.lean
+@@ -415,3 +415,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/GaussianXiCompleteMassFiniteness.lean
++++ staged/RiemannGaussian/GaussianXiCompleteMassFiniteness.lean
+@@ -276,3 +276,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiSuzukiSpectralSignedContourProjection.lean
++++ staged/RiemannGaussian/RiemannXiSuzukiSpectralSignedContourProjection.lean
+@@ -542,3 +542,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiSuzukiSpectralUpperContourProjection.lean
++++ staged/RiemannGaussian/RiemannXiSuzukiSpectralUpperContourProjection.lean
+@@ -575,3 +575,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiSuzukiSpectralHardyProjection.lean
++++ staged/RiemannGaussian/RiemannXiSuzukiSpectralHardyProjection.lean
+@@ -524,3 +524,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiSuzukiCarrierCayleyTimeResponseLogDefect.lean
++++ staged/RiemannGaussian/RiemannXiSuzukiCarrierCayleyTimeResponseLogDefect.lean
+@@ -731,3 +731,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiSuzukiCarrierCayleyTimeResponseCollarPositivity.lean
++++ staged/RiemannGaussian/RiemannXiSuzukiCarrierCayleyTimeResponseCollarPositivity.lean
+@@ -400,3 +400,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiSuzukiCarrierCayleyTimeResponseBoundary.lean
++++ staged/RiemannGaussian/RiemannXiSuzukiCarrierCayleyTimeResponseBoundary.lean
+@@ -240,3 +240,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiSuzukiCarrierCayleyTimeResponse.lean
++++ staged/RiemannGaussian/RiemannXiSuzukiCarrierCayleyTimeResponse.lean
+@@ -379,3 +379,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiSuzukiCarrierCayleyTimeTraceSpectral.lean
++++ staged/RiemannGaussian/RiemannXiSuzukiCarrierCayleyTimeTraceSpectral.lean
+@@ -600,3 +600,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiSuzukiCarrierCayleyTimeTrace.lean
++++ staged/RiemannGaussian/RiemannXiSuzukiCarrierCayleyTimeTrace.lean
+@@ -554,3 +554,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiSuzukiCarrierCayleyLaplaceEnergy.lean
++++ staged/RiemannGaussian/RiemannXiSuzukiCarrierCayleyLaplaceEnergy.lean
+@@ -727,3 +727,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiSuzukiCarrierCayleySpectralKernel.lean
++++ staged/RiemannGaussian/RiemannXiSuzukiCarrierCayleySpectralKernel.lean
+@@ -311,3 +311,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiSuzukiCarrierCayleyCoefficientGram.lean
++++ staged/RiemannGaussian/RiemannXiSuzukiCarrierCayleyCoefficientGram.lean
+@@ -525,3 +525,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiSuzukiCarrierCayleyNodeEnergy.lean
++++ staged/RiemannGaussian/RiemannXiSuzukiCarrierCayleyNodeEnergy.lean
+@@ -295,3 +295,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiSuzukiCarrierCayleyNodeCoefficients.lean
++++ staged/RiemannGaussian/RiemannXiSuzukiCarrierCayleyNodeCoefficients.lean
+@@ -250,3 +250,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiSuzukiCarrierCayleySynthesisOperator.lean
++++ staged/RiemannGaussian/RiemannXiSuzukiCarrierCayleySynthesisOperator.lean
+@@ -330,3 +330,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiSuzukiCarrierCayleyUnitary.lean
++++ staged/RiemannGaussian/RiemannXiSuzukiCarrierCayleyUnitary.lean
+@@ -637,3 +637,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiSuzukiCarrierNevanlinnaMeasure.lean
++++ staged/RiemannGaussian/RiemannXiSuzukiCarrierNevanlinnaMeasure.lean
+@@ -410,3 +410,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiSuzukiCarrierHerglotzAnalytic.lean
++++ staged/RiemannGaussian/RiemannXiSuzukiCarrierHerglotzAnalytic.lean
+@@ -278,3 +278,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiSuzukiCarrierArithmeticDensity.lean
++++ staged/RiemannGaussian/RiemannXiSuzukiCarrierArithmeticDensity.lean
+@@ -226,3 +226,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiSuzukiRealAxisLerchL2.lean
++++ staged/RiemannGaussian/RiemannXiSuzukiRealAxisLerchL2.lean
+@@ -494,3 +494,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiSuzukiRealAxisDigammaL2.lean
++++ staged/RiemannGaussian/RiemannXiSuzukiRealAxisDigammaL2.lean
+@@ -361,3 +361,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiSuzukiRealAxisElementaryL2.lean
++++ staged/RiemannGaussian/RiemannXiSuzukiRealAxisElementaryL2.lean
+@@ -327,3 +327,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiSuzukiZeroFunctionL2.lean
++++ staged/RiemannGaussian/RiemannXiSuzukiZeroFunctionL2.lean
+@@ -528,3 +528,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceBoundaryHeatSelectedHalfStripLimit.lean
++++ staged/RiemannGaussian/RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceBoundaryHeatSelectedHalfStripLimit.lean
+@@ -212,3 +212,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceBoundaryHeatSelectedFinite.lean
++++ staged/RiemannGaussian/RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceBoundaryHeatSelectedFinite.lean
+@@ -554,3 +554,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceBoundaryHeat.lean
++++ staged/RiemannGaussian/RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceBoundaryHeat.lean
+@@ -473,3 +473,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceHeat.lean
++++ staged/RiemannGaussian/RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceHeat.lean
+@@ -274,3 +274,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiSuzukiPositiveCriticalStripEtaDerivative.lean
++++ staged/RiemannGaussian/RiemannXiSuzukiPositiveCriticalStripEtaDerivative.lean
+@@ -232,3 +232,10 @@
+ 
+ end
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/EtaLeadingCurrentReconstruction.lean
++++ staged/RiemannGaussian/EtaLeadingCurrentReconstruction.lean
+@@ -147,3 +147,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiSuzukiPositiveCriticalStripEtaCompletedSymmetry.lean
++++ staged/RiemannGaussian/RiemannXiSuzukiPositiveCriticalStripEtaCompletedSymmetry.lean
+@@ -562,3 +562,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/EtaEnergyLeadingFluxKernel.lean
++++ staged/RiemannGaussian/EtaEnergyLeadingFluxKernel.lean
+@@ -608,3 +608,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMomentFiniteCenteredResidualFiniteWorkSharpAsymptotic.lean
++++ staged/RiemannGaussian/RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMomentFiniteCenteredResidualFiniteWorkSharpAsymptotic.lean
+@@ -1099,3 +1099,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/Hybrid/EtaSupportGapPhaseCoercivity.lean
++++ staged/RiemannGaussian/Hybrid/EtaSupportGapPhaseCoercivity.lean
+@@ -367,3 +367,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/EtaCurrentAdjacentMidpoint.lean
++++ staged/RiemannGaussian/EtaCurrentAdjacentMidpoint.lean
+@@ -78,3 +78,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/EtaMoebiusFinitePrefix.lean
++++ staged/RiemannGaussian/EtaMoebiusFinitePrefix.lean
+@@ -123,3 +123,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/EtaCurrentPrincipalDominance.lean
++++ staged/RiemannGaussian/EtaCurrentPrincipalDominance.lean
+@@ -136,3 +136,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/EtaCurrentPrincipalEndpoints.lean
++++ staged/RiemannGaussian/EtaCurrentPrincipalEndpoints.lean
+@@ -190,3 +190,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/ZetaLocalLogDerivative.lean
++++ staged/RiemannGaussian/ZetaLocalLogDerivative.lean
+@@ -212,3 +212,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/ZetaLocalJensen.lean
++++ staged/RiemannGaussian/ZetaLocalJensen.lean
+@@ -92,3 +92,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/ZetaLocalCanonical.lean
++++ staged/RiemannGaussian/ZetaLocalCanonical.lean
+@@ -125,3 +125,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/ZetaPhaseContactSparsity.lean
++++ staged/RiemannGaussian/ZetaPhaseContactSparsity.lean
+@@ -198,3 +198,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/ZetaPhaseContactCertificate.lean
++++ staged/RiemannGaussian/ZetaPhaseContactCertificate.lean
+@@ -184,3 +184,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/ZetaPhaseExactFamily.lean
++++ staged/RiemannGaussian/ZetaPhaseExactFamily.lean
+@@ -210,3 +210,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/ZetaPhaseContactJacobian.lean
++++ staged/RiemannGaussian/ZetaPhaseContactJacobian.lean
+@@ -202,3 +202,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/ZetaPhaseExactDuality.lean
++++ staged/RiemannGaussian/ZetaPhaseExactDuality.lean
+@@ -208,3 +208,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/ZetaPhaseExactPenalty.lean
++++ staged/RiemannGaussian/ZetaPhaseExactPenalty.lean
+@@ -246,3 +246,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/SuzukiCarrierFiniteContour.lean
++++ staged/RiemannGaussian/SuzukiCarrierFiniteContour.lean
+@@ -254,3 +254,10 @@
+ 
+ end
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/SuzukiCarrierFinitePoles.lean
++++ staged/RiemannGaussian/SuzukiCarrierFinitePoles.lean
+@@ -186,3 +186,10 @@
+ 
+ end
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RectangularPoleIntegral.lean
++++ staged/RiemannGaussian/RectangularPoleIntegral.lean
+@@ -262,3 +262,10 @@
+ 
+ end
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/SuzukiCarrierLocalCancellation.lean
++++ staged/RiemannGaussian/SuzukiCarrierLocalCancellation.lean
+@@ -453,3 +453,10 @@
+ 
+ end
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/ZetaMoebiusTailConvolution.lean
++++ staged/RiemannGaussian/ZetaMoebiusTailConvolution.lean
+@@ -144,3 +144,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/EtaMoebiusParityInverse.lean
++++ staged/RiemannGaussian/EtaMoebiusParityInverse.lean
+@@ -123,3 +123,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/RiemannXiSuzukiPositiveCriticalStripEtaCompletionReflectionLogSlope.lean
++++ staged/RiemannGaussian/RiemannXiSuzukiPositiveCriticalStripEtaCompletionReflectionLogSlope.lean
+@@ -423,3 +423,10 @@
+ 
+ end
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/EtaMoebiusParityRecurrence.lean
++++ staged/RiemannGaussian/EtaMoebiusParityRecurrence.lean
+@@ -116,3 +116,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/EtaMoebiusEndpointPhase.lean
++++ staged/RiemannGaussian/EtaMoebiusEndpointPhase.lean
+@@ -184,3 +184,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/ZetaLocalReciprocal.lean
++++ staged/RiemannGaussian/ZetaLocalReciprocal.lean
+@@ -171,3 +171,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/ZetaPrimeMomentBand.lean
++++ staged/RiemannGaussian/ZetaPrimeMomentBand.lean
+@@ -313,3 +313,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/SuzukiProperPrimePowerWork.lean
++++ staged/RiemannGaussian/SuzukiProperPrimePowerWork.lean
+@@ -366,3 +366,10 @@
+ 
+ end
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/ZetaAdaptiveSigned.lean
++++ staged/RiemannGaussian/ZetaAdaptiveSigned.lean
+@@ -336,3 +336,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/ZetaAdaptiveCanonical.lean
++++ staged/RiemannGaussian/ZetaAdaptiveCanonical.lean
+@@ -406,3 +406,10 @@
+ end
+ 
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/PairedEtaCompletionDomain.lean
++++ staged/RiemannGaussian/PairedEtaCompletionDomain.lean
+@@ -140,3 +140,10 @@
+ 
+ end
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/SuzukiCarrierRealBoundary.lean
++++ staged/RiemannGaussian/SuzukiCarrierRealBoundary.lean
+@@ -223,3 +223,10 @@
+ 
+ end
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/SuzukiCarrierCircleAverage.lean
++++ staged/RiemannGaussian/SuzukiCarrierCircleAverage.lean
+@@ -164,3 +164,10 @@
+ 
+ end
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/
+--- adapted/RiemannGaussian/ComplexResolventCircleAverage.lean
++++ staged/RiemannGaussian/ComplexResolventCircleAverage.lean
+@@ -95,3 +95,10 @@
+ 
+ end
+ end RiemannGaussian
++
++/-
++Porting notice: this file was adapted for Lean 4.33.1 and Mathlib 0df444a.
++The upstream copyright and license remain unchanged. The complete compatibility
++patches and original, replayed, and packaged hashes are recorded in the
++explicit-PNT vendor provenance directory. This notice changes no declaration.
++-/

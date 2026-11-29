@@ -1,0 +1,122 @@
+{
+  "RiemannGaussian.FiniteHardyInnerMultiplier": [
+    {
+      "expected_count": 1,
+      "new": "      exact eLpNorm_congr_norm_ae <| Filter.Eventually.of_forall fun x => by\n        simp",
+      "old": "      apply eLpNorm_congr_norm_ae\n      \u00b7 exact (lowerRootInnerBoundaryValue_mul_memLp p (Lp.memLp f)).aestronglyMeasurable\n      \u00b7 exact (Lp.memLp f).aestronglyMeasurable\n      \u00b7 exact Filter.Eventually.of_forall fun x => by\n          simp",
+      "reason": "Pinned Mathlib eLpNorm_congr_norm_ae requires only a.e. norm equality, so omit two additional upstream measurability arguments."
+    }
+  ],
+  "RiemannGaussian.GaussianZetaGeometry": [
+    {
+      "expected_count": 1,
+      "new": "simpa only [Function.comp_def] using hrelativeAll.subtype (fun \u03c3 => \u03c3 \u2209 targetSet)",
+      "old": "convert hrelativeAll.subtype (fun \u03c3 => \u03c3 \u2209 targetSet) using 1; rfl",
+      "reason": "Explicit function composition unfolding replaces a convert/rfl elaboration step."
+    }
+  ],
+  "RiemannGaussian.RiemannXiSuzukiCarrierCayleyUnitary": [
+    {
+      "expected_count": 1,
+      "new": "      apply eLpNorm_congr_norm_ae",
+      "old": "      apply eLpNorm_congr_norm_ae\n        (suzukiXiCarrierCayleyBoundaryCoordinate_mul_memLp\n          (Lp.memLp f)).aestronglyMeasurable\n        (Lp.memLp f).aestronglyMeasurable",
+      "reason": "Pinned eLpNorm_congr_norm_ae requires only the already supplied a.e. pointwise norm equality; omit the two extra upstream measurability arguments."
+    }
+  ],
+  "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaBoundaryHeatFlux": [
+    {
+      "expected_count": 1,
+      "new": "  have hscaled := hre.const_mul (2 * Real.pi)\n  simpa only [Function.comp_apply, Complex.ofReal_re] using hscaled",
+      "old": "  have hscaled := hre.const_mul (2 * Real.pi)\n  convert hscaled using 1\n  norm_num",
+      "reason": "Explicitly simplify the composed real-part map and real-to-complex cast; the older convert tactic leaves an equivalent neighbourhood-filter goal."
+    }
+  ],
+  "RiemannGaussian.RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMomentFiniteCenteredResidualFiniteWorkSharpAsymptotic": [
+    {
+      "expected_count": 1,
+      "new": "    simpa only [Function.comp_def, ofReal_div, ofReal_natCast, ofReal_one] using hc",
+      "old": "    convert hc using 1\n    funext N\n    simp only [Function.comp_apply, ofReal_div, ofReal_natCast]",
+      "reason": "Simplify the same real-to-complex function and constant explicitly instead of leaving an unresolved cast equality under nhds through convert."
+    },
+    {
+      "expected_count": 1,
+      "new": "    simpa only [Function.comp_def, ofReal_mul, ofReal_pow, ofReal_zero] using hc",
+      "old": "    convert hc using 1\n    funext N\n    simp only [Function.comp_apply, ofReal_mul, ofReal_pow]",
+      "reason": "Simplify the same real-to-complex function and constant explicitly instead of leaving an unresolved cast equality under nhds through convert."
+    },
+    {
+      "expected_count": 1,
+      "new": "    simpa only [Function.comp_def, ofReal_mul, ofReal_ofNat] using hc",
+      "old": "    convert hc using 1\n    funext N\n    simp only [Function.comp_apply, ofReal_mul]",
+      "reason": "Simplify the same real-to-complex function and constant explicitly instead of leaving an unresolved cast equality under nhds through convert."
+    }
+  ],
+  "RiemannGaussian.RiemannXiSuzukiRealAxisDigammaL2": [
+    {
+      "expected_count": 1,
+      "new": "memLp_two_suzukiRealAxisDigammaContribution.mul' (r := 2)\n    memLp_top_suzukiRealAxisXiZeroCarrier",
+      "old": "memLp_top_suzukiRealAxisXiZeroCarrier.fun_mul (r := 2)\n    memLp_two_suzukiRealAxisDigammaContribution",
+      "reason": "Pinned MemLp.mul' has the pointwise-product conclusion and takes the Lp factor before the bounded multiplier; use that exact old API."
+    }
+  ],
+  "RiemannGaussian.RiemannXiSuzukiRealAxisElementaryL2": [
+    {
+      "expected_count": 1,
+      "new": "(memLp_two_suzukiArithmeticPrimeContribution_ofReal t).mul' (r := 2)\n    memLp_top_suzukiRealAxisXiZeroCarrier",
+      "old": "memLp_top_suzukiRealAxisXiZeroCarrier.fun_mul (r := 2)\n    (memLp_two_suzukiArithmeticPrimeContribution_ofReal t)",
+      "reason": "Pinned MemLp.mul' has the pointwise-product conclusion and takes the Lp factor before the bounded multiplier; use that exact old API."
+    },
+    {
+      "expected_count": 1,
+      "new": "(memLp_two_suzukiArithmeticPoleContribution_ofReal t).mul' (r := 2)\n    memLp_top_suzukiRealAxisXiZeroCarrier",
+      "old": "memLp_top_suzukiRealAxisXiZeroCarrier.fun_mul (r := 2)\n    (memLp_two_suzukiArithmeticPoleContribution_ofReal t)",
+      "reason": "Pinned MemLp.mul' has the pointwise-product conclusion and takes the Lp factor before the bounded multiplier; use that exact old API."
+    }
+  ],
+  "RiemannGaussian.RiemannXiSuzukiRealAxisLerchL2": [
+    {
+      "expected_count": 1,
+      "new": "(memLp_two_suzukiRealAxisLerchContribution ht).mul' (r := 2)\n    memLp_top_suzukiRealAxisXiZeroCarrier",
+      "old": "memLp_top_suzukiRealAxisXiZeroCarrier.fun_mul (r := 2)\n    (memLp_two_suzukiRealAxisLerchContribution ht)",
+      "reason": "Pinned MemLp.mul' has the pointwise-product conclusion and takes the Lp factor before the bounded multiplier; use that exact old API."
+    }
+  ],
+  "RiemannGaussian.RiemannXiSuzukiZeroFunctionL2": [
+    {
+      "expected_count": 1,
+      "new": "hcauchy.mul' (r := 2) memLp_top_suzukiRealAxisXiZeroCarrier",
+      "old": "memLp_top_suzukiRealAxisXiZeroCarrier.fun_mul (r := 2) hcauchy",
+      "reason": "Pinned MemLp.mul' has the pointwise-product conclusion and takes the Lp factor before the bounded multiplier; use that exact old API."
+    }
+  ],
+  "RiemannGaussian.SuzukiCarrierFinitePoles": [
+    {
+      "expected_count": 3,
+      "new": "dif_pos",
+      "old": "dite_eq_left",
+      "reason": "Use pinned Lean4.33.1 Init.Core dependent-if branch lemmas dif_pos/dif_neg with the same true/false hypotheses and conclusions as the newer dite_eq_left/dite_eq_right names."
+    },
+    {
+      "expected_count": 3,
+      "new": "dif_neg",
+      "old": "dite_eq_right",
+      "reason": "Use pinned Lean4.33.1 Init.Core dependent-if branch lemmas dif_pos/dif_neg with the same true/false hypotheses and conclusions as the newer dite_eq_left/dite_eq_right names."
+    }
+  ],
+  "RiemannGaussian.ZetaLocalJensen": [
+    {
+      "expected_count": 1,
+      "new": "finsum_le_finsum' hd he hp",
+      "old": "finsum_le_finsum hd he hp",
+      "reason": "Pinned Mathlib names the identical finite-support additive monotonicity lemma finsum_le_finsum'."
+    }
+  ],
+  "RiemannGaussian.ZetaLocalReciprocal": [
+    {
+      "expected_count": 1,
+      "new": "finsum_le_finsum' hf hg hp",
+      "old": "finsum_le_finsum hf hg hp",
+      "reason": "Use the identical finite-support monotonicity statement under its pinned Mathlib apostrophe name."
+    }
+  ]
+}

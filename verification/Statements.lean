@@ -652,3 +652,112 @@ example : ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → 0 < s →
 #print axioms Laguerre.ExplicitPNTDecay.exponential_budget
 
 end ExplicitQuantitativeContracts
+
+section EffectiveTheoremOneOneContracts
+open scoped BigOperators
+
+-- The analytic divisor is the actual set of nontrivial zeta zeros, with
+-- its original multiplicities. These contracts introduce no zero-data premise.
+example (ρ : RiemannGaussian.NontrivialZetaZero) : 3 < ρ.1.im^2 :=
+  RiemannGaussian.CoarsePNT.ZeroGap.nontrivialZetaZero_im_sq_gt_three ρ
+
+example :
+    (∑' ρ : RiemannGaussian.NontrivialZetaZero,
+      (RiemannGaussian.analyticZetaZeroMultiplicity ρ : ℝ) / ‖(ρ.1 : ℂ)‖^2) <
+        (1/16 : ℝ) :=
+  RiemannGaussian.CoarsePNT.ZeroMass.norm_square_mass_lt
+
+example (ρ : RiemannGaussian.NontrivialZetaZero) :
+    ρ.1.re ≤ 1 - 1/(24*Real.log (|ρ.1.im|+22)) := by
+  simpa only [RiemannGaussian.CoarsePNT.HalfLogStrip.zeroMargin,
+    RiemannGaussian.localZetaLogHeight, abs_of_nonneg (abs_nonneg ρ.1.im)] using
+    RiemannGaussian.CoarsePNT.HalfLogError.re_le_cutoff_edge
+      (T := |ρ.1.im|) (abs_nonneg _) ρ le_rfl
+
+example {t : ℝ} (ht : 0 ≤ t) :
+    (RiemannGaussian.RosserSchoenfeldPrimePrimitive.value t : ℂ) =
+      RiemannGaussian.CoarsePNT.ExplicitFormula.spectral t :=
+  RiemannGaussian.CoarsePNT.ExplicitFormula.prime_eq_spectral ht
+
+example {x : ℝ} (hx : 1 ≤ x) :
+    ((∑ n ∈ Finset.Icc 1 ⌊x⌋₊, ArithmeticFunction.vonMangoldt n*Real.log (x/n) : ℝ) : ℂ) =
+      ((x-1-Real.log (2*Real.pi)*Real.log x : ℝ) : ℂ) -
+        RiemannGaussian.CoarsePNT.ZeroPrimitive.value (Real.log x) +
+        RiemannGaussian.CoarsePNT.TrivialPrimitive.value (Real.log x) :=
+  RiemannGaussian.CoarsePNT.ExplicitFormula.finite_prime_explicitFormula hx
+
+example {r : ℝ} (hr : 1000 ≤ r) :
+    (1/16 : ℝ)*Real.exp (-(1/10)*r) +
+      (8+(3/4)*r)*Real.exp (-(3/8)*r) + Real.exp (-r^2) ≤ 1/r^12 :=
+  CoarsePNTDecay.exponential_budget hr
+
+-- The complete numerical certificate concerns Mathlib's actual theta sum.
+-- Its only hypothesis is the displayed numerical lower bound on x.
+example {x : ℝ} (hx : Real.exp 2000000 ≤ x) :
+    |Chebyshev.theta x - x| ≤ 5 * x / (Real.log x)^2 :=
+  ExplicitPNT.theta_error hx
+
+-- The formula and its numerical exponent are checked symbolically, so
+-- verification never evaluates the enormous power of three itself.
+example (T : ℕ) : EffectiveCutoff.smallParameterCutoff T =
+    3^(max (T+1) 50000002) := rfl
+
+example (b : ℕ) : b^(max (2000000+1) 50000002) = b^50000002 :=
+  congrArg (fun k : ℕ => b^k)
+    (show max (2000000+1) 50000002 = 50000002 from max_eq_right (by omega))
+
+-- Expand both the final maximum and the actual Galois root action.
+-- There is no unproved analytic proposition or structural premise.
+example : ∀ n s : ℕ,
+    max (EffectiveCutoff.uniformIrreducibilityCutoff 2000000)
+      (max (EffectiveCutoff.primitiveCutoff 2000000)
+        (EffectiveCutoff.primitiveAlternatingCutoff 2000000)) ≤ n →
+    0 < s →
+      Irreducible (H n (s : ℚ)) ∧
+        alternatingGroup ((H n (s : ℚ)).rootSet ℂ) ≤
+          (Gal.galActionHom (H n (s : ℚ)) ℂ).range :=
+  theorem_one_one_effective_explicit
+
+example : ∀ n s : ℕ, theoremOneOneCutoff ≤ n → 0 < s →
+    (n % 4 = 2 ∨ n % 4 = 3) →
+      Irreducible (H n (s : ℚ)) ∧
+        (Gal.galActionHom (H n (s : ℚ)) ℂ).range = ⊤ :=
+  uniform_symmetric_mod_four_effective
+
+-- Both normalized Padé polynomials use exactly the same computable cutoff.
+example :
+    (∀ a b : ℕ, theoremOneOneCutoff ≤ a →
+      Irreducible (padeNumerator a b) ∧
+        alternatingGroup ((padeNumerator a b).rootSet ℂ) ≤
+          (Gal.galActionHom (padeNumerator a b) ℂ).range) ∧
+    (∀ a b : ℕ, theoremOneOneCutoff ≤ b →
+      Irreducible (padeDenominator a b) ∧
+        alternatingGroup ((padeDenominator a b).rootSet ℂ) ≤
+          (Gal.galActionHom (padeDenominator a b) ℂ).range) :=
+  padeTable_uniform_effective
+
+-- The finite reducibility search has an actual specified cutoff.
+example (n s : ℕ) : (n, s) ∈ effectiveReduciblePairs ↔
+    0 < n ∧ 0 < s ∧ ¬Irreducible (H n (s : ℚ)) :=
+  mem_effectiveReduciblePairs n s
+
+#print axioms RiemannGaussian.CoarsePNT.ZeroGap.nontrivialZetaZero_im_sq_gt_three
+#print axioms RiemannGaussian.CoarsePNT.ZeroMass.norm_square_mass_lt
+#print axioms RiemannGaussian.CoarsePNT.HalfLogStrip.margin_lt_one_sub_re
+#print axioms RiemannGaussian.CoarsePNT.ExplicitFormula.prime_eq_spectral
+#print axioms RiemannGaussian.CoarsePNT.HalfLogError.norm_prime_sub_main_lt
+#print axioms Laguerre.CoarsePNTDecay.exponential_budget
+#print axioms Laguerre.ExplicitPNT.smoothed_error
+#print axioms Laguerre.ExplicitPNT.psi_error
+#print axioms Laguerre.ExplicitPNT.theta_error
+#print axioms Laguerre.EffectiveCutoff.uniformFrom_explicit_of_theta
+#print axioms Laguerre.theoremOneOneCutoff
+#print axioms Laguerre.theorem_one_one_effective
+#print axioms Laguerre.theorem_one_one_effective_explicit
+#print axioms Laguerre.uniform_irreducibility_effective
+#print axioms Laguerre.padeTable_uniform_effective
+#print axioms Laguerre.uniform_symmetric_mod_four_effective
+#print axioms Laguerre.effectiveReduciblePairs
+#print axioms Laguerre.mem_effectiveReduciblePairs
+
+end EffectiveTheoremOneOneContracts

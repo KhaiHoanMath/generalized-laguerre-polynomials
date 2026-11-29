@@ -1,0 +1,325 @@
+{
+  "schema": "separate-coarse-pnt-adapters-v2",
+  "repository": "dbsanfte/RiemannGaussian",
+  "commit": "bbcc0615a14ece5e6dcc8f80714e7a1e1cdd77b6",
+  "license": "Apache-2.0; original notices retained in every adapter",
+  "scope": "Nine separately named project adaptations. The excluded sharp upstream theorem files remain unchanged.",
+  "modules": {
+    "ZeroGap": {
+      "module": "CoarsePNT.ZeroGap",
+      "path": "CoarsePNT/ZeroGap.lean",
+      "namespace": "RiemannGaussian.CoarsePNT.ZeroGap",
+      "upstream_origins": [
+        {
+          "module": "RiemannGaussian.ZetaCenteredEulerZeroFree",
+          "path": "RiemannGaussian/ZetaCenteredEulerZeroFree.lean",
+          "git_blob": "1ee63a74db60f9b7eb1a9ce35cdfa09c64762db5",
+          "sha256": "17f12a48b6f9e5e9cf2509ee40e52f9e5adc5b5feafcfc061e91cdb310d8a648",
+          "bytes": 6856
+        }
+      ],
+      "adapted_sha256": "c088c34361e32328eca0650e18792e3c976aa55d16fe509441d778a8123cba6c",
+      "adapted_bytes": 5007,
+      "adaptation": "Extract only the elementary genuine-zero ordinate-square > 3 proof and its absolute-ordinate corollary, importing EtaCenteredEulerExpansion directly. The stronger later zero-free-region proof is excluded.",
+      "baseline_diff_sha256": "27a5abda98a9c33ad49f6fee387d7754b7856ab72308f1f4a810a86f62ae0e8c",
+      "isolated_compile": {
+        "module": "CoarsePNT.ZeroGap",
+        "exit": 0,
+        "seconds": 7.48,
+        "source_sha256": "c088c34361e32328eca0650e18792e3c976aa55d16fe509441d778a8123cba6c",
+        "log": "/workspace/scratch/b91abf527ab6/pnt_coarse_contingency/logs/ZeroGap.log",
+        "olean_sha256": "8745e3fe31287e3716059536d019334b9595daad06c8a89586f4af6cf3d22c8d",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "ZeroMass": {
+      "module": "CoarsePNT.ZeroMass",
+      "path": "CoarsePNT/ZeroMass.lean",
+      "namespace": "RiemannGaussian.CoarsePNT.ZeroMass",
+      "upstream_origins": [
+        {
+          "module": "RiemannGaussian.RosserSchoenfeldZeroMass",
+          "path": "RiemannGaussian/RosserSchoenfeldZeroMass.lean",
+          "git_blob": "6d93407e1c9d2fe9883d97734c513d7c21dd45cc",
+          "sha256": "4cad12d3c182be8be8b2f478bad1751a8d4a872bf5d8f97e0fe5525404c50c7d",
+          "bytes": 8446
+        }
+      ],
+      "adapted_sha256": "3d543e447fdfd3071122413854cf8f96a691931b472b7b645bfd318308664a84",
+      "adapted_bytes": 7256,
+      "adaptation": "Retain the exact xi/Poisson identities and actual nontrivial zeros with their analytic multiplicities. Replace height-14/54 inputs by ZeroGap, compare reciprocal ordinate squares with 4/3 times the Poisson weight, and prove the strict full mass bound < 1/16. Use the direct complex norm-square identity in the two norm comparisons.",
+      "baseline_diff_sha256": "5ddbaaff8e41ff6bbca9edca20f0d9fa4cf86ed709daeafe3e6580e98f1e6578",
+      "isolated_compile": {
+        "module": "CoarsePNT.ZeroMass",
+        "exit": 0,
+        "seconds": 5.05,
+        "source_sha256": "3d543e447fdfd3071122413854cf8f96a691931b472b7b645bfd318308664a84",
+        "log": "/workspace/scratch/b91abf527ab6/pnt_coarse_contingency/logs/ZeroMass.log",
+        "olean_sha256": "a988413b661e5ce6d1b17ddf191179e0d058d5a302ff9c44835134a7beed26bf",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "ZeroPrimitive": {
+      "module": "CoarsePNT.ZeroPrimitive",
+      "path": "CoarsePNT/ZeroPrimitive.lean",
+      "namespace": "RiemannGaussian.CoarsePNT.ZeroPrimitive",
+      "upstream_origins": [
+        {
+          "module": "RiemannGaussian.RosserSchoenfeldZeroPrimitive",
+          "path": "RiemannGaussian/RosserSchoenfeldZeroPrimitive.lean",
+          "git_blob": "3b32b7ff976d9be602da176fb42ab85274ec1cc0",
+          "sha256": "a1462ac8e96e5e1ecb63011a61d18c204f13a471567cfabd8e4d0a9b93392ced",
+          "bytes": 11061
+        }
+      ],
+      "adapted_sha256": "3f973e2cd4f65ea092db83b6815f4d824625b754272dacf528bc8a69881b5777",
+      "adapted_bytes": 11237,
+      "adaptation": "Retain the atom, complete zero sum and exact Laplace transform. Use the separately proved coarse mass and 1/16 in norm/integrability majorants. A convert proof uses an explicit all-goals rfl/ring branch for Lean 4.33.1.",
+      "baseline_diff_sha256": "99af6341d837b6bc56e247436a6ef1f1b435df3997d9333be8aed47c6ea7d961",
+      "isolated_compile": {
+        "module": "CoarsePNT.ZeroPrimitive",
+        "exit_code": 0,
+        "seconds": 5.254,
+        "source_sha256": "3f973e2cd4f65ea092db83b6815f4d824625b754272dacf528bc8a69881b5777",
+        "source_unchanged": true,
+        "log": "/workspace/scratch/b91abf527ab6/pnt_coarse_contingency/logs/ZeroPrimitive.log",
+        "olean_sha256": "ea9f7a6d81273f83037c1fb0bfa5d20d807c4b707151edc07f80d8be55e6dbbe",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "TrivialPrimitive": {
+      "module": "CoarsePNT.TrivialPrimitive",
+      "path": "CoarsePNT/TrivialPrimitive.lean",
+      "namespace": "RiemannGaussian.CoarsePNT.TrivialPrimitive",
+      "upstream_origins": [
+        {
+          "module": "RiemannGaussian.RosserSchoenfeldTrivialPrimitive",
+          "path": "RiemannGaussian/RosserSchoenfeldTrivialPrimitive.lean",
+          "git_blob": "a055174095f28c55b1fb3187e81f17676db3d053",
+          "sha256": "e13f382e94e2ae00fa95aebba4b0896595ea1c3ceff24630357e059f336fa6eb",
+          "bytes": 7566
+        }
+      ],
+      "adapted_sha256": "ff742090df1418ae8db2042b9a753163e6a29709337d477148e3e64512f69d5a",
+      "adapted_bytes": 7758,
+      "adaptation": "Use the separate zero-atom and transform names; retain the original trivial-zero functions, constants and conclusions.",
+      "baseline_diff_sha256": "6be6b41bda6eb900bc00a1082a910f692b79315591450332c9e31a299aba8687",
+      "isolated_compile": {
+        "module": "CoarsePNT.TrivialPrimitive",
+        "exit_code": 0,
+        "seconds": 5.145,
+        "source_sha256": "ff742090df1418ae8db2042b9a753163e6a29709337d477148e3e64512f69d5a",
+        "source_unchanged": true,
+        "log": "/workspace/scratch/b91abf527ab6/pnt_coarse_contingency/logs/TrivialPrimitive.log",
+        "olean_sha256": "e9667b6842041b8d18f67387c67b5e2d5f4e2b9853118360a9ae06a9af0defd4",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "ExplicitFormula": {
+      "module": "CoarsePNT.ExplicitFormula",
+      "path": "CoarsePNT/ExplicitFormula.lean",
+      "namespace": "RiemannGaussian.CoarsePNT.ExplicitFormula",
+      "upstream_origins": [
+        {
+          "module": "RiemannGaussian.RosserSchoenfeldExplicitFormula",
+          "path": "RiemannGaussian/RosserSchoenfeldExplicitFormula.lean",
+          "git_blob": "46f0ca3aa3cc562f160d461484bb1d2d9918ceb6",
+          "sha256": "7df489138000328a7521ae9460c133be7cd1dbcb7e0e97b55b66a484aba832f4",
+          "bytes": 12137
+        }
+      ],
+      "adapted_sha256": "d02caab4f0982e5cc3ef50dd62553efc4970ae86a585297d4d2a003947e98041",
+      "adapted_bytes": 12187,
+      "adaptation": "Use the separate zero and trivial primitives while retaining the literal upstream von-Mangoldt prime primitive and exact spectral/Laplace identities. Only quantitative mass coefficients change to 1/16.",
+      "baseline_diff_sha256": "f9f7c83ccdab929f8eb9352ea1a2e2ab6f078a487bdcaf7e84d1cf130b6a4cef",
+      "isolated_compile": {
+        "module": "CoarsePNT.ExplicitFormula",
+        "exit_code": 0,
+        "seconds": 5.337,
+        "source_sha256": "d02caab4f0982e5cc3ef50dd62553efc4970ae86a585297d4d2a003947e98041",
+        "source_unchanged": true,
+        "log": "/workspace/scratch/b91abf527ab6/pnt_coarse_contingency/logs/ExplicitFormula.log",
+        "olean_sha256": "368c8467b8ee11ef2336c7aa518c89606fe7a26fde79864379f8913c12bcadda",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "ZeroTail": {
+      "module": "CoarsePNT.ZeroTail",
+      "path": "CoarsePNT/ZeroTail.lean",
+      "namespace": "RiemannGaussian.CoarsePNT.ZeroTail",
+      "upstream_origins": [
+        {
+          "module": "RiemannGaussian.RosserSchoenfeldZeroTail",
+          "path": "RiemannGaussian/RosserSchoenfeldZeroTail.lean",
+          "git_blob": "bf5e334c9d648a59d999139a86db9ce23efe0c94",
+          "sha256": "89745e8670ba13399b6f8dca2971aa8896974caa43dbbc5e1136b3dbf59011b1",
+          "bytes": 5509
+        }
+      ],
+      "adapted_sha256": "ea906e5bb993a7d476533123419f9928ab68d80dbbd6ffb2e8300c2b59fa7526",
+      "adapted_bytes": 5714,
+      "adaptation": "Use the separate full-mass summability theorem; retain the actual complete high-zero tail and the unchanged (8 + 2 log T) / T estimate.",
+      "baseline_diff_sha256": "6266fa51dc097b15106d3d53a4dd591cf6204fc23ececd7e5fb4bf0dfbaf7b1c",
+      "isolated_compile": {
+        "module": "CoarsePNT.ZeroTail",
+        "exit_code": 0,
+        "seconds": 6.276,
+        "source_sha256": "ea906e5bb993a7d476533123419f9928ab68d80dbbd6ffb2e8300c2b59fa7526",
+        "source_unchanged": true,
+        "log": "/workspace/scratch/b91abf527ab6/pnt_coarse_contingency/logs/ZeroTail.log",
+        "olean_sha256": "4699cb84c8ba37196ba41b32efc5f5f3333c29e9c251d72702791c102bc71073",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "SmoothedError": {
+      "module": "CoarsePNT.SmoothedError",
+      "path": "CoarsePNT/SmoothedError.lean",
+      "namespace": "RiemannGaussian.CoarsePNT.SmoothedError",
+      "upstream_origins": [
+        {
+          "module": "RiemannGaussian.RosserSchoenfeldSmoothedError",
+          "path": "RiemannGaussian/RosserSchoenfeldSmoothedError.lean",
+          "git_blob": "61a286b83c8d7e47c695af54e821c86aa42b697d",
+          "sha256": "f35750025731ae4c901e525a672411af2df14c90b959f27699ed54058cfb06b2",
+          "bytes": 5622
+        }
+      ],
+      "adapted_sha256": "65b443d45482e92fa409c15ecfc7af0ae8616ea9ea336d61bb82ed0ae6ba1394",
+      "adapted_bytes": 4957,
+      "adaptation": "Expose the precise pointwise cutoff zero-edge bound as an explicit hypothesis. Retain the complete zero series and high-zero tail, with the separately proved 1/16 mass coefficient.",
+      "baseline_diff_sha256": "983470ea5a75e73d39d264f29f93ab6cda92c2412ee36f4eabaccae619af51d0",
+      "isolated_compile": {
+        "module": "CoarsePNT.SmoothedError",
+        "exit_code": 0,
+        "seconds": 3.705,
+        "source_sha256": "65b443d45482e92fa409c15ecfc7af0ae8616ea9ea336d61bb82ed0ae6ba1394",
+        "source_unchanged": true,
+        "log": "/workspace/scratch/b91abf527ab6/pnt_coarse_contingency/logs/SmoothedError.log",
+        "olean_sha256": "35e53381bb2d77924c136c84bbc86e2fc5139aa782344a90a5858549d3335a27",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "HalfLogStrip": {
+      "module": "CoarsePNT.HalfLogStrip",
+      "path": "CoarsePNT/HalfLogStrip.lean",
+      "namespace": "RiemannGaussian.CoarsePNT.HalfLogStrip",
+      "upstream_origins": [
+        {
+          "module": "RiemannGaussian.ZetaHalfLogZeroFree",
+          "path": "RiemannGaussian/ZetaHalfLogZeroFree.lean",
+          "git_blob": "548c5b71b6fcc5c712ed465d1a02dad4893ee8cb",
+          "sha256": "6efbf23c8f1caeddeb869dff7b42a7d3f94987a132353e6361aa6996afb2b5b9",
+          "bytes": 10104
+        },
+        {
+          "module": "RiemannGaussian.ZetaStechkinZeroFree",
+          "path": "RiemannGaussian/ZetaStechkinZeroFree.lean",
+          "git_blob": "091ddd1bea808c5d3c7fc64e9d942cb87ed3c494",
+          "sha256": "6beec878705678040a1075883b74e149817c1a007eedba7733608e654cb320bf",
+          "bytes": 11423
+        },
+        {
+          "module": "RiemannGaussian.ZetaPhaseExactZeroBound",
+          "path": "RiemannGaussian/ZetaPhaseExactZeroBound.lean",
+          "git_blob": "cc7c74290c0e7fd4e59d7b25189c72383ecec847",
+          "sha256": "fc224a35aa5d9571da2d25328d7aeb471d6c7a413e37c9ce6801317ad18c8601",
+          "bytes": 19284
+        }
+      ],
+      "adapted_sha256": "094ff9b3034bc1ae351a82caded78797dbd0a2c39d468421f5976334973eb15b",
+      "adapted_bytes": 11553,
+      "adaptation": "Extract the actual half-logarithm strip proof from ZetaHalfLogZeroFree, the classical three-frequency family/kernel/weight bound from ZetaStechkinZeroFree, and only the elementary 3 < localZetaLogHeight proof from ZetaPhaseExactZeroBound. The distinct namespace retains the original actual zero and multiplicity types; no optimized phase comparison or division certificate is imported.",
+      "baseline_diff_sha256": "be6bb580ab6899104e6cc8254c459a6aa7654935549a280a51f1e77a1d51e4da",
+      "isolated_compile": {
+        "module": "CoarsePNT.HalfLogStrip",
+        "exit": 0,
+        "seconds": 13.958,
+        "source_sha256": "094ff9b3034bc1ae351a82caded78797dbd0a2c39d468421f5976334973eb15b",
+        "source_unchanged": true,
+        "log": "/workspace/scratch/b91abf527ab6/pnt_coarse_contingency/logs/HalfLogStrip.log",
+        "command": [
+          "/workspace/scratch/b91abf527ab6/tooling/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "-M4800",
+          "--root=/workspace/scratch/b91abf527ab6/pnt_coarse_contingency",
+          "-o",
+          "/workspace/scratch/b91abf527ab6/pnt_coarse_contingency/build/lib/lean/CoarsePNT/HalfLogStrip.olean",
+          "/workspace/scratch/b91abf527ab6/pnt_coarse_contingency/CoarsePNT/HalfLogStrip.lean"
+        ],
+        "olean_sha256": "01c6202ccea07a27507781f9e67cdd1813617b380f7048edcd61bcecb9e044c5",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "HalfLogError": {
+      "module": "CoarsePNT.HalfLogError",
+      "path": "CoarsePNT/HalfLogError.lean",
+      "namespace": "RiemannGaussian.CoarsePNT.HalfLogError",
+      "upstream_origins": [
+        {
+          "module": "RiemannGaussian.RosserSchoenfeldSmoothedError",
+          "path": "RiemannGaussian/RosserSchoenfeldSmoothedError.lean",
+          "git_blob": "61a286b83c8d7e47c695af54e821c86aa42b697d",
+          "sha256": "f35750025731ae4c901e525a672411af2df14c90b959f27699ed54058cfb06b2",
+          "bytes": 5622
+        },
+        {
+          "module": "RiemannGaussian.RosserSchoenfeldSmoothingBudget",
+          "path": "RiemannGaussian/RosserSchoenfeldSmoothingBudget.lean",
+          "git_blob": "5f0f35ccced471e8bf13e5a723164e59bcdffbed",
+          "sha256": "3004458d5b7f27500e1254c650bfb43dcba894da06a1b51669b1c24ea0ed95bc",
+          "bytes": 4910
+        }
+      ],
+      "adapted_sha256": "9dec8f8f878182ea04aa7654724e925cb81cea3e71dafc604a062fb012d03153",
+      "adapted_bytes": 3318,
+      "adaptation": "New wrapper applying the generic coarse SmoothedError to the separately extracted actual HalfLogStrip and ZeroGap. Prove the explicit cutoff exp(3r/8) and its margin >= (1/10)/r for r >= 1000. The listed upstream sources identify the cutoff-edge and smoothing pattern, not a claim of byte-identical copying.",
+      "baseline_diff_sha256": "fb45807444720d86a18793b792c9fa2de1ffdf9533599385bacb675f5092e97c",
+      "isolated_compile": {
+        "exit_code": 0,
+        "seconds": 5.413769721984863,
+        "source_sha256": "9dec8f8f878182ea04aa7654724e925cb81cea3e71dafc604a062fb012d03153",
+        "log": "/workspace/scratch/b91abf527ab6/pnt_coarse_contingency/logs/HalfLogError.log",
+        "olean_sha256": "0229ef83028e75e48885f0d22cb7ba25e01fc1a0ba461ea3baa0a971af88ba88",
+        "olean_bytes": 313992,
+        "output_hash_record": "Recorded from the unchanged successful build output before project promotion; output mtime precedes the original successful build report.",
+        "module": "CoarsePNT.HalfLogError",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "vendor_selection": {
+    "module_count": 635,
+    "namespace": "RiemannGaussian",
+    "pristine_bytes": 8915382,
+    "LeanCert_modules": 0,
+    "roots_sha256": "eb2bdb6dd159d28106e0a9ff4936c06096d541fa58d60938b9f8869550f9770c",
+    "closure_sha256": "a2fa8e782dd14ec99f88fb4e94e50a86510aa412709dd1d4d20f040fbb3f7863",
+    "staged_manifest_sha256": "0f7ad0976c4404340323a961c5dbeeababf1e8660934cbe8e29554ba08957ca4"
+  },
+  "validation": {
+    "all_nine_adapters_compiled": true,
+    "first_seven_literal_and_axiom_audit": {
+      "exit_code": 0,
+      "seconds": 3.84,
+      "source_sha256": "5ff595346ecc2847bbd736a6e0d78bf854e83aa9ce86bbe032ed7661e832a08e",
+      "log_sha256": "b7fe037217adf16bbe658a4995fad597f87259c15bf95d2dc85a572b5c5aa96b",
+      "log": "/workspace/scratch/b91abf527ab6/pnt_coarse_contingency/logs/CoarseCoreAudit.log"
+    },
+    "half_log_strip_literal_and_axiom_audit": {
+      "exit": 0,
+      "seconds": 4.177,
+      "source_sha256": "656dddcf118375f9974b8c48839372fd9162b335d1089810b8f19896bf13197b",
+      "source_unchanged": true,
+      "log": "/workspace/scratch/b91abf527ab6/pnt_coarse_contingency/logs/HalfLogStripAudit.log",
+      "axiom_probes": 14,
+      "literal_contracts": 2
+    },
+    "normal_consuming_project_gate": "Required after module/import relocation; not replaced by these scratch compilation records."
+  },
+  "integration": {
+    "planned_module_relocation": "CoarsePNT.* -> Laguerre.CoarsePNT.*",
+    "namespace_unchanged": "RiemannGaussian.CoarsePNT",
+    "final_relocated_hashes": "Recorded separately by the consuming project before its normal build and transitive axiom gate."
+  },
+  "generator_sha256": "3684d87cdb6a986080950a5fc35cce194b65a19f8bda0f43ce23687b85396213"
+}

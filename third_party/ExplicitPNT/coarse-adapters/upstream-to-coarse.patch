@@ -1,0 +1,1045 @@
+--- RiemannGaussian/ZetaCenteredEulerZeroFree.lean
++++ CoarsePNT/ZeroGap.lean
+@@ -4,22 +4,18 @@
+ Authors: David Sanftenberg
+ -/
+ import RiemannGaussian.EtaCenteredEulerExpansion
+-import RiemannGaussian.ZetaHalfLogZeroFree
+ 
+ /-!
+-# Low-height zero exclusion from the centered Euler eta expansion
++# Elementary low-height exclusion for the coarse prime-error chain
+ 
+-The actual eta function cannot vanish when its complex Euler center dominates
+-the independently bounded remainder. Squaring this comparison gives an
+-explicit polynomial region. Reflection then excludes every nontrivial zeta
+-zero with squared ordinate at most three, and removes the height restriction
+-from the previously proved reciprocal-logarithm edge strip.
+-
+-This is an unconditional partial zero exclusion, not a proof of RH or a claim
+-of a new best classical zero-free region.
++This separate namespace extracts only the elementary centered-Euler argument
++from `ZetaCenteredEulerZeroFree` at RiemannGaussian commit
++bbcc0615a14ece5e6dcc8f80714e7a1e1cdd77b6. It imports no phase optimizer or
++finite zero certificate. The actual zero type and the proved inequality
++`3 < im(rho)^2` are unchanged.
+ -/
+ 
+-namespace RiemannGaussian
++namespace RiemannGaussian.CoarsePNT.ZeroGap
+ noncomputable section
+ open Complex
+ open scoped Classical
+@@ -103,40 +99,12 @@
+     simpa only [NontrivialZetaZero.conjugatePartner_coe, Complex.sub_im,
+       Complex.one_im, Complex.conj_im, zero_sub, neg_neg] using h
+ 
+-/-- The previous edge estimate's height-one premise now follows from the
+-actual zero equation, with no finite numerical zero certificate. -/
++/-- Every actual nontrivial zero has absolute ordinate above one,
++without a finite numerical zero certificate. -/
+ theorem nontrivialZetaZero_one_lt_abs_im (rho : NontrivialZetaZero) :
+     1 < |rho.1.im| := by
+   have h := nontrivialZetaZero_im_sq_gt_three rho
+   nlinarith [sq_abs rho.1.im, abs_nonneg rho.1.im]
+ 
+-/-- Literal zeta is nonzero throughout the positive half-plane at squared
+-ordinate at most three, away from its pole. -/
+-theorem riemannZeta_ne_zero_of_im_sq_le_three {s : ℂ} (hs : 0 < s.re)
+-    (hs1 : s ≠ 1) (ht : s.im ^ 2 ≤ 3) : riemannZeta s ≠ 0 := by
+-  intro hz
+-  have hpole : riemannZeta₁ s = 0 := by rw [riemannZeta₁_eq_sub_one_mul hs1, hz, mul_zero]
+-  let rho : NontrivialZetaZero := ⟨s, isNontrivialZetaZero_of_poleRemoved_eq_zero hs hpole⟩
+-  exact (not_le_of_gt (nontrivialZetaZero_im_sq_gt_three rho)) ht
+-
+-/-- The reciprocal-logarithm edge exclusion now holds for every genuine
+-nontrivial zero, without an ordinate restriction. -/
+-theorem nontrivialZetaZero_mem_half_log_strip_all_heights (rho : NontrivialZetaZero) :
+-    rho.1.re ∈ Set.Ioo (zetaHalfLogZeroMargin rho.1.im) (1 - zetaHalfLogZeroMargin rho.1.im) :=
+-  nontrivialZetaZero_mem_half_log_strip rho (nontrivialZetaZero_one_lt_abs_im rho).le
+-
+-/-- Literal zeta nonvanishing on the wider closed right edge at every
+-ordinate. The pole is excluded explicitly from the analytic domain. -/
+-theorem riemannZeta_ne_zero_of_half_log_margin_all_heights {s : ℂ} (hs1 : s ≠ 1)
+-    (hs : 1 - zetaHalfLogZeroMargin s.im ≤ s.re) : riemannZeta s ≠ 0 := by
+-  intro hz
+-  have hspos : 0 < s.re := by linarith [zetaHalfLogZeroMargin_lt s.im]
+-  have hpole : riemannZeta₁ s = 0 := by rw [riemannZeta₁_eq_sub_one_mul hs1, hz, mul_zero]
+-  let rho : NontrivialZetaZero :=
+-    ⟨s, isNontrivialZetaZero_of_poleRemoved_eq_zero hspos hpole⟩
+-  have h := (nontrivialZetaZero_mem_half_log_strip_all_heights rho).2
+-  change s.re < 1 - zetaHalfLogZeroMargin s.im at h
+-  linarith
+-
+ end
+-end RiemannGaussian
++end RiemannGaussian.CoarsePNT.ZeroGap
+--- RiemannGaussian/RosserSchoenfeldZeroMass.lean
++++ CoarsePNT/ZeroMass.lean
+@@ -6,27 +6,20 @@
+ import RiemannGaussian.RosserSchoenfeldEulerConstant
+ import RiemannGaussian.RiemannXiGlobalLogDerivative
+ import RiemannGaussian.SuzukiGammaShift
+-import RiemannGaussian.ZetaFirstZeroCompleteness
+-import RiemannGaussian.ZetaElevenZeroCompleteness
++import CoarsePNT.ZeroGap
+ 
+ /-!
+-# The classical reciprocal-square sum over all nontrivial zeros
++# A coarse reciprocal-square bound without finite zero certificates
+ 
+-The complete xi logarithmic-derivative identity evaluates the positive
+-reflected Poisson mass at one. The proved critical-line verification through
+-height 54 and the absence of zeros through height 14 compare this exact
+-mass with the full inverse-square ordinate sum. This yields the classical
+-0.0463 constant, with every analytic multiplicity and both ordinate signs.
++This separate proof chain retains the exact reflected Poisson identity from
++David Sanftenberg's pinned proof. The elementary bound `3 < im(rho)^2`
++replaces every use of the height-fourteen and height-fifty-four certificates.
++The resulting bound is `1/16`; the sharp upstream `0.0463` theorem is unchanged.
+ 
+-The norm-square version is the m=1 constant of Rosser (1941), Lemma 17,
+-used for instance in Helfgott, arXiv:1312.7748, Appendix A, (A.4).
+-The proof here obtains the stronger ordinate-square bound from the repo's
+-proved global expansion and finite verification; it assumes no zero table,
+-RH, prime-count bound or short-prime supply.
+ -/
+ 
+ open Complex Filter Topology
+-namespace RiemannGaussian.RosserSchoenfeldZeroMass
++namespace RiemannGaussian.CoarsePNT.ZeroMass
+ noncomputable section
+ open RosserSchoenfeldEulerConstant
+ 
+@@ -47,10 +40,10 @@
+     filter_upwards [(Complex.isOpen_re_gt 0).mem_nhds (show 0 < (1 : ℂ).re by norm_num)] with s hs
+     exact xi_factor hs
+   rw [(logDeriv_congr_nhds he).eq_of_nhds,
+-    logDeriv_fun_mul (f := fun s : ℂ => -s * Complex.Gammaℝ s) (g := riemannZeta₁) (1 : ℂ) (by simp [Complex.Gammaℝ_one]) (by simp)
++    logDeriv_mul (f := fun s : ℂ => -s * Complex.Gammaℝ s) (g := riemannZeta₁) (1 : ℂ) (by simp [Complex.Gammaℝ_one]) (by simp)
+       ((differentiableAt_id.neg).mul (differentiableAt_Gammaℝ_of_re_pos (by norm_num)))
+       (differentiable_riemannZeta₁ 1),
+-    logDeriv_fun_mul (f := fun s : ℂ => -s) (g := Complex.Gammaℝ) (1 : ℂ) (by norm_num) (by simp [Complex.Gammaℝ_one])
++    logDeriv_mul (f := fun s : ℂ => -s) (g := Complex.Gammaℝ) (1 : ℂ) (by norm_num) (by simp [Complex.Gammaℝ_one])
+       (by fun_prop) (differentiableAt_Gammaℝ_of_re_pos (by norm_num)),
+     logDeriv_Gammaℝ (by norm_num)]
+   rw [Complex.digamma_one_half]
+@@ -84,8 +77,7 @@
+     1 / (1 + ρ.1.im ^ 2) ≤ poisson ρ := by
+   have hb0 := NontrivialZetaZero.zero_lt_re ρ
+   have hb1 := NontrivialZetaZero.re_lt_one ρ
+-  have hy := ZetaFirstZeroCompleteness.no_zero_through_fourteen ρ
+-  have hsq : 196 < ρ.1.im ^ 2 := by nlinarith [sq_abs ρ.1.im]
++  have hsq := CoarsePNT.ZeroGap.nontrivialZetaZero_im_sq_gt_three ρ
+   have ha : (1 - ρ.1.re) / (1 + ρ.1.im ^ 2) ≤
+       (1 - ρ.1.re) / ((1 - ρ.1.re)^2 + ρ.1.im^2) :=
+     div_le_div_of_nonneg_left (by linarith) (by nlinarith) (by nlinarith)
+@@ -98,36 +90,25 @@
+         (1 - ρ.1.re) / (1 + ρ.1.im ^ 2) + ρ.1.re / (1 + ρ.1.im ^ 2) := by ring
+     _ ≤ poisson ρ := hh
+ 
+-/-- Low zeros are critical; above the verified window the ordinate pays the
+-full discrepancy from the reciprocal square. -/
++/-- The elementary low-height exclusion pays the coarse comparison. -/
+ theorem ordinate_point_le (ρ : NontrivialZetaZero) :
+-    1 / ρ.1.im ^ 2 ≤ (785 / 784 : ℝ) * poisson ρ := by
+-  have hy := ZetaFirstZeroCompleteness.no_zero_through_fourteen ρ
+-  have hsq : 196 < ρ.1.im ^ 2 := by nlinarith [sq_abs ρ.1.im]
+-  by_cases hlow : |ρ.1.im| ≤ 54
+-  · have hb := ZetaElevenZeroCompleteness.critical_line_through_fiftyFour ρ hlow
+-    have he : poisson ρ = 1 / (1 / 4 + ρ.1.im^2) := by
+-      norm_num [poisson, hb]
+-      ring
+-    rw [he, mul_one_div]
+-    apply (div_le_div_iff₀ (by linarith) (by linarith)).mpr
+-    nlinarith
+-  · have hh : 54 < |ρ.1.im| := lt_of_not_ge hlow
+-    have hs : 2916 < ρ.1.im^2 := by nlinarith [sq_abs ρ.1.im]
+-    apply le_trans _ (mul_le_mul_of_nonneg_left (poisson_lower ρ) (by norm_num : (0 : ℝ) ≤ 785 / 784))
+-    rw [mul_one_div]
+-    apply (div_le_div_iff₀ (by linarith) (by linarith)).mpr
+-    nlinarith
++    1 / ρ.1.im ^ 2 ≤ (4 / 3 : ℝ) * poisson ρ := by
++  have hsq := CoarsePNT.ZeroGap.nontrivialZetaZero_im_sq_gt_three ρ
++  apply le_trans _ (mul_le_mul_of_nonneg_left (poisson_lower ρ)
++    (by norm_num : (0 : ℝ) ≤ 4 / 3))
++  rw [mul_one_div]
++  apply (div_le_div_iff₀ (by linarith) (by linarith)).mpr
++  nlinarith
+ 
+ /-- Summability and a bound for the complete inverse-square ordinate mass. -/
+ theorem ordinate_mass_le :
+     Summable (fun ρ : NontrivialZetaZero => (analyticZetaZeroMultiplicity ρ : ℝ) / ρ.1.im^2) ∧
+     (∑' ρ : NontrivialZetaZero, (analyticZetaZeroMultiplicity ρ : ℝ) / ρ.1.im^2) ≤
+-      (785 / 784 : ℝ) * massConstant := by
+-  have hs := hasSum_poisson.summable.mul_left (785 / 784 : ℝ)
++      (4 / 3 : ℝ) * massConstant := by
++  have hs := hasSum_poisson.summable.mul_left (4 / 3 : ℝ)
+   have hpoint (ρ : NontrivialZetaZero) :
+       (analyticZetaZeroMultiplicity ρ : ℝ) / ρ.1.im^2 ≤
+-        (785 / 784 : ℝ) * ((analyticZetaZeroMultiplicity ρ : ℝ) * poisson ρ) := by
++        (4 / 3 : ℝ) * ((analyticZetaZeroMultiplicity ρ : ℝ) * poisson ρ) := by
+     have hh := mul_le_mul_of_nonneg_left (ordinate_point_le ρ)
+       (Nat.cast_nonneg (analyticZetaZeroMultiplicity ρ))
+     simpa only [mul_one_div, mul_left_comm] using hh
+@@ -136,11 +117,11 @@
+   have hh := hsum.tsum_le_tsum hpoint hs
+   simpa only [tsum_mul_left, hasSum_poisson.tsum_eq] using hh
+ 
+-/-- The complete inverse-square ordinate sum is strictly below 0.0463,
++/-- The complete inverse-square ordinate sum is strictly below `1/16`,
+ with analytic multiplicities and both signs of the ordinate. -/
+ theorem ordinate_mass_lt :
+     (∑' ρ : NontrivialZetaZero, (analyticZetaZeroMultiplicity ρ : ℝ) / ρ.1.im^2) <
+-      (463 / 10000 : ℝ) := by
++      (1 / 16 : ℝ) := by
+   linarith [ordinate_mass_le.2, mass_constant_upper]
+ 
+ /-- The complete reciprocal norm-square mass is summable. -/
+@@ -149,26 +130,26 @@
+       (analyticZetaZeroMultiplicity ρ : ℝ) / ‖(ρ.1 : ℂ)‖^2) := by
+   apply Summable.of_nonneg_of_le (fun ρ => by positivity) _ ordinate_mass_le.1
+   intro ρ
+-  have hy := ZetaFirstZeroCompleteness.no_zero_through_fourteen ρ
+-  have hs : 0 < ρ.1.im^2 := by nlinarith [sq_abs ρ.1.im]
++  have hs : 0 < ρ.1.im^2 := lt_trans (by norm_num)
++    (CoarsePNT.ZeroGap.nontrivialZetaZero_im_sq_gt_three ρ)
+   have hn : ρ.1.im^2 ≤ ‖(ρ.1 : ℂ)‖^2 := by
+-    nlinarith [Complex.abs_im_le_norm (ρ.1 : ℂ), sq_abs ρ.1.im,
+-      norm_nonneg (ρ.1 : ℂ)]
++    rw [Complex.sq_norm, Complex.normSq_apply]
++    nlinarith [sq_nonneg ρ.1.re]
+   exact div_le_div_of_nonneg_left (Nat.cast_nonneg _) hs hn
+ 
+-/-- Rosser's reciprocal-square constant for the actual full zeta divisor. -/
++/-- The coarse reciprocal-square constant for the actual full zeta divisor. -/
+ theorem norm_square_mass_lt :
+     (∑' ρ : NontrivialZetaZero, (analyticZetaZeroMultiplicity ρ : ℝ) / ‖(ρ.1 : ℂ)‖^2) <
+-      (463 / 10000 : ℝ) := by
++      (1 / 16 : ℝ) := by
+   apply lt_of_le_of_lt (norm_square_mass_summable.tsum_le_tsum _ ordinate_mass_le.1)
+     ordinate_mass_lt
+   intro ρ
+-  have hy := ZetaFirstZeroCompleteness.no_zero_through_fourteen ρ
+-  have hs : 0 < ρ.1.im^2 := by nlinarith [sq_abs ρ.1.im]
++  have hs : 0 < ρ.1.im^2 := lt_trans (by norm_num)
++    (CoarsePNT.ZeroGap.nontrivialZetaZero_im_sq_gt_three ρ)
+   have hn : ρ.1.im^2 ≤ ‖(ρ.1 : ℂ)‖^2 := by
+-    nlinarith [Complex.abs_im_le_norm (ρ.1 : ℂ), sq_abs ρ.1.im,
+-      norm_nonneg (ρ.1 : ℂ)]
++    rw [Complex.sq_norm, Complex.normSq_apply]
++    nlinarith [sq_nonneg ρ.1.re]
+   exact div_le_div_of_nonneg_left (Nat.cast_nonneg _) hs hn
+ 
+ end
+-end RiemannGaussian.RosserSchoenfeldZeroMass
++end RiemannGaussian.CoarsePNT.ZeroMass
+--- RiemannGaussian/RosserSchoenfeldZeroPrimitive.lean
++++ CoarsePNT/ZeroPrimitive.lean
+@@ -3,8 +3,14 @@
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: David Sanftenberg
+ -/
++/-
++Separate coarse-mass proof chain, adapted from RiemannGaussian commit
++bbcc0615a14ece5e6dcc8f80714e7a1e1cdd77b6. The namespace and dependency
++chain are distinct from the sharp upstream statements. Any reciprocal-zero
++mass coefficient below is `1/16`.
++-/
+ import RiemannGaussian.RosserSchoenfeldLaplace
+-import RiemannGaussian.RosserSchoenfeldZeroMass
++import CoarsePNT.ZeroMass
+ 
+ /-!
+ # The complete logarithmically smoothed zero sum
+@@ -15,7 +21,7 @@
+ one-sided Laplace transform is the full xi logarithmic-derivative difference.
+ -/
+ 
+-namespace RiemannGaussian.RosserSchoenfeldZeroPrimitive
++namespace RiemannGaussian.CoarsePNT.ZeroPrimitive
+ noncomputable section
+ open Complex Filter MeasureTheory Set
+ open scoped Topology
+@@ -84,13 +90,12 @@
+   rw [term, norm_mul, Complex.norm_natCast]
+   have hh := mul_le_mul_of_nonneg_left (norm_atom_le (NontrivialZetaZero.re_lt_one ρ).le ht)
+     (Nat.cast_nonneg (analyticZetaZeroMultiplicity ρ))
+-  convert hh using 1
+-  first | rfl | ring
++  convert hh using 1 <;> (first | rfl | ring)
+ 
+ /-- The complete complex zero primitive is absolutely summable. -/
+ theorem summable_norm_term {t : ℝ} (ht : 0 ≤ t) :
+     Summable (fun ρ : NontrivialZetaZero => ‖term ρ t‖) := by
+-  exact (RosserSchoenfeldZeroMass.norm_square_mass_summable.mul_left (Real.exp t+1)).of_nonneg_of_le
++  exact (CoarsePNT.ZeroMass.norm_square_mass_summable.mul_left (Real.exp t+1)).of_nonneg_of_le
+     (fun _ => norm_nonneg _) (fun ρ => norm_term_le ρ ht)
+ 
+ /-- The complete zero primitive is summable as a complex series. -/
+@@ -99,11 +104,11 @@
+ 
+ /-- A global evaluated bound for the complete primitive at every nonnegative time. -/
+ theorem norm_value_lt {t : ℝ} (ht : 0 ≤ t) :
+-    ‖value t‖ < (463/10000 : ℝ)*(Real.exp t+1) := by
++    ‖value t‖ < (1/16 : ℝ)*(Real.exp t+1) := by
+   have hh := (summable_norm_term ht).tsum_le_tsum (fun ρ => norm_term_le ρ ht)
+-    (RosserSchoenfeldZeroMass.norm_square_mass_summable.mul_left (Real.exp t+1))
++    (CoarsePNT.ZeroMass.norm_square_mass_summable.mul_left (Real.exp t+1))
+   rw [tsum_mul_left] at hh
+-  have hb := mul_lt_mul_of_pos_left RosserSchoenfeldZeroMass.norm_square_mass_lt
++  have hb := mul_lt_mul_of_pos_left CoarsePNT.ZeroMass.norm_square_mass_lt
+     (show 0 < Real.exp t+1 by positivity)
+   exact ((norm_tsum_le_tsum_norm (summable_norm_term ht)).trans hh).trans_lt
+     (by simpa [mul_comm] using hb)
+@@ -113,7 +118,7 @@
+   intro t ht
+   have hc : ContinuousOn value (Ioo 0 (t+1)) := by
+     apply continuousOn_tsum (fun ρ => (show Continuous (term ρ) by unfold term atom; fun_prop).continuousOn)
+-      (RosserSchoenfeldZeroMass.norm_square_mass_summable.mul_left (Real.exp (t+1)+1))
++      (CoarsePNT.ZeroMass.norm_square_mass_summable.mul_left (Real.exp (t+1)+1))
+     intro ρ x hx
+     apply (norm_term_le ρ hx.1.le).trans
+     apply mul_le_mul_of_nonneg_right _ (by positivity)
+@@ -168,7 +173,7 @@
+ theorem summable_integral_norm {s : ℂ} (hs : 1 < s.re) :
+     Summable (fun ρ : NontrivialZetaZero =>
+       ∫ t : ℝ in Ioi 0, ‖Complex.exp (-s*t)*term ρ t‖) := by
+-  apply (RosserSchoenfeldZeroMass.norm_square_mass_summable.mul_left
++  apply (CoarsePNT.ZeroMass.norm_square_mass_summable.mul_left
+     (∫ t : ℝ in Ioi 0, damping s t)).of_nonneg_of_le
+   · intro ρ
+     exact integral_nonneg (fun _ => norm_nonneg _)
+@@ -184,7 +189,7 @@
+ /-- The complete zero primitive has a genuinely integrable Laplace kernel. -/
+ theorem integrable_value {s : ℂ} (hs : 1 < s.re) :
+     IntegrableOn (fun t : ℝ => Complex.exp (-s*t)*value t) (Ioi 0) := by
+-  apply ((integrable_damping hs).mul_const (463/10000 : ℝ)).mono'
++  apply ((integrable_damping hs).mul_const (1/16 : ℝ)).mono'
+   · exact ((show Continuous (fun t : ℝ => Complex.exp (-s*t)) by fun_prop).continuousOn.mul
+       continuousOn_value).aestronglyMeasurable measurableSet_Ioi
+   · filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
+@@ -192,9 +197,9 @@
+     simp only [Complex.mul_re, Complex.neg_re, Complex.ofReal_re,
+       Complex.ofReal_im, mul_zero, sub_zero]
+     calc
+-      _ ≤ Real.exp (-s.re*t)*((463/10000 : ℝ)*(Real.exp t+1)) :=
++      _ ≤ Real.exp (-s.re*t)*((1/16 : ℝ)*(Real.exp t+1)) :=
+         mul_le_mul_of_nonneg_left (norm_value_lt ht.le).le (Real.exp_nonneg _)
+-      _ = (Real.exp (-s.re*t)*(Real.exp t+1))*(463/10000) := by ring
++      _ = (Real.exp (-s.re*t)*(Real.exp t+1))*(1/16) := by ring
+       _ = _ := by rw [damping_eq]
+ 
+ private lemma integral_term {s : ℂ} (hs : 1 < s.re) (ρ : NontrivialZetaZero) :
+@@ -242,4 +247,4 @@
+   rw [(hasSum_zetaLogDerivDifference hxi (by simp [riemannXi_zero])).tsum_eq]
+ 
+ end
+-end RiemannGaussian.RosserSchoenfeldZeroPrimitive
++end RiemannGaussian.CoarsePNT.ZeroPrimitive
+--- RiemannGaussian/RosserSchoenfeldTrivialPrimitive.lean
++++ CoarsePNT/TrivialPrimitive.lean
+@@ -3,7 +3,13 @@
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: David Sanftenberg
+ -/
+-import RiemannGaussian.RosserSchoenfeldZeroPrimitive
++/-
++Separate coarse-mass proof chain, adapted from RiemannGaussian commit
++bbcc0615a14ece5e6dcc8f80714e7a1e1cdd77b6. The namespace and dependency
++chain are distinct from the sharp upstream statements. Any reciprocal-zero
++mass coefficient below is `1/16`.
++-/
++import CoarsePNT.ZeroPrimitive
+ import RiemannGaussian.RiemannXiSuzukiWeilArchimedean
+ import Mathlib.NumberTheory.ZetaValues
+ 
+@@ -15,7 +21,7 @@
+ entire gamma correction in the smoothed prime explicit formula.
+ -/
+ 
+-namespace RiemannGaussian.RosserSchoenfeldTrivialPrimitive
++namespace RiemannGaussian.CoarsePNT.TrivialPrimitive
+ noncomputable section
+ open Complex Filter MeasureTheory Set
+ open scoped Topology
+@@ -72,8 +78,8 @@
+ @[simp] theorem value_zero : value 0 = 0 := by simp [value, term]
+ 
+ private theorem term_eq_neg_atom (n : ℕ) (t : ℝ) :
+-    term n t = -RosserSchoenfeldZeroPrimitive.atom (-2*((n : ℂ)+1)) t := by
+-  unfold term RosserSchoenfeldZeroPrimitive.atom
++    term n t = -CoarsePNT.ZeroPrimitive.atom (-2*((n : ℂ)+1)) t := by
++  unfold term CoarsePNT.ZeroPrimitive.atom
+   push_cast
+   ring
+ 
+@@ -81,7 +87,7 @@
+ theorem integrable_term {s : ℂ} (hs : 0 < s.re) (n : ℕ) :
+     IntegrableOn (fun t : ℝ => Complex.exp (-s*t)*term n t) (Ioi 0) := by
+   have hz : (-2*((n : ℂ)+1)).re < s.re := by simp; nlinarith [Nat.cast_nonneg (α := ℝ) n]
+-  have hh := (RosserSchoenfeldZeroPrimitive.integrable_atom hs hz).neg
++  have hh := (CoarsePNT.ZeroPrimitive.integrable_atom hs hz).neg
+   apply hh.congr
+   filter_upwards with t
+   simp only [term_eq_neg_atom, mul_neg, Pi.neg_apply]
+@@ -128,8 +134,8 @@
+   have hsum : (n : ℂ)+(1+s/2) ≠ 0 := ne_zero_of_re_pos (by simp; positivity)
+   have hsum2 : 2+s+(n : ℂ)*2 ≠ 0 := ne_zero_of_re_pos (by simp; positivity)
+   simp only [term_eq_neg_atom, mul_neg, integral_neg]
+-  change -transform s (RosserSchoenfeldZeroPrimitive.atom (-2*((n : ℂ)+1))) = _
+-  rw [RosserSchoenfeldZeroPrimitive.transform_atom hs hz hz0]
++  change -transform s (CoarsePNT.ZeroPrimitive.atom (-2*((n : ℂ)+1))) = _
++  rw [CoarsePNT.ZeroPrimitive.transform_atom hs hz hz0]
+   unfold suzukiWeilDigammaDifferenceSummand
+   rw [show s-(-2*((n : ℂ)+1)) = 2*((n : ℂ)+(1+s/2)) by ring]
+   field_simp
+@@ -155,4 +161,4 @@
+   rw [hd.tsum_eq, Complex.digamma_one, sub_neg_eq_add]
+ 
+ end
+-end RiemannGaussian.RosserSchoenfeldTrivialPrimitive
++end RiemannGaussian.CoarsePNT.TrivialPrimitive
+--- RiemannGaussian/RosserSchoenfeldExplicitFormula.lean
++++ CoarsePNT/ExplicitFormula.lean
+@@ -3,8 +3,14 @@
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: David Sanftenberg
+ -/
++/-
++Separate coarse-mass proof chain, adapted from RiemannGaussian commit
++bbcc0615a14ece5e6dcc8f80714e7a1e1cdd77b6. The namespace and dependency
++chain are distinct from the sharp upstream statements. Any reciprocal-zero
++mass coefficient below is `1/16`.
++-/
+ import RiemannGaussian.RosserSchoenfeldPrimePrimitive
+-import RiemannGaussian.RosserSchoenfeldTrivialPrimitive
++import CoarsePNT.TrivialPrimitive
+ import RiemannGaussian.ZetaGlobalSignedBudget
+ 
+ /-!
+@@ -16,7 +22,7 @@
+ assuming a contour remainder, prime-error estimate or zero table.
+ -/
+ 
+-namespace RiemannGaussian.RosserSchoenfeldExplicitFormula
++namespace RiemannGaussian.CoarsePNT.ExplicitFormula
+ noncomputable section
+ open Complex Filter MeasureTheory Set
+ open scoped Topology
+@@ -28,7 +34,7 @@
+ 
+ /-- The complete spectral expression retains every zero and correction. -/
+ def spectral (t : ℝ) : ℂ :=
+-  mainTerm t-RosserSchoenfeldZeroPrimitive.value t+RosserSchoenfeldTrivialPrimitive.value t
++  mainTerm t-CoarsePNT.ZeroPrimitive.value t+CoarsePNT.TrivialPrimitive.value t
+ 
+ private lemma integrable_one {s : ℂ} (hs : 0 < s.re) :
+     IntegrableOn (fun t : ℝ => Complex.exp (-s*t)) (Ioi 0) := by
+@@ -97,14 +103,14 @@
+     have hh : logDeriv riemannXi (1-(1 : ℂ)) = -logDeriv riemannXi 1 := by
+       simp only [logDeriv_apply, deriv_riemannXi_one_sub, riemannXi_one_sub, neg_div]
+     simpa only [sub_self] using hh
+-  rw [he, RosserSchoenfeldZeroMass.xi_log_one]
++  rw [he, CoarsePNT.ZeroMass.xi_log_one]
+   ring
+ 
+ /-- Integrability of the complete spectral expression, with no omitted tail. -/
+ theorem integrable_spectral {s : ℂ} (hs : 1 < s.re) :
+     IntegrableOn (fun t : ℝ => Complex.exp (-s*t)*spectral t) (Ioi 0) := by
+-  have hh := ((integrable_mainTerm hs).sub (RosserSchoenfeldZeroPrimitive.integrable_value hs)).add
+-    (RosserSchoenfeldTrivialPrimitive.integrable_value (by linarith : 0 < s.re))
++  have hh := ((integrable_mainTerm hs).sub (CoarsePNT.ZeroPrimitive.integrable_value hs)).add
++    (CoarsePNT.TrivialPrimitive.integrable_value (by linarith : 0 < s.re))
+   apply hh.congr
+   filter_upwards with t
+   dsimp only [spectral, Pi.sub_apply, Pi.add_apply]
+@@ -127,24 +133,24 @@
+     simpa only [add_comm, inv_div] using Complex.digamma_apply_add_one (s/2) hnot
+   have he : (fun t : ℝ => Complex.exp (-s*t)*spectral t) =
+       (fun t : ℝ => Complex.exp (-s*t)*mainTerm t-
+-        Complex.exp (-s*t)*RosserSchoenfeldZeroPrimitive.value t+
+-        Complex.exp (-s*t)*RosserSchoenfeldTrivialPrimitive.value t) := by
++        Complex.exp (-s*t)*CoarsePNT.ZeroPrimitive.value t+
++        Complex.exp (-s*t)*CoarsePNT.TrivialPrimitive.value t) := by
+     funext t
+     unfold spectral
+     ring
+   have hi : IntegrableOn (fun t : ℝ => Complex.exp (-s*t)*mainTerm t-
+-      Complex.exp (-s*t)*RosserSchoenfeldZeroPrimitive.value t) (Ioi 0) := by
+-    apply ((integrable_mainTerm hs).sub (RosserSchoenfeldZeroPrimitive.integrable_value hs)).congr
++      Complex.exp (-s*t)*CoarsePNT.ZeroPrimitive.value t) (Ioi 0) := by
++    apply ((integrable_mainTerm hs).sub (CoarsePNT.ZeroPrimitive.integrable_value hs)).congr
+     filter_upwards with t
+     rfl
+   rw [transform, he, integral_add
+       hi
+-      (RosserSchoenfeldTrivialPrimitive.integrable_value (s := s) (by linarith)),
+-    integral_sub (integrable_mainTerm hs) (RosserSchoenfeldZeroPrimitive.integrable_value hs)]
+-  change transform s mainTerm-transform s RosserSchoenfeldZeroPrimitive.value+
+-    transform s RosserSchoenfeldTrivialPrimitive.value = _
+-  rw [transform_mainTerm hs, RosserSchoenfeldZeroPrimitive.transform_value hs,
+-    RosserSchoenfeldTrivialPrimitive.transform_value (by linarith), xi_log_zero, hshift]
++      (CoarsePNT.TrivialPrimitive.integrable_value (s := s) (by linarith)),
++    integral_sub (integrable_mainTerm hs) (CoarsePNT.ZeroPrimitive.integrable_value hs)]
++  change transform s mainTerm-transform s CoarsePNT.ZeroPrimitive.value+
++    transform s CoarsePNT.TrivialPrimitive.value = _
++  rw [transform_mainTerm hs, CoarsePNT.ZeroPrimitive.transform_value hs,
++    CoarsePNT.TrivialPrimitive.transform_value (by linarith), xi_log_zero, hshift]
+   have hxi : logDeriv riemannXi s = logDeriv riemannZeta s+
+       (1/(s-1)+(1/s-Complex.log Real.pi/2+Complex.digamma (s/2)/2)) := by
+     linear_combination hg
+@@ -155,8 +161,8 @@
+ /-- Continuity of the complete spectral side on positive logarithmic time. -/
+ theorem continuousOn_spectral : ContinuousOn spectral (Ioi 0) :=
+   (((show Continuous mainTerm by unfold mainTerm; fun_prop).continuousOn.sub
+-    RosserSchoenfeldZeroPrimitive.continuousOn_value).add
+-      (RosserSchoenfeldTrivialPrimitive.continuousOn_value.mono Ioi_subset_Ici_self))
++    CoarsePNT.ZeroPrimitive.continuousOn_value).add
++      (CoarsePNT.TrivialPrimitive.continuousOn_value.mono Ioi_subset_Ici_self))
+ 
+ /-- The unconditional smoothed explicit formula for the literal finite prime sum. -/
+ theorem prime_eq_spectral {t : ℝ} (ht : 0 ≤ t) :
+@@ -188,19 +194,19 @@
+ The exact signed zero expansion is retained separately in `prime_eq_spectral`. -/
+ theorem norm_prime_sub_main_lt {t : ℝ} (ht : 0 ≤ t) :
+     ‖(RosserSchoenfeldPrimePrimitive.value t : ℂ)-mainTerm t‖ <
+-      (463/10000 : ℝ)*(Real.exp t+1)+Real.pi^2/24 := by
++      (1/16 : ℝ)*(Real.exp t+1)+Real.pi^2/24 := by
+   have he : (RosserSchoenfeldPrimePrimitive.value t : ℂ)-mainTerm t =
+-      -RosserSchoenfeldZeroPrimitive.value t+RosserSchoenfeldTrivialPrimitive.value t := by
++      -CoarsePNT.ZeroPrimitive.value t+CoarsePNT.TrivialPrimitive.value t := by
+     rw [prime_eq_spectral ht]
+     unfold spectral
+     ring
+   rw [he]
+   calc
+-    _ ≤ ‖RosserSchoenfeldZeroPrimitive.value t‖+‖RosserSchoenfeldTrivialPrimitive.value t‖ := by
++    _ ≤ ‖CoarsePNT.ZeroPrimitive.value t‖+‖CoarsePNT.TrivialPrimitive.value t‖ := by
+       simpa only [norm_neg] using norm_add_le
+-        (-RosserSchoenfeldZeroPrimitive.value t) (RosserSchoenfeldTrivialPrimitive.value t)
+-    _ < _ := add_lt_add_of_lt_of_le (RosserSchoenfeldZeroPrimitive.norm_value_lt ht)
+-      (RosserSchoenfeldTrivialPrimitive.norm_value_le ht)
++        (-CoarsePNT.ZeroPrimitive.value t) (CoarsePNT.TrivialPrimitive.value t)
++    _ < _ := add_lt_add_of_lt_of_le (CoarsePNT.ZeroPrimitive.norm_value_lt ht)
++      (CoarsePNT.TrivialPrimitive.norm_value_le ht)
+ 
+ /-- The elementary contribution in the usual real normalization. -/
+ theorem mainTerm_eq (t : ℝ) : mainTerm t =
+@@ -226,8 +232,8 @@
+ theorem finite_prime_explicitFormula {x : ℝ} (hx : 1 ≤ x) :
+     ((∑ n ∈ Finset.Icc 1 ⌊x⌋₊, ArithmeticFunction.vonMangoldt n*Real.log (x/n) : ℝ) : ℂ) =
+       ((x-1-Real.log (2*Real.pi)*Real.log x : ℝ) : ℂ)-
+-        RosserSchoenfeldZeroPrimitive.value (Real.log x)+
+-        RosserSchoenfeldTrivialPrimitive.value (Real.log x) := by
++        CoarsePNT.ZeroPrimitive.value (Real.log x)+
++        CoarsePNT.TrivialPrimitive.value (Real.log x) := by
+   have hx0 : 0 < x := by linarith
+   have hh := prime_eq_spectral (Real.log_nonneg hx)
+   simpa only [value_log_eq hx0, spectral, mainTerm_eq, Real.exp_log hx0] using hh
+@@ -236,11 +242,11 @@
+ theorem abs_finite_prime_sub_main_lt {x : ℝ} (hx : 1 ≤ x) :
+     |(∑ n ∈ Finset.Icc 1 ⌊x⌋₊, ArithmeticFunction.vonMangoldt n*Real.log (x/n))-
+       (x-1-Real.log (2*Real.pi)*Real.log x)| <
+-        (463/10000 : ℝ)*(x+1)+Real.pi^2/24 := by
++        (1/16 : ℝ)*(x+1)+Real.pi^2/24 := by
+   have hx0 : 0 < x := by linarith
+   have hh := norm_prime_sub_main_lt (Real.log_nonneg hx)
+   simpa only [value_log_eq hx0, mainTerm_eq, Real.exp_log hx0, ← Complex.ofReal_sub,
+     Complex.norm_real, Real.norm_eq_abs] using hh
+ 
+ end
+-end RiemannGaussian.RosserSchoenfeldExplicitFormula
++end RiemannGaussian.CoarsePNT.ExplicitFormula
+--- RiemannGaussian/RosserSchoenfeldZeroTail.lean
++++ CoarsePNT/ZeroTail.lean
+@@ -3,7 +3,13 @@
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: David Sanftenberg
+ -/
+-import RiemannGaussian.RosserSchoenfeldZeroMass
++/-
++Separate coarse-mass proof chain, adapted from RiemannGaussian commit
++bbcc0615a14ece5e6dcc8f80714e7a1e1cdd77b6. The namespace and dependency
++chain are distinct from the sharp upstream statements. Any reciprocal-zero
++mass coefficient below is `1/16`.
++-/
++import CoarsePNT.ZeroMass
+ import RiemannGaussian.ZetaGlobalSignedBudget
+ 
+ /-!
+@@ -15,7 +21,7 @@
+ unproved zero-count estimate is assumed.
+ -/
+ 
+-namespace RiemannGaussian.RosserSchoenfeldZeroTail
++namespace RiemannGaussian.CoarsePNT.ZeroTail
+ noncomputable section
+ open Complex
+ open scoped Classical
+@@ -34,7 +40,7 @@
+ 
+ /-- The tail has genuine absolute convergence. -/
+ theorem summable_term (T : ℝ) : Summable (term T) := by
+-  apply RosserSchoenfeldZeroMass.norm_square_mass_summable.of_nonneg_of_le (term_nonneg T)
++  apply CoarsePNT.ZeroMass.norm_square_mass_summable.of_nonneg_of_le (term_nonneg T)
+   intro ρ
+   unfold term
+   split_ifs
+@@ -73,10 +79,10 @@
+   by_cases hρ : T ≤ |ρ.1.im|
+   · have hh := mul_le_mul_of_nonneg_left (point_comparison hT ρ hρ)
+       (Nat.cast_nonneg (analyticZetaZeroMultiplicity ρ) : (0 : ℝ) ≤ analyticZetaZeroMultiplicity ρ)
+-    simp only [term, ite_eq_left hρ, zetaGlobalPoissonSummand, Complex.ofReal_re,
++    simp only [term, if_pos hρ, zetaGlobalPoissonSummand, Complex.ofReal_re,
+       Complex.normSq_apply, Complex.sub_re, Complex.sub_im, Complex.ofReal_im, zero_sub]
+     convert! hh using 1 <;> ring
+-  · rw [term, ite_eq_right hρ]
++  · rw [term, if_neg hρ]
+     exact mul_nonneg (by positivity) (zetaGlobalPoissonSummand_nonneg (by simpa using (show 1 ≤ T by linarith)) ρ)
+ 
+ /-- An explicit upper bound for the complete xi Poisson mass on the real axis. -/
+@@ -119,4 +125,4 @@
+   ring
+ 
+ end
+-end RiemannGaussian.RosserSchoenfeldZeroTail
++end RiemannGaussian.CoarsePNT.ZeroTail
+--- RiemannGaussian/RosserSchoenfeldSmoothedError.lean
++++ CoarsePNT/SmoothedError.lean
+@@ -2,106 +2,101 @@
+ Copyright (c) 2026 David Sanftenberg. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: David Sanftenberg
++
++Separate coarse-mass proof chain adapted from RiemannGaussian commit
++bbcc0615a14ece5e6dcc8f80714e7a1e1cdd77b6. The actual zero-edge premise is
++explicit, so different proved margins can share this analytic argument.
++The sharp upstream statements are unchanged.
+ -/
+-import RiemannGaussian.RosserSchoenfeldExplicitFormula
+-import RiemannGaussian.RosserSchoenfeldZeroTail
+-import RiemannGaussian.RosserSchoenfeldZeroFree
++import CoarsePNT.ExplicitFormula
++import CoarsePNT.ZeroTail
+ 
+ /-!
+-# Quantitative smoothed prime error from the proved zero-free region
++# Smoothed prime error from the coarse mass and a pointwise zero edge
+ 
+-The exact prime formula is retained. Below an arbitrary height cutoff,
+-the proved signed-pole region gives exponential suppression. Above it,
+-the complete positive Poisson comparison pays every omitted zero. The
+-result has explicit constants and no unevaluated starting height.
++The arithmetic side is the original finite von-Mangoldt primitive. The
++complete zero series, analytic multiplicities, both ordinate signs, and
++the high-zero tail are all retained. This module does not assume a prime
++estimate or choose a zero-free region implicitly.
+ -/
+ 
+-namespace RiemannGaussian.RosserSchoenfeldSmoothedError
++namespace RiemannGaussian.CoarsePNT.SmoothedError
+ noncomputable section
+ open Complex
+ open scoped Classical
+ 
+-/-- Every zero below the cutoff obeys its uniform proved edge margin. -/
+-theorem re_le_cutoff_edge {T : ℝ} (hT : 0 ≤ T) (ρ : NontrivialZetaZero)
+-    (hρ : |ρ.1.im| ≤ T) : ρ.1.re ≤ 1-zetaSignedPoleZeroMargin T := by
+-  have hh : zetaSignedPoleZeroMargin T ≤ zetaSignedPoleZeroMargin ρ.1.im := by
+-    unfold zetaSignedPoleZeroMargin
+-    apply div_le_div_of_nonneg_left (by norm_num) (zetaSignedPole_denominator_pos ρ.1.im)
+-    have hl := Real.log_le_log (by positivity : 0 < |ρ.1.im|+2)
+-      (show |ρ.1.im|+2 ≤ T+2 by linarith)
+-    rw [abs_of_nonneg hT]
+-    linarith
+-  linarith [zetaSignedPole_margin_lt_one_sub_re ρ]
+-
+ private theorem norm_term_le_actual (ρ : NontrivialZetaZero) (t : ℝ) :
+-    ‖RosserSchoenfeldZeroPrimitive.term ρ t‖ ≤
++    ‖CoarsePNT.ZeroPrimitive.term ρ t‖ ≤
+       (Real.exp (ρ.1.re*t)+1)*((analyticZetaZeroMultiplicity ρ : ℝ)/‖(ρ.1 : ℂ)‖^2) := by
+   have hh := norm_sub_le (Complex.exp ((ρ.1 : ℂ)*t)) 1
+   rw [Complex.norm_exp] at hh
+   norm_num [Complex.mul_re] at hh
+-  unfold RosserSchoenfeldZeroPrimitive.term RosserSchoenfeldZeroPrimitive.atom
++  unfold CoarsePNT.ZeroPrimitive.term CoarsePNT.ZeroPrimitive.atom
+   rw [norm_mul, Complex.norm_natCast, norm_div, norm_pow]
+   have hc := mul_le_mul_of_nonneg_left
+     (div_le_div_of_nonneg_right hh (sq_nonneg ‖(ρ.1 : ℂ)‖))
+-    (Nat.cast_nonneg (analyticZetaZeroMultiplicity ρ) : (0 : ℝ) ≤ analyticZetaZeroMultiplicity ρ)
++    (Nat.cast_nonneg (analyticZetaZeroMultiplicity ρ))
+   convert! hc using 1
+   ring
+ 
+-private theorem norm_term_le_split {T t : ℝ} (hT : 0 ≤ T) (ht : 0 ≤ t)
++private theorem norm_term_le_split {T t δ : ℝ} (ht : 0 ≤ t)
++    (hedge : ∀ ρ : NontrivialZetaZero, |ρ.1.im| ≤ T → ρ.1.re ≤ 1-δ)
+     (ρ : NontrivialZetaZero) :
+-    ‖RosserSchoenfeldZeroPrimitive.term ρ t‖ ≤
+-      (Real.exp ((1-zetaSignedPoleZeroMargin T)*t)+1)*
++    ‖CoarsePNT.ZeroPrimitive.term ρ t‖ ≤
++      (Real.exp ((1-δ)*t)+1)*
+         ((analyticZetaZeroMultiplicity ρ : ℝ)/‖(ρ.1 : ℂ)‖^2)+
+-      Real.exp t*RosserSchoenfeldZeroTail.term T ρ := by
++      Real.exp t*CoarsePNT.ZeroTail.term T ρ := by
+   have hw : 0 ≤ (analyticZetaZeroMultiplicity ρ : ℝ)/‖(ρ.1 : ℂ)‖^2 := by positivity
+   by_cases hρ : T ≤ |ρ.1.im|
+-  · rw [RosserSchoenfeldZeroTail.term, ite_eq_left hρ]
+-    have hh := RosserSchoenfeldZeroPrimitive.norm_term_le ρ ht
+-    have hp := mul_nonneg (Real.exp_nonneg ((1-zetaSignedPoleZeroMargin T)*t)) hw
++  · rw [CoarsePNT.ZeroTail.term, if_pos hρ]
++    have hh := CoarsePNT.ZeroPrimitive.norm_term_le ρ ht
++    have hp := mul_nonneg (Real.exp_nonneg ((1-δ)*t)) hw
+     nlinarith only [hh, hp]
+-  · rw [RosserSchoenfeldZeroTail.term, ite_eq_right hρ, mul_zero, add_zero]
++  · rw [CoarsePNT.ZeroTail.term, if_neg hρ, mul_zero, add_zero]
+     apply (norm_term_le_actual ρ t).trans
+     apply mul_le_mul_of_nonneg_right _ hw
+     exact add_le_add (Real.exp_le_exp.mpr
+-      (mul_le_mul_of_nonneg_right (re_le_cutoff_edge hT ρ (le_of_not_ge hρ)) ht)) le_rfl
++      (mul_le_mul_of_nonneg_right (hedge ρ (le_of_not_ge hρ)) ht)) le_rfl
+ 
+-/-- The complete zero primitive has a cutoff-dependent exponential error bound. -/
+-theorem norm_zero_value_lt {T t : ℝ} (hT : 2 ≤ T) (ht : 0 ≤ t) :
+-    ‖RosserSchoenfeldZeroPrimitive.value t‖ <
+-      (463/10000 : ℝ)*(Real.exp ((1-zetaSignedPoleZeroMargin T)*t)+1)+
++/-- A complete zero-primitive estimate at any cutoff with a proved edge. -/
++theorem norm_zero_value_lt {T t δ : ℝ} (hT : 2 ≤ T) (ht : 0 ≤ t)
++    (hedge : ∀ ρ : NontrivialZetaZero, |ρ.1.im| ≤ T → ρ.1.re ≤ 1-δ) :
++    ‖CoarsePNT.ZeroPrimitive.value t‖ <
++      (1/16 : ℝ)*(Real.exp ((1-δ)*t)+1)+
+         Real.exp t*((8+2*Real.log T)/T) := by
+-  have ha := RosserSchoenfeldZeroMass.norm_square_mass_summable.mul_left
+-    (Real.exp ((1-zetaSignedPoleZeroMargin T)*t)+1)
+-  have hb := (RosserSchoenfeldZeroTail.summable_term T).mul_left (Real.exp t)
+-  have hh := (RosserSchoenfeldZeroPrimitive.summable_norm_term ht).tsum_le_tsum
+-    (norm_term_le_split (by linarith : 0 ≤ T) ht) (ha.add hb)
++  have ha := CoarsePNT.ZeroMass.norm_square_mass_summable.mul_left
++    (Real.exp ((1-δ)*t)+1)
++  have hb := (CoarsePNT.ZeroTail.summable_term T).mul_left (Real.exp t)
++  have hh := (CoarsePNT.ZeroPrimitive.summable_norm_term ht).tsum_le_tsum
++    (norm_term_le_split ht hedge) (ha.add hb)
+   rw [ha.tsum_add hb, tsum_mul_left, tsum_mul_left] at hh
+-  have ha' := mul_lt_mul_of_pos_left RosserSchoenfeldZeroMass.norm_square_mass_lt
+-    (show 0 < Real.exp ((1-zetaSignedPoleZeroMargin T)*t)+1 by positivity)
+-  have hb' := mul_le_mul_of_nonneg_left (RosserSchoenfeldZeroTail.value_le hT)
++  have ha' := mul_lt_mul_of_pos_left CoarsePNT.ZeroMass.norm_square_mass_lt
++    (show 0 < Real.exp ((1-δ)*t)+1 by positivity)
++  have hb' := mul_le_mul_of_nonneg_left (CoarsePNT.ZeroTail.value_le hT)
+     (Real.exp_nonneg t)
+-  apply ((norm_tsum_le_tsum_norm (RosserSchoenfeldZeroPrimitive.summable_norm_term ht)).trans hh).trans_lt
+-  simpa only [mul_comm, RosserSchoenfeldZeroTail.value] using add_lt_add_of_lt_of_le ha' hb'
++  apply ((norm_tsum_le_tsum_norm (CoarsePNT.ZeroPrimitive.summable_norm_term ht)).trans hh).trans_lt
++  simpa only [mul_comm, CoarsePNT.ZeroTail.value] using add_lt_add_of_lt_of_le ha' hb'
+ 
+-/-- An explicit estimate for the actual smoothed prime sum using the proved
+-zero-free edge and a fully paid complete high-zero tail. -/
+-theorem norm_prime_sub_main_lt {T t : ℝ} (hT : 2 ≤ T) (ht : 0 ≤ t) :
+-    ‖(RosserSchoenfeldPrimePrimitive.value t : ℂ)-RosserSchoenfeldExplicitFormula.mainTerm t‖ <
+-      (463/10000 : ℝ)*(Real.exp ((1-zetaSignedPoleZeroMargin T)*t)+1)+
++/-- Actual smoothed prime error, conditional only on the displayed pointwise
++zero edge. All reciprocal-zero and tail estimates are proved in this chain. -/
++theorem norm_prime_sub_main_lt {T t δ : ℝ} (hT : 2 ≤ T) (ht : 0 ≤ t)
++    (hedge : ∀ ρ : NontrivialZetaZero, |ρ.1.im| ≤ T → ρ.1.re ≤ 1-δ) :
++    ‖(RosserSchoenfeldPrimePrimitive.value t : ℂ)-CoarsePNT.ExplicitFormula.mainTerm t‖ <
++      (1/16 : ℝ)*(Real.exp ((1-δ)*t)+1)+
+         Real.exp t*((8+2*Real.log T)/T)+Real.pi^2/24 := by
+-  rw [RosserSchoenfeldExplicitFormula.prime_eq_spectral ht,
+-    RosserSchoenfeldExplicitFormula.spectral]
+-  have he : RosserSchoenfeldExplicitFormula.mainTerm t-
+-      RosserSchoenfeldZeroPrimitive.value t+RosserSchoenfeldTrivialPrimitive.value t-
+-      RosserSchoenfeldExplicitFormula.mainTerm t =
+-        -RosserSchoenfeldZeroPrimitive.value t+RosserSchoenfeldTrivialPrimitive.value t := by ring
++  rw [CoarsePNT.ExplicitFormula.prime_eq_spectral ht,
++    CoarsePNT.ExplicitFormula.spectral]
++  have he : CoarsePNT.ExplicitFormula.mainTerm t-
++      CoarsePNT.ZeroPrimitive.value t+CoarsePNT.TrivialPrimitive.value t-
++      CoarsePNT.ExplicitFormula.mainTerm t =
++        -CoarsePNT.ZeroPrimitive.value t+CoarsePNT.TrivialPrimitive.value t := by ring
+   rw [he]
+   calc
+-    _ ≤ ‖RosserSchoenfeldZeroPrimitive.value t‖+‖RosserSchoenfeldTrivialPrimitive.value t‖ := by
++    _ ≤ ‖CoarsePNT.ZeroPrimitive.value t‖+‖CoarsePNT.TrivialPrimitive.value t‖ := by
+       simpa only [norm_neg] using norm_add_le
+-        (-RosserSchoenfeldZeroPrimitive.value t) (RosserSchoenfeldTrivialPrimitive.value t)
+-    _ < _ := add_lt_add_of_lt_of_le (norm_zero_value_lt hT ht)
+-      (RosserSchoenfeldTrivialPrimitive.norm_value_le ht)
++        (-CoarsePNT.ZeroPrimitive.value t) (CoarsePNT.TrivialPrimitive.value t)
++    _ < _ := add_lt_add_of_lt_of_le (norm_zero_value_lt hT ht hedge)
++      (CoarsePNT.TrivialPrimitive.norm_value_le ht)
+ 
+ end
+-end RiemannGaussian.RosserSchoenfeldSmoothedError
++end RiemannGaussian.CoarsePNT.SmoothedError
+--- RiemannGaussian/ZetaHalfLogZeroFree.lean
++++ CoarsePNT/HalfLogStrip.lean
+@@ -2,27 +2,40 @@
+ Copyright (c) 2026 David Sanftenberg. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: David Sanftenberg
++
++Separate adapter extracted from ZetaStechkinZeroFree.lean,
++ZetaHalfLogZeroFree.lean, and the elementary logarithmic-height lemma in
++ZetaPhaseExactZeroBound.lean at RiemannGaussian commit
++bbcc0615a14ece5e6dcc8f80714e7a1e1cdd77b6. The exact original proofs are
++retained in a distinct namespace; no sharp upstream statement is changed.
+ -/
+ import RiemannGaussian.ZetaCompletionHalfLogBound
+-import RiemannGaussian.ZetaStechkinZeroFree
++import Mathlib.Analysis.Complex.ExponentialBounds
+ 
+ /-!
+-# A wider actual zero-free strip from the half-logarithm completion bound
+-
+-The new completion estimate applies to all phase families. Instantiating
+-it with the already proved classical square gives a genuine independent
+-contradiction in the closed edge region of width `1/(24*log(abs(t)+22))`.
+-The full multiplicity source and signed prime work are kept before the
+-nonnegative square supplies the arithmetic floor.
+-
+-This improves the repository's width by the factor `8/3`. It is not a
+-claim of a best classical zero-free region or a proof of RH.
++# The classical half-logarithm strip as a separate adapter
++
++Only the elementary three-height square and the general half-logarithm
++completion budget are used. This module does not import the optimized
++phase-family division certificate or any finite Hardy-sign certificate.
++The height premise remains explicit; the separate `ZeroGap` module proves
++it for every actual nontrivial zeta zero.
+ -/
+ 
+-namespace RiemannGaussian
++namespace RiemannGaussian.CoarsePNT.HalfLogStrip
+ noncomputable section
+ open Complex
+ open scoped Classical Topology
++
++/-- The exact coefficients of `2*(1+cos(t))^2`. They are used to
++prove an actual zero exclusion, without a numerical coefficient search. -/
++def zetaThreePhaseFamily (n : ℕ) : ℝ :=
++  if n = 0 then 3 else if n = 1 then 4 else if n = 2 then 1 else 0
++
++/-- The classical three-height family has nonnegative coefficients. -/
++theorem zetaThreePhaseFamily_nonneg (n : ℕ) : 0 ≤ zetaThreePhaseFamily n := by
++  unfold zetaThreePhaseFamily
++  split_ifs <;> norm_num
+ 
+ private theorem family_hasSum_mul (f : ℕ → ℝ) :
+     HasSum (fun n => zetaThreePhaseFamily n * f n) (3 * f 0 + 4 * f 1 + f 2) := by
+@@ -59,6 +72,35 @@
+   have h := (family_hasSum_mul (fun n => Real.log n)).tsum_eq
+   rw [family_log_summable.tsum_eq_zero_add] at h
+   simpa [zetaThreePhaseFamily, phaseLogFrequencyMass] using h
++
++/-- The complete kernel is an exact nonnegative square; its sign is
++proved before it is applied to any prime-power amplitude. -/
++theorem zetaThreePhaseFamily_kernel (t : ℝ) :
++    phaseContactKernel zetaThreePhaseFamily t = 2 * (1 + Real.cos t) ^ 2 := by
++  rw [phaseContactKernel, (family_hasSum_mul (fun n => Real.cos ((n : ℝ) * t))).tsum_eq]
++  norm_num only [Nat.cast_zero, Nat.cast_one, Nat.cast_ofNat, zero_mul, one_mul, Real.cos_zero]
++  rw [Real.cos_two_mul]
++  ring
++
++/-- A simple rational lower bound on the retained Stechkin coefficient
++is uniform on every closed Euler sampling line. -/
++theorem four_ninths_le_zetaStechkinWeight {σ : ℝ} (hσ : 1 ≤ σ) :
++    (4 / 9 : ℝ) ≤ zetaStechkinWeight σ := by
++  have h5 : 0 < Real.sqrt 5 := by positivity
++  have hsq := Real.sq_sqrt (show (0 : ℝ) ≤ 5 by norm_num)
++  have hroot : Real.sqrt 5 ≤ 9 / 4 := by nlinarith
++  have h : (4 / 9 : ℝ) ≤ 1 / Real.sqrt 5 := (le_div_iff₀ h5).mpr (by nlinarith)
++  exact h.trans (classical_le_zetaStechkinWeight hσ)
++
++/-- A uniform lower bound on logarithmic height used only to express
++the final exclusion also in the usual reciprocal-logarithm form. -/
++theorem three_lt_logHeight (y : ℝ) : 3 < localZetaLogHeight y := by
++  unfold localZetaLogHeight
++  apply (Real.lt_log_iff_exp_lt (by positivity)).mpr
++  calc
++    Real.exp 3 = Real.exp 1 ^ 3 := by rw [← Real.exp_nat_mul]; norm_num
++    _ < (11 / 4 : ℝ) ^ 3 := by gcongr; linarith [Real.exp_one_lt_d9]
++    _ < |y| + 22 := by nlinarith [abs_nonneg y]
+ 
+ /-- The same exact three-height square now pays only half the growing
+ logarithm and no additive completion mass. Analytic multiplicity and the
+@@ -81,23 +123,23 @@
+ 
+ /-- The wider literal zero-free edge margin supplied by the half-log
+ completion estimate. -/
+-def zetaHalfLogZeroMargin (t : ℝ) : ℝ := 1 / (24 * localZetaLogHeight t)
++def zeroMargin (t : ℝ) : ℝ := 1 / (24 * localZetaLogHeight t)
+ 
+ /-- The improved edge width is positive at every real ordinate. -/
+-theorem zetaHalfLogZeroMargin_pos (t : ℝ) : 0 < zetaHalfLogZeroMargin t := by
+-  have h := three_lt_localZetaLogHeight t
+-  unfold zetaHalfLogZeroMargin
++theorem zeroMargin_pos (t : ℝ) : 0 < zeroMargin t := by
++  have h := three_lt_logHeight t
++  unfold zeroMargin
+   positivity
+ 
+ /-- An actual zero above absolute height one cannot lie in the wider
+ closed right-edge region. The independent signed budget beats its full
+ source there using only proved arithmetic and completion bounds. -/
+-theorem zetaHalfLog_margin_lt_one_sub_re (rho : NontrivialZetaZero)
+-    (hy : 1 ≤ |rho.1.im|) : zetaHalfLogZeroMargin rho.1.im < 1 - rho.1.re := by
++theorem margin_lt_one_sub_re (rho : NontrivialZetaZero)
++    (hy : 1 ≤ |rho.1.im|) : zeroMargin rho.1.im < 1 - rho.1.re := by
+   let d := 1 - rho.1.re
+   let L := localZetaLogHeight rho.1.im
+   have hd : 0 < d := sub_pos.mpr (NontrivialZetaZero.re_lt_one rho)
+-  have hL : 3 < L := three_lt_localZetaLogHeight rho.1.im
++  have hL : 3 < L := three_lt_logHeight rho.1.im
+   by_contra hn
+   have hdm : d ≤ 1 / (24 * L) := le_of_not_gt hn
+   have hprod : d * (24 * L) ≤ 1 := (le_div_iff₀ (by positivity : 0 < 24 * L)).mp hdm
+@@ -155,9 +197,9 @@
+ 
+ /-- The genuine critical reflection gives the same exclusion width from
+ the left edge, preserving the ordinate and analytic multiplicity. -/
+-theorem zetaHalfLog_margin_lt_re (rho : NontrivialZetaZero)
+-    (hy : 1 ≤ |rho.1.im|) : zetaHalfLogZeroMargin rho.1.im < rho.1.re := by
+-  have h := zetaHalfLog_margin_lt_one_sub_re (NontrivialZetaZero.conjugatePartner rho)
++theorem margin_lt_re (rho : NontrivialZetaZero)
++    (hy : 1 ≤ |rho.1.im|) : zeroMargin rho.1.im < rho.1.re := by
++  have h := margin_lt_one_sub_re (NontrivialZetaZero.conjugatePartner rho)
+     (by simpa only [NontrivialZetaZero.conjugatePartner_coe, Complex.sub_im,
+       Complex.one_im, Complex.conj_im, sub_neg_eq_add, zero_add] using hy)
+   simpa only [NontrivialZetaZero.conjugatePartner_coe, Complex.sub_re, Complex.one_re,
+@@ -166,44 +208,34 @@
+ 
+ /-- Every genuine nontrivial zero above absolute height one lies inside
+ the wider two-sided reciprocal-logarithm strip. -/
+-theorem nontrivialZetaZero_mem_half_log_strip (rho : NontrivialZetaZero)
++theorem mem_strip (rho : NontrivialZetaZero)
+     (hy : 1 ≤ |rho.1.im|) :
+-    rho.1.re ∈ Set.Ioo (zetaHalfLogZeroMargin rho.1.im) (1 - zetaHalfLogZeroMargin rho.1.im) :=
+-  ⟨zetaHalfLog_margin_lt_re rho hy, by linarith [zetaHalfLog_margin_lt_one_sub_re rho hy]⟩
++    rho.1.re ∈ Set.Ioo (zeroMargin rho.1.im) (1 - zeroMargin rho.1.im) :=
++  ⟨margin_lt_re rho hy, by linarith [margin_lt_one_sub_re rho hy]⟩
+ 
+ /-- The width is uniformly small, keeping the new right-edge region in
+ the positive half-plane where the literal zeta-zero bridge applies. -/
+-theorem zetaHalfLogZeroMargin_lt (t : ℝ) : zetaHalfLogZeroMargin t < 1 / 72 := by
+-  have hL := three_lt_localZetaLogHeight t
+-  unfold zetaHalfLogZeroMargin
++theorem zeroMargin_lt (t : ℝ) : zeroMargin t < 1 / 72 := by
++  have hL := three_lt_logHeight t
++  unfold zeroMargin
+   exact one_div_lt_one_div_of_lt (by norm_num) (by linarith)
+ 
+ /-- The literal Riemann zeta function is nonzero throughout the wider
+ closed right-edge region at every absolute ordinate at least one. -/
+-theorem riemannZeta_ne_zero_of_half_log_margin {s : ℂ} (hy : 1 ≤ |s.im|)
+-    (hs : 1 - zetaHalfLogZeroMargin s.im ≤ s.re) : riemannZeta s ≠ 0 := by
++theorem riemannZeta_ne_zero_of_margin {s : ℂ} (hy : 1 ≤ |s.im|)
++    (hs : 1 - zeroMargin s.im ≤ s.re) : riemannZeta s ≠ 0 := by
+   intro hz
+-  have hspos : 0 < s.re := by linarith [zetaHalfLogZeroMargin_lt s.im]
++  have hspos : 0 < s.re := by linarith [zeroMargin_lt s.im]
+   have hs1 : s ≠ 1 := by intro h; subst s; norm_num at hy
+   have hpole : riemannZeta₁ s = 0 := by rw [riemannZeta₁_eq_sub_one_mul hs1, hz, mul_zero]
+   let rho : NontrivialZetaZero :=
+     ⟨s, isNontrivialZetaZero_of_poleRemoved_eq_zero hspos hpole⟩
+-  have hgap := zetaHalfLog_margin_lt_one_sub_re rho hy
+-  change zetaHalfLogZeroMargin s.im < 1 - s.re at hgap
++  have hgap := margin_lt_one_sub_re rho hy
++  change zeroMargin s.im < 1 - s.re at hgap
+   linarith
+ 
+-/-- The new exclusion width is exactly eight thirds of the preceding
+-Stechkin width, at every real ordinate. -/
+-theorem zetaHalfLogZeroMargin_eq_mul_stechkin (t : ℝ) :
+-    zetaHalfLogZeroMargin t = (8 / 3 : ℝ) * zetaStechkinZeroMargin t := by
+-  unfold zetaHalfLogZeroMargin zetaStechkinZeroMargin
+-  ring
+-
+-/-- The improvement of the actual zero-free width is strict everywhere. -/
+-theorem zetaStechkinZeroMargin_lt_half_log (t : ℝ) :
+-    zetaStechkinZeroMargin t < zetaHalfLogZeroMargin t := by
+-  rw [zetaHalfLogZeroMargin_eq_mul_stechkin]
+-  linarith [zetaStechkinZeroMargin_pos t]
++/-- The strip width is positive at every real ordinate. -/
++theorem margin_pos (t : ℝ) : 0 < zeroMargin t := zeroMargin_pos t
+ 
+ end
+-end RiemannGaussian
++end RiemannGaussian.CoarsePNT.HalfLogStrip
+--- /dev/null
++++ CoarsePNT/HalfLogError.lean
+@@ -0,0 +1,74 @@
++/-
++Copyright (c) 2026 David Sanftenberg. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: David Sanftenberg
++
++Separate coarse-mass adapter for the proved half-logarithm zero-free strip
++at RiemannGaussian commit bbcc0615a14ece5e6dcc8f80714e7a1e1cdd77b6.
++The upstream zero-free theorem and all its assumptions are retained.
++-/
++import CoarsePNT.SmoothedError
++import CoarsePNT.HalfLogStrip
++import CoarsePNT.ZeroGap
++
++namespace RiemannGaussian.CoarsePNT.HalfLogError
++noncomputable section
++open Real
++
++/-- The proved half-logarithm strip applies to every genuine zero, since
++the elementary low-height exclusion already gives absolute ordinate above one. -/
++theorem re_le_cutoff_edge {T : ℝ} (hT : 0 ≤ T) (ρ : NontrivialZetaZero)
++    (hρ : |ρ.1.im| ≤ T) : ρ.1.re ≤ 1-CoarsePNT.HalfLogStrip.zeroMargin T := by
++  have hy : 1 ≤ |ρ.1.im| := by
++    have hsq := CoarsePNT.ZeroGap.nontrivialZetaZero_im_sq_gt_three ρ
++    have ha := abs_nonneg ρ.1.im
++    nlinarith [sq_abs ρ.1.im]
++  have hh : CoarsePNT.HalfLogStrip.zeroMargin T ≤ CoarsePNT.HalfLogStrip.zeroMargin ρ.1.im := by
++    have hpos : 0 < 24 * localZetaLogHeight ρ.1.im := by
++      have h := CoarsePNT.HalfLogStrip.three_lt_logHeight ρ.1.im
++      positivity
++    unfold CoarsePNT.HalfLogStrip.zeroMargin
++    apply div_le_div_of_nonneg_left (by norm_num) hpos
++    unfold localZetaLogHeight
++    rw [abs_of_nonneg hT]
++    exact mul_le_mul_of_nonneg_left
++      (log_le_log (by positivity) (by linarith)) (by norm_num)
++  linarith [CoarsePNT.HalfLogStrip.margin_lt_one_sub_re ρ hy]
++
++/-- An unconditional smoothed prime estimate using only the classical
++three-frequency square and the separately proved coarse full-zero mass. -/
++theorem norm_prime_sub_main_lt {T t : ℝ} (hT : 2 ≤ T) (ht : 0 ≤ t) :
++    ‖(RosserSchoenfeldPrimePrimitive.value t : ℂ)-CoarsePNT.ExplicitFormula.mainTerm t‖ <
++      (1/16 : ℝ)*(exp ((1-CoarsePNT.HalfLogStrip.zeroMargin T)*t)+1)+
++        exp t*((8+2*log T)/T)+Real.pi^2/24 := by
++  exact CoarsePNT.SmoothedError.norm_prime_sub_main_lt hT ht
++    (re_le_cutoff_edge (by linarith))
++
++/-- The explicit tail cutoff is above two on the required numerical range. -/
++theorem cutoff_ge_two {r : ℝ} (hr : 1000 ≤ r) : 2 ≤ exp ((3/8)*r) := by
++  have hh := add_one_le_exp ((3/8)*r)
++  linarith
++
++/-- The weaker proved strip still supplies enough decay at the same cutoff. -/
++theorem cutoff_margin {r : ℝ} (hr : 1000 ≤ r) :
++    (1/10)/r ≤ CoarsePNT.HalfLogStrip.zeroMargin (exp ((3/8)*r)) := by
++  have hr0 : 0 < r := by linarith
++  have hH : 22 ≤ exp ((3/8)*r) := by
++    have hh := add_one_le_exp ((3/8)*r)
++    linarith
++  have hl : log (exp ((3/8)*r)+22) ≤ (3/8)*r+1 := by
++    calc
++      _ ≤ log (2*exp ((3/8)*r)) := log_le_log (by positivity) (by linarith)
++      _ = log 2+(3/8)*r := by rw [log_mul (by norm_num) (exp_pos _).ne',log_exp]
++      _ ≤ _ := by linarith [log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 2)]
++  have hd : 0 < 24 * localZetaLogHeight (exp ((3/8)*r)) := by
++    have h := CoarsePNT.HalfLogStrip.three_lt_logHeight (exp ((3/8)*r))
++    positivity
++  unfold CoarsePNT.HalfLogStrip.zeroMargin
++  apply (div_le_div_iff₀ hr0 hd).mpr
++  unfold localZetaLogHeight
++  rw [abs_of_pos (exp_pos _)]
++  nlinarith
++
++end
++end RiemannGaussian.CoarsePNT.HalfLogError

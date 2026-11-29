@@ -15,6 +15,10 @@ name = "PrimeCycleJordan"
 name = "BakerWustholz"
 moreLeanArgs = ["-j1", "-M4800"]
 
+[[lean_lib]]
+name = "RiemannGaussian"
+moreLeanArgs = ["-j1", "-M6000"]
+
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"

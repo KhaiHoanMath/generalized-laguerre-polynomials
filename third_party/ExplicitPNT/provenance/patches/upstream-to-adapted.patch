@@ -1,0 +1,3266 @@
+--- upstream/RiemannGaussian/EtaCurrentReturnGrowth.lean
++++ adapted/RiemannGaussian/EtaCurrentReturnGrowth.lean
+@@ -106,7 +106,7 @@
+     (∑ N ∈ Finset.range K, (2 * N + 1 : ℝ) * ‖pairedEtaLeadingCurrentLinearHeatReturn rho N‖) ≤
+       pairedEtaCurrentReturnGrowthConstant rho * (K + 1 : ℝ) ^ pairedEtaCurrentHorizontalDisplacement rho := by
+   by_cases hrho : rho.1.re = 1 / 2
+-  · simpa only [pairedEtaCurrentReturnGrowthConstant, ite_eq_left hrho, add_zero, pairedEtaCurrentHorizontalDisplacement,
++  · simpa only [pairedEtaCurrentReturnGrowthConstant, if_pos hrho, add_zero, pairedEtaCurrentHorizontalDisplacement,
+       hrho, ite_true, show (2 : ℝ) * (1 / 2) - 1 = 0 by norm_num, abs_zero, Real.rpow_zero, mul_one] using
+         pairedEtaLeadingCurrentLinearHeatReturn_firstMoment_le_of_re_eq_half rho hrho K
+   · have hE := pairedEtaCurrentLinearHeatWeightedErrorBound_nonneg rho
+@@ -115,7 +115,7 @@
+         (pairedEtaCurrentHorizontalDisplacement_bounds rho).1
+     apply (pairedEtaLeadingCurrentLinearHeatReturn_firstMoment_growth_le_of_re_ne_half rho hrho K).trans
+     unfold pairedEtaCurrentReturnGrowthConstant
+-    rw [ite_eq_right hrho, add_mul]
++    rw [if_neg hrho, add_mul]
+     exact add_le_add (le_mul_of_one_le_right hE hp) le_rfl
+ 
+ /-- Unconditionally for every actual zero, the first absolute moment of
+--- upstream/RiemannGaussian/EtaCurrentEulerEstimate.lean
++++ adapted/RiemannGaussian/EtaCurrentEulerEstimate.lean
+@@ -37,7 +37,7 @@
+               Real.exp (-2 * (NontrivialZetaZero.conjugatePartner rho).1.re * pairedEtaLogTailCutoff (N + 2)) -
+           pairedEtaCurrentEulerAdjacentCoefficient rho (analyticZetaZeroMultiplicity rho - 2) *
+               Real.exp (-2 * rho.1.re * pairedEtaLogTailCutoff (N + 2))) := by
+-  rw [pairedEtaCurrentEulerExpression, ite_eq_right (show analyticZetaZeroMultiplicity rho ≠ 1 by omega),
++  rw [pairedEtaCurrentEulerExpression, if_neg (show analyticZetaZeroMultiplicity rho ≠ 1 by omega),
+     show analyticZetaZeroMultiplicity rho - 1 = analyticZetaZeroMultiplicity rho - 2 + 1 by omega,
+     pairedEtaCurrentEulerMomentPair_adjacent_re]
+ 
+@@ -80,7 +80,7 @@
+       2 * pairedEtaLogTailShiftIncrement (N + 1) * pairedEtaCurrentEulerErrorEnvelope rho N := by
+   have hd := (pairedEtaLogTailShiftIncrement_pos (N + 1)).le
+   by_cases hm : analyticZetaZeroMultiplicity rho = 1
+-  · rw [pairedEtaCurrentEulerExpression, ite_eq_left hm, pairedEtaLeadingCurrent_eq_headCompletedMomentPair rho hm,
++  · rw [pairedEtaCurrentEulerExpression, if_pos hm, pairedEtaLeadingCurrent_eq_headCompletedMomentPair rho hm,
+       ← mul_sub, ← Complex.sub_re, abs_mul, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
+     calc
+       _ ≤ 2 * ‖pairedEtaHeadCompletedMomentPair rho N 0 0 - pairedEtaCurrentEulerHeadPair rho N‖ :=
+@@ -88,9 +88,9 @@
+       _ ≤ _ := by
+         have h := mul_le_mul_of_nonneg_left (norm_pairedEtaHeadCompletedMomentPair_sub_euler_le rho N)
+           (by norm_num : (0 : ℝ) ≤ 2)
+-        simpa only [pairedEtaCurrentEulerErrorEnvelope, ite_eq_left hm, mul_assoc] using h
++        simpa only [pairedEtaCurrentEulerErrorEnvelope, if_pos hm, mul_assoc] using h
+   · have hm2 : 2 ≤ analyticZetaZeroMultiplicity rho := by have := analyticZetaZeroMultiplicity_positive rho; omega
+-    rw [pairedEtaCurrentEulerExpression, ite_eq_right hm, pairedEtaLeadingCurrent_eq_completedMomentPair rho hm2,
++    rw [pairedEtaCurrentEulerExpression, if_neg hm, pairedEtaLeadingCurrent_eq_completedMomentPair rho hm2,
+       ← mul_sub, ← Complex.sub_re, abs_mul, abs_of_nonneg (by positivity)]
+     calc
+       _ ≤ 2 * (((analyticZetaZeroMultiplicity rho - 1 : ℕ) : ℝ) * pairedEtaLogTailShiftIncrement (N + 1)) *
+@@ -104,7 +104,7 @@
+             (by omega : analyticZetaZeroMultiplicity rho - 1 < _) N)
+           (by positivity : 0 ≤ 2 * (((analyticZetaZeroMultiplicity rho - 1 : ℕ) : ℝ) * pairedEtaLogTailShiftIncrement (N + 1)))
+         unfold pairedEtaCurrentEulerErrorEnvelope
+-        rw [ite_eq_right hm]
++        rw [if_neg hm]
+         exact h.trans_eq (by ring)
+ 
+ /-- The original odd endpoint weight absorbs one actual successor cutoff shift. -/
+@@ -139,12 +139,12 @@
+     simpa only [pow_zero, one_mul] using summable_pairedEtaCurrent_logPower_mul_decay_div z 0
+   change Summable (fun N ↦ pairedEtaCurrentEulerErrorEnvelope rho N)
+   by_cases hm : analyticZetaZeroMultiplicity rho = 1
+-  · simpa only [pairedEtaCurrentEulerErrorEnvelope, ite_eq_left hm, mul_div_assoc] using
++  · simpa only [pairedEtaCurrentEulerErrorEnvelope, if_pos hm, mul_div_assoc] using
+       ((hs (NontrivialZetaZero.conjugatePartner rho)).mul_left
+         (pairedEtaCurrentMomentConstant (NontrivialZetaZero.conjugatePartner rho) *
+           pairedEtaCurrentEulerMomentErrorConstant (NontrivialZetaZero.conjugatePartner rho) 0)).add
+       ((hs rho).mul_left (pairedEtaCurrentMomentConstant rho * pairedEtaCurrentEulerMomentErrorConstant rho 0))
+-  · simpa only [pairedEtaCurrentEulerErrorEnvelope, ite_eq_right hm, mul_div_assoc] using
++  · simpa only [pairedEtaCurrentEulerErrorEnvelope, if_neg hm, mul_div_assoc] using
+       (((hs (NontrivialZetaZero.conjugatePartner rho)).mul_left
+         (pairedEtaCurrentEulerPairErrorConstant (NontrivialZetaZero.conjugatePartner rho)
+           (analyticZetaZeroMultiplicity rho - 2) (analyticZetaZeroMultiplicity rho - 1))).add
+--- upstream/RiemannGaussian/EtaCurrentHeadMidpoint.lean
++++ adapted/RiemannGaussian/EtaCurrentHeadMidpoint.lean
+@@ -170,7 +170,7 @@
+           pairedEtaTopPrefixFiniteEnergyLeadingFlux rho N +
+         (pairedEtaHeadCompletedMomentPair rho N 1 0).re +
+           (pairedEtaHeadCompletedMomentPair rho N 0 1).re := by
+-  rw [pairedEtaLeadingCurrentMidpointMoment, ite_eq_left hm]
++  rw [pairedEtaLeadingCurrentMidpointMoment, if_pos hm]
+   simp_rw [pairedEtaHeadKernel_eq_completedMomentPair, hm, Nat.sub_self]
+   have he (p : ℝ × ℝ) :
+       2 * (pairedEtaHeadCompletedMomentPairKernel rho N 0 0 p).re *
+--- upstream/RiemannGaussian/EtaOverlapWallis.lean
++++ adapted/RiemannGaussian/EtaOverlapWallis.lean
+@@ -104,7 +104,7 @@
+           constructor <;> linarith [hx.1, hx.2]
+         dsimp only
+         rw [etaOverlapProfile_eq_on_nat_cell hcell]
+-        simp only [show Even (2 * n + 2) from (even_two_mul n).add (by decide), ite_eq_left,
++        simp only [show Even (2 * n + 2) from (even_two_mul n).add (by decide), if_pos,
+           Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, one_mul, sub_eq_add_neg]
+       _ = _ := by
+         rw [integral_affine_div_sq (by positivity : 0 < 2 * (n : ℝ) + 2)
+--- upstream/RiemannGaussian/EtaAlternatingReal.lean
++++ adapted/RiemannGaussian/EtaAlternatingReal.lean
+@@ -241,13 +241,13 @@
+   · have hnext : x + d ∈ Ioc (((⌈x⌉ + 1 : ℤ) : ℝ) - 1) ((⌈x⌉ + 1 : ℤ) : ℝ) := by
+       push_cast
+       constructor <;> linarith [hx.2, hd.2]
+-    rw [ite_eq_left hcross]
++    rw [if_pos hcross]
+     unfold etaUnitIntervalMismatch
+     rw [etaUnitIntervalColour_eq_on_cell hnext, etaUnitIntervalColour_eq_on_cell hx]
+     by_cases he : Even (⌈x⌉ : ℤ) <;> simp [he]
+   · have hsame : x + d ∈ Ioc ((⌈x⌉ : ℝ) - 1) (⌈x⌉ : ℝ) :=
+       ⟨by linarith [hx.1, hd.1], le_of_not_gt hcross⟩
+-    simp only [ite_eq_right hcross, etaUnitIntervalMismatch,
++    simp only [if_neg hcross, etaUnitIntervalMismatch,
+       etaUnitIntervalColour_eq_on_cell hsame, etaUnitIntervalColour_eq_on_cell hx,
+       sub_self, zero_pow (by norm_num : (2 : ℕ) ≠ 0)]
+ 
+--- upstream/RiemannGaussian/RiemannXiSuzukiPositiveCriticalStripEtaFiniteRouche.lean
++++ adapted/RiemannGaussian/RiemannXiSuzukiPositiveCriticalStripEtaFiniteRouche.lean
+@@ -101,7 +101,7 @@
+     have hquotient :
+         logDeriv q z = logDeriv g z - logDeriv f z := by
+       simpa [q] using
+-        (logDeriv_fun_div z (hgzero z hz) (hfzero z hz) hgdiff hfdiff)
++        (logDeriv_div z (hgzero z hz) (hfzero z hz) hgdiff hfdiff)
+     have hlog' : HasDerivAt (fun u => Complex.log (q u))
+         (logDeriv q z) z := by
+       simpa [logDeriv_apply] using hlog
+--- upstream/RiemannGaussian/RiemannXiSuzukiPositiveCriticalStripEtaBoundaryHeatFlux.lean
++++ adapted/RiemannGaussian/RiemannXiSuzukiPositiveCriticalStripEtaBoundaryHeatFlux.lean
+@@ -273,7 +273,7 @@
+     tendsto_pairedEtaBoundaryHeatNormalizedNumeratorRadialFlux
+       x tau rho
+   convert h using 1
+-  rw [suzukiChebyshevLaplaceBoundaryHeatResidue, ite_eq_left hp,
++  rw [suzukiChebyshevLaplaceBoundaryHeatResidue, if_pos hp,
+     Complex.mul_re,
+     suzukiChebyshevLaplaceBoundaryHeatKernel_im]
+   norm_num
+@@ -314,7 +314,7 @@
+     apply Finset.sum_congr rfl
+     intro rho hrho
+     rw [suzukiChebyshevLaplaceBoundaryHeatResidue,
+-      ite_eq_left
++      if_pos
+         ((suzukiChebyshevLaplaceZeroCoordinate_re_neg_iff_upper rho).mpr
+           (mem_spectralUpperZetaZeroWindow.mp hrho).2)]
+   convert hsum using 1
+@@ -353,8 +353,7 @@
+     tendsto_suzukiChebyshevLaplaceBoundaryHeatResidueWindow x htau
+   have hre := Complex.continuous_re.continuousAt.tendsto.comp hwindow
+   have hscaled := hre.const_mul (2 * Real.pi)
+-  convert hscaled using 1
+-  norm_num
++  simpa only [Function.comp_apply, Complex.ofReal_re] using hscaled
+ 
+ /-- The complete fixed-time RH detector is a checked two-stage limit of
+ literal, convergent, normalized-bilinear paired-eta `L¹` fluxes: first shrink
+--- upstream/RiemannGaussian/GaussianXiLogDerivativeGrowth.lean
++++ adapted/RiemannGaussian/GaussianXiLogDerivativeGrowth.lean
+@@ -86,7 +86,7 @@
+         (sphere 0 (xiCanonicalRadius n)) ∧
+         z ∈ sphere 0 (xiCanonicalRadius n) then
+           (meromorphicOrderAt riemannXi z).untop₀ else 0) = 0
+-    rw [ite_eq_right (fun h => hz h.2)]
++    rw [if_neg (fun h => hz h.2)]
+ 
+ theorem meromorphicOrderAt_riemannXi_ne_top (z : ℂ) :
+     meromorphicOrderAt riemannXi z ≠ ⊤ := by
+@@ -500,7 +500,7 @@
+         logDeriv (fun w ↦ ∏ i ∈ hd.toFinset, (F i ^ d i) w) z := by
+       rw [h₀, Finset.prod_fn]
+     _ = ∑ i ∈ hd.toFinset, logDeriv (F i ^ d i) z :=
+-      logDeriv_fun_prod (fun i hi ↦ zpow_ne_zero _ (hFne i (by simpa using hi)))
++      logDeriv_prod (fun i hi ↦ zpow_ne_zero _ (hFne i (by simpa using hi)))
+         (fun i hi ↦ (hFdiff i (by simpa using hi)).zpow
+           (.inl (hFne i (by simpa using hi))))
+     _ = ∑ i ∈ hd.toFinset, d i • logDeriv (F i) z := by
+@@ -540,7 +540,7 @@
+   rw [show Complex.canonicalFactor R i =
+       fun w ↦ ((R : ℂ) ^ 2 - (starRingEnd ℂ i) * w) /
+         ((R : ℂ) * (w - i)) by rfl]
+-  rw [logDeriv_fun_div z hnum hden (by fun_prop) (by fun_prop)]
++  rw [logDeriv_div z hnum hden (by fun_prop) (by fun_prop)]
+   simp only [logDeriv_apply]
+   rw [hnumderiv, hdenderiv]
+   field_simp [hR.ne', hzi]
+@@ -734,7 +734,7 @@
+     dsimp [P]
+     exact logDeriv_finprod_zpow_apply_of_finite hdFinite
+       (fun i hi => hfactorNe hi) (fun i hi => hfactorDiff hi)
+-  have hmul := logDeriv_fun_mul (f := P) (g := riemannXi) z
++  have hmul := logDeriv_mul (f := P) (g := riemannXi) z
+     hPne hxi hPAnalytic.differentiableAt (differentiable_riemannXi z)
+   have hlog : logDeriv g z = logDeriv P z + logDeriv riemannXi z := by
+     rw [(logDeriv_congr_nhds hfactorEq).self_of_nhds]
+--- upstream/RiemannGaussian/GaussianXiDivisorContour.lean
++++ adapted/RiemannGaussian/GaussianXiDivisorContour.lean
+@@ -372,7 +372,7 @@
+         self_mem_nhdsWithin] with z hzlog hgz hzAnalytic (hza : z ≠ a)
+     have hza0 : z - a ≠ 0 := sub_ne_zero.mpr hza
+     rw [hzlog]
+-    rw [logDeriv_fun_mul (f := fun w : ℂ => (w - a) ^ m) (g := g) z
++    rw [logDeriv_mul (f := fun w : ℂ => (w - a) ^ m) (g := g) z
+       (pow_ne_zero m hza0) hgz (by fun_prop) hzAnalytic.differentiableAt]
+     rw [logDeriv_fun_pow (f := fun w : ℂ => w - a) (by fun_prop) m]
+     have hlinear : logDeriv (fun w : ℂ => w - a) z = 1 / (z - a) := by
+@@ -425,7 +425,7 @@
+       self_mem_nhdsWithin] with z hzlog hgz hzAnalytic (hza : z ≠ a)
+   have hza0 : z - a ≠ 0 := sub_ne_zero.mpr hza
+   rw [hzlog]
+-  rw [logDeriv_fun_mul (f := fun w : ℂ => (w - a) ^ m) (g := g) z
++  rw [logDeriv_mul (f := fun w : ℂ => (w - a) ^ m) (g := g) z
+     (pow_ne_zero m hza0) hgz (by fun_prop) hzAnalytic.differentiableAt]
+   rw [logDeriv_fun_pow (f := fun w : ℂ => w - a) (by fun_prop) m]
+   have hlinear : logDeriv (fun w : ℂ => w - a) z = 1 / (z - a) := by
+--- upstream/RiemannGaussian/GaussianCompletedLogDerivative.lean
++++ adapted/RiemannGaussian/GaussianCompletedLogDerivative.lean
+@@ -58,7 +58,7 @@
+     ring
+   change logDeriv
+     (fun z : ℂ => (Real.pi : ℂ) ^ (-z / 2) * Complex.Gamma (z / 2)) s = _
+-  rw [logDeriv_fun_mul s hpow hGamma]
++  rw [logDeriv_mul s hpow hGamma]
+   · rw [hpowLog, hGammaLog]
+   · exact hpowDiff
+   · exact hGammaDiff
+@@ -151,7 +151,7 @@
+         1 / s + 1 / (s - 1) := by
+     have hderivSub : deriv (fun z : ℂ => 1 - z) s = -1 :=
+       ((hasDerivAt_const s 1).sub (hasDerivAt_id s)).deriv.trans (by ring)
+-    rw [logDeriv_fun_mul (f := fun z : ℂ => z)
++    rw [logDeriv_mul (f := fun z : ℂ => z)
+       (g := fun z : ℂ => 1 - z) s hs0 h1s (by fun_prop) (by fun_prop)]
+     simp only [logDeriv_apply, deriv_id'', hderivSub]
+     field_simp [hs0, hs1]
+@@ -160,13 +160,13 @@
+       logDeriv (fun z : ℂ => z * (1 - z) * Complex.Gammaℝ z) s =
+         1 / s + 1 / (s - 1) - Complex.log Real.pi / 2 +
+           Complex.digamma (s / 2) / 2 := by
+-    rw [logDeriv_fun_mul (f := fun z : ℂ => z * (1 - z))
++    rw [logDeriv_mul (f := fun z : ℂ => z * (1 - z))
+       (g := Complex.Gammaℝ) s (mul_ne_zero hs0 h1s) hGammaℝ
+       ((by fun_prop) : DifferentiableAt ℂ (fun z : ℂ => z * (1 - z)) s)
+       hGammaℝDiff]
+     rw [hlinear, logDeriv_Gammaℝ (show 0 < s.re by linarith)]
+     ring
+-  rw [logDeriv_fun_mul
++  rw [logDeriv_mul
+     (f := fun z : ℂ => z * (1 - z) * Complex.Gammaℝ z)
+     (g := riemannZeta) s
+     (mul_ne_zero (mul_ne_zero hs0 h1s) hGammaℝ)
+--- upstream/RiemannGaussian/GaussianExplicitFormula.lean
++++ adapted/RiemannGaussian/GaussianExplicitFormula.lean
+@@ -30,7 +30,7 @@
+   rw [LSeries.norm_term_eq]
+   by_cases hn : n = 0
+   · simp [hn]
+-  · rw [ite_eq_right hn]
++  · rw [if_neg hn]
+     simp only [Complex.norm_real, Real.norm_eq_abs,
+       abs_of_nonneg ArithmeticFunction.vonMangoldt_nonneg]
+     norm_num [Real.rpow_two]
+--- upstream/RiemannGaussian/GaussianXiGrowth.lean
++++ adapted/RiemannGaussian/GaussianXiGrowth.lean
+@@ -112,7 +112,7 @@
+         Set.indicator_of_notMem (notMem_Ioi.mpr hx1.le), zero_add,
+         Set.indicator_of_mem (mem_Ioo.mpr ⟨hx, hx1⟩)]
+       simp only [HurwitzZeta.hurwitzEvenFEPair, Function.comp_apply,
+-        ite_eq_left, one_mul]
++        if_pos, one_mul]
+       rw [HurwitzZeta.evenKernel_functional_equation]
+       push_cast
+       rw [Complex.ofReal_cpow hx.le, Complex.ofReal_div,
+--- upstream/RiemannGaussian/GaussianZetaGeometry.lean
++++ adapted/RiemannGaussian/GaussianZetaGeometry.lean
+@@ -513,7 +513,7 @@
+             (zetaSpectralCoordinate ρ.1).im
+             (zetaSpectralCoordinate σ.1.1).re
+             (zetaSpectralCoordinate σ.1.1).im) := by
+-    convert hrelativeAll.subtype (fun σ => σ ∉ targetSet) using 1; rfl
++    simpa only [Function.comp_def] using hrelativeAll.subtype (fun σ => σ ∉ targetSet)
+   simpa only [targetSet] using
+     (eventually_offAxisPacketContribution_add_tsum_weightedSingle_negative_at_fixedCenter
+       (ι := {σ : NontrivialZetaZero // σ ∉ targetSet})
+--- upstream/RiemannGaussian/RiemannXiSuzukiRealAxisCompletedLog.lean
++++ adapted/RiemannGaussian/RiemannXiSuzukiRealAxisCompletedLog.lean
+@@ -75,7 +75,7 @@
+         1 / s + 1 / (s - 1) := by
+     have hderivSub : deriv (fun z : ℂ ↦ 1 - z) s = -1 :=
+       ((hasDerivAt_const s 1).sub (hasDerivAt_id s)).deriv.trans (by ring)
+-    rw [logDeriv_fun_mul (f := fun z : ℂ ↦ z)
++    rw [logDeriv_mul (f := fun z : ℂ ↦ z)
+       (g := fun z : ℂ ↦ 1 - z) s hs0 h1s
+       (by fun_prop) (by fun_prop)]
+     simp only [logDeriv_apply, deriv_id'', hderivSub]
+@@ -86,14 +86,14 @@
+           (fun z : ℂ ↦ z * (1 - z) * Complex.Gammaℝ z) s =
+         1 / s + 1 / (s - 1) - Complex.log Real.pi / 2 +
+           Complex.digamma (s / 2) / 2 := by
+-    rw [logDeriv_fun_mul (f := fun z : ℂ ↦ z * (1 - z))
++    rw [logDeriv_mul (f := fun z : ℂ ↦ z * (1 - z))
+       (g := Complex.Gammaℝ) s (mul_ne_zero hs0 h1s) hGammaℝ
+       ((by fun_prop) :
+         DifferentiableAt ℂ (fun z : ℂ ↦ z * (1 - z)) s)
+       hGammaℝDiff]
+     rw [hlinear, logDeriv_Gammaℝ hs]
+     ring
+-  rw [logDeriv_fun_mul
++  rw [logDeriv_mul
+     (f := fun z : ℂ ↦ z * (1 - z) * Complex.Gammaℝ z)
+     (g := riemannZeta) s
+     (mul_ne_zero (mul_ne_zero hs0 h1s) hGammaℝ)
+--- upstream/RiemannGaussian/GaussianDigammaGauss.lean
++++ adapted/RiemannGaussian/GaussianDigammaGauss.lean
+@@ -231,9 +231,9 @@
+     intro j hj
+     exact add_natCast_ne_zero_of_re_pos hs j
+   unfold GammaSeq
+-  rw [logDeriv_fun_div s]
+-  · rw [logDeriv_fun_mul s]
+-    · rw [logDeriv_fun_prod hfactor]
++  rw [logDeriv_div s]
++  · rw [logDeriv_mul s]
++    · rw [logDeriv_prod hfactor]
+       · simp only [logDeriv_apply]
+         rw [((hasStrictDerivAt_const_cpow (x := (n : ℂ)) (y := s)
+           (Or.inl hnC)).hasDerivAt.deriv)]
+--- upstream/RiemannGaussian/RiemannXiSuzukiWeilArithmetic.lean
++++ adapted/RiemannGaussian/RiemannXiSuzukiWeilArithmetic.lean
+@@ -407,9 +407,9 @@
+   · subst n
+     simp [ht, suzukiArithmeticPrimeWindow]
+   · by_cases hn : n ∈ suzukiArithmeticPrimeWindow t
+-    · rw [ite_eq_left hn]
++    · rw [if_pos hn]
+       exact suzukiWeilPositivePrimeSample_of_mem hz hn
+-    · rw [ite_eq_right hn, sub_zero]
++    · rw [if_neg hn, sub_zero]
+       exact suzukiWeilPositivePrimeSample_of_not_mem ht z hn0 hn
+ 
+ /-- The exponential Dirichlet term is literally the `n`th von Mangoldt
+--- upstream/RiemannGaussian/FiniteToEntireSeparableApproximation.lean
++++ adapted/RiemannGaussian/FiniteToEntireSeparableApproximation.lean
+@@ -336,12 +336,12 @@
+   refine ⟨a, Multiset.mem_toFinset.mpr haRoot, ?_⟩
+   rw [polynomialPencilBadParameter]
+   by_cases hQa : aeval a Q = 0
+-  · rw [ite_eq_left hQa]
++  · rw [if_pos hQa]
+     have hQda : aeval a Q.derivative ≠ 0 :=
+       hQ.aeval_derivative_ne_zero hQa
+     apply (div_eq_iff hQda).2
+     linear_combination -hpda'
+-  · rw [ite_eq_right hQa]
++  · rw [if_neg hQa]
+     apply (div_eq_iff hQa).2
+     linear_combination -hpa'
+ 
+--- upstream/RiemannGaussian/FiniteHardyInnerMultiplier.lean
++++ adapted/RiemannGaussian/FiniteHardyInnerMultiplier.lean
+@@ -112,11 +112,8 @@
+           2 volume :=
+       eLpNorm_congr_ae (lowerRootInnerBoundaryLpLinearMap_ae p f)
+     _ = eLpNorm f 2 volume := by
+-      apply eLpNorm_congr_norm_ae
+-      · exact (lowerRootInnerBoundaryValue_mul_memLp p (Lp.memLp f)).aestronglyMeasurable
+-      · exact (Lp.memLp f).aestronglyMeasurable
+-      · exact Filter.Eventually.of_forall fun x => by
+-          simp
++      exact eLpNorm_congr_norm_ae <| Filter.Eventually.of_forall fun x => by
++        simp
+ 
+ /-- The finite residual inner function acts isometrically on the genuine
+ Hardy boundary ambient space. -/
+--- upstream/RiemannGaussian/RiemannXiSuzukiCoefficientBridge.lean
++++ adapted/RiemannGaussian/RiemannXiSuzukiCoefficientBridge.lean
+@@ -49,7 +49,7 @@
+     (t : ℝ) {alpha : ℂ} (halpha : alpha ≠ 0) :
+     suzukiSpectralScrewCoefficient t alpha =
+       (spectralScrewExponential t alpha - 1) / alpha := by
+-  rw [suzukiSpectralScrewCoefficient, ite_eq_right halpha]
++  rw [suzukiSpectralScrewCoefficient, if_neg halpha]
+ 
+ /-- Multiplying by the spectral frequency and adding one recovers the raw
+ screw exponential, including at zero frequency. -/
+--- upstream/RiemannGaussian/RiemannXiResolventScrewGrowth.lean
++++ adapted/RiemannGaussian/RiemannXiResolventScrewGrowth.lean
+@@ -161,14 +161,14 @@
+     simpa only [one_mul] using hden
+   have hheight : zetaUpperSpectralHeightSummand rho ≤ m / 2 := by
+     by_cases hupper : 0 < h
+-    · rw [zetaUpperSpectralHeightSummand, ite_eq_left hupper]
++    · rw [zetaUpperSpectralHeightSummand, if_pos hupper]
+       have habs := NontrivialZetaZero.abs_spectralCoordinate_im_lt_half rho
+       have hm : 0 ≤ m := Nat.cast_nonneg _
+       have hhalf : h ≤ 1 / 2 := by
+         exact (le_abs_self h).trans habs.le
+       dsimp [h, m] at hm hhalf ⊢
+       nlinarith
+-    · rw [zetaUpperSpectralHeightSummand, ite_eq_right hupper]
++    · rw [zetaUpperSpectralHeightSummand, if_neg hupper]
+       dsimp [m]
+       positivity
+   have hm : 0 ≤ m := Nat.cast_nonneg _
+@@ -314,7 +314,7 @@
+             (1 + (zetaSpectralCoordinate rho.1).re ^ 2)) := by ring
+   · rw [zetaUpperResolventScrewGrowthSummand,
+       zetaUpperResolventScrewWeight,
+-      zetaUpperSpectralHeightSummand, ite_eq_right hupper, zero_div, zero_mul]
++      zetaUpperSpectralHeightSummand, if_neg hupper, zero_div, zero_mul]
+     positivity
+ 
+ /-- The positive resolvent screw growth series is summable at every real
+@@ -438,7 +438,7 @@
+         rho.1 rho.2.1 rho.2.2.1 rho.2.2.2
+     rw [zetaUpperResolventScrewGrowthSummand,
+       zetaUpperResolventScrewWeight,
+-      zetaUpperSpectralHeightSummand, ite_eq_right (by linarith),
++      zetaUpperSpectralHeightSummand, if_neg (by linarith),
+       zero_div, zero_mul]
+     rfl
+   rw [hzero]
+@@ -458,7 +458,7 @@
+     obtain ⟨rho, rfl⟩ :=
+       (riemannXiSpectral_eq_zero_iff_exists_zetaZero w).mp hwzero
+     have hsummand : 0 < zetaUpperSpectralHeightSummand rho := by
+-      rw [zetaUpperSpectralHeightSummand, ite_eq_left hwupper]
++      rw [zetaUpperSpectralHeightSummand, if_pos hwupper]
+       exact mul_pos
+         (by exact_mod_cast analyticZetaZeroMultiplicity_positive rho)
+         hwupper
+@@ -517,7 +517,7 @@
+     let c : ℝ := zetaUpperResolventScrewWeight rho
+     have ha : 0 < a := hwupper
+     have hsummand : 0 < zetaUpperSpectralHeightSummand rho := by
+-      rw [zetaUpperSpectralHeightSummand, ite_eq_left hwupper]
++      rw [zetaUpperSpectralHeightSummand, if_pos hwupper]
+       exact mul_pos
+         (by exact_mod_cast analyticZetaZeroMultiplicity_positive rho)
+         hwupper
+@@ -673,7 +673,7 @@
+     obtain ⟨rho, rfl⟩ :=
+       (riemannXiSpectral_eq_zero_iff_exists_zetaZero w).mp hwzero
+     have hsummand : 0 < zetaUpperSpectralHeightSummand rho := by
+-      rw [zetaUpperSpectralHeightSummand, ite_eq_left hwupper]
++      rw [zetaUpperSpectralHeightSummand, if_pos hwupper]
+       exact mul_pos
+         (by exact_mod_cast analyticZetaZeroMultiplicity_positive rho)
+         hwupper
+@@ -700,7 +700,7 @@
+           rho.1 rho.2.1 rho.2.2.1 rho.2.2.2
+       rw [zetaUpperResolventScrewWickSummand,
+         zetaUpperResolventScrewWeight,
+-        zetaUpperSpectralHeightSummand, ite_eq_right (by linarith),
++        zetaUpperSpectralHeightSummand, if_neg (by linarith),
+         zero_div, zero_mul]
+       rfl
+     rw [hzero]
+--- upstream/RiemannGaussian/RiemannXiScrewWickBridge.lean
++++ adapted/RiemannGaussian/RiemannXiScrewWickBridge.lean
+@@ -191,16 +191,16 @@
+     zetaUpperReflectedScrewWickSummand tau rho =
+       (2 * zetaUpperSpectralHeightGaussianSummand tau rho : ℝ) := by
+   by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+-  · rw [zetaUpperReflectedScrewWickSummand, ite_eq_left hupper,
++  · rw [zetaUpperReflectedScrewWickSummand, if_pos hupper,
+       NontrivialZetaZero.spectralCoordinate_conjugatePartner,
+       reflectedPairScrewWickGaussianAverage_conj htau,
+       zetaUpperSpectralHeightGaussianSummand,
+-      zetaUpperSpectralHeightSummand, ite_eq_left hupper]
++      zetaUpperSpectralHeightSummand, if_pos hupper]
+     push_cast
+     ring
+-  · rw [zetaUpperReflectedScrewWickSummand, ite_eq_right hupper,
++  · rw [zetaUpperReflectedScrewWickSummand, if_neg hupper,
+       zetaUpperSpectralHeightGaussianSummand,
+-      zetaUpperSpectralHeightSummand, ite_eq_right hupper]
++      zetaUpperSpectralHeightSummand, if_neg hupper]
+     norm_num
+ 
+ /-- Taking half the real part recovers exactly the nonnegative Gaussian
+@@ -281,10 +281,10 @@
+       zetaUpperSpectralHeightSummand rho *
+         Real.exp (2 * (zetaSpectralCoordinate rho.1).im * t) := by
+   by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+-  · rw [zetaUpperReflectedScrewGrowthSummand, ite_eq_left hupper,
++  · rw [zetaUpperReflectedScrewGrowthSummand, if_pos hupper,
+       NontrivialZetaZero.spectralCoordinate_conjugatePartner,
+       reflectedPairScrewKernel_conj_realTime,
+-      zetaUpperSpectralHeightSummand, ite_eq_left hupper]
++      zetaUpperSpectralHeightSummand, if_pos hupper]
+     norm_num
+     rw [show
+         (2 : ℂ) * (1 / 2 - ((rho.1.re : ℝ) : ℂ)) * (t : ℂ) =
+@@ -293,8 +293,8 @@
+         ring,
+       Complex.exp_ofReal_re]
+     ring
+-  · rw [zetaUpperReflectedScrewGrowthSummand, ite_eq_right hupper,
+-      zetaUpperSpectralHeightSummand, ite_eq_right hupper]
++  · rw [zetaUpperReflectedScrewGrowthSummand, if_neg hupper,
++      zetaUpperSpectralHeightSummand, if_neg hupper]
+     norm_num
+ 
+ /-- The complete positive reflected-pair screw growth mass.  Extended values
+@@ -336,7 +336,7 @@
+   have him : (zetaSpectralCoordinate rho.1).im = 0 :=
+     (riemannHypothesis_iff_spectralCoordinate_real.mp hRH)
+       rho.1 rho.2.1 rho.2.2.1 rho.2.2.2
+-  rw [zetaUpperSpectralHeightSummand, ite_eq_right (by linarith),
++  rw [zetaUpperSpectralHeightSummand, if_neg (by linarith),
+     zero_mul, ENNReal.ofReal_zero]
+ 
+ /-- At every fixed real time, vanishing of the complete positive screw mass is
+@@ -353,7 +353,7 @@
+     obtain ⟨rho, rfl⟩ :=
+       (riemannXiSpectral_eq_zero_iff_exists_zetaZero w).mp hwzero
+     have hsummand : 0 < zetaUpperSpectralHeightSummand rho := by
+-      rw [zetaUpperSpectralHeightSummand, ite_eq_left hwupper]
++      rw [zetaUpperSpectralHeightSummand, if_pos hwupper]
+       exact mul_pos
+         (by exact_mod_cast analyticZetaZeroMultiplicity_positive rho)
+         hwupper
+@@ -393,7 +393,7 @@
+       exact hwupper
+     have hc : 0 < c := by
+       dsimp [c]
+-      rw [zetaUpperSpectralHeightSummand, ite_eq_left hwupper]
++      rw [zetaUpperSpectralHeightSummand, if_pos hwupper]
+       exact mul_pos
+         (by exact_mod_cast analyticZetaZeroMultiplicity_positive rho)
+         hwupper
+--- upstream/RiemannGaussian/RiemannXiBoundarySpatialHeat.lean
++++ adapted/RiemannGaussian/RiemannXiBoundarySpatialHeat.lean
+@@ -51,9 +51,9 @@
+       2 * zetaUpperSpectralHeightGaussianSummand tau rho *
+         translatedGaussian tau (zetaSpectralCoordinate rho.1).re x := by
+   by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+-  · rw [zetaUpperHyperbolicBoundaryHeatSummand, ite_eq_left hupper,
++  · rw [zetaUpperHyperbolicBoundaryHeatSummand, if_pos hupper,
+       zetaUpperSpectralHeightGaussianSummand,
+-      zetaUpperSpectralHeightSummand, ite_eq_left hupper,
++      zetaUpperSpectralHeightSummand, if_pos hupper,
+       translatedGaussian, Complex.normSq_apply]
+     simp only [Complex.sub_re, Complex.ofReal_re, Complex.sub_im,
+       Complex.ofReal_im, zero_sub]
+@@ -67,9 +67,9 @@
+       ring
+     rw [hexponent, Real.exp_add]
+     ring
+-  · rw [zetaUpperHyperbolicBoundaryHeatSummand, ite_eq_right hupper,
++  · rw [zetaUpperHyperbolicBoundaryHeatSummand, if_neg hupper,
+       zetaUpperSpectralHeightGaussianSummand,
+-      zetaUpperSpectralHeightSummand, ite_eq_right hupper]
++      zetaUpperSpectralHeightSummand, if_neg hupper]
+     simp
+ 
+ /-- One boundary heat summand is integrable over its real observation
+@@ -130,9 +130,9 @@
+     Continuous (fun x : ℝ ↦
+       zetaUpperHyperbolicBoundaryHeatSummand x tau rho) := by
+   by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+-  · simp only [zetaUpperHyperbolicBoundaryHeatSummand, ite_eq_left hupper]
++  · simp only [zetaUpperHyperbolicBoundaryHeatSummand, if_pos hupper]
+     fun_prop
+-  · simp only [zetaUpperHyperbolicBoundaryHeatSummand, ite_eq_right hupper]
++  · simp only [zetaUpperHyperbolicBoundaryHeatSummand, if_neg hupper]
+     fun_prop
+ 
+ /-- The complete transverse Gaussian transform of the upper spectral height
+--- upstream/RiemannGaussian/RiemannXiUpperHeightTrace.lean
++++ adapted/RiemannGaussian/RiemannXiUpperHeightTrace.lean
+@@ -35,9 +35,9 @@
+     (rho : NontrivialZetaZero) :
+     0 ≤ zetaUpperSpectralHeightSummand rho := by
+   by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+-  · rw [zetaUpperSpectralHeightSummand, ite_eq_left hupper]
++  · rw [zetaUpperSpectralHeightSummand, if_pos hupper]
+     exact mul_nonneg (Nat.cast_nonneg _) hupper.le
+-  · rw [zetaUpperSpectralHeightSummand, ite_eq_right hupper]
++  · rw [zetaUpperSpectralHeightSummand, if_neg hupper]
+ 
+ /-- The complete upper spectral-xi height mass.  The value is extended real
+ because finiteness is neither assumed nor currently known. -/
+@@ -63,7 +63,7 @@
+   · have hheight : zetaUpperSpectralHeightSummand rho =
+         (analyticZetaZeroMultiplicity rho : ℝ) *
+           (zetaSpectralCoordinate rho.1).im := by
+-      rw [zetaUpperSpectralHeightSummand, ite_eq_left hupper]
++      rw [zetaUpperSpectralHeightSummand, if_pos hupper]
+     rw [hheight]
+     have hlimit :=
+       (tendsto_upperHalfPlaneHyperbolicHeatIntegrand_zero z
+@@ -74,16 +74,16 @@
+           upperHalfPlaneHyperbolicHeatIntegrand z
+             (zetaSpectralCoordinate rho.1) tau := by
+       funext tau
+-      rw [zetaUpperHyperbolicHeatSummand, ite_eq_left hupper]
++      rw [zetaUpperHyperbolicHeatSummand, if_pos hupper]
+     rw [heq]
+     convert hlimit using 1
+     ring_nf
+   · have hheat : (fun tau ↦
+         zetaUpperHyperbolicHeatSummand z tau rho) = fun _ ↦ 0 := by
+       funext tau
+-      rw [zetaUpperHyperbolicHeatSummand, ite_eq_right hupper]
++      rw [zetaUpperHyperbolicHeatSummand, if_neg hupper]
+     have hheight : zetaUpperSpectralHeightSummand rho = 0 := by
+-      rw [zetaUpperSpectralHeightSummand, ite_eq_right hupper]
++      rw [zetaUpperSpectralHeightSummand, if_neg hupper]
+     rw [hheat, hheight, mul_zero]
+     exact tendsto_const_nhds
+ 
+@@ -152,14 +152,14 @@
+   intro n m hnm
+   apply ENNReal.ofReal_le_ofReal
+   by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+-  · rw [zetaUpperHyperbolicHeatSummand, ite_eq_left hupper,
+-      zetaUpperHyperbolicHeatSummand, ite_eq_left hupper]
++  · rw [zetaUpperHyperbolicHeatSummand, if_pos hupper,
++      zetaUpperHyperbolicHeatSummand, if_pos hupper]
+     apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg _)
+     exact upperHalfPlaneHyperbolicHeatIntegrand_le_of_time_le
+       hz hupper (reciprocalNatProperTime_pos m)
+       (antitone_reciprocalNatProperTime hnm)
+-  · rw [zetaUpperHyperbolicHeatSummand, ite_eq_right hupper,
+-      zetaUpperHyperbolicHeatSummand, ite_eq_right hupper]
++  · rw [zetaUpperHyperbolicHeatSummand, if_neg hupper,
++      zetaUpperHyperbolicHeatSummand, if_neg hupper]
+ 
+ /-- The complete spectral-xi heat is antitone on positive proper time. -/
+ theorem riemannXiUpperHyperbolicHeatSum_le_of_time_le
+@@ -173,13 +173,13 @@
+     (summable_zetaUpperHyperbolicHeatSummand hz hs)
+   intro rho
+   by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+-  · rw [zetaUpperHyperbolicHeatSummand, ite_eq_left hupper,
+-      zetaUpperHyperbolicHeatSummand, ite_eq_left hupper]
++  · rw [zetaUpperHyperbolicHeatSummand, if_pos hupper,
++      zetaUpperHyperbolicHeatSummand, if_pos hupper]
+     apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg _)
+     exact upperHalfPlaneHyperbolicHeatIntegrand_le_of_time_le
+       hz hupper hs hst
+-  · rw [zetaUpperHyperbolicHeatSummand, ite_eq_right hupper,
+-      zetaUpperHyperbolicHeatSummand, ite_eq_right hupper]
++  · rw [zetaUpperHyperbolicHeatSummand, if_neg hupper,
++      zetaUpperHyperbolicHeatSummand, if_neg hupper]
+ 
+ /-- Lifting the convergent positive-time real series to `ℝ≥0∞` commutes
+ with its sum. -/
+@@ -324,7 +324,7 @@
+     obtain ⟨rho, rfl⟩ :=
+       (riemannXiSpectral_eq_zero_iff_exists_zetaZero w).mp hwzero
+     have hsummand : 0 < zetaUpperSpectralHeightSummand rho := by
+-      rw [zetaUpperSpectralHeightSummand, ite_eq_left hwupper]
++      rw [zetaUpperSpectralHeightSummand, if_pos hwupper]
+       exact mul_pos
+         (by exact_mod_cast analyticZetaZeroMultiplicity_positive rho)
+         hwupper
+@@ -346,7 +346,7 @@
+         rho.1 rho.2.1 rho.2.2.1 rho.2.2.2
+     have hnupper : ¬0 < (zetaSpectralCoordinate rho.1).im := by
+       linarith
+-    rw [zetaUpperSpectralHeightSummand, ite_eq_right hnupper,
++    rw [zetaUpperSpectralHeightSummand, if_neg hnupper,
+       ENNReal.ofReal_zero]
+ 
+ end
+--- upstream/RiemannGaussian/FiniteToEntireProperTimeLarge.lean
++++ adapted/RiemannGaussian/FiniteToEntireProperTimeLarge.lean
+@@ -140,15 +140,15 @@
+         (upperHalfPlaneHyperbolicHeatIntegrand_pos
+           hz hupper htauPos).le
+       rw [zetaUpperHyperbolicHeatSummand,
+-        ite_eq_left hupper, Real.norm_eq_abs,
++        if_pos hupper, Real.norm_eq_abs,
+         abs_of_nonneg (mul_nonneg (Nat.cast_nonneg _) hheatNonneg),
+-        zetaUpperHyperbolicHeatSummand, ite_eq_left hupper]
++        zetaUpperHyperbolicHeatSummand, if_pos hupper]
+       exact mul_le_mul_of_nonneg_left
+         (upperHalfPlaneHyperbolicHeatIntegrand_le_of_time_le
+           hz hupper zero_lt_one htau)
+         (Nat.cast_nonneg _)
+-    · rw [zetaUpperHyperbolicHeatSummand, ite_eq_right hupper,
+-        zetaUpperHyperbolicHeatSummand, ite_eq_right hupper]
++    · rw [zetaUpperHyperbolicHeatSummand, if_neg hupper,
++        zetaUpperHyperbolicHeatSummand, if_neg hupper]
+       simp
+   have hlimit := tendsto_tsum_of_dominated_convergence
+     hboundSummable hterm hbound
+--- upstream/RiemannGaussian/FiniteToEntireRadialShellTransport.lean
++++ adapted/RiemannGaussian/FiniteToEntireRadialShellTransport.lean
+@@ -436,10 +436,10 @@
+       zetaUpperHyperbolicHeatSummand z tau rho := by
+   by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+   · rw [upperHalfPlanePositivePartHeatIntegrand_eq_of_im_pos
+-      hz hupper htau, zetaUpperHyperbolicHeatSummand, ite_eq_left hupper]
++      hz hupper htau, zetaUpperHyperbolicHeatSummand, if_pos hupper]
+   · rw [upperHalfPlanePositivePartHeatIntegrand_eq_zero_of_im_nonpos
+       hz (le_of_not_gt hupper) htau,
+-      zetaUpperHyperbolicHeatSummand, ite_eq_right hupper]
++      zetaUpperHyperbolicHeatSummand, if_neg hupper]
+     simp
+ 
+ /-- The radial sum of multiplicity-weighted positive-part heat terms is the
+--- upstream/RiemannGaussian/FiniteToEntireHeatWindowRemainder.lean
++++ adapted/RiemannGaussian/FiniteToEntireHeatWindowRemainder.lean
+@@ -60,7 +60,7 @@
+           exact hother j hj (Multiset.mem_filter.mp hxfilter).2
+         rw [htailzero]
+         simp [hxi]
+-      · rw [Multiset.count_filter, ite_eq_right hxi, zero_add]
++      · rw [Multiset.count_filter, if_neg hxi, zero_add]
+         exact ih htail
+ 
+ /-- The multiplicity-counted complex roots of a real polynomial in an open
+--- upstream/RiemannGaussian/RiemannXiHyperbolicHeat.lean
++++ adapted/RiemannGaussian/RiemannXiHyperbolicHeat.lean
+@@ -85,11 +85,11 @@
+       (zetaUpperHyperbolicHeatSummand z tau rho : ℂ) := by
+   by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+   · rw [riemannXiUpperHyperbolicHeatResidue,
+-      zetaUpperHyperbolicHeatSummand, ite_eq_left hupper, ite_eq_left hupper]
++      zetaUpperHyperbolicHeatSummand, if_pos hupper, if_pos hupper]
+     push_cast
+     ring
+   · rw [riemannXiUpperHyperbolicHeatResidue,
+-      zetaUpperHyperbolicHeatSummand, ite_eq_right hupper, ite_eq_right hupper]
++      zetaUpperHyperbolicHeatSummand, if_neg hupper, if_neg hupper]
+     simp
+ 
+ /-- Each selected heat residue is derived directly from the local spectral-xi
+@@ -118,7 +118,7 @@
+     tendsto_const_nhds
+   have hlocal := hweight.mul
+     (tendsto_zetaSpectralCoordinate_mul_logDeriv_riemannXiSpectral rho)
+-  rw [riemannXiUpperHyperbolicHeatResidue, ite_eq_left hupper]
++  rw [riemannXiUpperHyperbolicHeatResidue, if_pos hupper]
+   exact hlocal
+ 
+ /-- Every fixed-positive-time upper heat series is absolutely summable. -/
+@@ -143,7 +143,7 @@
+   by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+   · have hheatPos := upperHalfPlaneHyperbolicHeatIntegrand_pos
+       hz hupper htau
+-    rw [zetaUpperHyperbolicHeatSummand, ite_eq_left hupper,
++    rw [zetaUpperHyperbolicHeatSummand, if_pos hupper,
+       Real.norm_eq_abs,
+       abs_of_nonneg (mul_nonneg (Nat.cast_nonneg _) hheatPos.le)]
+     calc
+@@ -164,7 +164,7 @@
+               (tau * (zetaSpectralCoordinate rho.1).im ^ 2 -
+                 tau * ((zetaSpectralCoordinate rho.1).re - z.re) ^ 2)) := by
+         ring
+-  · rw [zetaUpperHyperbolicHeatSummand, ite_eq_right hupper, Real.norm_eq_abs,
++  · rw [zetaUpperHyperbolicHeatSummand, if_neg hupper, Real.norm_eq_abs,
+       abs_zero]
+     positivity
+ 
+@@ -194,10 +194,10 @@
+   apply tsum_nonneg
+   intro rho
+   by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+-  · simp only [zetaUpperHyperbolicHeatSummand, ite_eq_left hupper]
++  · simp only [zetaUpperHyperbolicHeatSummand, if_pos hupper]
+     exact mul_nonneg (Nat.cast_nonneg _)
+       (upperHalfPlaneHyperbolicHeatIntegrand_pos hz hupper htau).le
+-  · rw [zetaUpperHyperbolicHeatSummand, ite_eq_right hupper]
++  · rw [zetaUpperHyperbolicHeatSummand, if_neg hupper]
+ 
+ /-- A single upper spectral-xi zero makes every positive-time upper heat sum
+ strictly positive. -/
+@@ -210,11 +210,11 @@
+   refine (summable_zetaUpperHyperbolicHeatSummand hz htau).tsum_pos ?_ rho ?_
+   · intro sigma
+     by_cases hsigma : 0 < (zetaSpectralCoordinate sigma.1).im
+-    · simp only [zetaUpperHyperbolicHeatSummand, ite_eq_left hsigma]
++    · simp only [zetaUpperHyperbolicHeatSummand, if_pos hsigma]
+       exact mul_nonneg (Nat.cast_nonneg _)
+         (upperHalfPlaneHyperbolicHeatIntegrand_pos hz hsigma htau).le
+-    · rw [zetaUpperHyperbolicHeatSummand, ite_eq_right hsigma]
+-  · simp only [zetaUpperHyperbolicHeatSummand, ite_eq_left hupper]
++    · rw [zetaUpperHyperbolicHeatSummand, if_neg hsigma]
++  · simp only [zetaUpperHyperbolicHeatSummand, if_pos hupper]
+     exact mul_pos (by exact_mod_cast analyticZetaZeroMultiplicity_positive rho)
+       (upperHalfPlaneHyperbolicHeatIntegrand_pos hz hupper htau)
+ 
+@@ -242,7 +242,7 @@
+           rho.1 rho.2.1 rho.2.2.1 rho.2.2.2
+       have hnot : ¬0 < (zetaSpectralCoordinate rho.1).im := by
+         linarith
+-      rw [zetaUpperHyperbolicHeatSummand, ite_eq_right hnot]
++      rw [zetaUpperHyperbolicHeatSummand, if_neg hnot]
+     rw [hzero, tsum_zero]
+ 
+ /-- Vanishing of the complete upper heat divisor at every positive proper
+--- upstream/RiemannGaussian/RiemannXiHyperbolicHeatWindow.lean
++++ adapted/RiemannGaussian/RiemannXiHyperbolicHeatWindow.lean
+@@ -26,10 +26,10 @@
+     (rho : NontrivialZetaZero) :
+     0 ≤ zetaUpperHyperbolicHeatSummand z tau rho := by
+   by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+-  · rw [zetaUpperHyperbolicHeatSummand, ite_eq_left hupper]
++  · rw [zetaUpperHyperbolicHeatSummand, if_pos hupper]
+     exact mul_nonneg (Nat.cast_nonneg _)
+       (upperHalfPlaneHyperbolicHeatIntegrand_pos hz hupper htau).le
+-  · rw [zetaUpperHyperbolicHeatSummand, ite_eq_right hupper]
++  · rw [zetaUpperHyperbolicHeatSummand, if_neg hupper]
+ 
+ /-- A selected upper zero contributes strictly positively. -/
+ theorem zetaUpperHyperbolicHeatSummand_pos
+@@ -37,7 +37,7 @@
+     (rho : NontrivialZetaZero)
+     (hupper : 0 < (zetaSpectralCoordinate rho.1).im) :
+     0 < zetaUpperHyperbolicHeatSummand z tau rho := by
+-  rw [zetaUpperHyperbolicHeatSummand, ite_eq_left hupper]
++  rw [zetaUpperHyperbolicHeatSummand, if_pos hupper]
+   exact mul_pos (by exact_mod_cast analyticZetaZeroMultiplicity_positive rho)
+     (upperHalfPlaneHyperbolicHeatIntegrand_pos hz hupper htau)
+ 
+@@ -103,7 +103,7 @@
+   · intro hupper
+     apply (Finset.sum_eq_zero_iff_of_nonneg hnonneg).mpr
+     intro rho hrho
+-    rw [zetaUpperHyperbolicHeatSummand, ite_eq_right (hupper rho hrho)]
++    rw [zetaUpperHyperbolicHeatSummand, if_neg (hupper rho hrho)]
+ 
+ /-- Once a window contains one upper zero, its heat sum is strictly
+ positive. -/
+--- upstream/RiemannGaussian/FiniteToEntireRadialRootCount.lean
++++ adapted/RiemannGaussian/FiniteToEntireRadialRootCount.lean
+@@ -41,7 +41,7 @@
+       have hhead :
+           (if p a then 1 else 0) = ∑ i, if q i a then 1 else 0 := by
+         by_cases hpa : p a
+-        · rw [ite_eq_left hpa]
++        · rw [if_pos hpa]
+           obtain ⟨i, hi⟩ := (hcover a ha).mp hpa
+           have hfilter :
+               Finset.univ.filter (fun j ↦ q j a) = {i} := by
+@@ -58,7 +58,7 @@
+           rw [hfilter] at hsum
+           change (∑ j : ι, if q j a then 1 else 0) = 1 at hsum
+           exact hsum.symm
+-        · rw [ite_eq_right hpa]
++        · rw [if_neg hpa]
+           have hnone : ∀ i, ¬q i a := by
+             intro i hi
+             exact hpa ((hcover a ha).mpr ⟨i, hi⟩)
+--- upstream/RiemannGaussian/FiniteToEntireRouche.lean
++++ adapted/RiemannGaussian/FiniteToEntireRouche.lean
+@@ -73,7 +73,7 @@
+     have hquotient :
+         logDeriv q z = logDeriv g z - logDeriv f z := by
+       simpa [q] using
+-        (logDeriv_fun_div z (hgzero z hz) (hfzero z hz) (hg z) (hf z))
++        (logDeriv_div z (hgzero z hz) (hfzero z hz) (hg z) (hf z))
+     have hlog' : HasDerivAt (fun u => Complex.log (q u))
+         (logDeriv q z) z := by
+       simpa [logDeriv_apply] using hlog
+--- upstream/RiemannGaussian/RiemannXiBoundaryGaussianGram.lean
++++ adapted/RiemannGaussian/RiemannXiBoundaryGaussianGram.lean
+@@ -154,15 +154,15 @@
+     zetaUpperReflectedPairGaussianSummand x tau rho =
+       riemannXiUpperHyperbolicBoundaryHeatResidue x tau rho := by
+   by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+-  · rw [zetaUpperReflectedPairGaussianSummand, ite_eq_left hupper,
++  · rw [zetaUpperReflectedPairGaussianSummand, if_pos hupper,
+       riemannXiUpperHyperbolicBoundaryHeatResidue,
+-      zetaUpperHyperbolicBoundaryHeatSummand, ite_eq_left hupper,
++      zetaUpperHyperbolicBoundaryHeatSummand, if_pos hupper,
+       reflectedPairGaussianKernel_conjugatePartner]
+     push_cast
+     ring
+-  · rw [zetaUpperReflectedPairGaussianSummand, ite_eq_right hupper,
++  · rw [zetaUpperReflectedPairGaussianSummand, if_neg hupper,
+       riemannXiUpperHyperbolicBoundaryHeatResidue,
+-      zetaUpperHyperbolicBoundaryHeatSummand, ite_eq_right hupper]
++      zetaUpperHyperbolicBoundaryHeatSummand, if_neg hupper]
+     rfl
+ 
+ /-- The complete matched reflected-pair statistic is summable at positive
+@@ -248,9 +248,9 @@
+     (tau : ℝ) (rho : NontrivialZetaZero) :
+     0 ≤ zetaUpperBoundaryGaussianTransverseWeight tau rho := by
+   by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+-  · rw [zetaUpperBoundaryGaussianTransverseWeight, ite_eq_left hupper]
++  · rw [zetaUpperBoundaryGaussianTransverseWeight, if_pos hupper]
+     positivity
+-  · rw [zetaUpperBoundaryGaussianTransverseWeight, ite_eq_right hupper]
++  · rw [zetaUpperBoundaryGaussianTransverseWeight, if_neg hupper]
+ 
+ /-- The zeta-indexed half-Gaussian feature whose squared norm is one boundary
+ heat summand. -/
+@@ -270,12 +270,12 @@
+     Real.mul_self_sqrt
+       (zetaUpperBoundaryGaussianTransverseWeight_nonneg tau rho)]
+   by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+-  · rw [zetaUpperBoundaryGaussianTransverseWeight, ite_eq_left hupper,
+-      zetaUpperHyperbolicBoundaryHeatSummand, ite_eq_left hupper,
++  · rw [zetaUpperBoundaryGaussianTransverseWeight, if_pos hupper,
++      zetaUpperHyperbolicBoundaryHeatSummand, if_pos hupper,
+       boundaryHeatKernel_eq_transverse_mul_normSq_halfGaussian]
+     ring
+-  · rw [zetaUpperBoundaryGaussianTransverseWeight, ite_eq_right hupper,
+-      zetaUpperHyperbolicBoundaryHeatSummand, ite_eq_right hupper]
++  · rw [zetaUpperBoundaryGaussianTransverseWeight, if_neg hupper,
++      zetaUpperHyperbolicBoundaryHeatSummand, if_neg hupper]
+     simp
+ 
+ /-- The boundary Gaussian feature is square-summable at every positive
+--- upstream/RiemannGaussian/RiemannXiBoundaryHeatIntegration.lean
++++ adapted/RiemannGaussian/RiemannXiBoundaryHeatIntegration.lean
+@@ -28,9 +28,9 @@
+     Continuous (fun tau : ℝ ↦
+       zetaUpperHyperbolicBoundaryHeatSummand x tau rho) := by
+   by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+-  · simp only [zetaUpperHyperbolicBoundaryHeatSummand, ite_eq_left hupper]
++  · simp only [zetaUpperHyperbolicBoundaryHeatSummand, if_pos hupper]
+     fun_prop
+-  · simp only [zetaUpperHyperbolicBoundaryHeatSummand, ite_eq_right hupper]
++  · simp only [zetaUpperHyperbolicBoundaryHeatSummand, if_neg hupper]
+     fun_prop
+ 
+ /-- A positive-rate exponential integrates to the inverse rate over positive
+@@ -90,7 +90,7 @@
+         apply lintegral_congr
+         intro tau
+         congr 1
+-        rw [zetaUpperHyperbolicBoundaryHeatSummand, ite_eq_left hupper]
++        rw [zetaUpperHyperbolicBoundaryHeatSummand, if_pos hupper]
+         dsimp [C, D, alpha]
+         ring
+       _ = ENNReal.ofReal
+@@ -100,10 +100,10 @@
+         congr 1
+         rw [MeasureTheory.integral_const_mul,
+           integral_exp_neg_mul_Ioi_zero hD,
+-          zetaUpperBlaschkeBoundaryDensitySummand, ite_eq_left hupper]
++          zetaUpperBlaschkeBoundaryDensitySummand, if_pos hupper]
+         dsimp [C, D, alpha]
+         ring
+-  · simp only [zetaUpperHyperbolicBoundaryHeatSummand, ite_eq_right hupper,
++  · simp only [zetaUpperHyperbolicBoundaryHeatSummand, if_neg hupper,
+       zetaUpperBlaschkeBoundaryDensitySummand, ENNReal.ofReal_zero,
+       lintegral_zero]
+ 
+--- upstream/RiemannGaussian/RiemannXiBoundaryFixedTimeHeat.lean
++++ adapted/RiemannGaussian/RiemannXiBoundaryFixedTimeHeat.lean
+@@ -259,9 +259,9 @@
+     (x tau : ℝ) (rho : NontrivialZetaZero) :
+     0 ≤ zetaUpperHyperbolicBoundaryHeatSummand x tau rho := by
+   by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+-  · rw [zetaUpperHyperbolicBoundaryHeatSummand, ite_eq_left hupper]
++  · rw [zetaUpperHyperbolicBoundaryHeatSummand, if_pos hupper]
+     positivity
+-  · rw [zetaUpperHyperbolicBoundaryHeatSummand, ite_eq_right hupper]
++  · rw [zetaUpperHyperbolicBoundaryHeatSummand, if_neg hupper]
+ 
+ /-- At positive proper time the boundary heat density is bounded by
+ `tau⁻¹` times the already summable boundary Poisson density. -/
+@@ -292,8 +292,8 @@
+       have hscaled := mul_le_mul_of_nonneg_left hgauss
+         (show 0 ≤ 2 * alpha.im by positivity)
+       nlinarith
+-    rw [zetaUpperHyperbolicBoundaryHeatSummand, ite_eq_left hupper,
+-      zetaUpperBlaschkeBoundaryDensitySummand, ite_eq_left hupper]
++    rw [zetaUpperHyperbolicBoundaryHeatSummand, if_pos hupper,
++      zetaUpperBlaschkeBoundaryDensitySummand, if_pos hupper]
+     change (analyticZetaZeroMultiplicity rho : ℝ) *
+         (2 * alpha.im * Real.exp (-(D * tau))) ≤
+       tau⁻¹ * ((analyticZetaZeroMultiplicity rho : ℝ) *
+@@ -303,8 +303,8 @@
+           (tau⁻¹ * (2 * alpha.im / D)) :=
+         mul_le_mul_of_nonneg_left hkernel (Nat.cast_nonneg _)
+       _ = _ := by ring
+-  · rw [zetaUpperHyperbolicBoundaryHeatSummand, ite_eq_right hupper,
+-      zetaUpperBlaschkeBoundaryDensitySummand, ite_eq_right hupper]
++  · rw [zetaUpperHyperbolicBoundaryHeatSummand, if_neg hupper,
++      zetaUpperBlaschkeBoundaryDensitySummand, if_neg hupper]
+     positivity
+ 
+ /-- Every positive-time boundary heat series is absolutely summable. -/
+@@ -377,8 +377,8 @@
+   · have hkernel :=
+       upperHalfPlaneHyperbolicHeatIntegrand_boundaryQuotient_le_density
+         hdelta (hgap rho hupper) hy hySmall hupper htau
+-    rw [zetaUpperHyperbolicHeatSummand, ite_eq_left hupper,
+-      zetaUpperBlaschkeBoundaryDensitySummand, ite_eq_left hupper]
++    rw [zetaUpperHyperbolicHeatSummand, if_pos hupper,
++      zetaUpperBlaschkeBoundaryDensitySummand, if_pos hupper]
+     calc
+       (analyticZetaZeroMultiplicity rho : ℝ) *
+             upperHalfPlaneHyperbolicHeatIntegrand
+@@ -399,8 +399,8 @@
+             (2 * (zetaSpectralCoordinate rho.1).im /
+               Complex.normSq
+                 ((x : ℂ) - zetaSpectralCoordinate rho.1))) := by ring
+-  · rw [zetaUpperHyperbolicHeatSummand, ite_eq_right hupper,
+-      zetaUpperBlaschkeBoundaryDensitySummand, ite_eq_right hupper]
++  · rw [zetaUpperHyperbolicHeatSummand, if_neg hupper,
++      zetaUpperBlaschkeBoundaryDensitySummand, if_neg hupper]
+     norm_num
+ 
+ /-- Each normalized spectral heat term converges to its fixed-time boundary
+@@ -417,11 +417,11 @@
+   · have hlimit :=
+       tendsto_upperHalfPlaneHyperbolicHeatIntegrand_boundaryQuotient
+         x (zetaSpectralCoordinate rho.1) htau
+-    rw [zetaUpperHyperbolicBoundaryHeatSummand, ite_eq_left hupper]
+-    simpa only [zetaUpperHyperbolicHeatSummand, ite_eq_left hupper,
++    rw [zetaUpperHyperbolicBoundaryHeatSummand, if_pos hupper]
++    simpa only [zetaUpperHyperbolicHeatSummand, if_pos hupper,
+       mul_div_assoc] using
+         hlimit.const_mul (analyticZetaZeroMultiplicity rho : ℝ)
+-  · simp only [zetaUpperHyperbolicHeatSummand, ite_eq_right hupper,
++  · simp only [zetaUpperHyperbolicHeatSummand, if_neg hupper,
+       zetaUpperHyperbolicBoundaryHeatSummand, zero_div]
+     exact tendsto_const_nhds
+ 
+@@ -490,7 +490,7 @@
+     (rho : NontrivialZetaZero)
+     (hupper : 0 < (zetaSpectralCoordinate rho.1).im) :
+     0 < zetaUpperHyperbolicBoundaryHeatSummand x tau rho := by
+-  rw [zetaUpperHyperbolicBoundaryHeatSummand, ite_eq_left hupper]
++  rw [zetaUpperHyperbolicBoundaryHeatSummand, if_pos hupper]
+   exact mul_pos
+     (by exact_mod_cast analyticZetaZeroMultiplicity_positive rho)
+     (mul_pos (by positivity) (Real.exp_pos _))
+@@ -533,7 +533,7 @@
+       have him : (zetaSpectralCoordinate rho.1).im = 0 :=
+         (riemannHypothesis_iff_spectralCoordinate_real.mp hRH)
+           rho.1 rho.2.1 rho.2.2.1 rho.2.2.2
+-      rw [zetaUpperHyperbolicBoundaryHeatSummand, ite_eq_right]
++      rw [zetaUpperHyperbolicBoundaryHeatSummand, if_neg]
+       linarith
+     rw [hzero, tsum_zero]
+ 
+--- upstream/RiemannGaussian/RiemannXiBoundaryPoissonLimit.lean
++++ adapted/RiemannGaussian/RiemannXiBoundaryPoissonLimit.lean
+@@ -62,7 +62,7 @@
+           Complex.normSq
+             (upperBoundaryApproachPoint x y -
+               starRingEnd ℂ (zetaSpectralCoordinate rho.1))) := by
+-  rw [zetaUpperBlaschkeDerivativeVariationSummand, ite_eq_left hupper,
++  rw [zetaUpperBlaschkeDerivativeVariationSummand, if_pos hupper,
+     norm_deriv_elementaryUpperHalfPlaneBlaschke
+       (by simpa using hy) hupper]
+ 
+@@ -75,7 +75,7 @@
+   by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+   · rw [zetaUpperBlaschkeDerivativeVariationSummand_approach_eq
+       x hy rho hupper,
+-      zetaUpperBlaschkeBoundaryDensitySummand, ite_eq_left hupper]
++      zetaUpperBlaschkeBoundaryDensitySummand, if_pos hupper]
+     have hboundary :
+         0 < Complex.normSq
+           ((x : ℂ) - zetaSpectralCoordinate rho.1) := by
+@@ -102,8 +102,8 @@
+     rw [div_le_div_iff₀ happ hboundary]
+     exact mul_le_mul_of_nonneg_left hden (by positivity)
+   · rw [zetaUpperBlaschkeDerivativeVariationSummand,
+-      ite_eq_right hupper, zetaUpperBlaschkeBoundaryDensitySummand,
+-      ite_eq_right hupper]
++      if_neg hupper, zetaUpperBlaschkeBoundaryDensitySummand,
++      if_neg hupper]
+ 
+ /-- Each elementary derivative-variation summand tends to its positive
+ boundary density along `y -> 0+`. -/
+@@ -136,7 +136,7 @@
+       exact hcontinuous.tendsto.mono_left nhdsWithin_le_nhds
+     have hvalue : f 0 = zetaUpperBlaschkeBoundaryDensitySummand x rho := by
+       dsimp [f]
+-      rw [zetaUpperBlaschkeBoundaryDensitySummand, ite_eq_left hupper]
++      rw [zetaUpperBlaschkeBoundaryDensitySummand, if_pos hupper]
+       norm_num
+     rw [← hvalue]
+     apply hf.congr'
+@@ -146,7 +146,7 @@
+     dsimp [f]
+     rw [normSq_upperBoundaryApproachPoint_sub_conj]
+   · simp only [zetaUpperBlaschkeDerivativeVariationSummand,
+-      zetaUpperBlaschkeBoundaryDensitySummand, ite_eq_right hupper]
++      zetaUpperBlaschkeBoundaryDensitySummand, if_neg hupper]
+     exact tendsto_const_nhds
+ 
+ /-- Tannery's theorem passes the vertical boundary limit through the complete
+--- upstream/RiemannGaussian/RiemannXiBoundaryBlaschkeRigidity.lean
++++ adapted/RiemannGaussian/RiemannXiBoundaryBlaschkeRigidity.lean
+@@ -75,10 +75,10 @@
+     (x : ℝ) (rho : NontrivialZetaZero) :
+     0 ≤ zetaUpperBlaschkeBoundaryDensitySummand x rho := by
+   by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+-  · rw [zetaUpperBlaschkeBoundaryDensitySummand, ite_eq_left hupper]
++  · rw [zetaUpperBlaschkeBoundaryDensitySummand, if_pos hupper]
+     exact mul_nonneg (Nat.cast_nonneg _)
+       (div_nonneg (by positivity) (Complex.normSq_nonneg _))
+-  · rw [zetaUpperBlaschkeBoundaryDensitySummand, ite_eq_right hupper]
++  · rw [zetaUpperBlaschkeBoundaryDensitySummand, if_neg hupper]
+ 
+ /-- One selected upper zero contributes strictly positive boundary density. -/
+ theorem zetaUpperBlaschkeBoundaryDensitySummand_pos
+@@ -90,7 +90,7 @@
+     have him := congrArg Complex.im heq
+     simp only [ofReal_im] at him
+     linarith
+-  rw [zetaUpperBlaschkeBoundaryDensitySummand, ite_eq_left hupper]
++  rw [zetaUpperBlaschkeBoundaryDensitySummand, if_pos hupper]
+   apply mul_pos
+   · exact_mod_cast analyticZetaZeroMultiplicity_positive rho
+   · exact div_pos (by positivity)
+@@ -137,7 +137,7 @@
+       have habs := NontrivialZetaZero.abs_spectralCoordinate_im_lt_half rho
+       exact (le_abs_self _).trans habs.le
+     have hnum : 2 * alpha.im ≤ 1 := by linarith
+-    rw [zetaUpperBlaschkeBoundaryDensitySummand, ite_eq_left hupper]
++    rw [zetaUpperBlaschkeBoundaryDensitySummand, if_pos hupper]
+     change (analyticZetaZeroMultiplicity rho : ℝ) *
+         (2 * alpha.im / D) ≤
+       C * ((analyticZetaZeroMultiplicity rho : ℝ) / Q)
+@@ -149,7 +149,7 @@
+       _ ≤ (analyticZetaZeroMultiplicity rho : ℝ) * (C / Q) :=
+         mul_le_mul_of_nonneg_left hrecip (Nat.cast_nonneg _)
+       _ = C * ((analyticZetaZeroMultiplicity rho : ℝ) / Q) := by ring
+-  · rw [zetaUpperBlaschkeBoundaryDensitySummand, ite_eq_right hupper]
++  · rw [zetaUpperBlaschkeBoundaryDensitySummand, if_neg hupper]
+     exact mul_nonneg
+       (by
+         unfold realBoundaryInverseSquareCoefficient
+@@ -272,7 +272,7 @@
+       have him : (zetaSpectralCoordinate rho.1).im = 0 :=
+         (riemannHypothesis_iff_spectralCoordinate_real.mp hRH)
+           rho.1 rho.2.1 rho.2.2.1 rho.2.2.2
+-      rw [zetaUpperBlaschkeBoundaryDensitySummand, ite_eq_right]
++      rw [zetaUpperBlaschkeBoundaryDensitySummand, if_neg]
+       linarith
+     rw [hzero, tsum_zero]
+ 
+@@ -331,14 +331,14 @@
+     zetaUpperBlaschkeSelectedLogDerivativeSummand (x : ℂ) rho =
+       (zetaUpperBlaschkeBoundaryDensitySummand x rho : ℂ) * Complex.I := by
+   by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+-  · rw [zetaUpperBlaschkeSelectedLogDerivativeSummand, ite_eq_left hupper,
+-      zetaUpperBlaschkeBoundaryDensitySummand, ite_eq_left hupper]
++  · rw [zetaUpperBlaschkeSelectedLogDerivativeSummand, if_pos hupper,
++      zetaUpperBlaschkeBoundaryDensitySummand, if_pos hupper]
+     unfold zetaUpperBlaschkeLogDerivativeSummand
+     rw [one_div_real_sub_sub_one_div_real_sub_conj hupper]
+     push_cast
+     ring
+-  · rw [zetaUpperBlaschkeSelectedLogDerivativeSummand, ite_eq_right hupper,
+-      zetaUpperBlaschkeBoundaryDensitySummand, ite_eq_right hupper]
++  · rw [zetaUpperBlaschkeSelectedLogDerivativeSummand, if_neg hupper,
++      zetaUpperBlaschkeBoundaryDensitySummand, if_neg hupper]
+     simp
+ 
+ /-- The selected complete logarithmic-derivative series has sum `I` times
+--- upstream/RiemannGaussian/RiemannXiCompletePhaseDispersion.lean
++++ adapted/RiemannGaussian/RiemannXiCompletePhaseDispersion.lean
+@@ -156,7 +156,7 @@
+     zetaUpperBlaschkeDerivativeVariationSummand z rho ≤
+       ‖zetaUpperBlaschkeSelectedLogDerivativeSummand z rho‖ := by
+   by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+-  · rw [zetaUpperBlaschkeSelectedLogDerivativeSummand, ite_eq_left hupper]
++  · rw [zetaUpperBlaschkeSelectedLogDerivativeSummand, if_pos hupper]
+     apply
+       zetaUpperBlaschkeDerivativeVariationSummand_le_norm_logDerivativeSummand
+         hz rho hupper
+@@ -164,8 +164,8 @@
+     apply hxi
+     rw [heq]
+     exact (riemannXiSpectral_eq_zero_iff_exists_zetaZero _).2 ⟨rho, rfl⟩
+-  · rw [zetaUpperBlaschkeDerivativeVariationSummand, ite_eq_right hupper,
+-      zetaUpperBlaschkeSelectedLogDerivativeSummand, ite_eq_right hupper,
++  · rw [zetaUpperBlaschkeDerivativeVariationSummand, if_neg hupper,
++      zetaUpperBlaschkeSelectedLogDerivativeSummand, if_neg hupper,
+       norm_zero]
+ 
+ /-- The actual finite elementary derivative-variation total is bounded by
+@@ -222,7 +222,7 @@
+   have him : (zetaSpectralCoordinate rho.1).im = 0 :=
+     (riemannHypothesis_iff_spectralCoordinate_real.mp hRH)
+       rho.1 rho.2.1 rho.2.2.1 rho.2.2.2
+-  rw [zetaUpperBlaschkeSelectedLogDerivativeSummand, ite_eq_right]
++  rw [zetaUpperBlaschkeSelectedLogDerivativeSummand, if_neg]
+   linarith
+ 
+ /-- Under RH the complete signed upper Blaschke resultant vanishes. -/
+--- upstream/RiemannGaussian/RiemannXiBlaschkeLogDerivativeSummability.lean
++++ adapted/RiemannGaussian/RiemannXiBlaschkeLogDerivativeSummability.lean
+@@ -137,8 +137,8 @@
+       unfold logDeriv
+       simp only [Pi.div_apply]
+       field_simp [hbne]
+-    rw [zetaUpperBlaschkeSelectedLogDerivativeSummand, ite_eq_left hupper,
+-      zetaUpperBlaschkeDerivativeVariationSummand, ite_eq_left hupper]
++    rw [zetaUpperBlaschkeSelectedLogDerivativeSummand, if_pos hupper,
++      zetaUpperBlaschkeDerivativeVariationSummand, if_pos hupper]
+     unfold zetaUpperBlaschkeLogDerivativeSummand
+     change ‖(analyticZetaZeroMultiplicity rho : ℂ) *
+         (1 / (z - alpha) - 1 / (z - starRingEnd ℂ alpha))‖ ≤
+@@ -155,8 +155,8 @@
+         mul_le_mul_of_nonneg_left hlogBound (Nat.cast_nonneg _)
+       _ = C * ((analyticZetaZeroMultiplicity rho : ℝ) *
+           (‖b z‖ * ‖logDeriv b z‖)) := by ring
+-  · rw [zetaUpperBlaschkeSelectedLogDerivativeSummand, ite_eq_right hupper,
+-      norm_zero, zetaUpperBlaschkeDerivativeVariationSummand, ite_eq_right hupper,
++  · rw [zetaUpperBlaschkeSelectedLogDerivativeSummand, if_neg hupper,
++      norm_zero, zetaUpperBlaschkeDerivativeVariationSummand, if_neg hupper,
+       mul_zero]
+ 
+ /-- At every noncolliding upper point, the complete selected signed Blaschke
+--- upstream/RiemannGaussian/RiemannXiHyperbolicDefectPoissonEquivalence.lean
++++ adapted/RiemannGaussian/RiemannXiHyperbolicDefectPoissonEquivalence.lean
+@@ -147,8 +147,8 @@
+     have hhalf : (zetaSpectralCoordinate rho.1).im ≤ 1 / 2 := by
+       have habs := NontrivialZetaZero.abs_spectralCoordinate_im_lt_half rho
+       exact (le_abs_self _).trans habs.le
+-    rw [zetaUpperHyperbolicLogDefectSummand, ite_eq_left hupper,
+-      zetaUpperHyperbolicPoissonDefectSummand, ite_eq_left hupper]
++    rw [zetaUpperHyperbolicLogDefectSummand, if_pos hupper,
++      zetaUpperHyperbolicPoissonDefectSummand, if_pos hupper]
+     calc
+       (analyticZetaZeroMultiplicity rho : ℝ) *
+           (-2 * Real.log
+@@ -170,8 +170,8 @@
+               Complex.normSq
+                 (z - starRingEnd ℂ
+                   (zetaSpectralCoordinate rho.1)))) := by ring
+-  · rw [zetaUpperHyperbolicLogDefectSummand, ite_eq_right hupper,
+-      zetaUpperHyperbolicPoissonDefectSummand, ite_eq_right hupper, mul_zero]
++  · rw [zetaUpperHyperbolicLogDefectSummand, if_neg hupper,
++      zetaUpperHyperbolicPoissonDefectSummand, if_neg hupper, mul_zero]
+ 
+ /-- The complete logarithmic defect is bounded by a finite upper-divisor gap
+ coefficient times the complete Poisson defect. -/
+--- upstream/RiemannGaussian/RiemannXiSpectralReflectionPairing.lean
++++ adapted/RiemannGaussian/RiemannXiSpectralReflectionPairing.lean
+@@ -96,20 +96,20 @@
+     have hyzero : (zetaSpectralCoordinate rho.1).im ≠ 0 := ne_of_gt hypos
+     have hyneg : ¬(zetaSpectralCoordinate rho.1).im < 0 :=
+       not_lt_of_ge hypos.le
+-    rw [ite_eq_left hypos, ite_eq_right hyzero, ite_eq_right hyneg]
++    rw [if_pos hypos, if_neg hyzero, if_neg hyneg]
+     ring
+   · by_cases hyzero : y = 0
+     · change ¬0 < (zetaSpectralCoordinate rho.1).im at hypos
+       change (zetaSpectralCoordinate rho.1).im = 0 at hyzero
+       have hyneg : ¬(zetaSpectralCoordinate rho.1).im < 0 := by
+         linarith
+-      rw [ite_eq_right hypos, ite_eq_left hyzero, ite_eq_right hyneg]
++      rw [if_neg hypos, if_pos hyzero, if_neg hyneg]
+       ring
+     · have hyneg : y < 0 := lt_of_le_of_ne (not_lt.mp hypos) hyzero
+       change ¬0 < (zetaSpectralCoordinate rho.1).im at hypos
+       change (zetaSpectralCoordinate rho.1).im ≠ 0 at hyzero
+       change (zetaSpectralCoordinate rho.1).im < 0 at hyneg
+-      rw [ite_eq_right hypos, ite_eq_right hyzero, ite_eq_left hyneg]
++      rw [if_neg hypos, if_neg hyzero, if_pos hyneg]
+       ring
+ 
+ /-- Critical-line reflection maps the finite upper window bijectively onto
+--- upstream/RiemannGaussian/RiemannXiBlaschkeLogDerivativeCancellation.lean
++++ adapted/RiemannGaussian/RiemannXiBlaschkeLogDerivativeCancellation.lean
+@@ -76,7 +76,7 @@
+       riemannXiUpperBlaschkeLogDerivativeWindow z T := by
+   unfold riemannXiUpperBlaschkeProductWindow
+     riemannXiUpperBlaschkeLogDerivativeWindow
+-  rw [logDeriv_fun_prod]
++  rw [logDeriv_prod]
+   · apply Finset.sum_congr rfl
+     intro rho hrho
+     have hupper := (mem_spectralUpperZetaZeroWindow.mp hrho).2
+@@ -143,7 +143,7 @@
+     field_simp [hbne]
+   unfold zetaUpperBlaschkeDerivativeVariationSummand
+     zetaUpperBlaschkeLogDerivativeSummand
+-  rw [ite_eq_left hupper]
++  rw [if_pos hupper]
+   change (analyticZetaZeroMultiplicity rho : ℝ) * ‖deriv b z‖ ≤
+     ‖(analyticZetaZeroMultiplicity rho : ℂ) *
+       (1 / (z - alpha) - 1 / (z - starRingEnd ℂ alpha))‖
+@@ -189,9 +189,9 @@
+     apply Finset.sum_congr rfl
+     intro rho _hrho
+     by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+-    · rw [ite_eq_left hupper]
+-    · rw [ite_eq_right hupper,
+-        zetaUpperBlaschkeDerivativeVariationSummand, ite_eq_right hupper,
++    · rw [if_pos hupper]
++    · rw [if_neg hupper,
++        zetaUpperBlaschkeDerivativeVariationSummand, if_neg hupper,
+         ENNReal.ofReal_zero]
+   rw [hrestrict]
+   apply Finset.sum_le_sum
+--- upstream/RiemannGaussian/RiemannXiBlaschkeDerivativeVariation.lean
++++ adapted/RiemannGaussian/RiemannXiBlaschkeDerivativeVariation.lean
+@@ -69,9 +69,9 @@
+     (z : ℂ) (rho : NontrivialZetaZero) :
+     0 ≤ zetaUpperBlaschkeDerivativeVariationSummand z rho := by
+   by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+-  · rw [zetaUpperBlaschkeDerivativeVariationSummand, ite_eq_left hupper]
++  · rw [zetaUpperBlaschkeDerivativeVariationSummand, if_pos hupper]
+     positivity
+-  · rw [zetaUpperBlaschkeDerivativeVariationSummand, ite_eq_right hupper]
++  · rw [zetaUpperBlaschkeDerivativeVariationSummand, if_neg hupper]
+ 
+ /-- Per spectral zero, Poisson defect is exactly observation height times
+ twice the elementary Blaschke derivative variation. -/
+@@ -80,12 +80,12 @@
+     zetaUpperHyperbolicPoissonDefectSummand z rho =
+       2 * z.im * zetaUpperBlaschkeDerivativeVariationSummand z rho := by
+   by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+-  · rw [zetaUpperHyperbolicPoissonDefectSummand, ite_eq_left hupper,
+-      zetaUpperBlaschkeDerivativeVariationSummand, ite_eq_left hupper,
++  · rw [zetaUpperHyperbolicPoissonDefectSummand, if_pos hupper,
++      zetaUpperBlaschkeDerivativeVariationSummand, if_pos hupper,
+       norm_deriv_elementaryUpperHalfPlaneBlaschke hz hupper]
+     ring
+-  · rw [zetaUpperHyperbolicPoissonDefectSummand, ite_eq_right hupper,
+-      zetaUpperBlaschkeDerivativeVariationSummand, ite_eq_right hupper, mul_zero]
++  · rw [zetaUpperHyperbolicPoissonDefectSummand, if_neg hupper,
++      zetaUpperBlaschkeDerivativeVariationSummand, if_neg hupper, mul_zero]
+ 
+ /-- The complete extended total variation of the elementary Blaschke
+ derivatives belonging to upper spectral-xi zeros. -/
+--- upstream/RiemannGaussian/RiemannXiHyperbolicPoissonDefect.lean
++++ adapted/RiemannGaussian/RiemannXiHyperbolicPoissonDefect.lean
+@@ -166,10 +166,10 @@
+     {z : ℂ} (hz : 0 < z.im) (rho : NontrivialZetaZero) :
+     0 ≤ zetaUpperHyperbolicPoissonDefectSummand z rho := by
+   by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+-  · rw [zetaUpperHyperbolicPoissonDefectSummand, ite_eq_left hupper]
++  · rw [zetaUpperHyperbolicPoissonDefectSummand, if_pos hupper]
+     exact mul_nonneg (Nat.cast_nonneg _)
+       (div_nonneg (by positivity) (Complex.normSq_nonneg _))
+-  · rw [zetaUpperHyperbolicPoissonDefectSummand, ite_eq_right hupper]
++  · rw [zetaUpperHyperbolicPoissonDefectSummand, if_neg hupper]
+ 
+ /-- An upper spectral zero contributes a strictly positive Poisson defect at
+ every upper observation point.  Unlike the logarithmic defect, this expression
+@@ -189,7 +189,7 @@
+   have hden :
+       0 < Complex.normSq (z - starRingEnd ℂ alpha) :=
+     Complex.normSq_pos.mpr (sub_ne_zero.mpr hneConj)
+-  rw [zetaUpperHyperbolicPoissonDefectSummand, ite_eq_left hupper]
++  rw [zetaUpperHyperbolicPoissonDefectSummand, if_pos hupper]
+   apply mul_pos
+   · exact_mod_cast analyticZetaZeroMultiplicity_positive rho
+   · apply div_pos
+@@ -203,14 +203,14 @@
+     zetaUpperHyperbolicPoissonDefectSummand z rho ≤
+       zetaUpperHyperbolicLogDefectSummand z rho := by
+   by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+-  · rw [zetaUpperHyperbolicPoissonDefectSummand, ite_eq_left hupper,
+-      zetaUpperHyperbolicLogDefectSummand, ite_eq_left hupper]
++  · rw [zetaUpperHyperbolicPoissonDefectSummand, if_pos hupper,
++      zetaUpperHyperbolicLogDefectSummand, if_pos hupper]
+     exact mul_le_mul_of_nonneg_left
+       (height_div_conjugate_normSq_le_neg_two_log_upperHalfPlaneDistance
+         hz hupper hne)
+       (Nat.cast_nonneg _)
+-  · rw [zetaUpperHyperbolicPoissonDefectSummand, ite_eq_right hupper,
+-      zetaUpperHyperbolicLogDefectSummand, ite_eq_right hupper]
++  · rw [zetaUpperHyperbolicPoissonDefectSummand, if_neg hupper,
++      zetaUpperHyperbolicLogDefectSummand, if_neg hupper]
+ 
+ /-- The complete extended Poisson defect of the upper spectral-xi divisor. -/
+ def riemannXiUpperHyperbolicPoissonDefectMass (z : ℂ) : ℝ≥0∞ :=
+@@ -312,7 +312,7 @@
+         rho.1 rho.2.1 rho.2.2.1 rho.2.2.2
+     have hnupper : ¬0 < (zetaSpectralCoordinate rho.1).im := by
+       linarith
+-    rw [zetaUpperHyperbolicPoissonDefectSummand, ite_eq_right hnupper,
++    rw [zetaUpperHyperbolicPoissonDefectSummand, if_neg hnupper,
+       ENNReal.ofReal_zero]
+ 
+ /-- The Poisson-weighted divisor statistic and the full absolute
+--- upstream/RiemannGaussian/RiemannXiCriticalLineDeviation.lean
++++ adapted/RiemannGaussian/RiemannXiCriticalLineDeviation.lean
+@@ -73,8 +73,8 @@
+           (NontrivialZetaZero.conjugatePartner rho).1).im := by
+       rw [hpartnerIm]
+       linarith
+-    rw [zetaUpperSpectralHeightSummand, ite_eq_left hy,
+-      zetaUpperSpectralHeightSummand, ite_eq_right hnpartner, add_zero]
++    rw [zetaUpperSpectralHeightSummand, if_pos hy,
++      zetaUpperSpectralHeightSummand, if_neg hnpartner, add_zero]
+     unfold zetaAbsoluteSpectralHeightSummand
+     rw [show (zetaSpectralCoordinate rho.1).im = y by rfl,
+       abs_of_pos hy]
+@@ -86,9 +86,9 @@
+             (NontrivialZetaZero.conjugatePartner rho).1).im = 0 := by
+         rw [hpartnerIm, hyzero, neg_zero]
+       rw [zetaUpperSpectralHeightSummand,
+-        ite_eq_right (by linarith : ¬0 < (zetaSpectralCoordinate rho.1).im),
++        if_neg (by linarith : ¬0 < (zetaSpectralCoordinate rho.1).im),
+         zetaUpperSpectralHeightSummand,
+-        ite_eq_right (by linarith : ¬0 <
++        if_neg (by linarith : ¬0 <
+           (zetaSpectralCoordinate
+             (NontrivialZetaZero.conjugatePartner rho).1).im)]
+       rw [zero_add, zetaAbsoluteSpectralHeightSummand,
+@@ -99,8 +99,8 @@
+             (NontrivialZetaZero.conjugatePartner rho).1).im := by
+         rw [hpartnerIm]
+         linarith
+-      rw [zetaUpperSpectralHeightSummand, ite_eq_right hy,
+-        zetaUpperSpectralHeightSummand, ite_eq_left hpartnerPos,
++      rw [zetaUpperSpectralHeightSummand, if_neg hy,
++        zetaUpperSpectralHeightSummand, if_pos hpartnerPos,
+         analyticZetaZeroMultiplicity_conjugatePartner, zero_add,
+         hpartnerIm]
+       unfold zetaAbsoluteSpectralHeightSummand
+--- upstream/RiemannGaussian/RiemannXiHyperbolicDefectHeight.lean
++++ adapted/RiemannGaussian/RiemannXiHyperbolicDefectHeight.lean
+@@ -139,8 +139,8 @@
+       have := hgap rho
+       rw [hzeroNorm] at this
+       linarith
+-    rw [zetaUpperHyperbolicLogDefectSummand, ite_eq_left hupper,
+-      zetaUpperSpectralHeightSummand, ite_eq_left hupper]
++    rw [zetaUpperHyperbolicLogDefectSummand, if_pos hupper,
++      zetaUpperSpectralHeightSummand, if_pos hupper]
+     calc
+       (analyticZetaZeroMultiplicity rho : ℝ) *
+             (-2 * Real.log
+@@ -156,8 +156,8 @@
+       _ = (4 * z.im / delta ^ 2) *
+           ((analyticZetaZeroMultiplicity rho : ℝ) *
+             (zetaSpectralCoordinate rho.1).im) := by ring
+-  · rw [zetaUpperHyperbolicLogDefectSummand, ite_eq_right hupper,
+-      zetaUpperSpectralHeightSummand, ite_eq_right hupper, mul_zero]
++  · rw [zetaUpperHyperbolicLogDefectSummand, if_neg hupper,
++      zetaUpperSpectralHeightSummand, if_neg hupper, mul_zero]
+ 
+ /-- The complete spectral logarithmic defect is bounded by the complete
+ upper-height mass times the explicit common-gap coefficient. -/
+--- upstream/RiemannGaussian/RiemannXiHyperbolicHeatAction.lean
++++ adapted/RiemannGaussian/RiemannXiHyperbolicHeatAction.lean
+@@ -181,14 +181,14 @@
+     (hne : z ≠ zetaSpectralCoordinate rho.1) :
+     0 ≤ zetaUpperHyperbolicLogDefectSummand z rho := by
+   by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+-  · rw [zetaUpperHyperbolicLogDefectSummand, ite_eq_left hupper]
++  · rw [zetaUpperHyperbolicLogDefectSummand, if_pos hupper]
+     apply mul_nonneg (Nat.cast_nonneg _)
+     have hrpos := upperHalfPlanePseudoHyperbolicDistance_pos_of_ne
+       hz hupper hne
+     have hrlt := upperHalfPlanePseudoHyperbolicDistance_lt_one hz hupper
+     have hlog := Real.log_neg hrpos hrlt
+     linarith
+-  · rw [zetaUpperHyperbolicLogDefectSummand, ite_eq_right hupper]
++  · rw [zetaUpperHyperbolicLogDefectSummand, if_neg hupper]
+ 
+ /-- An upper spectral zero contributes a strictly positive logarithmic
+ defect at every distinct upper observation point. -/
+@@ -197,7 +197,7 @@
+     (hupper : 0 < (zetaSpectralCoordinate rho.1).im)
+     (hne : z ≠ zetaSpectralCoordinate rho.1) :
+     0 < zetaUpperHyperbolicLogDefectSummand z rho := by
+-  rw [zetaUpperHyperbolicLogDefectSummand, ite_eq_left hupper]
++  rw [zetaUpperHyperbolicLogDefectSummand, if_pos hupper]
+   apply mul_pos
+   · exact_mod_cast analyticZetaZeroMultiplicity_positive rho
+   · have hrpos := upperHalfPlanePseudoHyperbolicDistance_pos_of_ne
+@@ -220,10 +220,10 @@
+         (volume.restrict (Ioi (0 : ℝ))) :=
+       (continuousOn_upperHalfPlaneHyperbolicHeatIntegrand_Ioi z
+         (zetaSpectralCoordinate rho.1)).aemeasurable measurableSet_Ioi
+-    simpa only [zetaUpperHyperbolicHeatSummand, ite_eq_left hupper] using
++    simpa only [zetaUpperHyperbolicHeatSummand, if_pos hupper] using
+       (hkernel.const_mul
+         (analyticZetaZeroMultiplicity rho : ℝ)).ennreal_ofReal
+-  · simp only [zetaUpperHyperbolicHeatSummand, ite_eq_right hupper]
++  · simp only [zetaUpperHyperbolicHeatSummand, if_neg hupper]
+     exact aemeasurable_const
+ 
+ /-- Integrating one genuine spectral heat residue gives exactly its
+@@ -255,13 +255,13 @@
+           upperHalfPlaneHyperbolicHeatIntegrand z
+             (zetaSpectralCoordinate rho.1) tau := by
+       funext tau
+-      rw [zetaUpperHyperbolicHeatSummand, ite_eq_left hupper]
++      rw [zetaUpperHyperbolicHeatSummand, if_pos hupper]
+     have hdefect : zetaUpperHyperbolicLogDefectSummand z rho =
+         (analyticZetaZeroMultiplicity rho : ℝ) *
+           (-2 * Real.log
+             (upperHalfPlanePseudoHyperbolicDistance z
+               (zetaSpectralCoordinate rho.1))) := by
+-      rw [zetaUpperHyperbolicLogDefectSummand, ite_eq_left hupper]
++      rw [zetaUpperHyperbolicLogDefectSummand, if_pos hupper]
+     have hintegral :
+         (∫⁻ tau in Ioi (0 : ℝ), ENNReal.ofReal
+           (zetaUpperHyperbolicHeatSummand z tau rho)) =
+@@ -302,9 +302,9 @@
+   · have hheat : (fun tau : ℝ ↦
+         zetaUpperHyperbolicHeatSummand z tau rho) = fun _ ↦ 0 := by
+       funext tau
+-      rw [zetaUpperHyperbolicHeatSummand, ite_eq_right hupper]
++      rw [zetaUpperHyperbolicHeatSummand, if_neg hupper]
+     have hdefect : zetaUpperHyperbolicLogDefectSummand z rho = 0 := by
+-      rw [zetaUpperHyperbolicLogDefectSummand, ite_eq_right hupper]
++      rw [zetaUpperHyperbolicLogDefectSummand, if_neg hupper]
+     have hintegral :
+         (∫⁻ tau in Ioi (0 : ℝ), ENNReal.ofReal
+           (zetaUpperHyperbolicHeatSummand z tau rho)) =
+@@ -399,7 +399,7 @@
+         rho.1 rho.2.1 rho.2.2.1 rho.2.2.2
+     have hnupper : ¬0 < (zetaSpectralCoordinate rho.1).im := by
+       linarith
+-    rw [zetaUpperHyperbolicLogDefectSummand, ite_eq_right hnupper,
++    rw [zetaUpperHyperbolicLogDefectSummand, if_neg hnupper,
+       ENNReal.ofReal_zero]
+ 
+ /-- Equivalently, the complete extended proper-time heat action vanishes
+--- upstream/RiemannGaussian/GaussianXiCompleteMassFiniteness.lean
++++ adapted/RiemannGaussian/GaussianXiCompleteMassFiniteness.lean
+@@ -109,7 +109,7 @@
+         _ ≤ (2 * z.im) * (C / Q) :=
+           mul_le_mul_of_nonneg_left hrecip (by positivity)
+         _ = (2 * z.im * C) / Q := by ring
+-    rw [zetaUpperHyperbolicPoissonDefectSummand, ite_eq_left hupper]
++    rw [zetaUpperHyperbolicPoissonDefectSummand, if_pos hupper]
+     change (analyticZetaZeroMultiplicity rho : ℝ) *
+         (4 * z.im * alpha.im / D) ≤
+       (2 * z.im * C) *
+@@ -122,7 +122,7 @@
+         mul_le_mul_of_nonneg_left hcore (Nat.cast_nonneg _)
+       _ = (2 * z.im * C) *
+           ((analyticZetaZeroMultiplicity rho : ℝ) / Q) := by ring
+-  · rw [zetaUpperHyperbolicPoissonDefectSummand, ite_eq_right hupper]
++  · rw [zetaUpperHyperbolicPoissonDefectSummand, if_neg hupper]
+     apply mul_nonneg
+     · exact mul_nonneg (mul_nonneg (by norm_num) hz.le)
+         (upperHalfPlaneInverseSquareCoefficient_pos hz).le
+--- upstream/RiemannGaussian/RiemannXiSuzukiSpectralSignedContourProjection.lean
++++ adapted/RiemannGaussian/RiemannXiSuzukiSpectralSignedContourProjection.lean
+@@ -100,7 +100,7 @@
+   change rectangularBoundaryIntegral (-T) T (-1) (-eta)
+       (simplePoleKernel (suzukiXiWeilSpectralResidue t z rho) a) = _
+   by_cases hlower : a.im < 0
+-  · rw [ite_eq_left hlower]
++  · rw [if_pos hlower]
+     apply rectangularBoundaryIntegral_simplePoleKernel_of_mem
+       (suzukiXiWeilSpectralResidue t z rho) a hre.1 hre.2
+     · have hnegAbs : -|a.im| ≤ a.im := neg_abs_le _
+@@ -108,7 +108,7 @@
+     · exact
+         zetaSpectralCoordinate_im_lt_neg_of_upperContourBottomAdmissible
+           hT heta rho hrho hlower
+-  · rw [ite_eq_right hlower]
++  · rw [if_neg hlower]
+     apply rectangularBoundaryIntegral_simplePoleKernel_eq_zero_of_below
+       (suzukiXiWeilSpectralResidue t z rho) a
+     · linarith [heta.2.1]
+@@ -227,13 +227,13 @@
+   apply Finset.sum_congr rfl
+   intro rho _hrho
+   by_cases hlower : (zetaSpectralCoordinate rho.1).im < 0
+-  · simp only [ite_eq_left hlower]
++  · simp only [if_pos hlower]
+     rw [two_pi_I_mul_suzukiXiWeilSpectralResidue]
+     unfold zetaSuzukiSpectralPSummand
+       suzukiXiUpperEvaluationDenominator
+     push_cast
+     ring
+-  · simp only [ite_eq_right hlower, mul_zero]
++  · simp only [if_neg hlower, mul_zero]
+ 
+ /-! ## The actual transformed logarithmic derivative -/
+ 
+--- upstream/RiemannGaussian/RiemannXiSuzukiSpectralUpperContourProjection.lean
++++ adapted/RiemannGaussian/RiemannXiSuzukiSpectralUpperContourProjection.lean
+@@ -234,13 +234,13 @@
+   change rectangularBoundaryIntegral (-T) T eta 1
+       (simplePoleKernel (suzukiXiWeilSpectralResidue t z rho) a) = _
+   by_cases hupper : 0 < a.im
+-  · rw [ite_eq_left hupper]
++  · rw [if_pos hupper]
+     apply rectangularBoundaryIntegral_simplePoleKernel_of_mem
+       (suzukiXiWeilSpectralResidue t z rho) a
+       hre.1 hre.2 (heta.2.2 rho hrho hupper)
+     have hle : a.im ≤ |a.im| := le_abs_self _
+     linarith
+-  · rw [ite_eq_right hupper]
++  · rw [if_neg hupper]
+     apply rectangularBoundaryIntegral_simplePoleKernel_eq_zero_of_above
+       (suzukiXiWeilSpectralResidue t z rho) a heta.2.1.le
+     have himNonpos : a.im ≤ 0 := le_of_not_gt hupper
+@@ -355,13 +355,13 @@
+   apply Finset.sum_congr rfl
+   intro rho _hrho
+   by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+-  · simp only [ite_eq_left hupper]
++  · simp only [if_pos hupper]
+     rw [two_pi_I_mul_suzukiXiWeilSpectralResidue]
+     unfold zetaSuzukiSpectralPSummand
+       suzukiXiUpperEvaluationDenominator
+     push_cast
+     ring
+-  · simp only [ite_eq_right hupper, mul_zero]
++  · simp only [if_neg hupper, mul_zero]
+ 
+ /-! ## The actual transformed logarithmic derivative -/
+ 
+--- upstream/RiemannGaussian/RiemannXiSuzukiSpectralHardyProjection.lean
++++ adapted/RiemannGaussian/RiemannXiSuzukiSpectralHardyProjection.lean
+@@ -358,10 +358,10 @@
+       apply Finset.sum_congr rfl
+       intro rho _hrho
+       by_cases hupper : 0 < (zetaSpectralCoordinate rho.1.1).im
+-      · simp only [ite_eq_left hupper]
++      · simp only [if_pos hupper]
+         rw [suzukiXiSpectralPWindowCircleResidue_eq_coefficient t R hR rho]
+         rfl
+-      · simp only [ite_eq_right hupper]
++      · simp only [if_neg hupper]
+     _ = ∑ rho ∈ spectralZetaZeroWindow T,
+         if 0 < (zetaSpectralCoordinate rho.1).im then
+           zetaSuzukiSpectralPSummand t z rho
+@@ -394,10 +394,10 @@
+       apply Finset.sum_congr rfl
+       intro rho _hrho
+       by_cases hlower : (zetaSpectralCoordinate rho.1.1).im < 0
+-      · simp only [ite_eq_left hlower]
++      · simp only [if_pos hlower]
+         rw [suzukiXiSpectralPWindowCircleResidue_eq_coefficient t R hR rho]
+         rfl
+-      · simp only [ite_eq_right hlower]
++      · simp only [if_neg hlower]
+     _ = ∑ rho ∈ spectralZetaZeroWindow T,
+         if (zetaSpectralCoordinate rho.1).im < 0 then
+           zetaSuzukiSpectralPSummand t z rho
+--- upstream/RiemannGaussian/RiemannXiSuzukiCarrierCayleyTimeResponseLogDefect.lean
++++ adapted/RiemannGaussian/RiemannXiSuzukiCarrierCayleyTimeResponseLogDefect.lean
+@@ -202,7 +202,7 @@
+         (upperBoundaryApproachPoint x y) rho := by
+   unfold zetaUpperVerticalLogDefectSummand
+     zetaUpperHyperbolicLogDefectSummand
+-  rw [ite_eq_left hupper,
++  rw [if_pos hupper,
+     upperHalfPlaneVerticalLogDefect_eq_neg_two_log_distance
+       hy hupper hne]
+ 
+@@ -223,12 +223,12 @@
+   apply Finset.sum_congr rfl
+   intro rho hrho
+   by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+-  · rw [ite_eq_left hupper]
++  · rw [if_pos hupper]
+     exact zetaUpperVerticalLogDefectSummand_eq_hyperbolic
+       rho hy hupper
+         (hne rho (mem_spectralUpperZetaZeroWindow.mpr ⟨hrho, hupper⟩))
+-  · rw [ite_eq_right hupper, zetaUpperHyperbolicLogDefectSummand,
+-      ite_eq_right hupper]
++  · rw [if_neg hupper, zetaUpperHyperbolicLogDefectSummand,
++      if_neg hupper]
+ 
+ /-- Taking `ofReal` of the finite real hyperbolic window recovers exactly
+ the established `ℝ≥0∞` window whenever selected upper zeros do not collide
+@@ -246,7 +246,7 @@
+   by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+   · apply zetaUpperHyperbolicLogDefectSummand_nonneg hz rho
+     exact hne rho (mem_spectralUpperZetaZeroWindow.mpr ⟨hrho, hupper⟩)
+-  · rw [zetaUpperHyperbolicLogDefectSummand, ite_eq_right hupper]
++  · rw [zetaUpperHyperbolicLogDefectSummand, if_neg hupper]
+ 
+ /-- Finite Tonelli identity: the positive-proper-time action of a finite
+ spectral heat window is exactly its finite hyperbolic log-defect window. -/
+--- upstream/RiemannGaussian/RiemannXiSuzukiCarrierCayleyTimeResponseCollarPositivity.lean
++++ adapted/RiemannGaussian/RiemannXiSuzukiCarrierCayleyTimeResponseCollarPositivity.lean
+@@ -159,7 +159,7 @@
+   have hsecond : 0 < Complex.normSq (z - starRingEnd ℂ alpha) := by
+     apply Complex.normSq_pos.mpr
+     exact sub_conj_ne_zero_of_im_pos (by simpa [z] using hy) hupper
+-  rw [zetaUpperBlaschkeSelectedLogDerivativeSummand, ite_eq_left hupper,
++  rw [zetaUpperBlaschkeSelectedLogDerivativeSummand, if_pos hupper,
+     re_neg_I_mul_zetaUpperBlaschkeLogDerivativeSummand_approach_eq
+       x y rho hradial]
+   have hradialPos :
+@@ -193,7 +193,7 @@
+     re_neg_I_mul_zetaUpperBlaschkeSelectedLogDerivativeSummand_approach_pos
+       hdelta hgap hy hySmall rho hupper
+   rw [zetaUpperBlaschkeSelectedLogDerivativeSummand,
+-    ite_eq_left hupper] at hpositive
++    if_pos hupper] at hpositive
+   exact hpositive
+ 
+ /-- Without selecting an upper zero explicitly, every selected summand has
+@@ -212,7 +212,7 @@
+   · exact
+       (re_neg_I_mul_zetaUpperBlaschkeSelectedLogDerivativeSummand_approach_pos
+         hdelta hgap hy hySmall rho hupper).le
+-  · rw [zetaUpperBlaschkeSelectedLogDerivativeSummand, ite_eq_right hupper,
++  · rw [zetaUpperBlaschkeSelectedLogDerivativeSummand, if_neg hupper,
+       mul_zero, zero_re]
+ 
+ /-- Every finite signed Suzuki initial-velocity window has nonnegative real
+--- upstream/RiemannGaussian/RiemannXiSuzukiCarrierCayleyTimeResponseBoundary.lean
++++ adapted/RiemannGaussian/RiemannXiSuzukiCarrierCayleyTimeResponseBoundary.lean
+@@ -42,9 +42,9 @@
+   · rw [show zetaUpperBlaschkeSelectedLogDerivativeSummand
+           (x : ℂ) rho =
+         zetaUpperBlaschkeLogDerivativeSummand (x : ℂ) rho by
+-      rw [zetaUpperBlaschkeSelectedLogDerivativeSummand, ite_eq_left hupper]]
++      rw [zetaUpperBlaschkeSelectedLogDerivativeSummand, if_pos hupper]]
+     simp only [zetaUpperBlaschkeSelectedLogDerivativeSummand,
+-      ite_eq_left hupper]
++      if_pos hupper]
+     have hupperDen :
+         (x : ℂ) - zetaSpectralCoordinate rho.1 ≠ 0 := by
+       intro hzero
+@@ -87,7 +87,7 @@
+       hcontinuous.tendsto.mono_left nhdsWithin_le_nhds
+     simpa only [Function.comp_apply, upperBoundaryApproachPoint_zero] using ht
+   · simp only [zetaUpperBlaschkeSelectedLogDerivativeSummand,
+-      ite_eq_right hupper]
++      if_neg hupper]
+     exact tendsto_const_nhds
+ 
+ /-- Along a sufficiently short positive vertical approach, the norm of one
+@@ -173,8 +173,8 @@
+       have hrSq : 0 < r ^ 2 := sq_pos_of_pos hr
+       rw [div_le_div_iff₀ hAB hrSq]
+       nlinarith
+-    rw [zetaUpperBlaschkeSelectedLogDerivativeSummand, ite_eq_left hupper,
+-      zetaUpperBlaschkeBoundaryDensitySummand, ite_eq_left hupper]
++    rw [zetaUpperBlaschkeSelectedLogDerivativeSummand, if_pos hupper,
++      zetaUpperBlaschkeBoundaryDensitySummand, if_pos hupper]
+     unfold zetaUpperBlaschkeLogDerivativeSummand
+     rw [hdiff, norm_mul, norm_div, norm_mul, Complex.norm_natCast,
+       hnum, Complex.normSq_eq_norm_sq]
+@@ -193,8 +193,8 @@
+         mul_le_mul_of_nonneg_left hinv (by positivity)
+       _ = 2 * ((analyticZetaZeroMultiplicity rho : ℝ) *
+           (2 * alpha.im / r ^ 2)) := by ring
+-  · rw [zetaUpperBlaschkeSelectedLogDerivativeSummand, ite_eq_right hupper,
+-      norm_zero, zetaUpperBlaschkeBoundaryDensitySummand, ite_eq_right hupper,
++  · rw [zetaUpperBlaschkeSelectedLogDerivativeSummand, if_neg hupper,
++      norm_zero, zetaUpperBlaschkeBoundaryDensitySummand, if_neg hupper,
+       mul_zero]
+ 
+ /-- The complete signed Blaschke logarithmic derivative converges to its
+--- upstream/RiemannGaussian/RiemannXiSuzukiCarrierCayleyTimeResponse.lean
++++ adapted/RiemannGaussian/RiemannXiSuzukiCarrierCayleyTimeResponse.lean
+@@ -83,9 +83,9 @@
+   apply HasDerivAt.fun_sum
+   intro rho _hrho
+   by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+-  · simp only [ite_eq_left hupper]
++  · simp only [if_pos hupper]
+     exact hasDerivAt_zetaSuzukiSpectralPSummand_time t z rho
+-  · simp only [ite_eq_right hupper]
++  · simp only [if_neg hupper]
+     exact hasDerivAt_const (x := t) (c := (0 : ℂ))
+ 
+ /-- Time differentiation passes through every finite lower restricted
+@@ -100,9 +100,9 @@
+   apply HasDerivAt.fun_sum
+   intro rho _hrho
+   by_cases hlower : (zetaSpectralCoordinate rho.1).im < 0
+-  · simp only [ite_eq_left hlower]
++  · simp only [if_pos hlower]
+     exact hasDerivAt_zetaSuzukiSpectralPSummand_time t z rho
+-  · simp only [ite_eq_right hlower]
++  · simp only [if_neg hlower]
+     exact hasDerivAt_const (x := t) (c := (0 : ℂ))
+ 
+ /-- The finite signed off-axis Suzuki response is the upper restricted
+@@ -164,9 +164,9 @@
+   apply Finset.sum_congr rfl
+   intro rho _hrho
+   by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+-  · simp only [ite_eq_left hupper]
++  · simp only [if_pos hupper]
+     rw [zetaSuzukiSpectralPTimeDerivativeSummand_zero_time]
+-  · simp only [ite_eq_right hupper, mul_zero]
++  · simp only [if_neg hupper, mul_zero]
+ 
+ /-- The initial lower restricted `P_t` velocity is `-i` times the finite
+ lower Cauchy divisor window. -/
+@@ -180,9 +180,9 @@
+   apply Finset.sum_congr rfl
+   intro rho _hrho
+   by_cases hlower : (zetaSpectralCoordinate rho.1).im < 0
+-  · simp only [ite_eq_left hlower]
++  · simp only [if_pos hlower]
+     rw [zetaSuzukiSpectralPTimeDerivativeSummand_zero_time]
+-  · simp only [ite_eq_right hlower, mul_zero]
++  · simp only [if_neg hlower, mul_zero]
+ 
+ /-- On a nonnegative symmetric window, the finite Blaschke logarithmic
+ derivative is the upper Cauchy part minus the lower Cauchy part. -/
+--- upstream/RiemannGaussian/RiemannXiSuzukiCarrierCayleyTimeTraceSpectral.lean
++++ adapted/RiemannGaussian/RiemannXiSuzukiCarrierCayleyTimeTraceSpectral.lean
+@@ -131,10 +131,10 @@
+   apply Finset.sum_congr rfl
+   intro rho _hrho
+   by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+-  · simp only [ite_eq_left hupper]
++  · simp only [if_pos hupper]
+     rw [suzukiXiCarrierCayleyTimeCoefficient_eq_screwTrace_add_negI]
+     ring
+-  · simp only [ite_eq_right hupper, mul_zero, add_zero]
++  · simp only [if_neg hupper, mul_zero, add_zero]
+ 
+ /-- The finite lower Cayley trace is the normalized sum of its lower screw
+ trace and twice its lower restricted `P_t(-i)` window. -/
+@@ -155,10 +155,10 @@
+   apply Finset.sum_congr rfl
+   intro rho _hrho
+   by_cases hlower : (zetaSpectralCoordinate rho.1).im < 0
+-  · simp only [ite_eq_left hlower]
++  · simp only [if_pos hlower]
+     rw [suzukiXiCarrierCayleyTimeCoefficient_eq_screwTrace_add_negI]
+     ring
+-  · simp only [ite_eq_right hlower, mul_zero, add_zero]
++  · simp only [if_neg hlower, mul_zero, add_zero]
+ 
+ /-- Functional-equation reflection changes an unregularized screw-trace
+ summand by time reversal and one minus sign. -/
+@@ -254,7 +254,7 @@
+       intro rho _hrho
+       by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+       · simp only [NontrivialZetaZero.spectralCoordinate_functionalPartner,
+-          neg_im, neg_lt_zero, ite_eq_left hupper]
++          neg_im, neg_lt_zero, if_pos hupper]
+         rw [zetaSuzukiSpectralScrewTraceSummand_functionalPartner]
+       · have hnotLower :
+             ¬(zetaSpectralCoordinate
+@@ -262,7 +262,7 @@
+           simp only [NontrivialZetaZero.spectralCoordinate_functionalPartner,
+             neg_im, neg_lt_zero]
+           exact hupper
+-        simp only [ite_eq_right hnotLower, ite_eq_right hupper, neg_zero]
++        simp only [if_neg hnotLower, if_neg hupper, neg_zero]
+     _ = -(∑ rho ∈ spectralZetaZeroWindow T,
+           if 0 < (zetaSpectralCoordinate rho.1).im then
+             zetaSuzukiSpectralScrewTraceSummand (-t) rho
+@@ -303,7 +303,7 @@
+       intro rho _hrho
+       by_cases hlower : (zetaSpectralCoordinate rho.1).im < 0
+       · simp only [NontrivialZetaZero.spectralCoordinate_functionalPartner,
+-          neg_im, neg_pos, ite_eq_left hlower]
++          neg_im, neg_pos, if_pos hlower]
+         rw [zetaSuzukiSpectralPSummand_negI_functionalPartner]
+       · have hnotUpper :
+             ¬0 < (zetaSpectralCoordinate
+@@ -311,7 +311,7 @@
+           simp only [NontrivialZetaZero.spectralCoordinate_functionalPartner,
+             neg_im, neg_pos]
+           exact hlower
+-        simp only [ite_eq_right hnotUpper, ite_eq_right hlower]
++        simp only [if_neg hnotUpper, if_neg hlower]
+ 
+ /-- The lower restricted `P_t(-i)` window is exactly the reflected upper
+ restricted window at the safe point `i`. -/
+@@ -347,7 +347,7 @@
+       intro rho _hrho
+       by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+       · simp only [NontrivialZetaZero.spectralCoordinate_functionalPartner,
+-          neg_im, neg_lt_zero, ite_eq_left hupper]
++          neg_im, neg_lt_zero, if_pos hupper]
+         rw [zetaSuzukiSpectralPSummand_negI_functionalPartner]
+       · have hnotLower :
+             ¬(zetaSpectralCoordinate
+@@ -355,7 +355,7 @@
+           simp only [NontrivialZetaZero.spectralCoordinate_functionalPartner,
+             neg_im, neg_lt_zero]
+           exact hupper
+-        simp only [ite_eq_right hnotLower, ite_eq_right hupper]
++        simp only [if_neg hnotLower, if_neg hupper]
+ 
+ /-- The upper finite Cayley trace uses only an upper screw trace and a lower
+ restricted `P` window at the safe point `i`. -/
+--- upstream/RiemannGaussian/RiemannXiSuzukiCarrierCayleyTimeTrace.lean
++++ adapted/RiemannGaussian/RiemannXiSuzukiCarrierCayleyTimeTrace.lean
+@@ -205,8 +205,8 @@
+   intro rho hrho
+   by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+   · have hne : (zetaSpectralCoordinate rho.1).im ≠ 0 := ne_of_gt hupper
+-    simp only [ite_eq_left hupper, ite_eq_left hne]
+-  · simp only [ite_eq_right hupper, ite_self]
++    simp only [if_pos hupper, if_pos hne]
++  · simp only [if_neg hupper, ite_self]
+ 
+ private theorem lowerSynthesis_offAxisPart
+     (c : NontrivialZetaZero →₀ ℂ) (s : ℝ) :
+@@ -223,8 +223,8 @@
+   intro rho hrho
+   by_cases hlower : (zetaSpectralCoordinate rho.1).im < 0
+   · have hne : (zetaSpectralCoordinate rho.1).im ≠ 0 := ne_of_lt hlower
+-    simp only [ite_eq_left hlower, ite_eq_left hne]
+-  · simp only [ite_eq_right hlower, ite_self]
++    simp only [if_pos hlower, if_pos hne]
++  · simp only [if_neg hlower, ite_self]
+ 
+ private def upperCoordinateLinearMap
+     (rho : NontrivialZetaZero) (s : ℝ) : ℂ →ₗ[ℂ] ℂ where
+@@ -237,13 +237,13 @@
+     else 0
+   map_add' c d := by
+     by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+-    · simp only [ite_eq_left hupper, mul_add, add_mul]
+-    · simp only [ite_eq_right hupper, add_zero]
++    · simp only [if_pos hupper, mul_add, add_mul]
++    · simp only [if_neg hupper, add_zero]
+   map_smul' c d := by
+     by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+-    · simp only [ite_eq_left hupper, RingHom.id_apply, smul_eq_mul]
++    · simp only [if_pos hupper, RingHom.id_apply, smul_eq_mul]
+       ring
+-    · simp only [ite_eq_right hupper, RingHom.id_apply, smul_zero]
++    · simp only [if_neg hupper, RingHom.id_apply, smul_zero]
+ 
+ private def lowerCoordinateLinearMap
+     (rho : NontrivialZetaZero) (s : ℝ) : ℂ →ₗ[ℂ] ℂ where
+@@ -256,13 +256,13 @@
+     else 0
+   map_add' c d := by
+     by_cases hlower : (zetaSpectralCoordinate rho.1).im < 0
+-    · simp only [ite_eq_left hlower, mul_add, add_mul]
+-    · simp only [ite_eq_right hlower, add_zero]
++    · simp only [if_pos hlower, mul_add, add_mul]
++    · simp only [if_neg hlower, add_zero]
+   map_smul' c d := by
+     by_cases hlower : (zetaSpectralCoordinate rho.1).im < 0
+-    · simp only [ite_eq_left hlower, RingHom.id_apply, smul_eq_mul]
++    · simp only [if_pos hlower, RingHom.id_apply, smul_eq_mul]
+       ring
+-    · simp only [ite_eq_right hlower, RingHom.id_apply, smul_zero]
++    · simp only [if_neg hlower, RingHom.id_apply, smul_zero]
+ 
+ private def upperSynthesisLinearMap (s : ℝ) :
+     (NontrivialZetaZero →₀ ℂ) →ₗ[ℂ] ℂ :=
+@@ -348,11 +348,11 @@
+   apply Finset.sum_congr rfl
+   intro rho _hrho
+   by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+-  · simp only [ite_eq_left hupper]
++  · simp only [if_pos hupper]
+     unfold suzukiXiCarrierUpperLaplaceFeature
+     simp only [ofReal_zero, mul_zero, exp_zero, mul_one]
+     ring
+-  · simp only [ite_eq_right hupper]
++  · simp only [if_neg hupper]
+ 
+ /-- The lower Cayley time trace is the finite sum of the normalized,
+ Cayley-weighted Suzuki coefficients over precisely the lower off-axis
+@@ -370,11 +370,11 @@
+   apply Finset.sum_congr rfl
+   intro rho _hrho
+   by_cases hlower : (zetaSpectralCoordinate rho.1).im < 0
+-  · simp only [ite_eq_left hlower]
++  · simp only [if_pos hlower]
+     unfold suzukiXiCarrierLowerLaplaceFeature
+     simp only [ofReal_zero, mul_zero, exp_zero, mul_one]
+     ring
+-  · simp only [ite_eq_right hlower]
++  · simp only [if_neg hlower]
+ 
+ /-- Every finite upper Laplace synthesis is exactly a backward shifted-time
+ trace difference. -/
+@@ -389,12 +389,12 @@
+   apply Finset.sum_congr rfl
+   intro rho hrho
+   by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+-  · simp only [ite_eq_left hupper]
++  · simp only [if_pos hupper]
+     rw [suzukiXiCarrierCayleyTimeCoefficient_mul_upperLaplaceFeature]
+     unfold suzukiXiCarrierUpperLaplaceFeature
+     simp only [ofReal_zero, mul_zero, exp_zero, mul_one]
+     ring
+-  · simp only [ite_eq_right hupper, sub_zero]
++  · simp only [if_neg hupper, sub_zero]
+ 
+ /-- Every finite lower Laplace synthesis is exactly a forward shifted-time
+ trace difference. -/
+@@ -409,12 +409,12 @@
+   apply Finset.sum_congr rfl
+   intro rho hrho
+   by_cases hlower : (zetaSpectralCoordinate rho.1).im < 0
+-  · simp only [ite_eq_left hlower]
++  · simp only [if_pos hlower]
+     rw [suzukiXiCarrierCayleyTimeCoefficient_mul_lowerLaplaceFeature]
+     unfold suzukiXiCarrierLowerLaplaceFeature
+     simp only [ofReal_zero, mul_zero, exp_zero, mul_one]
+     ring
+-  · simp only [ite_eq_right hlower, sub_zero]
++  · simp only [if_neg hlower, sub_zero]
+ 
+ private theorem upperTailSynthesis_eq_timeTraceDifference
+     (t T U s : ℝ) :
+--- upstream/RiemannGaussian/RiemannXiSuzukiCarrierCayleyLaplaceEnergy.lean
++++ adapted/RiemannGaussian/RiemannXiSuzukiCarrierCayleyLaplaceEnergy.lean
+@@ -240,13 +240,13 @@
+       refine hscaled.congr ?_
+       filter_upwards with s
+       unfold suzukiXiCarrierCayleyUpperLaplaceSummand
+-      simp only [ite_eq_left hrho, ite_eq_left hsigma, map_mul]
++      simp only [if_pos hrho, if_pos hsigma, map_mul]
+       ring
+     · unfold suzukiXiCarrierCayleyUpperLaplaceSummand
+-      simp only [ite_eq_left hrho, ite_eq_right hsigma, map_mul, mul_zero]
++      simp only [if_pos hrho, if_neg hsigma, map_mul, mul_zero]
+       exact integrableOn_zero
+   · unfold suzukiXiCarrierCayleyUpperLaplaceSummand
+-    simp only [ite_eq_right hrho, map_zero, zero_mul]
++    simp only [if_neg hrho, map_zero, zero_mul]
+     exact integrableOn_zero
+ 
+ private theorem integrableOn_lowerLaplaceSummand_mul
+@@ -271,13 +271,13 @@
+       refine hscaled.congr ?_
+       filter_upwards with s
+       unfold suzukiXiCarrierCayleyLowerLaplaceSummand
+-      simp only [ite_eq_left hrho, ite_eq_left hsigma, map_mul]
++      simp only [if_pos hrho, if_pos hsigma, map_mul]
+       ring
+     · unfold suzukiXiCarrierCayleyLowerLaplaceSummand
+-      simp only [ite_eq_left hrho, ite_eq_right hsigma, map_mul, mul_zero]
++      simp only [if_pos hrho, if_neg hsigma, map_mul, mul_zero]
+       exact integrableOn_zero
+   · unfold suzukiXiCarrierCayleyLowerLaplaceSummand
+-    simp only [ite_eq_right hrho, map_zero, zero_mul]
++    simp only [if_neg hrho, map_zero, zero_mul]
+     exact integrableOn_zero
+ 
+ private theorem integral_upperLaplaceSummand_mul
+@@ -297,7 +297,7 @@
+       else 0 := by
+   by_cases hrho : 0 < (zetaSpectralCoordinate rho.1).im
+   · by_cases hsigma : 0 < (zetaSpectralCoordinate sigma.1).im
+-    · simp only [ite_eq_left hrho, ite_eq_left hsigma]
++    · simp only [if_pos hrho, if_pos hsigma]
+       calc
+         (∫ s : ℝ in Ioi 0,
+             conj (suzukiXiCarrierCayleyUpperLaplaceSummand c rho s) *
+@@ -312,7 +312,7 @@
+           apply MeasureTheory.integral_congr_ae
+           filter_upwards with s
+           unfold suzukiXiCarrierCayleyUpperLaplaceSummand
+-          simp only [ite_eq_left hrho, ite_eq_left hsigma, map_mul]
++          simp only [if_pos hrho, if_pos hsigma, map_mul]
+           ring
+         _ = (conj (suzukiXiCarrierCayleyOffAxisWeightedCoefficient c rho) *
+               suzukiXiCarrierCayleyOffAxisWeightedCoefficient c sigma) *
+@@ -323,13 +323,13 @@
+                   (zetaSpectralCoordinate sigma.1) s) := by
+           rw [MeasureTheory.integral_const_mul]
+         _ = _ := by rw [integral_conj_suzukiXiCarrierUpperLaplaceFeature_mul hrho hsigma]
+-    · simp only [ite_eq_left hrho, ite_eq_right hsigma]
++    · simp only [if_pos hrho, if_neg hsigma]
+       unfold suzukiXiCarrierCayleyUpperLaplaceSummand
+-      simp only [ite_eq_left hrho, ite_eq_right hsigma, map_mul, mul_zero,
++      simp only [if_pos hrho, if_neg hsigma, map_mul, mul_zero,
+         MeasureTheory.integral_zero]
+-  · simp only [ite_eq_right hrho]
++  · simp only [if_neg hrho]
+     unfold suzukiXiCarrierCayleyUpperLaplaceSummand
+-    simp only [ite_eq_right hrho, map_zero, zero_mul,
++    simp only [if_neg hrho, map_zero, zero_mul,
+       MeasureTheory.integral_zero]
+ 
+ private theorem integral_lowerLaplaceSummand_mul
+@@ -349,7 +349,7 @@
+       else 0 := by
+   by_cases hrho : (zetaSpectralCoordinate rho.1).im < 0
+   · by_cases hsigma : (zetaSpectralCoordinate sigma.1).im < 0
+-    · simp only [ite_eq_left hrho, ite_eq_left hsigma]
++    · simp only [if_pos hrho, if_pos hsigma]
+       calc
+         (∫ s : ℝ in Ioi 0,
+             conj (suzukiXiCarrierCayleyLowerLaplaceSummand c rho s) *
+@@ -364,7 +364,7 @@
+           apply MeasureTheory.integral_congr_ae
+           filter_upwards with s
+           unfold suzukiXiCarrierCayleyLowerLaplaceSummand
+-          simp only [ite_eq_left hrho, ite_eq_left hsigma, map_mul]
++          simp only [if_pos hrho, if_pos hsigma, map_mul]
+           ring
+         _ = (conj (suzukiXiCarrierCayleyOffAxisWeightedCoefficient c rho) *
+               suzukiXiCarrierCayleyOffAxisWeightedCoefficient c sigma) *
+@@ -375,13 +375,13 @@
+                   (zetaSpectralCoordinate sigma.1) s) := by
+           rw [MeasureTheory.integral_const_mul]
+         _ = _ := by rw [integral_conj_suzukiXiCarrierLowerLaplaceFeature_mul hrho hsigma]
+-    · simp only [ite_eq_left hrho, ite_eq_right hsigma]
++    · simp only [if_pos hrho, if_neg hsigma]
+       unfold suzukiXiCarrierCayleyLowerLaplaceSummand
+-      simp only [ite_eq_left hrho, ite_eq_right hsigma, map_mul, mul_zero,
++      simp only [if_pos hrho, if_neg hsigma, map_mul, mul_zero,
+         MeasureTheory.integral_zero]
+-  · simp only [ite_eq_right hrho]
++  · simp only [if_neg hrho]
+     unfold suzukiXiCarrierCayleyLowerLaplaceSummand
+-    simp only [ite_eq_right hrho, map_zero, zero_mul,
++    simp only [if_neg hrho, map_zero, zero_mul,
+       MeasureTheory.integral_zero]
+ 
+ private theorem integral_upperLaplaceSynthesis_normSq
+@@ -468,13 +468,13 @@
+           ¬(zetaSpectralCoordinate sigma.1).im < 0 :=
+         not_lt.mpr hsigmaUpper.le
+       simp only [suzukiXiCarrierCayleyOffAxisSpectralKernel,
+-        ite_eq_left hrhoUpper, ite_eq_left hsigmaUpper, ite_eq_right hrhoNotLower,
+-        ite_eq_right hsigmaNotLower, add_zero]
++        if_pos hrhoUpper, if_pos hsigmaUpper, if_neg hrhoNotLower,
++        if_neg hsigmaNotLower, add_zero]
+     · have hsigmaLower : (zetaSpectralCoordinate sigma.1).im < 0 :=
+         lt_of_le_of_ne (not_lt.mp hsigmaUpper) (hoffAxis sigma hsigma)
+       simp only [suzukiXiCarrierCayleyOffAxisSpectralKernel,
+-        ite_eq_left hrhoUpper, ite_eq_right hsigmaUpper, ite_eq_right hrhoNotLower,
+-        ite_eq_left hsigmaLower, mul_zero, zero_add]
++        if_pos hrhoUpper, if_neg hsigmaUpper, if_neg hrhoNotLower,
++        if_pos hsigmaLower, mul_zero, zero_add]
+   · have hrhoLower : (zetaSpectralCoordinate rho.1).im < 0 :=
+       lt_of_le_of_ne (not_lt.mp hrhoUpper) (hoffAxis rho hrho)
+     by_cases hsigmaUpper : 0 < (zetaSpectralCoordinate sigma.1).im
+@@ -482,13 +482,13 @@
+           ¬(zetaSpectralCoordinate sigma.1).im < 0 :=
+         not_lt.mpr hsigmaUpper.le
+       simp only [suzukiXiCarrierCayleyOffAxisSpectralKernel,
+-        ite_eq_right hrhoUpper, ite_eq_left hsigmaUpper, ite_eq_left hrhoLower,
+-        ite_eq_right hsigmaNotLower, mul_zero, add_zero]
++        if_neg hrhoUpper, if_pos hsigmaUpper, if_pos hrhoLower,
++        if_neg hsigmaNotLower, mul_zero, add_zero]
+     · have hsigmaLower : (zetaSpectralCoordinate sigma.1).im < 0 :=
+         lt_of_le_of_ne (not_lt.mp hsigmaUpper) (hoffAxis sigma hsigma)
+       simp only [suzukiXiCarrierCayleyOffAxisSpectralKernel,
+-        ite_eq_right hrhoUpper, ite_eq_right hsigmaUpper, ite_eq_left hrhoLower,
+-        ite_eq_left hsigmaLower, zero_add]
++        if_neg hrhoUpper, if_neg hsigmaUpper, if_pos hrhoLower,
++        if_pos hsigmaLower, zero_add]
+ 
+ private theorem integrableOn_upperLaplaceSynthesis_normSq
+     (c : NontrivialZetaZero →₀ ℂ) :
+--- upstream/RiemannGaussian/RiemannXiSuzukiCarrierCayleySpectralKernel.lean
++++ adapted/RiemannGaussian/RiemannXiSuzukiCarrierCayleySpectralKernel.lean
+@@ -180,27 +180,27 @@
+   by_cases hrhoUpper : 0 < (zetaSpectralCoordinate rho.1).im
+   · by_cases hsigmaUpper : 0 < (zetaSpectralCoordinate sigma.1).im
+     · simp only [suzukiXiCarrierCayleyOffAxisCoefficientKernel,
+-        suzukiXiCarrierCayleyOffAxisSpectralKernel, ite_eq_left hrhoUpper,
+-        ite_eq_left hsigmaUpper]
++        suzukiXiCarrierCayleyOffAxisSpectralKernel, if_pos hrhoUpper,
++        if_pos hsigmaUpper]
+       unfold suzukiXiCarrierCayleyNodeParameter
+       exact suzukiXiCarrierCayleyBackwardKernel_eq_spectral
+         (zetaSpectralCoordinate_add_I_ne_zero rho)
+         (zetaSpectralCoordinate_add_I_ne_zero sigma)
+         hrhoUpper hsigmaUpper
+     · simp only [suzukiXiCarrierCayleyOffAxisCoefficientKernel,
+-        suzukiXiCarrierCayleyOffAxisSpectralKernel, ite_eq_left hrhoUpper,
+-        ite_eq_right hsigmaUpper]
++        suzukiXiCarrierCayleyOffAxisSpectralKernel, if_pos hrhoUpper,
++        if_neg hsigmaUpper]
+   · have hrhoLower : (zetaSpectralCoordinate rho.1).im < 0 :=
+       lt_of_le_of_ne (not_lt.mp hrhoUpper) hrho
+     by_cases hsigmaUpper : 0 < (zetaSpectralCoordinate sigma.1).im
+     · simp only [suzukiXiCarrierCayleyOffAxisCoefficientKernel,
+-        suzukiXiCarrierCayleyOffAxisSpectralKernel, ite_eq_right hrhoUpper,
+-        ite_eq_left hsigmaUpper]
++        suzukiXiCarrierCayleyOffAxisSpectralKernel, if_neg hrhoUpper,
++        if_pos hsigmaUpper]
+     · have hsigmaLower : (zetaSpectralCoordinate sigma.1).im < 0 :=
+         lt_of_le_of_ne (not_lt.mp hsigmaUpper) hsigma
+       simp only [suzukiXiCarrierCayleyOffAxisCoefficientKernel,
+-        suzukiXiCarrierCayleyOffAxisSpectralKernel, ite_eq_right hrhoUpper,
+-        ite_eq_right hsigmaUpper]
++        suzukiXiCarrierCayleyOffAxisSpectralKernel, if_neg hrhoUpper,
++        if_neg hsigmaUpper]
+       unfold suzukiXiCarrierCayleyNodeParameter
+       exact suzukiXiCarrierCayleyForwardKernel_eq_spectral
+         (zetaSpectralCoordinate_sub_I_ne_zero rho)
+--- upstream/RiemannGaussian/RiemannXiSuzukiCarrierCayleyCoefficientGram.lean
++++ adapted/RiemannGaussian/RiemannXiSuzukiCarrierCayleyCoefficientGram.lean
+@@ -42,7 +42,7 @@
+   ext n
+   by_cases hnm : n = m
+   · subst n
+-    simp only [lp.single_apply_self, ite_eq_left]
++    simp only [lp.single_apply_self, if_pos]
+   · rw [lp.single_apply_ne]
+     · simp [hnm]
+     · intro h
+@@ -161,7 +161,7 @@
+   ext n
+   by_cases hnm : n = m
+   · subst n
+-    simp only [lp.single_apply_self, ite_eq_left]
++    simp only [lp.single_apply_self, if_pos]
+   · rw [lp.single_apply_ne]
+     · simp [hnm]
+     · intro h
+@@ -351,8 +351,8 @@
+         (norm_suzukiXiCarrierCayleyNodeParameter_lt_one_iff sigma).2
+           hsigmaUpper
+       simp only [suzukiXiCarrierCayleyOffAxisNodeCoefficientVector,
+-        suzukiXiCarrierCayleyOffAxisCoefficientKernel, ite_eq_left hrhoUpper,
+-        ite_eq_left hsigmaUpper]
++        suzukiXiCarrierCayleyOffAxisCoefficientKernel, if_pos hrhoUpper,
++        if_pos hsigmaUpper]
+       exact inner_suzukiXiCarrierCayleyBackwardGeometricCoefficientVector
+         harho hasigma
+     · have hsigmaLower : (zetaSpectralCoordinate sigma.1).im < 0 :=
+@@ -365,8 +365,8 @@
+         rw [norm_inv]
+         exact inv_lt_one_of_one_lt₀ ha
+       simp only [suzukiXiCarrierCayleyOffAxisNodeCoefficientVector,
+-        suzukiXiCarrierCayleyOffAxisCoefficientKernel, ite_eq_left hrhoUpper,
+-        ite_eq_right hsigmaUpper]
++        suzukiXiCarrierCayleyOffAxisCoefficientKernel, if_pos hrhoUpper,
++        if_neg hsigmaUpper]
+       exact
+         inner_suzukiXiCarrierCayleyBackwardGeometricCoefficientVector_forward
+           harho hasigmaInv
+@@ -382,8 +382,8 @@
+         (norm_suzukiXiCarrierCayleyNodeParameter_lt_one_iff sigma).2
+           hsigmaUpper
+       simp only [suzukiXiCarrierCayleyOffAxisNodeCoefficientVector,
+-        suzukiXiCarrierCayleyOffAxisCoefficientKernel, ite_eq_right hrhoUpper,
+-        ite_eq_left hsigmaUpper]
++        suzukiXiCarrierCayleyOffAxisCoefficientKernel, if_neg hrhoUpper,
++        if_pos hsigmaUpper]
+       exact
+         inner_suzukiXiCarrierCayleyForwardGeometricCoefficientVector_backward
+           harhoInv hasigma
+@@ -397,8 +397,8 @@
+         rw [norm_inv]
+         exact inv_lt_one_of_one_lt₀ hasigmaNorm
+       simp only [suzukiXiCarrierCayleyOffAxisNodeCoefficientVector,
+-        suzukiXiCarrierCayleyOffAxisCoefficientKernel, ite_eq_right hrhoUpper,
+-        ite_eq_right hsigmaUpper]
++        suzukiXiCarrierCayleyOffAxisCoefficientKernel, if_neg hrhoUpper,
++        if_neg hsigmaUpper]
+       exact inner_suzukiXiCarrierCayleyForwardGeometricCoefficientVector
+         harhoInv hasigmaInv
+ 
+--- upstream/RiemannGaussian/RiemannXiSuzukiCarrierCayleyNodeEnergy.lean
++++ adapted/RiemannGaussian/RiemannXiSuzukiCarrierCayleyNodeEnergy.lean
+@@ -283,11 +283,11 @@
+       |(zetaSpectralCoordinate rho.1).im|⁻¹ := by
+   rcases lt_or_gt_of_ne hoffAxis with hlower | hupper
+   · rw [suzukiXiCarrierCayleyOffAxisNodeCoefficientVector,
+-      ite_eq_right (not_lt_of_ge hlower.le),
++      if_neg (not_lt_of_ge hlower.le),
+       norm_sq_suzukiXiCarrierCayleyForwardGeometricCoefficientVector_lowerNode
+         rho hlower,
+       abs_of_neg hlower]
+-  · rw [suzukiXiCarrierCayleyOffAxisNodeCoefficientVector, ite_eq_left hupper,
++  · rw [suzukiXiCarrierCayleyOffAxisNodeCoefficientVector, if_pos hupper,
+       norm_sq_suzukiXiCarrierCayleyBackwardGeometricCoefficientVector_upperNode
+         rho hupper,
+       abs_of_pos hupper]
+--- upstream/RiemannGaussian/RiemannXiSuzukiCarrierCayleyNodeCoefficients.lean
++++ adapted/RiemannGaussian/RiemannXiSuzukiCarrierCayleyNodeCoefficients.lean
+@@ -196,11 +196,11 @@
+       suzukiXiCarrierNevanlinnaNodeFeatureLp rho := by
+   rcases lt_or_gt_of_ne hoffAxis with hlower | hupper
+   · rw [suzukiXiCarrierCayleyOffAxisNodeCoefficientVector,
+-      ite_eq_right (not_lt_of_ge hlower.le)]
++      if_neg (not_lt_of_ge hlower.le)]
+     exact suzukiXiCarrierCayleyBilateralSynthesisOperator_forwardNode
+       rho hlower
+   · rw [suzukiXiCarrierCayleyOffAxisNodeCoefficientVector,
+-      ite_eq_left hupper]
++      if_pos hupper]
+     exact suzukiXiCarrierCayleyBilateralSynthesisOperator_backwardNode
+       rho hupper
+ 
+--- upstream/RiemannGaussian/RiemannXiSuzukiCarrierCayleySynthesisOperator.lean
++++ adapted/RiemannGaussian/RiemannXiSuzukiCarrierCayleySynthesisOperator.lean
+@@ -278,8 +278,8 @@
+   simp only [lp.coeFn_sum, Finset.sum_apply, lp.single_apply,
+     Finset.sum_pi_single]
+   by_cases hk : k ∈ c.support
+-  · rw [ite_eq_left hk]
+-  · rw [ite_eq_right hk, Finsupp.notMem_support_iff.mp hk]
++  · rw [if_pos hk]
++  · rw [if_neg hk, Finsupp.notMem_support_iff.mp hk]
+ 
+ /-- The finite `ℓ²` embedding preserves squared coefficient energy. -/
+ theorem norm_sq_suzukiXiCarrierCayleyFinsuppCoefficientVector
+--- upstream/RiemannGaussian/RiemannXiSuzukiCarrierCayleyUnitary.lean
++++ adapted/RiemannGaussian/RiemannXiSuzukiCarrierCayleyUnitary.lean
+@@ -225,9 +225,6 @@
+       eLpNorm_congr_ae (suzukiXiCarrierCayleyLpLinearMap_ae f)
+     _ = eLpNorm f 2 suzukiXiCarrierNevanlinnaMeasure := by
+       apply eLpNorm_congr_norm_ae
+-        (suzukiXiCarrierCayleyBoundaryCoordinate_mul_memLp
+-          (Lp.memLp f)).aestronglyMeasurable
+-        (Lp.memLp f).aestronglyMeasurable
+       exact Eventually.of_forall fun x ↦ by simp
+ 
+ /-- The Cayley multiplier as a complex-linear isometry. -/
+--- upstream/RiemannGaussian/RiemannXiSuzukiCarrierNevanlinnaMeasure.lean
++++ adapted/RiemannGaussian/RiemannXiSuzukiCarrierNevanlinnaMeasure.lean
+@@ -160,7 +160,7 @@
+     · simpa using riemannXiSpectral_ofReal_im x
+   have hdensity : 0 < suzukiXiRealAxisArithmeticCarrierDensity x := by
+     unfold suzukiXiRealAxisArithmeticCarrierDensity
+-    rw [ite_eq_right hE]
++    rw [if_neg hE]
+     exact div_pos (sq_pos_of_ne_zero hxiRe)
+       (suzukiXiRealAxisSpectralEnergy_pos_of_E_ne_zero x hE)
+   unfold suzukiXiCarrierNevanlinnaWeight
+--- upstream/RiemannGaussian/RiemannXiSuzukiCarrierHerglotzAnalytic.lean
++++ adapted/RiemannGaussian/RiemannXiSuzukiCarrierHerglotzAnalytic.lean
+@@ -263,11 +263,11 @@
+   by_cases hcollision : zetaSpectralCoordinate sigma.1 =
+       starRingEnd ℂ (zetaSpectralCoordinate rho.1)
+   · rw [suzukiXiCarrierHerglotzConfluentDividedDifference,
+-      ite_eq_left hcollision]
++      if_pos hcollision]
+     exact suzukiXiBoundaryCarrierGramKernel_eq_herglotzDeriv_of_collision
+       rho sigma hsigma hcollision
+   · rw [suzukiXiCarrierHerglotzConfluentDividedDifference,
+-      ite_eq_right hcollision]
++      if_neg hcollision]
+     have hidentity := suzukiXiCarrierHerglotzTransform_node_sub
+       rho sigma hrho hsigma
+     rw [hidentity]
+--- upstream/RiemannGaussian/RiemannXiSuzukiCarrierArithmeticDensity.lean
++++ adapted/RiemannGaussian/RiemannXiSuzukiCarrierArithmeticDensity.lean
+@@ -118,10 +118,10 @@
+   by_cases hE : suzukiXiEValue (x : ℂ) = 0
+   · rw [suzukiXiRealAxisCarrierDensity_eq_quarter_of_E_eq_zero x hE]
+     unfold suzukiXiRealAxisArithmeticCarrierDensity
+-    rw [ite_eq_left hE]
++    rw [if_pos hE]
+   · rw [suzukiXiRealAxisCarrierDensity_eq_ratio_of_E_ne_zero x hE]
+     unfold suzukiXiRealAxisArithmeticCarrierDensity
+-    rw [ite_eq_right hE]
++    rw [if_neg hE]
+ 
+ /-- The literal carrier density is Borel measurable. -/
+ theorem measurable_suzukiXiRealAxisCarrierDensity :
+--- upstream/RiemannGaussian/RiemannXiSuzukiRealAxisLerchL2.lean
++++ adapted/RiemannGaussian/RiemannXiSuzukiRealAxisLerchL2.lean
+@@ -488,8 +488,8 @@
+ theorem memLp_two_suzukiRealAxisCarrierLerchContribution
+     {t : ℝ} (ht : 0 < t) :
+     MemLp (suzukiRealAxisCarrierLerchContribution t) 2 := by
+-  exact memLp_top_suzukiRealAxisXiZeroCarrier.fun_mul (r := 2)
+-    (memLp_two_suzukiRealAxisLerchContribution ht)
++  exact (memLp_two_suzukiRealAxisLerchContribution ht).mul' (r := 2)
++    memLp_top_suzukiRealAxisXiZeroCarrier
+ 
+ end
+ 
+--- upstream/RiemannGaussian/RiemannXiSuzukiRealAxisDigammaL2.lean
++++ adapted/RiemannGaussian/RiemannXiSuzukiRealAxisDigammaL2.lean
+@@ -355,8 +355,8 @@
+ /-- The carrier-weighted standalone digamma contribution is in `L²(ℝ)`. -/
+ theorem memLp_two_suzukiRealAxisCarrierDigammaContribution :
+     MemLp suzukiRealAxisCarrierDigammaContribution 2 := by
+-  exact memLp_top_suzukiRealAxisXiZeroCarrier.fun_mul (r := 2)
+-    memLp_two_suzukiRealAxisDigammaContribution
++  exact memLp_two_suzukiRealAxisDigammaContribution.mul' (r := 2)
++    memLp_top_suzukiRealAxisXiZeroCarrier
+ 
+ end
+ 
+--- upstream/RiemannGaussian/RiemannXiSuzukiRealAxisElementaryL2.lean
++++ adapted/RiemannGaussian/RiemannXiSuzukiRealAxisElementaryL2.lean
+@@ -232,8 +232,8 @@
+   change MemLp (fun x : ℝ ↦
+     suzukiRealAxisXiZeroCarrier x *
+       suzukiArithmeticPrimeContribution t (x : ℂ)) 2
+-  exact memLp_top_suzukiRealAxisXiZeroCarrier.fun_mul (r := 2)
+-    (memLp_two_suzukiArithmeticPrimeContribution_ofReal t)
++  exact (memLp_two_suzukiArithmeticPrimeContribution_ofReal t).mul' (r := 2)
++    memLp_top_suzukiRealAxisXiZeroCarrier
+ 
+ /-- The upper completed-zeta pole kernel is in `L²(ℝ)`. -/
+ theorem memLp_two_suzukiRealAxisUpperPoleKernel :
+@@ -310,8 +310,8 @@
+   change MemLp (fun x : ℝ ↦
+     suzukiRealAxisXiZeroCarrier x *
+       suzukiArithmeticPoleContribution t (x : ℂ)) 2
+-  exact memLp_top_suzukiRealAxisXiZeroCarrier.fun_mul (r := 2)
+-    (memLp_two_suzukiArithmeticPoleContribution_ofReal t)
++  exact (memLp_two_suzukiArithmeticPoleContribution_ofReal t).mul' (r := 2)
++    memLp_top_suzukiRealAxisXiZeroCarrier
+ 
+ /-- The carrier-weighted pole-plus-prime block of Suzuki's arithmetic signal. -/
+ def suzukiRealAxisCarrierPolePrimeContribution (t x : ℝ) : ℂ :=
+--- upstream/RiemannGaussian/RiemannXiSuzukiZeroFunctionL2.lean
++++ adapted/RiemannGaussian/RiemannXiSuzukiZeroFunctionL2.lean
+@@ -189,7 +189,7 @@
+   have hproduct : MemLp (fun x : ℝ ↦
+       suzukiRealAxisXiZeroCarrier x *
+         ((1 : ℂ) / ((x : ℂ) - zetaSpectralCoordinate rho.1))) 2 :=
+-    memLp_top_suzukiRealAxisXiZeroCarrier.fun_mul (r := 2) hcauchy
++    hcauchy.mul' (r := 2) memLp_top_suzukiRealAxisXiZeroCarrier
+   have hscaled := hproduct.const_mul
+     (suzukiXiZeroNormalization rho : ℂ)
+   convert hscaled using 1
+--- upstream/RiemannGaussian/RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceBoundaryHeatSelectedHalfStripLimit.lean
++++ adapted/RiemannGaussian/RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceBoundaryHeatSelectedHalfStripLimit.lean
+@@ -46,7 +46,7 @@
+   apply Finset.sum_congr rfl
+   intro rho hrho
+   rw [suzukiChebyshevLaplaceBoundaryHeatResidue]
+-  rw [ite_eq_left]
++  rw [if_pos]
+   exact
+     selectedLaplaceZeroCoordinate_re_lt_zero_of_mem
+       (mem_separatedSelectedZetaZeroWindow.mp hrho).1
+@@ -110,7 +110,7 @@
+       filter_upwards [eventually_mem_separatedSelectedZetaZeroWindow
+         rho hupper] with n hn
+       dsimp only [f]
+-      rw [ite_eq_left hn]
++      rw [if_pos hn]
+     · have hnotMem : ∀ n : ℕ,
+           rho ∉ separatedSelectedZetaZeroWindow n := by
+         intro n hmem
+@@ -120,7 +120,7 @@
+           suzukiChebyshevLaplaceBoundaryHeatResidue x tau rho = 0 := by
+         rw [suzukiChebyshevLaplaceBoundaryHeatResidue_eq_riemannXi,
+           riemannXiUpperHyperbolicBoundaryHeatResidue,
+-          zetaUpperHyperbolicBoundaryHeatSummand, ite_eq_right hupper]
++          zetaUpperHyperbolicBoundaryHeatSummand, if_neg hupper]
+         norm_num
+       simp only [f, hnotMem, ite_false, hresidue]
+       exact tendsto_const_nhds
+@@ -144,12 +144,12 @@
+   rw [tsum_eq_sum (s := separatedSelectedZetaZeroWindow n) (by
+     intro rho hnot
+     dsimp only [f]
+-    rw [ite_eq_right hnot])]
++    rw [if_neg hnot])]
+   unfold separatedSelectedBoundaryHeatResidueWindow
+   apply Finset.sum_congr rfl
+   intro rho hrho
+   dsimp only [f]
+-  rw [ite_eq_left hrho]
++  rw [if_pos hrho]
+ 
+ /-- The finite Cauchy--Green identity expressed using the separated selected
+ residue-window sum. -/
+--- upstream/RiemannGaussian/RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceBoundaryHeatSelectedFinite.lean
++++ adapted/RiemannGaussian/RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceBoundaryHeatSelectedFinite.lean
+@@ -398,7 +398,7 @@
+         if rho ∈ S then -(C * Q rho) else 0 := by
+     intro rho hrho
+     by_cases hs : rho ∈ S
+-    · rw [ite_eq_left hs]
++    · rw [if_pos hs]
+       have hi := hinside rho hs
+       have hid :=
+         rectangularAreaIntegral_suzukiChebyshevLaplaceBoundaryHeatWeightedSimplePoleSource_eq_boundary_sub_residue
+@@ -410,7 +410,7 @@
+       rw [hid]
+       simp only [P, Q, C]
+       ring
+-    · rw [ite_eq_right hs]
++    · rw [if_neg hs]
+       have hout := houtside rho (by simpa [W] using hrho) hs
+       have hdomain : [[l, r]] ×ℂ [[b, u]] ⊆
+           ({suzukiChebyshevLaplaceZeroCoordinate rho} : Set ℂ)ᶜ := by
+--- upstream/RiemannGaussian/RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceBoundaryHeat.lean
++++ adapted/RiemannGaussian/RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceBoundaryHeat.lean
+@@ -107,18 +107,18 @@
+   by_cases hp : (suzukiChebyshevLaplaceZeroCoordinate rho).re < 0
+   · have hupper :=
+       (suzukiChebyshevLaplaceZeroCoordinate_re_neg_iff_upper rho).mp hp
+-    rw [suzukiChebyshevLaplaceBoundaryHeatResidue, ite_eq_left hp,
++    rw [suzukiChebyshevLaplaceBoundaryHeatResidue, if_pos hp,
+       riemannXiUpperHyperbolicBoundaryHeatResidue,
+-      zetaUpperHyperbolicBoundaryHeatSummand, ite_eq_left hupper,
++      zetaUpperHyperbolicBoundaryHeatSummand, if_pos hupper,
+       suzukiChebyshevLaplaceBoundaryHeatKernel_zeroCoordinate]
+     push_cast
+     ring
+   · have hupper : ¬0 < (zetaSpectralCoordinate rho.1).im :=
+       fun h => hp
+         ((suzukiChebyshevLaplaceZeroCoordinate_re_neg_iff_upper rho).mpr h)
+-    rw [suzukiChebyshevLaplaceBoundaryHeatResidue, ite_eq_right hp,
++    rw [suzukiChebyshevLaplaceBoundaryHeatResidue, if_neg hp,
+       riemannXiUpperHyperbolicBoundaryHeatResidue,
+-      zetaUpperHyperbolicBoundaryHeatSummand, ite_eq_right hupper]
++      zetaUpperHyperbolicBoundaryHeatSummand, if_neg hupper]
+     norm_num
+ 
+ /-- The complete shifted arithmetic boundary residue series sums to the
+@@ -154,7 +154,7 @@
+   have hlimit := hconst.mul
+     (tendsto_suzukiChebyshevLaplaceZeroCoordinate_mul_poleClearedContinuation
+       rho)
+-  simpa only [suzukiChebyshevLaplaceBoundaryHeatResidue, ite_eq_left hp] using
++  simpa only [suzukiChebyshevLaplaceBoundaryHeatResidue, if_pos hp] using
+     hlimit
+ 
+ /-- The shifted boundary heat kernel is everywhere real differentiable. -/
+--- upstream/RiemannGaussian/RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceHeat.lean
++++ adapted/RiemannGaussian/RiemannXiSuzukiPointwiseChebyshevLogAverageLaplaceHeat.lean
+@@ -231,10 +231,10 @@
+   by_cases hupper : 0 < (zetaSpectralCoordinate rho.1).im
+   · rw [suzukiChebyshevLaplaceUpperHyperbolicHeatResidue,
+       suzukiChebyshevLaplaceUpperHyperbolicHeatWeight,
+-      riemannXiUpperHyperbolicHeatResidue, ite_eq_left hupper, ite_eq_left hupper]
++      riemannXiUpperHyperbolicHeatResidue, if_pos hupper, if_pos hupper]
+   · rw [suzukiChebyshevLaplaceUpperHyperbolicHeatResidue,
+       suzukiChebyshevLaplaceUpperHyperbolicHeatWeight,
+-      riemannXiUpperHyperbolicHeatResidue, ite_eq_right hupper, ite_eq_right hupper,
++      riemannXiUpperHyperbolicHeatResidue, if_neg hupper, if_neg hupper,
+       zero_mul]
+ 
+ /-- Every arithmetic heat coefficient is obtained as the genuine local
+--- upstream/RiemannGaussian/RiemannXiSuzukiPositiveCriticalStripEtaDerivative.lean
++++ adapted/RiemannGaussian/RiemannXiSuzukiPositiveCriticalStripEtaDerivative.lean
+@@ -210,7 +210,7 @@
+       pairedEtaCore_eq_factor_riemannZeta_of_re_pos_of_ne_one
+         hwre (by simpa using hwone)
+   rw [(logDeriv_congr_nhds hevent).self_of_nhds]
+-  rw [logDeriv_fun_mul s hfactor hzeta
++  rw [logDeriv_mul s hfactor hzeta
+     (hasDerivAt_pairedEtaFactor s).differentiableAt
+     (differentiableAt_riemannZeta hsone)]
+   rw [logDeriv_pairedEtaFactor]
+--- upstream/RiemannGaussian/EtaLeadingCurrentReconstruction.lean
++++ adapted/RiemannGaussian/EtaLeadingCurrentReconstruction.lean
+@@ -66,7 +66,7 @@
+     apply (normalized_integral_current_gapReturn_tendsto
+       (integrable_topPrefixFiniteEnergyHeadKernel rho N) (measurable_fst.add_const _) hpos ha).congr'
+     filter_upwards [heq] with h hh
+-    simp only [pairedEtaLeadingCurrentNormalizedGapReturn, hh, ite_eq_left hm]
++    simp only [pairedEtaLeadingCurrentNormalizedGapReturn, hh, if_pos hm]
+   · have hpos : ∀ᵐ p : ℝ × ℝ ∂(pairedEtaFiniteLogMeasure (N + 2)).prod (pairedEtaFiniteLogMeasure (N + 2)),
+         0 ≤ p.1 ∧ 0 ≤ p.2 := by
+       filter_upwards [ae_pair_mem_pairedEtaLogSupport_finiteLogMeasure (N + 2)] with p hp
+@@ -74,7 +74,7 @@
+     apply (normalized_integral_current_gapReturn_tendsto
+       (integrable_topPrefixFiniteEnergyFactoredAdjacentMomentKernel rho N) measurable_fst hpos ha).congr'
+     filter_upwards [heq] with h hh
+-    simp only [pairedEtaLeadingCurrentNormalizedGapReturn, hh, ite_eq_right hm]
++    simp only [pairedEtaLeadingCurrentNormalizedGapReturn, hh, if_neg hm]
+ 
+ /-- Positive endpoint damping preserves genuine integrability of a current. -/
+ theorem integrable_current_endpointTilt {μ : Measure (ℝ × ℝ)} {f : ℝ × ℝ → ℝ}
+--- upstream/RiemannGaussian/RiemannXiSuzukiPositiveCriticalStripEtaCompletedSymmetry.lean
++++ adapted/RiemannGaussian/RiemannXiSuzukiPositiveCriticalStripEtaCompletedSymmetry.lean
+@@ -139,14 +139,14 @@
+         1 / s + 1 / (s - 1) := by
+     have hderivSub : deriv (fun z : ℂ => 1 - z) s = -1 :=
+       ((hasDerivAt_const s 1).sub (hasDerivAt_id s)).deriv.trans (by ring)
+-    rw [logDeriv_fun_mul (f := fun z : ℂ => z)
++    rw [logDeriv_mul (f := fun z : ℂ => z)
+       (g := fun z : ℂ => 1 - z) s hs0 h1s
+       (by fun_prop) (by fun_prop)]
+     simp only [logDeriv_apply, deriv_id'', hderivSub]
+     field_simp [hs0, hs1]
+     ring
+   unfold pairedEtaXiCompletionNumerator
+-  rw [logDeriv_fun_mul (f := fun z : ℂ => z * (1 - z))
++  rw [logDeriv_mul (f := fun z : ℂ => z * (1 - z))
+     (g := Complex.Gammaℝ) s (mul_ne_zero hs0 h1s) hgamma
+     hpolyDiff hgammaDiff,
+     hlinear, logDeriv_Gammaℝ hspos]
+@@ -163,7 +163,7 @@
+   have hnumDiff := differentiableAt_pairedEtaXiCompletionNumerator hspos
+   have hdenDiff := (hasDerivAt_pairedEtaFactor s).differentiableAt
+   unfold pairedEtaXiCompletionFactor
+-  rw [logDeriv_fun_div s hnumNe hdenNe hnumDiff hdenDiff,
++  rw [logDeriv_div s hnumNe hdenNe hnumDiff hdenDiff,
+     logDeriv_pairedEtaXiCompletionNumerator hspos hslt,
+     logDeriv_pairedEtaFactor]
+   unfold pairedEtaArithmeticXiRegularCorrection
+--- upstream/RiemannGaussian/EtaEnergyLeadingFluxKernel.lean
++++ adapted/RiemannGaussian/EtaEnergyLeadingFluxKernel.lean
+@@ -573,9 +573,9 @@
+     pairedEtaTopPrefixFiniteEnergyLeadingFlux rho N =
+       pairedEtaTopPrefixFiniteEnergyLeadingKernelIntegral rho N := by
+   by_cases hm : analyticZetaZeroMultiplicity rho = 1
+-  · rw [pairedEtaTopPrefixFiniteEnergyLeadingKernelIntegral, ite_eq_left hm]
++  · rw [pairedEtaTopPrefixFiniteEnergyLeadingKernelIntegral, if_pos hm]
+     exact topPrefixFiniteEnergyLeadingFlux_eq_integral_headKernel_of_multiplicity_eq_one rho hm N
+-  · rw [pairedEtaTopPrefixFiniteEnergyLeadingKernelIntegral, ite_eq_right hm]
++  · rw [pairedEtaTopPrefixFiniteEnergyLeadingKernelIntegral, if_neg hm]
+     apply topPrefixFiniteEnergyLeadingFlux_eq_integral_adjacentMomentKernel_of_two_le_multiplicity rho
+     have hmpos := analyticZetaZeroMultiplicity_positive rho
+     omega
+--- upstream/RiemannGaussian/RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMomentFiniteCenteredResidualFiniteWorkSharpAsymptotic.lean
++++ adapted/RiemannGaussian/RiemannXiSuzukiPositiveCriticalStripEtaLeadingLogMomentFiniteCenteredResidualFiniteWorkSharpAsymptotic.lean
+@@ -102,9 +102,7 @@
+       ((((2 * N + 1 : ℕ) : ℝ) : ℂ) /
+         (((2 * (N + 1) + 1 : ℕ) : ℝ) : ℂ))) atTop (nhds 1) := by
+     have hc := Complex.continuous_ofReal.tendsto 1 |>.comp hratioReal
+-    convert hc using 1
+-    funext N
+-    simp only [Function.comp_apply, ofReal_div, ofReal_natCast]
++    simpa only [Function.comp_def, ofReal_div, ofReal_natCast, ofReal_one] using hc
+   simpa only [Complex.one_cpow] using
+     hratioComplex.cpow tendsto_const_nhds Complex.one_mem_slitPlane
+ 
+@@ -613,9 +611,7 @@
+         (pairedEtaLogTailShiftIncrement N : ℂ) ^ d))
+       atTop (nhds 0) := by
+     have hc := Complex.continuous_ofReal.tendsto 0 |>.comp hscaleReal
+-    convert hc using 1
+-    funext N
+-    simp only [Function.comp_apply, ofReal_mul, ofReal_pow]
++    simpa only [Function.comp_def, ofReal_mul, ofReal_pow, ofReal_zero] using hc
+   have hcoupled := tendsto_succ_lowerPhaseWeightedCoupledMoment_aux rho hrho j
+   have hprod := hscaleComplex.mul hcoupled
+   have hweighted := Filter.Tendsto.const_mul
+@@ -694,9 +690,7 @@
+       atTop (nhds 2) := by
+     have hc := Complex.continuous_ofReal.tendsto 2 |>.comp
+       tendsto_oddEndpoint_mul_shiftIncrement_two_aux
+-    convert hc using 1
+-    funext N
+-    simp only [Function.comp_apply, ofReal_mul]
++    simpa only [Function.comp_def, ofReal_mul, ofReal_ofNat] using hc
+   have hcoupled := tendsto_succ_lowerPhaseWeightedCoupledMoment_aux rho hrho k
+   have hprod := hscaleComplex.mul hcoupled
+   have hweighted := Filter.Tendsto.const_mul
+--- upstream/RiemannGaussian/Hybrid/EtaSupportGapPhaseCoercivity.lean
++++ adapted/RiemannGaussian/Hybrid/EtaSupportGapPhaseCoercivity.lean
+@@ -24,7 +24,7 @@
+   rw [integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le (by norm_num : (1 : ℝ) ≤ 2)]
+   by_cases hk : k = 0
+   · norm_num [hk]
+-  · rw [ite_eq_right hk, intervalIntegral.integral_comp_mul_left Real.cos (by
++  · rw [if_neg hk, intervalIntegral.integral_comp_mul_left Real.cos (by
+       exact mul_ne_zero (mul_ne_zero (by norm_num) Real.pi_ne_zero) (by exact_mod_cast hk)),
+       integral_cos]
+     rw [show (2 * Real.pi * (k : ℝ)) * 2 = ((4 * k : ℤ) : ℝ) * Real.pi by push_cast; ring,
+--- upstream/RiemannGaussian/EtaCurrentAdjacentMidpoint.lean
++++ adapted/RiemannGaussian/EtaCurrentAdjacentMidpoint.lean
+@@ -52,7 +52,7 @@
+               (analyticZetaZeroMultiplicity rho - 1) (analyticZetaZeroMultiplicity rho - 1)).re +
+             (pairedEtaFiniteCompletedMomentPair rho (N + 2)
+               (analyticZetaZeroMultiplicity rho - 2) (analyticZetaZeroMultiplicity rho)).re) := by
+-  rw [pairedEtaLeadingCurrentMidpointMoment, ite_eq_right (show analyticZetaZeroMultiplicity rho ≠ 1 by omega)]
++  rw [pairedEtaLeadingCurrentMidpointMoment, if_neg (show analyticZetaZeroMultiplicity rho ≠ 1 by omega)]
+   simp_rw [pairedEtaAdjacentKernel_eq_completedMomentPair]
+   have he (p : ℝ × ℝ) :
+       2 * (((analyticZetaZeroMultiplicity rho - 1 : ℕ) : ℝ) * pairedEtaLogTailShiftIncrement (N + 1)) *
+--- upstream/RiemannGaussian/EtaMoebiusFinitePrefix.lean
++++ adapted/RiemannGaussian/EtaMoebiusFinitePrefix.lean
+@@ -60,7 +60,7 @@
+     conv_lhs => rw [he]
+     rw [pairedEtaUnpairedDirichletPrefix_odd]
+     have ho : Odd M := Nat.odd_iff.mpr hM
+-    rw [ite_eq_left ho]
++    rw [if_pos ho]
+     congr 2
+     exact_mod_cast he.symm
+ 
+--- upstream/RiemannGaussian/EtaCurrentPrincipalDominance.lean
++++ adapted/RiemannGaussian/EtaCurrentPrincipalDominance.lean
+@@ -62,7 +62,7 @@
+       ring
+     have hslow : -2 * rho.1.re = pairedEtaCurrentHorizontalDisplacement rho - 1 := by rw [he]; ring
+     rw [hfast, hslow]
+-    simp only [pairedEtaCurrentDominantCoefficient, pairedEtaCurrentRecessiveCoefficient, ite_eq_left hs]
++    simp only [pairedEtaCurrentDominantCoefficient, pairedEtaCurrentRecessiveCoefficient, if_pos hs]
+     ring
+   · have he : pairedEtaCurrentHorizontalDisplacement rho = 2 * rho.1.re - 1 := by
+       unfold pairedEtaCurrentHorizontalDisplacement
+@@ -75,7 +75,7 @@
+       ring
+     have hslow : -2 * (1 - rho.1.re) = pairedEtaCurrentHorizontalDisplacement rho - 1 := by rw [he]; ring
+     rw [hfast, hslow]
+-    simp only [pairedEtaCurrentDominantCoefficient, pairedEtaCurrentRecessiveCoefficient, ite_eq_right hs]
++    simp only [pairedEtaCurrentDominantCoefficient, pairedEtaCurrentRecessiveCoefficient, if_neg hs]
+     ring
+ 
+ /-- Taking the absolute value loses only the explicitly retained side
+--- upstream/RiemannGaussian/EtaCurrentPrincipalEndpoints.lean
++++ adapted/RiemannGaussian/EtaCurrentPrincipalEndpoints.lean
+@@ -74,7 +74,7 @@
+   have hm1 : analyticZetaZeroMultiplicity rho ≠ 1 := by omega
+   rw [pairedEtaCurrentEulerExpression_eq_adjacent_endpoints rho hm N]
+   simp only [pairedEtaCurrentPrincipalEndpoint, pairedEtaCurrentPrincipalCoefficient,
+-    analyticZetaZeroMultiplicity_conjugatePartner, ite_eq_right hm1]
++    analyticZetaZeroMultiplicity_conjugatePartner, if_neg hm1]
+   ring
+ 
+ /-- The Euler expression has only the summable head correction left
+@@ -83,7 +83,7 @@
+     (2 * N + 1 : ℝ) * |pairedEtaCurrentEulerExpression rho N - pairedEtaCurrentPrincipalEndpoint rho N| ≤
+       4 * pairedEtaCurrentHalfStepErrorEnvelope rho N := by
+   by_cases hm : analyticZetaZeroMultiplicity rho = 1
+-  · rw [pairedEtaCurrentEulerExpression, ite_eq_left hm, pairedEtaCurrentPrincipalEndpoint_eq_halfStep rho hm N]
++  · rw [pairedEtaCurrentEulerExpression, if_pos hm, pairedEtaCurrentPrincipalEndpoint_eq_halfStep rho hm N]
+     exact pairedEtaCurrentEulerHeadPair_weighted_halfStep_error_le rho N
+   · have hm2 : 2 ≤ analyticZetaZeroMultiplicity rho := by
+       have := analyticZetaZeroMultiplicity_positive rho
+--- upstream/RiemannGaussian/ZetaLocalLogDerivative.lean
++++ adapted/RiemannGaussian/ZetaLocalLogDerivative.lean
+@@ -98,7 +98,7 @@
+     dsimp [P]
+     exact logDeriv_finprod_zpow_apply_of_finite hdFinite
+       (fun i hi ↦ hfactorNe hi) (fun i hi ↦ hfactorDiff hi)
+-  have hmul := logDeriv_fun_mul (f := P) (g := f) z hPne hf
++  have hmul := logDeriv_mul (f := P) (g := f) z hPne hf
+     hPAnalytic.differentiableAt (differentiable_localZetaPoleRemoved y z)
+   have hlog : logDeriv g z = logDeriv P z + logDeriv f z := by
+     rw [(logDeriv_congr_nhds hfactorEq).self_of_nhds]
+--- upstream/RiemannGaussian/ZetaLocalJensen.lean
++++ adapted/RiemannGaussian/ZetaLocalJensen.lean
+@@ -82,11 +82,11 @@
+       rw [hmer.divisor_apply hi, han.meromorphicOn.divisor_apply hi']
+     · have hdi : d i = 0 := by
+         change (if MeromorphicOn f (ball 0 R) ∧ i ∈ ball 0 R then _ else 0) = 0
+-        rw [ite_eq_right (fun h ↦ hi h.2)]
++        rw [if_neg (fun h ↦ hi h.2)]
+       rw [hdi]
+       exact han.divisor_nonneg i
+   have hs : ((∑ᶠ i, d i : ℤ) : ℝ) ≤ ((∑ᶠ i, e i : ℤ) : ℝ) := by
+-    exact_mod_cast finsum_le_finsum hd he hp
++    exact_mod_cast finsum_le_finsum' hd he hp
+   exact hs.trans (sum_divisor_localZetaPoleRemoved_innerDisc_le y)
+ 
+ end
+--- upstream/RiemannGaussian/ZetaLocalCanonical.lean
++++ adapted/RiemannGaussian/ZetaLocalCanonical.lean
+@@ -102,7 +102,7 @@
+     simp [ho]
+   · change (if MeromorphicOn (localZetaPoleRemoved y) (sphere 0 (localZetaCanonicalRadius y)) ∧
+         z ∈ sphere 0 (localZetaCanonicalRadius y) then _ else 0) = 0
+-    rw [ite_eq_right (fun h ↦ hz h.2)]
++    rw [if_neg (fun h ↦ hz h.2)]
+ 
+ /-- The actual local function admits a finite canonical decomposition
+ with a residual nonvanishing throughout the complete closed disc. -/
+--- upstream/RiemannGaussian/ZetaPhaseContactSparsity.lean
++++ adapted/RiemannGaussian/ZetaPhaseContactSparsity.lean
+@@ -45,7 +45,7 @@
+   by_cases hn : n = 0
+   · simp [phaseContactCost, hn]
+   · have h : (1 : ℝ) ≤ n := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr hn
+-    simp only [phaseContactCost, ite_eq_right hn]
++    simp only [phaseContactCost, if_neg hn]
+     linarith
+ 
+ /-- Finite height budget implies absolute summability of all nonnegative
+@@ -161,9 +161,9 @@
+       (if n ∈ phaseContactFrequencies then 0 else a n) ≤
+         64 * (a n * phaseContactPenalty n) from by
+     by_cases hn : n ∈ phaseContactFrequencies
+-    · simp only [ite_eq_left hn]
++    · simp only [if_pos hn]
+       exact mul_nonneg (by norm_num) (mul_nonneg (ha n) (phaseContactPenalty_nonneg n))
+-    · simp only [ite_eq_right hn]
++    · simp only [if_neg hn]
+       have h := mul_le_mul_of_nonneg_left (one_div_sixtyFour_le_phaseContactPenalty hn) (ha n)
+       nlinarith only [h]) (hf.mul_left 64)
+   rw [tsum_mul_left] at hle
+--- upstream/RiemannGaussian/ZetaPhaseContactCertificate.lean
++++ adapted/RiemannGaussian/ZetaPhaseContactCertificate.lean
+@@ -40,7 +40,7 @@
+     have hl := Real.log_le_sub_one_of_pos (show (0 : ℝ) < n by linarith)
+     have hp := mul_nonneg (show (0 : ℝ) ≤ n - 1 by linarith)
+       (show 0 ≤ localZetaLogHeight y - 2 by linarith [two_lt_localZetaLogHeight y])
+-    simp only [phaseContactCost, ite_eq_right hn]
++    simp only [phaseContactCost, if_neg hn]
+     nlinarith
+ 
+ /-- The exact cosines of five contact angles, chosen from the numerical
+@@ -151,7 +151,7 @@
+   have h0 : n ≠ 0 := by omega
+   have h1 : n ≠ 1 := by omega
+   simp only [phaseContactPenalty, phaseContactCost, phaseContactSourceCoeff,
+-    ite_eq_right h0, ite_eq_right h1]
++    if_neg h0, if_neg h1]
+   linarith
+ 
+ /-- Every coefficient penalty in the exact contact certificate is
+@@ -174,7 +174,7 @@
+     (hn : n ∉ phaseContactFrequencies) : (1 / 64 : ℝ) ≤ phaseContactPenalty n := by
+   by_cases hsmall : n < 38
+   · have h := phaseContactPenaltyQ_small n hsmall
+-    rw [ite_eq_right hn] at h
++    rw [if_neg hn] at h
+     rw [← phaseContactPenaltyQ_cast]
+     have h' : ((1 / 64 : ℚ) : ℝ) ≤ (phaseContactPenaltyQ n : ℝ) := Rat.cast_le.mpr h
+     norm_num at h'
+--- upstream/RiemannGaussian/ZetaPhaseExactFamily.lean
++++ adapted/RiemannGaussian/ZetaPhaseExactFamily.lean
+@@ -52,7 +52,7 @@
+   unfold phaseContactFrequencyFamily
+   apply Finset.sum_eq_zero
+   intro i _
+-  apply ite_eq_right
++  apply if_neg
+   intro h
+   apply hn
+   rw [h]
+--- upstream/RiemannGaussian/ZetaPhaseContactJacobian.lean
++++ adapted/RiemannGaussian/ZetaPhaseContactJacobian.lean
+@@ -92,7 +92,7 @@
+     dsimp [phaseContactMassCoordinate] at this
+     omega
+   have h := phaseContactPrimalRow_identity hJ (phaseContactMassCoordinate j)
+-  simp only [phaseContactJacobian_mass_column, mul_neg, Finset.sum_neg_distrib, ite_eq_right hne,
++  simp only [phaseContactJacobian_mass_column, mul_neg, Finset.sum_neg_distrib, if_neg hne,
+     neg_eq_zero] at h
+   exact h
+ 
+@@ -108,7 +108,7 @@
+     dsimp [phaseContactCosineCoordinate] at this
+     omega
+   have h := phaseContactPrimalRow_identity hJ (phaseContactCosineCoordinate j)
+-  simp only [phaseContactJacobian_cosine_column, ite_eq_right hne] at h
++  simp only [phaseContactJacobian_cosine_column, if_neg hne] at h
+   have he : (∑ i : Fin 9, phaseContactPrimalRow u i *
+       (-u (phaseContactMassCoordinate j) * phaseChebyshevSecant
+         (u (phaseContactCosineCoordinate j)) (u (phaseContactCosineCoordinate j))
+--- upstream/RiemannGaussian/ZetaPhaseExactDuality.lean
++++ adapted/RiemannGaussian/ZetaPhaseExactDuality.lean
+@@ -130,9 +130,9 @@
+       (if n ∈ phaseContactFrequencies then 0 else a n) ≤
+         10000 * (a n * phaseContactExactPenalty n) from by
+     by_cases hn : n ∈ phaseContactFrequencies
+-    · simp only [ite_eq_left hn]
++    · simp only [if_pos hn]
+       exact mul_nonneg (by norm_num) (mul_nonneg (ha n) (phaseContactExactPenalty_nonneg n))
+-    · simp only [ite_eq_right hn]
++    · simp only [if_neg hn]
+       have h := mul_le_mul_of_nonneg_left (one_div_tenThousand_le_phaseContactExactPenalty hn) (ha n)
+       nlinarith only [h]) (hf.mul_left 10000)
+   rw [tsum_mul_left] at hle
+--- upstream/RiemannGaussian/ZetaPhaseExactPenalty.lean
++++ adapted/RiemannGaussian/ZetaPhaseExactPenalty.lean
+@@ -195,14 +195,14 @@
+   have hnR : (36 : ℝ) ≤ n := by exact_mod_cast hn
+   have hc : (37 / 2 : ℝ) ≤ phaseContactCost n := by
+     have h0 : n ≠ 0 := by omega
+-    simp only [phaseContactCost, ite_eq_right h0]
++    simp only [phaseContactCost, if_neg h0]
+     linarith
+   have hp := mul_le_mul exactRoot_efficiency_lower hc (by norm_num : (0 : ℝ) ≤ 37 / 2)
+     ((show (0 : ℝ) ≤ 11 / 625 by norm_num).trans exactRoot_efficiency_lower)
+   have h0 : n ≠ 0 := by omega
+   have h1 : n ≠ 1 := by omega
+   unfold phaseContactExactPenalty phaseContactPolynomialPenalty
+-  simp only [phaseContactSourceCoeff, ite_eq_right h0, ite_eq_right h1, sub_zero]
++  simp only [phaseContactSourceCoeff, if_neg h0, if_neg h1, sub_zero]
+   linarith
+ 
+ private theorem phaseContactFrequency_exists {n : ℕ} (hn : n ∈ phaseContactFrequencies) :
+--- upstream/RiemannGaussian/SuzukiCarrierFiniteContour.lean
++++ adapted/RiemannGaussian/SuzukiCarrierFiniteContour.lean
+@@ -131,12 +131,12 @@
+       · subst c
+         simp only [suzukiXiMixedXiNodeResidue, hpair, and_self, ite_true,
+           analyticOrderNatAt_riemannXiSpectral_zetaSpectralCoordinate]
+-      · simp only [suzukiXiMixedXiNodeResidue, hpair, and_self, ite_eq_right hc, ite_eq_right (Ne.symm hc)]
++      · simp only [suzukiXiMixedXiNodeResidue, hpair, and_self, if_neg hc, if_neg (Ne.symm hc)]
+     simp_rw [hterm]
+     rw [Finset.sum_ite_eq']
+     simp only [hpair, true_and]
+   · have hterm (c : ℂ) : suzukiXiMixedXiNodeResidue rho sigma c = 0 := by
+-      apply ite_eq_right
++      apply if_neg
+       intro h
+       exact hpair (h.1.trans h.2.symm)
+     simp only [hterm, Finset.sum_const_zero, hpair, false_and, ite_false]
+@@ -151,10 +151,10 @@
+       ne_eq, not_true_eq_false, ite_false, add_zero]
+   · have hE : suzukiXiEValue c = 0 := hc.resolve_left hxi
+     have hsource : suzukiXiMixedXiNodeResidue rho sigma c = 0 := by
+-      apply ite_eq_right
++      apply if_neg
+       intro h
+       exact hxi ((riemannXiSpectral_eq_zero_iff_exists_zetaZero c).mpr ⟨sigma, h.2.symm⟩)
+-    rw [suzukiXiMixedCarrierLocalResidue_at_E_pole rho sigma hE hxi, hsource, ite_eq_left hxi, zero_add]
++    rw [suzukiXiMixedCarrierLocalResidue_at_E_pole rho sigma hE hxi, hsource, if_pos hxi, zero_add]
+ 
+ /-- The complete finite residue sum splits into the reflected xi source
+ and every genuine carrier pole, independently of boundary admissibility. -/
+--- upstream/RiemannGaussian/SuzukiCarrierFinitePoles.lean
++++ adapted/RiemannGaussian/SuzukiCarrierFinitePoles.lean
+@@ -71,9 +71,9 @@
+     (rho sigma : NontrivialZetaZero) (c : ℂ) :
+     AnalyticAt ℂ (suzukiXiMixedCarrierLocalNumerator rho sigma c) c := by
+   by_cases hc : riemannXiSpectral c = 0
+-  · simp only [suzukiXiMixedCarrierLocalNumerator, dite_eq_left hc]
++  · simp only [suzukiXiMixedCarrierLocalNumerator, dif_pos hc]
+     exact (Classical.choose_spec (exists_xi_node_numerator rho sigma hc)).1
+-  · simp only [suzukiXiMixedCarrierLocalNumerator, dite_eq_right hc]
++  · simp only [suzukiXiMixedCarrierLocalNumerator, dif_neg hc]
+     exact analyticAt_suzukiXiMixedCarrierPoleNumerator rho sigma hc
+ 
+ /-- The actual mixed channel has its full punctured model at every
+@@ -84,9 +84,9 @@
+     suzukiXiMixedCarrierChannel rho sigma =ᶠ[𝓝[≠] c] fun z =>
+       suzukiXiMixedCarrierLocalNumerator rho sigma c z / (z - c) ^ suzukiXiMixedCarrierLocalOrder c := by
+   by_cases hc : riemannXiSpectral c = 0
+-  · simp only [suzukiXiMixedCarrierLocalNumerator, suzukiXiMixedCarrierLocalOrder, dite_eq_left hc, ite_eq_left hc]
++  · simp only [suzukiXiMixedCarrierLocalNumerator, suzukiXiMixedCarrierLocalOrder, dif_pos hc, if_pos hc]
+     exact (Classical.choose_spec (exists_xi_node_numerator rho sigma hc)).2.2
+-  · simp only [suzukiXiMixedCarrierLocalNumerator, suzukiXiMixedCarrierLocalOrder, dite_eq_right hc, ite_eq_right hc]
++  · simp only [suzukiXiMixedCarrierLocalNumerator, suzukiXiMixedCarrierLocalOrder, dif_neg hc, if_neg hc]
+     filter_upwards [suzukiXiZeroCarrier_eventually_eq_power_pole c] with z hz
+     unfold suzukiXiMixedCarrierChannel suzukiXiMixedCarrierPoleNumerator
+     rw [hz]
+@@ -103,9 +103,9 @@
+ theorem suzukiXiMixedCarrierLocalResidue_at_xi_node
+     (rho sigma : NontrivialZetaZero) {c : ℂ} (hc : riemannXiSpectral c = 0) :
+     suzukiXiMixedCarrierLocalResidue rho sigma c = suzukiXiMixedXiNodeResidue rho sigma c := by
+-  simp only [suzukiXiMixedCarrierLocalResidue, suzukiXiMixedCarrierLocalOrder, ite_eq_left hc,
++  simp only [suzukiXiMixedCarrierLocalResidue, suzukiXiMixedCarrierLocalOrder, if_pos hc,
+     poleTaylorResidue, one_ne_zero, ite_false, Nat.sub_self, iteratedDeriv_zero,
+-    Nat.factorial_zero, Nat.cast_one, div_one, suzukiXiMixedCarrierLocalNumerator, dite_eq_left hc]
++    Nat.factorial_zero, Nat.cast_one, div_one, suzukiXiMixedCarrierLocalNumerator, dif_pos hc]
+   exact (Classical.choose_spec (exists_xi_node_numerator rho sigma hc)).2.1
+ 
+ /-- At a genuine carrier pole the complete residue is the previously
+@@ -114,9 +114,9 @@
+     (rho sigma : NontrivialZetaZero) {c : ℂ}
+     (hE : suzukiXiEValue c = 0) (hxi : riemannXiSpectral c ≠ 0) :
+     suzukiXiMixedCarrierLocalResidue rho sigma c = suzukiXiMixedCarrierPoleResidue rho sigma c := by
+-  simp only [suzukiXiMixedCarrierLocalResidue, suzukiXiMixedCarrierLocalOrder, ite_eq_right hxi,
+-    suzukiXiMixedCarrierLocalNumerator, dite_eq_right hxi, poleTaylorResidue,
+-    ite_eq_right (Nat.ne_of_gt (analyticOrderNatAt_suzukiXiEValue_pos hE)), suzukiXiMixedCarrierPoleResidue]
++  simp only [suzukiXiMixedCarrierLocalResidue, suzukiXiMixedCarrierLocalOrder, if_neg hxi,
++    suzukiXiMixedCarrierLocalNumerator, dif_neg hxi, poleTaylorResidue,
++    if_neg (Nat.ne_of_gt (analyticOrderNatAt_suzukiXiEValue_pos hE)), suzukiXiMixedCarrierPoleResidue]
+ 
+ /-- Regular non-xi points have zero coefficient in the finite residue
+ sum, so including them cannot create a spurious source. -/
+@@ -128,7 +128,7 @@
+     simp only [analyticOrderNatAt, (analyticAt_suzukiXiEValue c).analyticOrderAt_eq_zero.mpr hE,
+       ENat.toNat_zero]
+   simp only [suzukiXiMixedCarrierLocalResidue, suzukiXiMixedCarrierLocalOrder,
+-    ite_eq_right hxi, ho, poleTaylorResidue, ite_true]
++    if_neg hxi, ho, poleTaylorResidue, ite_true]
+ 
+ /-- The potential singular set for the actual channel, keeping xi nodes
+ as well as all zeros of the genuine de Branges denominator. -/
+--- upstream/RiemannGaussian/RectangularPoleIntegral.lean
++++ adapted/RiemannGaussian/RectangularPoleIntegral.lean
+@@ -159,19 +159,19 @@
+         (iteratedDeriv k F c / (k.factorial : ℂ)) * (z - c) ^ ((k : ℤ) - (m : ℤ))) =
+         if k = m - 1 then (2 * Real.pi : ℝ) * I * poleTaylorResidue m F c else 0 := by
+     by_cases hkm : k = m - 1
+-    · rw [ite_eq_left hkm]
++    · rw [if_pos hkm]
+       have hexp : (k : ℤ) - (m : ℤ) = -1 := by omega
+       simp only [hexp, zpow_neg_one, ← div_eq_mul_inv]
+       exact (rectangularBoundaryIntegral_simplePoleKernel_of_mem
+         (iteratedDeriv k F c / (k.factorial : ℂ)) c hl hr hb hu).trans (by
+-          simp only [poleTaylorResidue, ite_eq_right hm, hkm])
+-    · rw [ite_eq_right hkm, rectangularBoundaryIntegral_const_mul,
++          simp only [poleTaylorResidue, if_neg hm, hkm])
++    · rw [if_neg hkm, rectangularBoundaryIntegral_const_mul,
+         rectangularBoundaryIntegral_sub_zpow_eq_zero (by
+           have hkm' := Finset.mem_range.mp hk
+           omega) c hl hr hb hu, mul_zero]
+   rw [Finset.sum_congr rfl hterm]
+   have hmem : m - 1 ∈ Finset.range m := Finset.mem_range.mpr (by omega)
+-  simp only [Finset.sum_ite_eq' (Finset.range m) (m - 1), ite_eq_left hmem]
++  simp only [Finset.sum_ite_eq' (Finset.range m) (m - 1), if_pos hmem]
+ 
+ /-- The full Laurent principal part is integrable on every side of a
+ rectangle strictly enclosing its center. -/
+--- upstream/RiemannGaussian/SuzukiCarrierLocalCancellation.lean
++++ adapted/RiemannGaussian/SuzukiCarrierLocalCancellation.lean
+@@ -252,7 +252,7 @@
+           ((analyticAt_id.sub analyticAt_const).mul (analyticAt_id.sub analyticAt_const))
+           (mul_ne_zero (sub_ne_zero.mpr (Ne.symm hu)) (sub_ne_zero.mpr (Ne.symm hv))), ?_⟩
+       filter_upwards [he] with z hz
+-      simp only [ite_eq_right (show ¬(u = c ∧ v = c) from fun h ↦ hu h.1), zero_div, zero_add, hz]
++      simp only [if_neg (show ¬(u = c ∧ v = c) from fun h ↦ hu h.1), zero_div, zero_add, hz]
+ 
+ /-- At any genuine xi node, the full mixed channels have the same polar
+ coefficient. It survives exactly for the reflected pairing of the two
+--- upstream/RiemannGaussian/ZetaMoebiusTailConvolution.lean
++++ adapted/RiemannGaussian/ZetaMoebiusTailConvolution.lean
+@@ -53,14 +53,14 @@
+     hasSum_sum_of_ne_finset_zero (s := Finset.range (D + 1))
+     (f := LSeries.term (zetaMoebiusHeadCoefficient D) s) (by
+       intro n hn
+-      rw [head_term, ite_eq_right (by simpa using hn)])
++      rw [head_term, if_neg (by simpa using hn)])
+   have he : (∑ n ∈ Finset.range (D + 1), LSeries.term (zetaMoebiusHeadCoefficient D) s n) =
+       zetaMoebiusDirichletHead D s := by
+     rw [Finset.sum_range_succ']
+     simp only [LSeries.term_zero, add_zero, zetaMoebiusDirichletHead]
+     apply Finset.sum_congr rfl
+     intro n hn
+-    rw [head_term, ite_eq_left (by simpa using hn), moebius_LSeries_term_eq_exp s (Nat.succ_ne_zero n)]
++    rw [head_term, if_pos (by simpa using hn), moebius_LSeries_term_eq_exp s (Nat.succ_ne_zero n)]
+     congr 2
+     ring
+   exact he ▸ h
+@@ -117,7 +117,7 @@
+   apply Finset.sum_eq_zero
+   intro a ha
+   by_cases hd : D < a.1
+-  · rw [ite_eq_left hd]
++  · rw [if_pos hd]
+     have hk : a.2 = 1 := by
+       have hprod := (Nat.mem_divisorsAntidiagonal.mp ha).1
+       have hk0 := Nat.right_ne_zero_of_mem_divisorsAntidiagonal ha
+@@ -125,7 +125,7 @@
+       have hk2 : 2 ≤ a.2 := by omega
+       nlinarith
+     simp [hk]
+-  · rw [ite_eq_right hd]
++  · rw [if_neg hd]
+ 
+ /-- Once divisor one is removed, this convolution vanishes on every
+ prime. Its surviving source is carried by composite products. -/
+--- upstream/RiemannGaussian/EtaMoebiusParityInverse.lean
++++ adapted/RiemannGaussian/EtaMoebiusParityInverse.lean
+@@ -27,7 +27,7 @@
+         apply Finset.sum_congr rfl
+         intro p hp
+         have hprod := (Nat.mem_divisorsAntidiagonal.mp hp).1
+-        exact ite_eq_left (Nat.odd_mul.mp (hprod ▸ hn))
++        exact if_pos (Nat.odd_mul.mp (hprod ▸ hn))
+       _ = _ := by
+         rw [Nat.sum_divisorsAntidiagonal' (fun _ k ↦ (μ k : ℂ))]
+         simpa only [ArithmeticFunction.coe_zeta_mul_apply, ArithmeticFunction.intCoe_apply,
+@@ -35,10 +35,10 @@
+             congrArg (fun f : ArithmeticFunction ℂ ↦ f n)
+               (ArithmeticFunction.coe_zeta_mul_coe_moebius (R := ℂ))
+   · have hn1 : n ≠ 1 := by intro h; apply hn; simpa only [h] using (show Odd (1 : ℕ) by decide)
+-    rw [ite_eq_right hn1]
++    rw [if_neg hn1]
+     apply Finset.sum_eq_zero
+     intro p hp
+-    apply ite_eq_right
++    apply if_neg
+     intro hpodd
+     apply hn
+     rw [← (Nat.mem_divisorsAntidiagonal.mp hp).1]
+@@ -70,7 +70,7 @@
+     apply Finset.sum_congr rfl
+     intro d hd
+     by_cases hdo : Odd d
+-    · rw [ite_eq_left hdo, ite_eq_left hdo, Finset.mul_sum]
++    · rw [if_pos hdo, if_pos hdo, Finset.mul_sum]
+       apply Finset.sum_congr rfl
+       intro e he
+       rw [Nat.div_div_eq_div_mul]
+--- upstream/RiemannGaussian/RiemannXiSuzukiPositiveCriticalStripEtaCompletionReflectionLogSlope.lean
++++ adapted/RiemannGaussian/RiemannXiSuzukiPositiveCriticalStripEtaCompletionReflectionLogSlope.lean
+@@ -58,7 +58,7 @@
+     subst s
+     norm_num at hspos
+   unfold pairedEtaCompletedLaplaceAmplitude
+-  rw [logDeriv_fun_mul (f := pairedEtaXiCompletionFactor)
++  rw [logDeriv_mul (f := pairedEtaXiCompletionFactor)
+     (g := fun z : ℂ => z) s
+     (pairedEtaXiCompletionFactor_ne_zero hspos hslt) hs0
+     (differentiableAt_pairedEtaXiCompletionFactor hspos hslt)
+@@ -87,7 +87,7 @@
+       (fun z : ℂ => pairedEtaCompletedLaplaceAmplitude (1 - z)) s :=
+     hpartnerDiff.comp s hsubDiff
+   unfold pairedEtaLaplaceReflectionMultiplier
+-  rw [logDeriv_fun_div s hsAmp hpartnerAmp hsDiff hcompDiff]
++  rw [logDeriv_div s hsAmp hpartnerAmp hsDiff hcompDiff]
+   have hcomp :
+       logDeriv (fun z : ℂ => pairedEtaCompletedLaplaceAmplitude (1 - z)) s =
+         -logDeriv pairedEtaCompletedLaplaceAmplitude (1 - s) := by
+--- upstream/RiemannGaussian/EtaMoebiusParityRecurrence.lean
++++ adapted/RiemannGaussian/EtaMoebiusParityRecurrence.lean
+@@ -21,10 +21,10 @@
+ theorem moebius_two_mul_eq_odd (d : ℕ) :
+     μ (2 * d) = if Odd d then -μ d else 0 := by
+   by_cases hd : Odd d
+-  · rw [ite_eq_left hd, ArithmeticFunction.isMultiplicative_moebius.map_mul_of_coprime
++  · rw [if_pos hd, ArithmeticFunction.isMultiplicative_moebius.map_mul_of_coprime
+       (Nat.coprime_two_left.mpr hd), ArithmeticFunction.moebius_apply_prime Nat.prime_two]
+     ring
+-  · rw [ite_eq_right hd]
++  · rw [if_neg hd]
+     apply ArithmeticFunction.moebius_eq_zero_of_not_squarefree
+     intro hsq
+     apply (Nat.squarefree_iff_prime_squarefree.mp hsq) 2 Nat.prime_two
+--- upstream/RiemannGaussian/EtaMoebiusEndpointPhase.lean
++++ adapted/RiemannGaussian/EtaMoebiusEndpointPhase.lean
+@@ -57,14 +57,14 @@
+       unfold pairedEtaUnpairedOddEndpoint
+       omega
+     have he : ¬ Even m := by simpa only [Nat.not_even_iff_odd] using hm
+-    rw [ite_eq_left hm, pairedEtaDirichletSign, ite_eq_right he]
++    rw [if_pos hm, pairedEtaDirichletSign, if_neg he]
+     have hmPow : (m : ℂ) ^ (-rho.1) = (pairedEtaUnpairedOddEndpoint m : ℂ) ^ (-rho.1) :=
+       congrArg (fun n : ℕ ↦ (n : ℂ) ^ (-rho.1)) hqm.symm
+     rw [hmPow]
+     push_cast
+     ring
+   · have he : Even m := Nat.not_odd_iff_even.mp hm
+-    rw [ite_eq_right hm, pairedEtaDirichletSign, ite_eq_left he]
++    rw [if_neg hm, pairedEtaDirichletSign, if_pos he]
+     push_cast
+     linear_combination -hcancel
+ 
+--- upstream/RiemannGaussian/ZetaLocalReciprocal.lean
++++ adapted/RiemannGaussian/ZetaLocalReciprocal.lean
+@@ -112,7 +112,7 @@
+     hd.subset (by intro i hi hdi; exact hi (by simp [hdi]))
+   have hg : (fun i ↦ (d i : ℝ) * B).HasFiniteSupport :=
+     hd.subset (by intro i hi hdi; exact hi (by simp [hdi]))
+-  have hs := finsum_le_finsum hf hg hp
++  have hs := finsum_le_finsum' hf hg hp
+   have hmul : (∑ᶠ i, (d i : ℝ) * B) = ((∑ᶠ i, d i : ℤ) : ℝ) * B := by
+     have hsub : Function.support (fun i ↦ (d i : ℝ) * B) ⊆ (hd.toFinset : Set ℂ) := by
+       intro i hi
+--- upstream/RiemannGaussian/ZetaPrimeMomentBand.lean
++++ adapted/RiemannGaussian/ZetaPrimeMomentBand.lean
+@@ -137,7 +137,7 @@
+   have hw (σ : ℝ) : 0 ≤ ArithmeticFunction.vonMangoldt m * zetaPrimeExpWeight σ m :=
+     mul_nonneg ArithmeticFunction.vonMangoldt_nonneg (Real.exp_pos _).le
+   by_cases hp : m.Prime
+-  · rw [ite_eq_left hp, norm_mul, Complex.norm_real, Real.norm_eq_abs,
++  · rw [if_pos hp, norm_mul, Complex.norm_real, Real.norm_eq_abs,
+       abs_of_nonneg ArithmeticFunction.vonMangoldt_nonneg]
+     rcases zetaPrimeLogBand_complement N hp.ne_zero hm with hl | hu
+     · have h := mul_le_mul_of_nonneg_left
+@@ -149,7 +149,7 @@
+     · have h := mul_le_mul_of_nonneg_left (norm_zetaPrimeLogKernel_le_upper_band N k m y hu)
+         (ArithmeticFunction.vonMangoldt_nonneg (n := m))
+       nlinarith [mul_nonneg (show (0 : ℝ) ≤ (1 / 2) ^ N * (1 / 4) ^ k by positivity) (hw (3 / 2))]
+-  · rw [ite_eq_right hp, norm_zero]
++  · rw [if_neg hp, norm_zero]
+     exact mul_nonneg (by positivity)
+       (add_nonneg (mul_nonneg (by positivity) (hw (3 / 2))) (mul_nonneg (by positivity) (hw (5 / 4))))
+ 
+@@ -189,11 +189,11 @@
+       apply Summable.tsum_le_tsum _ ht.norm hmajor
+       intro m
+       by_cases hm : m ∈ zetaPrimeLogBand N
+-      · rw [ite_eq_left hm, norm_zero]
++      · rw [if_pos hm, norm_zero]
+         exact mul_nonneg (by positivity) (add_nonneg
+           (mul_nonneg (by positivity) (mul_nonneg ArithmeticFunction.vonMangoldt_nonneg (Real.exp_pos _).le))
+           (mul_nonneg (by positivity) (mul_nonneg ArithmeticFunction.vonMangoldt_nonneg (Real.exp_pos _).le)))
+-      · rw [ite_eq_right hm]
++      · rw [if_neg hm]
+         exact ordinary_atom_norm_le_outside N k m y hm
+     _ = _ := by
+       rw [tsum_mul_left, (h1.mul_left _).tsum_add (h2.mul_left _), tsum_mul_left, tsum_mul_left]
+@@ -216,12 +216,12 @@
+   apply Finset.sum_congr rfl
+   intro m _
+   by_cases hm : m.Prime
+-  · simp only [ite_eq_left hm, ArithmeticFunction.vonMangoldt_apply_prime hm,
++  · simp only [if_pos hm, ArithmeticFunction.vonMangoldt_apply_prime hm,
+       zetaPrimeLogKernel]
+     apply Finset.sum_congr rfl
+     intro k _
+     ring
+-  · simp only [ite_eq_right hm, mul_zero, Finset.sum_const_zero]
++  · simp only [if_neg hm, mul_zero, Finset.sum_const_zero]
+ 
+ /-- The filter's fixed arithmetic tail constant, independent of the ordinate. -/
+ def zetaPrimeBandTailConstant (p : Polynomial ℂ) : ℝ :=
+--- upstream/RiemannGaussian/SuzukiProperPrimePowerWork.lean
++++ adapted/RiemannGaussian/SuzukiProperPrimePowerWork.lean
+@@ -248,7 +248,7 @@
+       intro j hj
+       by_cases hp : (j + 3).Prime
+       · simp [hp]
+-      · simpa only [ite_eq_right hp] using hf j
++      · simpa only [if_neg hp] using hf j
+     _ = C * suzukiProperPrimePowerMass ((count + 2 : ℕ) : ℝ) := by
+       rw [← Finset.mul_sum, suzukiProperPrimePowerMass_nat_eq]
+     _ ≤ _ := mul_le_mul_of_nonneg_left
+--- upstream/RiemannGaussian/ZetaAdaptiveSigned.lean
++++ adapted/RiemannGaussian/ZetaAdaptiveSigned.lean
+@@ -108,7 +108,7 @@
+     dsimp [P]
+     exact logDeriv_finprod_zpow_apply_of_finite hdFinite
+       (fun i hi ↦ hfactorNe hi) (fun i hi ↦ hfactorDiff hi)
+-  have hmul := logDeriv_fun_mul (f := P) (g := f) z hPne hf
++  have hmul := logDeriv_mul (f := P) (g := f) z hPne hf
+     hPAnalytic.differentiableAt (differentiable_localZetaPoleRemoved y z)
+   have hlog : logDeriv g z = logDeriv P z + logDeriv f z := by
+     rw [(logDeriv_congr_nhds hfactorEq).self_of_nhds]
+--- upstream/RiemannGaussian/ZetaAdaptiveCanonical.lean
++++ adapted/RiemannGaussian/ZetaAdaptiveCanonical.lean
+@@ -84,7 +84,7 @@
+     simp [ho]
+   · change (if MeromorphicOn (localZetaPoleRemoved y) (sphere 0 (adaptiveZetaCanonicalRadius r y)) ∧
+         z ∈ sphere 0 (adaptiveZetaCanonicalRadius r y) then _ else 0) = 0
+-    rw [ite_eq_right (fun h ↦ hz h.2)]
++    rw [if_neg (fun h ↦ hz h.2)]
+ 
+ /-- The actual local function admits a finite canonical decomposition
+ with a residual nonvanishing throughout the complete closed disc. -/
+--- upstream/RiemannGaussian/PairedEtaCompletionDomain.lean
++++ adapted/RiemannGaussian/PairedEtaCompletionDomain.lean
+@@ -83,13 +83,13 @@
+       1 / s + 1 / (s - 1) := by
+     have hd : deriv (fun z : ℂ => 1 - z) s = -1 :=
+       ((hasDerivAt_const s 1).sub (hasDerivAt_id s)).deriv.trans (by ring)
+-    rw [logDeriv_fun_mul (f := fun z : ℂ => z) (g := fun z : ℂ => 1 - z)
++    rw [logDeriv_mul (f := fun z : ℂ => z) (g := fun z : ℂ => 1 - z)
+       s h0 h1s (by fun_prop) (by fun_prop)]
+     simp only [logDeriv_apply, deriv_id'', hd]
+     field_simp [h0, h1]
+     ring
+   unfold pairedEtaXiCompletionNumerator
+-  rw [logDeriv_fun_mul (f := fun z : ℂ => z * (1 - z)) (g := Complex.Gammaℝ)
++  rw [logDeriv_mul (f := fun z : ℂ => z * (1 - z)) (g := Complex.Gammaℝ)
+     s (mul_ne_zero h0 h1s) (Gammaℝ_ne_zero_of_re_pos hpos)
+     (by fun_prop) (differentiableAt_Gammaℝ_of_re_pos hpos),
+     hlinear, logDeriv_Gammaℝ hpos]
+@@ -101,7 +101,7 @@
+     (hs : s ∈ pairedEtaCompletionDomain) :
+     logDeriv pairedEtaXiCompletionFactor s = pairedEtaArithmeticXiRegularCorrection s := by
+   unfold pairedEtaXiCompletionFactor
+-  rw [logDeriv_fun_div s (pairedEtaXiCompletionNumerator_ne_zero_of_re_pos hs.1 hs.2.1)
++  rw [logDeriv_div s (pairedEtaXiCompletionNumerator_ne_zero_of_re_pos hs.1 hs.2.1)
+     hs.2.2 (differentiableAt_pairedEtaXiCompletionNumerator hs.1)
+     (hasDerivAt_pairedEtaFactor s).differentiableAt,
+     logDeriv_pairedEtaXiCompletionNumerator_of_re_pos hs.1 hs.2.1, logDeriv_pairedEtaFactor]
+--- upstream/RiemannGaussian/SuzukiCarrierRealBoundary.lean
++++ adapted/RiemannGaussian/SuzukiCarrierRealBoundary.lean
+@@ -66,9 +66,9 @@
+     · exact him (by rw [hb]; rfl)
+   have hn : suzukiXiMixedCarrierLocalNumerator rho sigma (x : ℂ) (x : ℂ) = 0 := by
+     have hr := suzukiXiMixedCarrierLocalResidue_at_xi_node rho sigma hx
+-    simpa only [suzukiXiMixedCarrierLocalResidue, suzukiXiMixedCarrierLocalOrder, ite_eq_left hx,
++    simpa only [suzukiXiMixedCarrierLocalResidue, suzukiXiMixedCarrierLocalOrder, if_pos hx,
+       poleTaylorResidue, one_ne_zero, ite_false, Nat.sub_self, iteratedDeriv_zero,
+-      Nat.factorial_zero, Nat.cast_one, div_one, suzukiXiMixedXiNodeResidue, ite_eq_right hcollision] using hr
++      Nat.factorial_zero, Nat.cast_one, div_one, suzukiXiMixedXiNodeResidue, if_neg hcollision] using hr
+   simp [suzukiXiMixedCarrierLocalOrder, hx, poleTaylorPrincipalPart, hn]
+ 
+ /-- Every actual noncolliding mixed channel has an analytic representative
+--- upstream/RiemannGaussian/SuzukiCarrierCircleAverage.lean
++++ adapted/RiemannGaussian/SuzukiCarrierCircleAverage.lean
+@@ -122,7 +122,7 @@
+     (mul_le_mul_of_nonneg_left (norm_suzukiXiZeroCarrier_le_one_of_half_le_im hz) hr).trans_lt
+       (by simpa using hr1)
+   rw [suzukiXiParameterCircleAverage_eq_projection hr
+-    (suzukiXiEValue_ne_zero_of_half_le_im hz) hs.ne, suzukiXiCircleProjection, ite_eq_left hs]
++    (suzukiXiEValue_ne_zero_of_half_le_im hz) hs.ne, suzukiXiCircleProjection, if_pos hs]
+ 
+ /-- Every xi zero has a punctured neighborhood on which the averaged
+ carrier agrees exactly with the original one. The original denominator
+@@ -143,7 +143,7 @@
+   filter_upwards [hlocal, hsmall.filter_mono nhdsWithin_le_nhds] with z hz hs
+   have hbound : r * ‖suzukiXiZeroCarrier z‖ < 1 := by rwa [hz.2.2.1]
+   have hp : suzukiXiCircleProjection r z = suzukiXiZeroCarrier z := by
+-    simp only [suzukiXiCircleProjection, ite_eq_left hbound]
++    simp only [suzukiXiCircleProjection, if_pos hbound]
+   exact ⟨hz.1, circleIntegrable_suzukiXiAffineCarrier hr.le hz.1 hbound.ne,
+     (suzukiXiParameterCircleAverage_eq_projection hr.le hz.1 hbound.ne).trans hp, hp⟩
+ 
+--- upstream/RiemannGaussian/ComplexResolventCircleAverage.lean
++++ adapted/RiemannGaussian/ComplexResolventCircleAverage.lean
+@@ -89,8 +89,8 @@
+     circleAverage (fun u : ℂ => c / (1 - u * b)) 0 1 =
+       if ‖b‖ < 1 then c else 0 := by
+   by_cases h : ‖b‖ < 1
+-  · rw [ite_eq_left h, circleAverage_parameterResolvent_of_norm_lt c h]
+-  · rw [ite_eq_right h, circleAverage_parameterResolvent_of_one_lt_norm c
++  · rw [if_pos h, circleAverage_parameterResolvent_of_norm_lt c h]
++  · rw [if_neg h, circleAverage_parameterResolvent_of_one_lt_norm c
+       (lt_of_le_of_ne (le_of_not_gt h) hb.symm)]
+ 
+ end

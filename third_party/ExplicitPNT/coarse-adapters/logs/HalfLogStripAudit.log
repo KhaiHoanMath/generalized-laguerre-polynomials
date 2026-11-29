@@ -1,0 +1,24 @@
+'HalfLogStripReview.literal_zero_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfLogStripReview.literal_zeta_nonvanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannGaussian.CoarsePNT.HalfLogStrip.zetaThreePhaseFamily_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RiemannGaussian.CoarsePNT.HalfLogStrip.zetaThreePhaseFamily_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RiemannGaussian.CoarsePNT.HalfLogStrip.four_ninths_le_zetaStechkinWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RiemannGaussian.CoarsePNT.HalfLogStrip.three_lt_logHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannGaussian.CoarsePNT.HalfLogStrip.zetaThreePhase_half_log_source_add_primeWork_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RiemannGaussian.CoarsePNT.HalfLogStrip.zeroMargin_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannGaussian.CoarsePNT.HalfLogStrip.margin_lt_one_sub_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannGaussian.CoarsePNT.HalfLogStrip.margin_lt_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannGaussian.CoarsePNT.HalfLogStrip.mem_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannGaussian.CoarsePNT.HalfLogStrip.zeroMargin_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannGaussian.CoarsePNT.HalfLogStrip.riemannZeta_ne_zero_of_margin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RiemannGaussian.CoarsePNT.HalfLogStrip.margin_pos' depends on axioms: [propext, Classical.choice, Quot.sound]

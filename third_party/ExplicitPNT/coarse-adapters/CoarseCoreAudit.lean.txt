@@ -1,0 +1,39 @@
+import CoarsePNT.SmoothedError
+
+open RiemannGaussian
+
+example :
+    Summable (fun ρ : NontrivialZetaZero =>
+      (analyticZetaZeroMultiplicity ρ : ℝ) / ‖(ρ.1 : ℂ)‖^2) ∧
+    (∑' ρ : NontrivialZetaZero,
+      (analyticZetaZeroMultiplicity ρ : ℝ) / ‖(ρ.1 : ℂ)‖^2) < (1 / 16 : ℝ) :=
+  ⟨CoarsePNT.ZeroMass.norm_square_mass_summable, CoarsePNT.ZeroMass.norm_square_mass_lt⟩
+
+example {T t δ : ℝ} (hT : 2 ≤ T) (ht : 0 ≤ t)
+    (hedge : ∀ ρ : NontrivialZetaZero, |ρ.1.im| ≤ T → ρ.1.re ≤ 1-δ) :
+    |RosserSchoenfeldPrimePrimitive.value t -
+      (Real.exp t - 1 - Real.log (2 * Real.pi) * t)| <
+      (1/16 : ℝ) * (Real.exp ((1-δ)*t)+1) +
+        Real.exp t * ((8+2*Real.log T)/T) + Real.pi^2/24 := by
+  simpa only [CoarsePNT.ExplicitFormula.mainTerm_eq, ← Complex.ofReal_sub,
+    Complex.norm_real, Real.norm_eq_abs] using
+      CoarsePNT.SmoothedError.norm_prime_sub_main_lt hT ht hedge
+
+#print axioms CoarsePNT.ZeroGap.nontrivialZetaZero_im_sq_gt_three
+#print axioms CoarsePNT.ZeroGap.nontrivialZetaZero_one_lt_abs_im
+#print axioms CoarsePNT.ZeroMass.hasSum_poisson
+#print axioms CoarsePNT.ZeroMass.poisson_lower
+#print axioms CoarsePNT.ZeroMass.ordinate_point_le
+#print axioms CoarsePNT.ZeroMass.ordinate_mass_le
+#print axioms CoarsePNT.ZeroMass.ordinate_mass_lt
+#print axioms CoarsePNT.ZeroMass.norm_square_mass_summable
+#print axioms CoarsePNT.ZeroMass.norm_square_mass_lt
+#print axioms CoarsePNT.ZeroPrimitive.norm_value_lt
+#print axioms CoarsePNT.ZeroPrimitive.integrable_value
+#print axioms CoarsePNT.ZeroPrimitive.transform_value
+#print axioms CoarsePNT.TrivialPrimitive.norm_value_le
+#print axioms CoarsePNT.TrivialPrimitive.transform_value
+#print axioms CoarsePNT.ExplicitFormula.prime_eq_spectral
+#print axioms CoarsePNT.ExplicitFormula.finite_prime_explicitFormula
+#print axioms CoarsePNT.ZeroTail.value_le
+#print axioms CoarsePNT.SmoothedError.norm_prime_sub_main_lt

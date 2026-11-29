@@ -1,45 +1,18 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# Capture the parser's exit status before attempting any cache download.
+mathlib_imports=$(python3 verification/source_modules.py mathlib-imports)
 imports=()
 while IFS= read -r name; do
-  imports+=("$name")
-done < <(python3 - <<'PYCACHE'
-from pathlib import Path
-from re import findall
-imports = set()
-for root in ("Laguerre", "PrimeNumberTheoremAnd", "PrimeCycleJordan", "BakerWustholz"):
-    for path in Path(root).rglob("*.lean"):
-        imports.update(findall(
-            r"(?m)^(?:(?:public|private) )?import (Mathlib[.][\w.]+)", path.read_text()))
-print("\n".join(sorted(imports)))
-PYCACHE
-)
+  if [[ -n "$name" ]]; then imports+=("$name"); fi
+done <<< "$mathlib_imports"
 if [[ "${1:-}" == "--fetch-cache" ]]; then
   lake exe cache get "${imports[@]}"
 fi
-# Compile project and all vendored proof libraries in dependency order to
+# Compile the project and all five local proof-library roots in dependency order to
 # keep peak memory bounded. Mathlib dependencies use the pinned cache.
-module_order=$(python3 - <<'PYORDER'
-from graphlib import TopologicalSorter
-from pathlib import Path
-from re import findall
-graph = {}
-for root in ("Laguerre", "PrimeNumberTheoremAnd", "PrimeCycleJordan", "BakerWustholz"):
-    for path in sorted(Path(root).rglob("*.lean")):
-        module = ".".join(path.with_suffix("").parts)
-        graph[module] = findall(
-            r"(?m)^(?:(?:public|private) )?import ((?:Laguerre|PrimeNumberTheoremAnd|PrimeCycleJordan|BakerWustholz)[.][\w.]+)$",
-            path.read_text())
-umbrella = set(findall(r"(?m)^import (Laguerre[.]\w+)$", Path("Laguerre.lean").read_text()))
-if umbrella != {module for module in graph if module.startswith("Laguerre.")}:
-    raise SystemExit("Laguerre.lean must import every project module")
-missing = {dependency for dependencies in graph.values() for dependency in dependencies} - graph.keys()
-if missing:
-    raise SystemExit("Missing project dependency modules: " + ", ".join(sorted(missing)))
-print("\n".join(TopologicalSorter(graph).static_order()))
-PYORDER
-)
+module_order=$(python3 verification/source_modules.py module-order)
 while IFS= read -r module; do
   printf 'Building %s\n' "$module"
   # Cached dependencies replay their warnings on every Lake invocation.

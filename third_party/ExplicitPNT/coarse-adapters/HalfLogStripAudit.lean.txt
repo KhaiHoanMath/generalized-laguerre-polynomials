@@ -1,0 +1,33 @@
+import CoarsePNT.HalfLogStrip
+
+open RiemannGaussian
+
+namespace HalfLogStripReview
+
+theorem literal_zero_margin (ρ : NontrivialZetaZero) (hy : 1 ≤ |ρ.1.im|) :
+    1 / (24 * Real.log (|ρ.1.im| + 22)) < 1 - ρ.1.re := by
+  simpa only [CoarsePNT.HalfLogStrip.zeroMargin, localZetaLogHeight] using
+    CoarsePNT.HalfLogStrip.margin_lt_one_sub_re ρ hy
+
+theorem literal_zeta_nonvanishing {s : ℂ} (hy : 1 ≤ |s.im|)
+    (hs : 1 - 1 / (24 * Real.log (|s.im| + 22)) ≤ s.re) :
+    riemannZeta s ≠ 0 := by
+  apply CoarsePNT.HalfLogStrip.riemannZeta_ne_zero_of_margin hy
+  simpa only [CoarsePNT.HalfLogStrip.zeroMargin, localZetaLogHeight] using hs
+
+#print axioms literal_zero_margin
+#print axioms literal_zeta_nonvanishing
+#print axioms RiemannGaussian.CoarsePNT.HalfLogStrip.zetaThreePhaseFamily_nonneg
+#print axioms RiemannGaussian.CoarsePNT.HalfLogStrip.zetaThreePhaseFamily_kernel
+#print axioms RiemannGaussian.CoarsePNT.HalfLogStrip.four_ninths_le_zetaStechkinWeight
+#print axioms RiemannGaussian.CoarsePNT.HalfLogStrip.three_lt_logHeight
+#print axioms RiemannGaussian.CoarsePNT.HalfLogStrip.zetaThreePhase_half_log_source_add_primeWork_le
+#print axioms RiemannGaussian.CoarsePNT.HalfLogStrip.zeroMargin_pos
+#print axioms RiemannGaussian.CoarsePNT.HalfLogStrip.margin_lt_one_sub_re
+#print axioms RiemannGaussian.CoarsePNT.HalfLogStrip.margin_lt_re
+#print axioms RiemannGaussian.CoarsePNT.HalfLogStrip.mem_strip
+#print axioms RiemannGaussian.CoarsePNT.HalfLogStrip.zeroMargin_lt
+#print axioms RiemannGaussian.CoarsePNT.HalfLogStrip.riemannZeta_ne_zero_of_margin
+#print axioms RiemannGaussian.CoarsePNT.HalfLogStrip.margin_pos
+
+end HalfLogStripReview

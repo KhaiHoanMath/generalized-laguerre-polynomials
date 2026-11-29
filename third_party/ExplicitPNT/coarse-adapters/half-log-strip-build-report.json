@@ -1,0 +1,18 @@
+{
+  "module": "CoarsePNT.HalfLogStrip",
+  "exit": 0,
+  "seconds": 13.958,
+  "source_sha256": "094ff9b3034bc1ae351a82caded78797dbd0a2c39d468421f5976334973eb15b",
+  "source_unchanged": true,
+  "log": "/workspace/scratch/b91abf527ab6/pnt_coarse_contingency/logs/HalfLogStrip.log",
+  "command": [
+    "/workspace/scratch/b91abf527ab6/tooling/lean-4.33.1-linux/bin/lean",
+    "-j1",
+    "-M4800",
+    "--root=/workspace/scratch/b91abf527ab6/pnt_coarse_contingency",
+    "-o",
+    "/workspace/scratch/b91abf527ab6/pnt_coarse_contingency/build/lib/lean/CoarsePNT/HalfLogStrip.olean",
+    "/workspace/scratch/b91abf527ab6/pnt_coarse_contingency/CoarsePNT/HalfLogStrip.lean"
+  ],
+  "olean_sha256": "01c6202ccea07a27507781f9e67cdd1813617b380f7048edcd61bcecb9e044c5"
+}

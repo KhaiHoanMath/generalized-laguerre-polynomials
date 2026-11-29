@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "generated_utc": "2026-11-29T07:47:01.222829+00:00",
+  "note": "Launch and resource evidence only; no Lean source or existing proof record is changed.",
+  "staged_manifest_sha256": "0f7ad0976c4404340323a961c5dbeeababf1e8660934cbe8e29554ba08957ca4",
+  "final_replay_report_sha256": "c6d3f91d734b548e011c402c92a69d57b80d3a7c5abfe5a56af0ab4c4db14f33",
+  "final_resource_report": "weak-pass01-resources.json",
+  "generator_sha256": "cf179e813f2cbd686bd7c3d119b0006dee8a32bfa4796bc4845b9fd70e1f370d",
+  "files": {
+    "parallel-provenance.json": "ddd52591694ee572a20c011e16713cce055c78679efee76584412877df87f503",
+    "measure_runner_resources.py": "ef0154cc47cbbb06207f21095f1fdcb9394f60ae29d99e7f6ec2785be5b19ee6",
+    "coarse-pass01-resources.json": "65695aa390ddfa58813e878009037bb06990f28e33deb518fe162a66820a85a3",
+    "parallel-pass12-resources.json": "d4bfb854950bf8919c24406dfe7f2e9a53d595c5c04eeea29851c0a5f534fd05",
+    "weak-pass01-resources.json": "44b346a2504046f5aa17a5c1df08fe7e8b2b23a60e220e6284ca00a4ad62c768"
+  }
+}
