@@ -274,25 +274,145 @@ $$
 Its numerical size is deliberately generous. Only its independence from
 the primes, their number, and the coefficients matters to the application.
 
-## 8. Connection to generalized Laguerre polynomials
+[ScalarNaturalCoefficient](../Laguerre/ScalarNaturalCoefficient.lean) now
+supplies the computable natural majorant
 
-The [arithmetic adapter](../Laguerre/ExponentialPrimeLogarithms.lean) proves
-that every fixed power of the coefficient logarithm can be absorbed in
-the nearby-integer argument. It also proves that the exponential-rank
-prime-height product has the necessary subpower growth in the radical.
+$$
+C_{\mathrm{nat}}=2^{65}\,50000^4.
+$$
 
-The [consequences](../Laguerre/ExponentialPrimeConsequences.lean) then give
-uniform irreducibility. Combined with the independently proved
-[multiform Galois argument](MULTIFORM_LOGARITHM_PROOF.md), this supplies the
-arithmetic conclusion of Theorem 1.1 for all sufficiently large degrees
-and all positive integral parameters.
+The proof uses `log 2≤1` to majorize the displayed real constant and proves
 
-An existential degree threshold and an extracted effective cutoff are
-different deliverables. This scalar logarithm construction uses explicit
-constants, but extracting a numerical threshold for the entire Laguerre
-theorem also requires effective versions of the eventual estimates in
-its other dependencies. The final theorem table and audit report state
-which of these conclusions have been formalized.
+```lean
+Laguerre.Slab.exponential_prime_logarithm_estimate_nat :
+  Laguerre.ExponentialPrimeLogarithmEstimate
+    (Laguerre.Slab.scalarNaturalCoefficient : ℝ) 4
+```
+
+The actual arithmetic assembly uses this proved natural-coefficient
+instance. No unspecified scalar logarithmic constant remains in that path.
+
+## 8. Explicit prime-product and nearby-height constants
+
+The [quantitative scalar adapter](../Laguerre/EffectivePrimeHeights.lean)
+now supplies closed natural coefficients for the arithmetic application.
+For natural $C\ge1$, positive natural $d$, and natural $k$, define
+
+$$
+M(C,d)=(2dC)^{2d},\qquad
+A(C,d)=(CM(C,d))^{M(C,d)},
+$$
+
+$$
+B(C,k,d)=A(C,2d)(1+2kd)^k,\qquad
+D(C,k,d)=8\bigl[B(C,k,d)(1+2k)^k\bigr]^2.
+$$
+
+For every prime $p\ge M(C,d)$, the elementary real-power estimate gives
+$C\log p\le p^{1/d}$. Below that cutoff, all exceptional factors are
+bounded by the product over the full finite range, giving $A(C,d)$.
+For every positive integer $m$, the resulting theorem is
+
+$$
+\prod_{p\mid m}C\log p
+\le A(C,d)\operatorname{rad}(m)^{1/d}.
+$$
+
+Splitting the exponent between the prime product and the fixed power of
+the radical logarithm gives
+
+$$
+\left(\prod_{p\mid m}C\log p\right)
+\left(1+\sum_{p\mid m}\log p\right)^k
+\le B(C,k,d)\operatorname{rad}(m)^{1/d}.
+$$
+
+These bounds do not require a prime-distribution theorem. The finite range
+is deliberately oversized, so it can be bounded without enumerating the
+primes below it.
+
+Given `ExponentialPrimeLogarithmEstimate (C : ℝ) k`, the logarithmic form
+$\log((x+h)/x)$ then yields the checked estimate
+
+$$
+\log x\le2\log h+2+
+D(C,k,d)\operatorname{rad}(x(x+h))^{2/d}
+\qquad(x,h\ge1).
+$$
+
+The coefficient loss is accounted for explicitly: every integer coefficient
+of the nearby logarithmic form has absolute value at most
+$1+2\log(x+h)$. The fixed power of the logarithm of this bound is
+absorbed by a square root, and squaring gives the radical exponent
+$2/d$. The public theorem is `EffectiveCutoff.nearby_height_explicit`.
+It supplies the estimate directly, with no existential height constant.
+For the unconditional application, the input is the proved estimate at
+$C=C_{\mathrm{nat}}$ and $k=4$.
+
+## 9. Explicit large parameters and the remaining small-parameter cutoff
+
+[EffectiveLargeParameter](../Laguerre/EffectiveLargeParameter.lean)
+combines this height inequality with the actual four-fiber obstruction.
+Given the scalar estimate with natural coefficient $C\ge1$ and natural
+exponent $k$, for natural $A$, positive natural $e$, positive coprime $a,b$,
+$b\le n^A$, and $\log a\ge n^{1/e}$, it proves irreducibility of the
+actual scaled rational-parameter polynomial above
+
+$$
+N_{\mathrm{large}}(C,k,A,e)=
+\max\!\left\{2,
+\bigl(11+4Ae+D(C,k,4e(3A+6))\bigr)^{2e}\right\}.
+$$
+
+The choice of reciprocal exponent is exact. The four-fiber radical is at
+most $b^3n^6\le n^{3A+6}$, so the nearby-height power with
+$d=4e(3A+6)$ becomes $n^{1/(2e)}$. The displayed cutoff makes its
+coefficient small enough to contradict $\log a\ge n^{1/e}$.
+
+For the actual integral family, take
+$C=C_{\mathrm{nat}}$, $k=4$, $A=0$, and $e=8$. Thus
+$d=192$, the nearby-height exponent is $1/96$, and
+
+$$
+D_*=D(C_{\mathrm{nat}},4,192),\qquad
+N_L=\max\{2,(11+D_*)^{16}\}.
+$$
+
+`integral_large_parameter_explicit` proves irreducibility whenever
+$n\ge N_L$, $s>0$, and $\log s\ge n^{1/8}$.
+Equivalently, `reducible_height_explicit` bounds every reducible
+specialization by $\log s<n^{1/8}$ in that degree range.
+
+The proved wrapper
+`EffectiveCutoff.uniform_irreducible_with_explicit_large_cutoff` obtains
+only one remaining existential cutoff $N_s$, from the already proved
+small-parameter theorem. It proves irreducibility for every positive
+integral parameter when
+
+$$
+n\ge\max\{N_L,N_s,3^{10000}\}.
+$$
+
+The small-parameter source theorem applies to $s<n^{5/2}$; the existing
+`irreducible_from_two_estimates` argument combines it with the displayed
+reducible-height bound. No new scalar logarithm estimate, finite-product
+constant, or large-parameter threshold is a premise of this wrapper.
+
+The independent [multiform Galois proof](MULTIFORM_LOGARITHM_PROOF.md)
+uses the specified natural coefficient $C_{33}$ and explicit elementary
+window cutoffs. Its three remaining structural cutoff witnesses concern
+primitive alternating containment, the imaginary two-block reduction,
+and actual nearby-node selection. Together with $N_s$, these are the
+remaining top-level quantitative extraction tasks on the uniform
+arithmetic path.
+
+The unrestricted arithmetic existence theorem is proved. A complete
+numerical or closed executable cutoff still requires quantitative prime
+estimates and the propagation of their constants through those structural
+arguments. The [cutoff status](EFFECTIVE_CUTOFF_STATUS.md) separates the
+completed constants from this remaining work; it also distinguishes the
+proved pure exponential-decay lemma from the external, unintegrated PNT
+port investigation.
 
 ## Source and verification discipline
 
@@ -304,5 +424,5 @@ and parity descent in Section 18:
 
 The proof above changes constants and uses a weaker logarithmic power,
 so it is checked through its own inequalities. It is not a citation used
-as a Lean axiom. The completed [audit](AUDIT_2026-11-29_THEOREM_ONE_ONE.md) covers every new
+as a Lean axiom. The completed [audit](AUDIT_2026-11-29_EFFECTIVE_COMPONENTS.md) covers every new
 declaration and permits only `propext`, `Classical.choice`, and `Quot.sound`.

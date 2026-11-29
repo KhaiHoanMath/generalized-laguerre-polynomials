@@ -60,6 +60,10 @@ import Laguerre.DiskSchwarzRepresentation
 import Laguerre.DoublePrimePacketAlternating
 import Laguerre.Edges
 import Laguerre.Effective
+import Laguerre.EffectiveLargeParameter
+import Laguerre.EffectiveLogThresholds
+import Laguerre.EffectiveNearbyWindow
+import Laguerre.EffectivePrimeHeights
 import Laguerre.EnergyArchimedean
 import Laguerre.EnergyComplexSeparation
 import Laguerre.EnergyPadicSeparation
@@ -68,6 +72,8 @@ import Laguerre.EnergyTaylor
 import Laguerre.ExceptionalPairs
 import Laguerre.ExceptionalPairsSearch
 import Laguerre.ExceptionalTraces
+import Laguerre.ExplicitMultiformCoefficient
+import Laguerre.ExplicitPNTDecay
 import Laguerre.ExponentialPrimeConsequences
 import Laguerre.ExponentialPrimeLogarithms
 import Laguerre.FactorDegreeDenominator
@@ -453,6 +459,7 @@ import Laguerre.RootRepQuadraticAnalysis
 import Laguerre.RootRepRealContinuation
 import Laguerre.RootRepSingular
 import Laguerre.RootRepresentation
+import Laguerre.ScalarNaturalCoefficient
 import Laguerre.ScaledFibers
 import Laguerre.SemiprimeEighthWidths
 import Laguerre.SemiprimeQuarterWidths

@@ -1,5 +1,5 @@
-import Laguerre.SlabScalarEstimate
-import Laguerre.ExponentialPrimeConsequences
+import Laguerre.EffectiveLargeParameter
+import Laguerre.MultiformGaloisConsequences
 import Laguerre.ReducibleExceptions
 
 /-!
@@ -26,9 +26,13 @@ attribute [local instance] Polynomial.Gal.splits_ℚ_ℂ
 /-- The arithmetic conclusion of Theorem 1.1: one absolute degree threshold
 works for every positive integral parameter. No logarithmic-form or
 group-theoretic estimate remains a hypothesis. -/
-theorem theorem_one_one : ∃ N : ℕ,UniformFrom N :=
-  uniform_from_exponential_prime (by linarith [Slab.scalarEstimateConstant_ge_two])
-    Slab.exponential_prime_logarithm_estimate_proved
+theorem theorem_one_one : ∃ N : ℕ,UniformFrom N := by
+  obtain ⟨Ns,hs⟩ := EffectiveCutoff.uniform_irreducible_with_explicit_large_cutoff
+  obtain ⟨Ng,hg⟩ := exists_containsAlternating_of_irreducible
+  let Ni : ℕ := max
+    (max 2 ((11+EffectiveCutoff.nearbyHeightConstant Slab.scalarNaturalCoefficient 4 192)^16))
+    (max Ns (3^10000))
+  exact ⟨max Ni Ng,uniformFrom_max Ni Ng hs hg⟩
 
 /-- The same theorem with the actual Galois permutation action written out. -/
 theorem theorem_one_one_explicit :

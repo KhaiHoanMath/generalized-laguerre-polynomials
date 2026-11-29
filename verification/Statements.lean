@@ -567,3 +567,88 @@ example : ∃ N : ℕ, ∀ n s : ℕ, (n,s) ∈ reduciblePairsBelow N ↔
 #print axioms Laguerre.uniform_symmetric_mod_four
 #print axioms Laguerre.reducible_pairs_finite
 #print axioms Laguerre.exists_exact_reducible_pairs
+
+
+-- Explicit natural constants and numerical component cutoffs.
+-- These contracts do not assert an extracted cutoff for the whole theorem.
+section ExplicitQuantitativeContracts
+open Real Finset UniqueFactorizationMonoid Laguerre.EffectiveCutoff
+
+example : ExponentialPrimeLogarithmEstimate
+    ((2^65 * 50000^4 : ℕ) : ℝ) 4 :=
+  Slab.exponential_prime_logarithm_estimate_nat
+
+example (K m d n : ℕ) (hd : 0<d)
+    (hn : 3^(K*(m+1).factorial*d^(m+1)+1)≤n) :
+    (K : ℝ)*(Real.log n)^m < (n : ℝ)^(1/(d : ℝ)) :=
+  constant_log_pow_lt_rpow_of_threshold K m d n hd hn
+
+example {r : ℝ} (hr : 1000≤r) :
+    (463/10000 : ℝ)*Real.exp (-(4/15)*r) +
+      (8+(3/4)*r)*Real.exp (-(3/8)*r) + Real.exp (-r^2) ≤ 1/r^12 :=
+  ExplicitPNTDecay.exponential_budget hr
+
+example {C d : ℕ} (hC : 1≤C) (hd : 0<d) (m : ℕ) :
+    (∏ p ∈ m.primeFactors,(C : ℝ)*log p) ≤
+      (((C*((2*d*C)^(2*d)))^((2*d*C)^(2*d)) : ℕ) : ℝ)*
+        ((radical m : ℕ) : ℝ)^(1/(d : ℝ)) :=
+  constant_prime_log_product_bound_explicit hC hd m
+
+
+example :
+    ∀ r : ℕ, r ≤ 33 → ∀ t : ℕ, 1 ≤ t → t ≤ r →
+      ∀ S : Laguerre.Multiform.RationalLogSystem r t,
+        ∃ i : Fin t,
+          Real.exp (-((Laguerre.Multiform.Explicit.weakEightCoefficient : ℝ) *
+            S.geometricHeight * S.logParameter ^ 132)) < |S.form i| := by
+  intro r hr t ht htr
+  exact Laguerre.Multiform.Explicit.rational_multiform_estimate_up_to hr ht htr
+
+
+example {C E n s : ℕ} (hC : 0 < C)
+    (hSL : Laguerre.WeakIntegralEightLogarithmEstimate (C : ℝ) E)
+    (hn : max (3 ^ 11)
+      (max (Laguerre.EffectiveCutoff.logPowerThreshold 1 6 1)
+        (Laguerre.EffectiveCutoff.logPowerThreshold
+          (512 * (C + 1) ^ 8 * 16 ^ 8 * 2000 ^ ((E + 1) * 8) *
+            1000 ^ 8 * 8 ^ ((E + 1) * 8)) (32 + (E + 1) * 8) 1)) ≤ n)
+    (hs : 0 < s) (hlo : (n : ℝ) ≤ Real.log s) (hhi : Real.log s ≤ (n : ℝ) ^ 7) :
+    ¬Nonempty (Laguerre.WeightedNearbyPowerData n s (1000 * (Real.log n) ^ 2)) := by
+  rintro ⟨W⟩
+  exact Laguerre.no_weighted_nearby_of_weak_nat hC hSL hn hs hlo hhi W
+
+example {n s : ℕ}
+    (hn : Laguerre.EffectiveCutoff.weakNearbyWindowThreshold
+      Laguerre.Multiform.Explicit.weakEightCoefficient 132 ≤ n)
+    (hs : 0 < s) (hlo : (n : ℝ) ≤ Real.log s) (hhi : Real.log s ≤ (n : ℝ) ^ 7) :
+    ¬Nonempty (Laguerre.WeightedNearbyPowerData n s (1000 * (Real.log n) ^ 2)) := by
+  rintro ⟨W⟩
+  exact Laguerre.no_weighted_nearby_of_weak_nat
+    Laguerre.Multiform.Explicit.weakEightCoefficient_pos
+    Laguerre.Multiform.Explicit.weak_integral_eight_explicit hn hs hlo hhi W
+
+example : ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → 0 < s →
+    Irreducible (Laguerre.H n (s : ℚ)) →
+      Laguerre.ContainsAlternating (Laguerre.H n (s : ℚ)) :=
+  Laguerre.exists_containsAlternating_of_weak_nat
+    Laguerre.Multiform.Explicit.weakEightCoefficient_pos
+    Laguerre.Multiform.Explicit.weak_integral_eight_explicit
+
+
+#print axioms Laguerre.Slab.exponential_prime_logarithm_estimate_nat
+#print axioms Laguerre.Multiform.Explicit.multiformCoefficientNat
+#print axioms Laguerre.Multiform.Explicit.weak_integral_eight_explicit
+#print axioms Laguerre.EffectiveCutoff.constant_log_pow_lt_rpow_of_threshold
+#print axioms Laguerre.EffectiveCutoff.weakNearbyWindowThreshold_bounds
+#print axioms Laguerre.EffectiveCutoff.bakerWustholzWindowThreshold_bounds
+#print axioms Laguerre.no_weighted_nearby_of_weak_nat
+#print axioms Laguerre.exists_containsAlternating_of_weak_nat
+#print axioms Laguerre.EffectiveCutoff.constant_prime_log_product_bound_explicit
+#print axioms Laguerre.EffectiveCutoff.prime_logarithmic_budget_explicit
+#print axioms Laguerre.EffectiveCutoff.nearby_height_explicit
+#print axioms Laguerre.EffectiveCutoff.rational_large_parameter_explicit
+#print axioms Laguerre.EffectiveCutoff.integral_large_parameter_explicit
+#print axioms Laguerre.EffectiveCutoff.uniform_irreducible_with_explicit_large_cutoff
+#print axioms Laguerre.ExplicitPNTDecay.exponential_budget
+
+end ExplicitQuantitativeContracts

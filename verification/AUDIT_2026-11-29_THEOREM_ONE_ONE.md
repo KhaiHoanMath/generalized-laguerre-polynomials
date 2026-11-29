@@ -1,5 +1,7 @@
 # Theorem 1.1: completed arithmetic proof and verification — 2026-11-29
 
+> Historical source snapshot at [commit 08d4bcb](https://github.com/KhaiHoanMath/generalized-laguerre-polynomials/commit/08d4bcb5846dd0d96d5a0aa968f90ce574bb695e). Its 592-file manifest applies to that revision. See the [later quantitative audit](AUDIT_2026-11-29_EFFECTIVE_COMPONENTS.md) for the expanded source snapshot.
+
 The unconditional uniform arithmetic conclusion of Theorem 1.1 is now
 proved in Lean. The varying-rank scalar estimate and the simultaneous
 estimate are proved inside the import graph; no logarithmic-form,

@@ -27,14 +27,33 @@ runs the same command on pushes and pull requests.
 
 The workflow restores the pinned dependency and project build cache before
 verification and saves it only after the whole job succeeds. The cache key
-includes the runner, toolchain, dependency manifest, and Lake configuration;
-Lean/Lake still check which modules need rebuilding after source changes.
+includes the runner, toolchain, dependency manifest, and Lake configuration.
+A fallback may reuse artifacts with the same toolchain and dependency pins
+after a library-configuration change; Lean/Lake still check source,
+dependency, and build-option fingerprints before reusing project outputs.
+The last fallback recognizes the preceding cache-key format.
 This placement matters because the verification command runs after
 `leanprover/lean-action`, whose internal cache step is disabled here.
 
-### Theorem 1.1 verification snapshot on 2026-11-29
+### Explicit constants and component-cutoff snapshot on 2026-11-29
 
-The [new audit report](AUDIT_2026-11-29_THEOREM_ONE_ONE.md) records the complete successful
+The [current audit report](AUDIT_2026-11-29_EFFECTIVE_COMPONENTS.md) records the full successful gate after
+integrating seven quantitative modules. All **599 Lean files** stayed
+unchanged. The audit checked **19,148 declarations** across **595
+imported project and vendored modules**, permitting only the three standard
+axioms. Both roots, all literal contracts, and the independent Appendix B
+certificate passed. The [current source manifest](EFFECTIVE_COMPONENTS_SOURCES.sha256)
+identifies this snapshot.
+
+The main proof now uses the natural scalar coefficient, explicit scalar
+height and large-parameter constants, the natural multiform recurrence,
+and both elementary Galois-window cutoffs. Four top-level structural
+thresholds remain to be quantified; no such threshold is a hypothesis
+of the unconditional public theorem.
+
+### Historical Theorem 1.1 snapshot on 2026-11-29
+
+The [preceding audit report](AUDIT_2026-11-29_THEOREM_ONE_ONE.md) records the complete successful
 verification of the unconditional arithmetic theorem and both completed
 logarithm estimates. All **592 Lean source files** were unchanged during
 the full gate. The integrated audit checked **19,018 declarations**
@@ -109,9 +128,9 @@ only `propext`, `Classical.choice`, and `Quot.sound`. A proof depending on
 
 A theorem may still be conditional on an explicit mathematical hypothesis. That hypothesis belongs to its type and is not an axiom dependency. Conversely, the existence of a named predicate is not evidence that its instance remains unproved: inspect the theorem that supplies it.
 
-The simultaneous predicate needed by the current application is now supplied unconditionally by `Multiform.exists_weak_integral_eight_logarithm_estimate` in [MultiformRankReduction.lean](../Laguerre/MultiformRankReduction.lean). It proves one constant for eight forms at ranks 9–33 with logarithmic exponent 132. [MultiformGaloisConsequences.lean](../Laguerre/MultiformGaloisConsequences.lean) therefore proves alternating containment from irreducibility, uniformly for every positive integral parameter. The sharper original Loxton/Stewart signatures remain optional historical interfaces; their exact exponents are not the new theorem.
+The simultaneous predicate needed by the current application is supplied unconditionally by `Multiform.Explicit.weak_integral_eight_explicit` in [ExplicitMultiformCoefficient.lean](../Laguerre/ExplicitMultiformCoefficient.lean), refining the existence result in [MultiformRankReduction.lean](../Laguerre/MultiformRankReduction.lean). Its computable natural coefficient at rank 33 covers eight forms at ranks 9–33 with logarithmic exponent 132. [MultiformGaloisConsequences.lean](../Laguerre/MultiformGaloisConsequences.lean) therefore proves alternating containment from irreducibility, uniformly for every positive integral parameter. The sharper original Loxton/Stewart signatures remain optional historical interfaces; their exact exponents are not the new theorem.
 
-The varying-rank scalar estimate is now supplied by `Slab.exponential_prime_logarithm_estimate_proved` in [SlabScalarEstimate.lean](../Laguerre/SlabScalarEstimate.lean), with an absolute exponential rank constant and fourth-power logarithmic budget. [TheoremOneOne.lean](../Laguerre/TheoremOneOne.lean) applies it internally and proves `theorem_one_one : ∃N, UniformFrom N` with no mathematical premise. The older prime-only, two-input, and classification-based lemmas remain inspectable historical assembly interfaces. Their hypotheses must not be mistaken for remaining assumptions of the new theorem.
+The varying-rank scalar estimate is now supplied by `Slab.exponential_prime_logarithm_estimate_proved` in [SlabScalarEstimate.lean](../Laguerre/SlabScalarEstimate.lean), with an absolute exponential rank constant and fourth-power logarithmic budget. Its [natural majorant](../Laguerre/ScalarNaturalCoefficient.lean), [explicit height constants](../Laguerre/EffectivePrimeHeights.lean), and [large-parameter cutoff](../Laguerre/EffectiveLargeParameter.lean) are used internally by [TheoremOneOne.lean](../Laguerre/TheoremOneOne.lean), which proves `theorem_one_one : ∃N, UniformFrom N` with no mathematical premise. The older prime-only, two-input, and classification-based lemmas remain inspectable historical assembly interfaces. Their hypotheses must not be mistaken for remaining assumptions of the new theorem.
 
 The paper's effectively computable cutoff is a separate claim from `∃N, UniformFrom N`. Neither an axiom audit nor the use of quantitative intermediate estimates extracts such a cutoff. A numerical or formally computable threshold, arithmetic Runge effectivity, and the complete exceptional enumeration are not supplied by the current existence interfaces.
 

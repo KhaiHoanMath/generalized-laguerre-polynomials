@@ -1,4 +1,5 @@
-import Laguerre.MultiformRankReduction
+import Laguerre.EffectiveNearbyWindow
+import Laguerre.ExplicitMultiformCoefficient
 import Laguerre.SquareRootArithmetic
 
 /-!
@@ -21,16 +22,18 @@ group. There is no remaining simultaneous-logarithm hypothesis. -/
 theorem exists_containsAlternating_of_irreducible :
     ∃ N : ℕ, ∀ n s : ℕ, N≤n → 0<s → Irreducible (H n (s : ℚ)) →
       ContainsAlternating (H n (s : ℚ)) := by
-  obtain ⟨C,hC,hSL⟩ := Multiform.exists_weak_integral_eight_logarithm_estimate
-  exact exists_containsAlternating_of_weak hC hSL
+  exact exists_containsAlternating_of_weak_nat
+    Multiform.Explicit.weakEightCoefficient_pos
+    Multiform.Explicit.weak_integral_eight_explicit
 
 /-- The complete uniform arithmetic statement follows from the remaining
 varying-rank prime estimate. All simultaneous logarithm estimates used in
 the Galois argument are supplied by proved theorems. -/
 theorem uniform_from_prime (hPrime : MatveevPrimeEstimate) :
     ∃ N : ℕ, UniformFrom N := by
-  obtain ⟨C,hC,hSL⟩ := Multiform.exists_weak_integral_eight_logarithm_estimate
-  exact uniform_from_prime_and_weak_integral hPrime hC hSL
+  exact uniform_from_prime_and_weak_integral hPrime
+    (by exact_mod_cast Multiform.Explicit.weakEightCoefficient_pos)
+    Multiform.Explicit.weak_integral_eight_explicit
 
 /-- In degrees two and three modulo four, irreducibility already implies
 the full symmetric action above one absolute degree threshold. -/

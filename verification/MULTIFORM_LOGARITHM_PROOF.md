@@ -2,18 +2,27 @@
 
 ## Proved statements
 
-The simultaneous logarithm input is now discharged. The public analytic
-endpoint is
+The simultaneous logarithm input is discharged, and its coefficient is now
+an explicit computable natural number. The public analytic endpoint is
 
 ```lean
-Laguerre.Multiform.exists_weak_integral_eight_logarithm_estimate :
-  ∃ C : ℝ, 0 < C ∧ Laguerre.WeakIntegralEightLogarithmEstimate C 132
+Laguerre.Multiform.Explicit.weak_integral_eight_explicit :
+  Laguerre.WeakIntegralEightLogarithmEstimate
+    (Laguerre.Multiform.Explicit.weakEightCoefficient : ℝ) 132
 ```
 
-The constant is uniform over ranks **9 through 33**, all independent
-positive integer bases, all independent eight-row integer matrices,
-and all admissible coefficient and height bounds. In mathematical
-notation, with
+Here `weakEightCoefficient = multiformCoefficientNat 33`; the natural
+recursion and its correctness theorem are in
+[ExplicitMultiformCoefficient](../Laguerre/ExplicitMultiformCoefficient.lean).
+The earlier existential endpoint
+`Multiform.exists_weak_integral_eight_logarithm_estimate` remains available.
+The actual Galois proof now uses the explicit coefficient and the elementary
+window cutoffs described below.
+
+The constant is uniform over ranks **9 through 33**, all positive integer
+bases with rationally independent real logarithms, all integer matrices
+with eight rationally independent rows, and all admissible coefficient
+and height bounds. In mathematical notation, take $C=C_{33}$ and put
 
 $$
 \Omega=\prod_{j=1}^{r}A_j,\qquad A_j\ge\max\{2,\log a_j\},
@@ -96,8 +105,44 @@ $$
 [MultiformInduction](../Laguerre/MultiformInduction.lean) proves that
 these bounds imply the exponent $4r$. Since $r'<r$, the additional
 two powers of $T$ and the exponential coefficient loss are absorbed
-at the next rank. A finite maximum of the resulting constants gives the
-single eight-form constant and the common exponent $4\cdot33=132$.
+at the next rank. The explicit cumulative recursion below supplies one
+coefficient for all ranks at most 33, with common exponent $4\cdot33=132$.
+
+## A computable natural coefficient
+
+The rank reduction already has a displayed real constant. The quantitative
+continuation replaces its nonintegral primitive-basis factor by
+
+$$
+2^{1-\rho}(\rho!)^2r^\rho\le2(\rho!)^2r^\rho.
+$$
+
+`shortBasisUniformNat`, `quotientLogEnvelopeNat`, `quotientBudgetNat`, and
+`balancedQuotientConstantNat` are natural expressions majorizing their real
+counterparts. They give `rankReductionConstantNat r t`. Put
+
+$$
+K_r=1+\sum_{t=0}^{r}\operatorname{rankReductionConstantNat}(r,t),
+\qquad Q_r=r\,r!+r+2,
+$$
+
+and define
+
+$$
+C_0=1,\qquad
+C_{r+1}=C_r+Q_{r+1}+C_rK_{r+1}^{\,4(r+1)+1}+K_{r+1}+1.
+$$
+
+The theorem `multiformCoefficientNat_correct` proves that $C_R$ controls
+every $1\le t\le r\le R$, retaining exponent $4r$. Increasing the
+exponent gives `rational_multiform_estimate_up_to` with exponent $4R$.
+The proof uses the existing `rank_loss_budget` and contains no finite
+choice of real coefficients. All definitions of these natural constants
+are executable arithmetic, finite sums, factorials, and recursion.
+
+Thus the eight-form constant is the specified natural number $C_{33}$.
+An explicit logarithmic coefficient is one part of effectivity; it does
+not by itself give the final degree threshold for the Laguerre theorem.
 
 ## Construction of the smaller system
 
@@ -209,8 +254,74 @@ Thus $n\le C_1(\log n)^{32+8(E+1)}$, which is impossible for all
 sufficiently large $n$. For $E=132$, the exponent is 1096.
 [WeakIntegralLogarithms](../Laguerre/WeakIntegralLogarithms.lean) proves
 the entire application, including the common-denominator loss and the
-eventual inequality. [MultiformGaloisConsequences](../Laguerre/MultiformGaloisConsequences.lean)
-supplies the analytic estimate internally.
+eventual inequality. The continuation in
+[EffectiveNearbyWindow](../Laguerre/EffectiveNearbyWindow.lean) replaces
+this eventuality by the explicit cutoff below.
+
+## Explicit elementary window cutoffs
+
+[EffectiveLogThresholds](../Laguerre/EffectiveLogThresholds.lean) defines
+
+$$
+\mathcal T(K,m,d)=3^{\,K(m+1)!d^{m+1}+1}
+$$
+
+and proves, for natural $K,m$, positive natural $d$, and
+$n\ge\mathcal T(K,m,d)$, that
+
+$$
+K(\log n)^m<n^{1/d}.
+$$
+
+For a positive natural coefficient $C$ and exponent $E$, put
+
+$$
+m=8(E+1),\qquad J=512(C+1)^8\,16^8\,2000^m,
+\qquad K=J\,1000^8\,8^m,\qquad P=32+m.
+$$
+
+The proved nearby-node cutoff is exactly
+
+$$
+N_e=\max\{3^{11},\mathcal T(1,6,1),\mathcal T(K,P,1)\}.
+$$
+
+`no_weighted_nearby_of_weak_nat` excludes the actual weighted data whenever
+$n\ge N_e$ and $n\le\log s\le n^7$. Its proof derives every elementary
+comparison from this threshold; it does not call the earlier qualitative
+logarithmic-window theorem. In the actual application,
+$C=C_{33}$, $E=132$, $m=1064$, and $P=1096$.
+
+The other window comparison also has a closed natural threshold:
+
+$$
+N_h=\max\{3,\mathcal T(128000\cdot2^{128},7,1)\}.
+$$
+
+`bakerWustholzWindowThreshold_bounds` proves, for $n\ge N_h$,
+
+$$
+(\log n)^6\le n,\qquad
+n\le\frac{n^2}{128000\cdot2^{128}(\log n)^7},\qquad
+1000n^6\log n\le n^7.
+$$
+
+The current `exists_containsAlternating_of_weak_nat` therefore combines
+these two explicit cutoffs with only the following three structural
+threshold-producing theorems:
+
+| Threshold | Proved source theorem |
+| --- | --- |
+| $N_g$: primitive alternating containment | [`exists_primitive_containsAlternating`](../Laguerre/BakerWustholzConsequences.lean) |
+| $N_b$: imaginary quadratic two-block reduction and height window | [`exists_imaginary_two_block_obstruction`](../Laguerre/BakerWustholzConsequences.lean) |
+| $N_w$: actual nearby-node witness | [`exists_nearbyBlockWitness`](../Laguerre/NearbyBlockWitness.lean) |
+
+The assembled threshold is $\max\{N_g,N_b,N_w,N_h,N_e\}$.
+[MultiformGaloisConsequences](../Laguerre/MultiformGaloisConsequences.lean)
+uses this wrapper with the proved $C_{33}$ estimate. The three structural
+thresholds still contain eventual arithmetic and prime-distribution
+bounds; their numerical values have not been extracted. The
+[cutoff status](EFFECTIVE_CUTOFF_STATUS.md) records the remaining work.
 
 ## Consequences and scalar completion
 
@@ -257,5 +368,5 @@ The public analytic and Galois endpoints have passed normal builds on
 the pinned Lean 4.33.1/mathlib toolchain. Their actual imported transitive
 axiom checks report only `propext`, `Classical.choice`, and `Quot.sound`.
 The complete repository-wide gate and independent literal statements
-passed; their results are recorded in the [audit report](AUDIT_2026-11-29_THEOREM_ONE_ONE.md).
+passed; their results are recorded in the [audit report](AUDIT_2026-11-29_EFFECTIVE_COMPONENTS.md).
 No new logarithmic axiom or admitted proof is used.
