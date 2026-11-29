@@ -52,7 +52,7 @@ uncontrolled constant for each prime family would not justify that step.
 ### Fixed-eight rational estimate
 
 For at most eight positive rational bases `aᵢ/bᵢ`, with positive integral
-numerators and denominators, assume
+numerators and denominators and integral coefficients `cᵢ`, assume
 `Aᵢ ≥ max(1, log aᵢ, log bᵢ)` and `B ≥ max(1, |c₁|,…,|cᵣ|)`.
 The proved specialization of Baker–Wüstholz gives
 
@@ -74,7 +74,7 @@ alone does not supply the varying-rank scalar estimate above.
 Let `1 ≤ t ≤ r`, let `α₁,…,αᵣ` be positive rationals with logarithms
 linearly independent over `ℚ`, and let the integer rows `(bᵢⱼ)` be linearly
 independent over `ℚ`. Write `Λᵢ = Σⱼ bᵢⱼ log αⱼ`. For logarithmic
-height caps `Aⱼ ≥ max(2, h(αⱼ))`, an entry bound `B ≥ 4`, and
+height caps `Aⱼ ≥ max(2, h(αⱼ))`, a bound `B ≥ 4` with `|bᵢⱼ| ≤ B`, and
 `Ω = ∏ⱼ Aⱼ`, the general theorem gives
 
 $$
@@ -85,7 +85,7 @@ $$
 Here `h(a/b)=log max(a,b)` for reduced positive rationals, and the natural
 recursion `multiformCoefficientNat r` supplies `Cᵣ`. The same recursion at
 rank 33 and exponent 132 covers all eight-form systems at ranks 9–33.
-Its exact specialization is `WeakIntegralEightLogarithmEstimate
+Its positive-integer-base specialization is `WeakIntegralEightLogarithmEstimate
 (weakEightCoefficient : ℝ) 132`.
 
 The proof handles square systems by a determinant estimate, eliminates
@@ -103,7 +103,9 @@ suffices throughout the required block window.
 [E. M. Matveev, *An explicit lower bound for a homogeneous rational linear
 form in the logarithms of algebraic numbers. II*, Izvestiya: Mathematics
 64 (2000), 1217–1269](https://www.mathnet.ru/eng/im314)
-gives, for positive rational bases and height caps at least `0.16`,
+gives, for a nonzero form `Λ = Σⱼ bⱼ log αⱼ` with positive rational bases `αⱼ`,
+integral coefficients `bⱼ`,
+`Aⱼ ≥ max(h(αⱼ), |log αⱼ|, 0.16)`, and `B ≥ max(1, |b₁|,…,|bᵣ|)`,
 
 $$
 \log|\Lambda|>
@@ -112,7 +114,11 @@ C_r^{\mathrm M}=\min\!\left\{\frac e2\,30^{r+3}r^{9/2},\ 2^{6r+20}\right\}.
 $$
 
 Ordering the largest height last bounds Matveev's weighted coefficient
-parameter by `B`. The corollary permits dependent logarithms. The retained
+parameter by `B`. The corollary permits dependent logarithms and zero
+coefficients. Its nonzero-logarithm convention extends to unit bases by
+omitting and reinstating those terms: `Aⱼ ≥ 0.16` and
+$C_{r+1}^{\mathrm M}\ge30C_r^{\mathrm M}$ ensure that the displayed bound only becomes weaker.
+The retained
 [MatveevRationalEstimate](../Laguerre/MatveevRational.lean) uses the second
 constant and allows unreduced positive numerators and denominators.
 That exact estimate is not proved here for arbitrary ranks. The
@@ -125,7 +131,8 @@ estimates stated above, with their own coefficients and hypotheses.
 is quoted in
 [C. L. Stewart, *On heights of multiplicatively dependent algebraic
 numbers*, Acta Arithmetica 133 (2008), 97–108, Lemma 1, p. 103](https://uwaterloo.ca/pure-mathematics/sites/default/files/uploads/documents/aa133-2-01.pdf).
-For rational bases and rational form coefficients, its bound has exponent
+For positive rational bases with independent logarithms and a rational
+coefficient matrix of full row rank, its bound has exponent
 `(16r)^(200r) (Ω log Ω)^(1/t) log(BΩ)`, where `Ω` is the product of
 logarithmic base-height caps and `B` bounds the polynomial heights of the
 coefficients. Such a bound controls reduced denominators as well as
