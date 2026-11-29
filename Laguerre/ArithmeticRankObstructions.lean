@@ -1,9 +1,14 @@
 import Laguerre.NearbyQuotientRank
 import Laguerre.BakerWustholzConsequences
 import Laguerre.BoundedPrimeIrreducibility
+import Laguerre.PositiveDiscriminant
 
 /-!
 # Prime support and quotient-rank obstructions to uniform arithmetic
+
+A fixed bound on the ranks of the small-radical four-fiber pairs gives
+irreducibility and alternating containment in odd degree, and full
+symmetric action in degree three modulo four.
 
 Every possible reducible member has a small-radical four-fiber pair
 with necessarily growing support among primes below the degree.
@@ -18,6 +23,36 @@ noncomputable section
 namespace Laguerre
 open Filter Real Asymptotics Polynomial UniqueFactorizationMonoid
 attribute [local instance] Polynomial.Gal.splits_ℚ_ℂ
+
+/-- A prescribed bound on the prime rank of every small-radical
+four-fiber pair gives both irreducibility and alternating containment
+in odd degree, uniformly in the positive integral parameter. -/
+theorem exists_odd_arithmetic_of_bounded_four_fiber_rank (R : ℕ) :
+    ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → Odd n → 0 < s →
+      (∀ i j : ℕ, i < j → j ≤ 3 → radical ((s+i)*(s+j)) < n^6 →
+        ((s+i)*(s+j)).primeFactors.card ≤ R) →
+      Irreducible (H n (s : ℚ)) ∧ ContainsAlternating (H n (s : ℚ)) := by
+  obtain ⟨Ni,hi⟩ := exists_irreducible_of_bounded_four_fiber_rank R
+  obtain ⟨Na,ha⟩ := exists_odd_degree_containsAlternating
+  refine ⟨max Ni Na,?_⟩
+  intro n s hn ho hs hRank
+  have hirr := hi n s (by omega) hs hRank
+  exact ⟨hirr,ha n s (by omega) ho hs hirr⟩
+
+/-- In degree three modulo four the same unconditional arithmetic
+criterion gives the full symmetric Galois action. -/
+theorem exists_symmetric_three_mod_four_of_bounded_four_fiber_rank (R : ℕ) :
+    ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → n % 4 = 3 → 0 < s →
+      (∀ i j : ℕ, i < j → j ≤ 3 → radical ((s+i)*(s+j)) < n^6 →
+        ((s+i)*(s+j)).primeFactors.card ≤ R) →
+      Irreducible (H n (s : ℚ)) ∧
+        (Polynomial.Gal.galActionHom (H n (s : ℚ)) ℂ).range = ⊤ := by
+  obtain ⟨N,hN⟩ := exists_odd_arithmetic_of_bounded_four_fiber_rank R
+  refine ⟨N,?_⟩
+  intro n s hn hmod hs hRank
+  have ho : Odd n := ⟨n/2,by omega⟩
+  obtain ⟨hirr,ha⟩ := hN n s hn ho hs hRank
+  exact ⟨hirr,galois_image_eq_top_of_mod_four hs (Or.inr hmod) ha⟩
 
 /-- The remaining quadratic-block window eventually lies in the range
 of the one-root logarithmic relation obstruction. -/

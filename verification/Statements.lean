@@ -371,7 +371,7 @@ example : ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → 0 < s →
       LinearIndependent ℚ (fun i : Fin 9 =>
         (Submodule.span ℚ (Set.range (fun a : W.SmallLogIndex =>
           Real.log (W.smallLogBase a)))).mkQ
-            (Real.log ((Fin.cons (W.node 0) W.root) i))) :=
+            (Real.log (((Fin.cons (W.node 0) W.root : Fin 9 → ℕ) i : ℕ) : ℝ))) :=
   exists_nearby_large_log_quotient_independent
 
 example : ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → 0 < s →
@@ -442,3 +442,22 @@ example : ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∀ c : ℤ,
 #print axioms Laguerre.Appell.obstruction_bivariate_coefficient_degree
 #print axioms Laguerre.Appell.eventually_obstructions_explicit_scale
 #print axioms Laguerre.Appell.eventually_four_fibers_explicit_scale
+
+-- Fixed-rank arithmetic is unconditional; its threshold may depend on R.
+example (R : ℕ) : ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → Odd n → 0 < s →
+    (∀ i j : ℕ, i < j → j ≤ 3 →
+      UniqueFactorizationMonoid.radical ((s+i)*(s+j)) < n^6 →
+      ((s+i)*(s+j)).primeFactors.card ≤ R) →
+    Irreducible (H n (s : ℚ)) ∧ ContainsAlternating (H n (s : ℚ)) :=
+  exists_odd_arithmetic_of_bounded_four_fiber_rank R
+
+example (R : ℕ) : ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → n % 4 = 3 → 0 < s →
+    (∀ i j : ℕ, i < j → j ≤ 3 →
+      UniqueFactorizationMonoid.radical ((s+i)*(s+j)) < n^6 →
+      ((s+i)*(s+j)).primeFactors.card ≤ R) →
+    Irreducible (H n (s : ℚ)) ∧
+      (Gal.galActionHom (H n (s : ℚ)) ℂ).range = ⊤ :=
+  exists_symmetric_three_mod_four_of_bounded_four_fiber_rank R
+
+#print axioms Laguerre.exists_odd_arithmetic_of_bounded_four_fiber_rank
+#print axioms Laguerre.exists_symmetric_three_mod_four_of_bounded_four_fiber_rank

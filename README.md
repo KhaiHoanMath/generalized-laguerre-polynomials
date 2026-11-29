@@ -93,6 +93,8 @@ In fact, the rank inequality holds for **every** such small-radical pair. Any fi
 
 The [small-prime refinement](Laguerre/SmallPrimeSupport.lean) shows that at most five prime divisors of the pair can be at least `n`. Writing `q` for the number strictly below `n`, the strengthened endpoint `exists_reducible_four_fiber_small_prime_rank` proves `log n<4096(q+7)log(q+7)`. The necessarily growing support is therefore among the smaller primes.
 
+For each fixed `R`, [ArithmeticRankObstructions](Laguerre/ArithmeticRankObstructions.lean) gives one threshold `N(R)` such that bounding the prime rank of every eligible small-radical pair by `R` proves both arithmetic conclusions in odd degree. In degree `3 (mod 4)` it proves the full symmetric action. These criteria have no analytic premise; their thresholds depend on the prescribed rank bound.
+
 ### Exact denominators in the factor-degree argument
 
 Let `f` be an actual proper monic rational factor, with degree `d`, and write `d/n=a/b` in lowest terms. When `log n≥10000` and `s≥n^(5/2)`, [FactorDegreeDenominator](Laguerre/FactorDegreeDenominator.lean) proves
@@ -133,7 +135,11 @@ bash verification/check.sh --fetch-cache
 
 With the dependency cache present, omit `--fetch-cache`. The script builds every project and vendored proof module in dependency order, checks the public theorem contracts, runs the transitive axiom audit, and independently recomputes the Appendix B Appell certificate. [GitHub Actions](.github/workflows/verify.yml) runs the same command. The large Baker–Wüstholz modules use a sequential build and a 4800 MB Lean memory allowance.
 
-The audit permits only `propext`, `Classical.choice`, and `Quot.sound`. Inspect mathematical types as well as logical axioms:
+The audit permits only `propext`, `Classical.choice`, and `Quot.sound`.
+
+The [2026-11-29 audit](verification/AUDIT_2026-11-29.md) passed the complete build, independent contracts, all-declaration axiom audit, and Appendix B recomputation. It checked **17,673 declarations** across **511 imported modules**, with all 515 Lean source files unchanged during the final gate. The report distinguishes these local verification results from the live GitHub Actions status.
+
+Inspect mathematical types as well as logical axioms:
 
 ```lean
 import Laguerre

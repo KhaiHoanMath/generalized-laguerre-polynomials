@@ -1470,6 +1470,17 @@
       "-M4800"
     ],
     "proof_source_changes": false,
-    "trust_options_changed": false
+    "trust_options_changed": false,
+    "fresh_local_rebuild": {
+      "date": "2026-11-29",
+      "BWPublic010_result": "passed",
+      "BWPublic010_lean_reported_seconds": 1042,
+      "full_proof_closure": "passed",
+      "RationalEight": "passed",
+      "independent_BenchmarkContract": "passed",
+      "published_lean_source_hashes_checked": 37,
+      "proof_source_hashes_match_recorded_manifest": true,
+      "peak_memory_measured": false
+    }
   }
 }

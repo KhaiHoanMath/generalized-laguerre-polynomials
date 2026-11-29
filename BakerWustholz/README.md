@@ -58,6 +58,14 @@ allowance corrects that resource limit while retaining the sequential build,
 the pinned proof sources, and full kernel checking. The failed run is
 [recorded in GitHub Actions](https://github.com/KhaiHoanMath/generalized-laguerre-polynomials/actions/runs/46154825004).
 
+A fresh local rebuild on 2026-11-29 passed `BWPublic010` with these
+settings in 1042 seconds, then completed the full proof closure,
+`RationalEight`, and the independent `BenchmarkContract`. All 37
+published Lean source hashes still agree with the recorded source
+manifest. The new resource record in `provenance.json` supplements the
+historical build measurements; it does not replace them or claim a
+measured peak memory value for the new run.
+
 If a missing Mathlib cache module is built from source manually, its
 package defaults are `-DautoImplicit=false -DmaxSynthPendingDepth=3`.
 These are Mathlib's own settings, already applied by its normal Lake build;

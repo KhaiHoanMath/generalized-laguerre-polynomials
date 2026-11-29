@@ -4,17 +4,19 @@ import Mathlib.RingTheory.Radical.NatInt
 /-!
 # Counting large primes in a small radical
 
-If `radical k < n^m` with `n ≥ 2`, fewer than `m` distinct prime
-divisors of `k` can be at least `n`. Thus the growing prime rank of a
-four-fiber obstruction must come from primes below the degree.
+If `radical k < n^m` with `n ≥ 2`, fewer than `m` members of
+`k.primeFactors` can be at least `n`. For positive `k`, this counts
+its distinct prime divisors; the finite set is empty at zero. Thus the
+growing prime rank of a positive four-fiber obstruction must come from
+primes below the degree.
 -/
 
 namespace Laguerre
 open Finset UniqueFactorizationMonoid
 
-/-- Each distinct prime divisor at least `n` costs a factor of `n`
-in the radical. No condition on the valuations or the integer `k`
-is needed. -/
+/-- Each member of `k.primeFactors` at least `n` costs a factor of `n`
+in the radical. No condition on the valuations or on `k` is needed
+with the finite-set convention `Nat.primeFactors 0 = ∅`. -/
 theorem large_primeFactors_card_lt_of_radical_lt_pow {n k m : ℕ}
     (hn : 2 ≤ n) (hrad : radical k < n^m) :
     (k.primeFactors.filter (n ≤ ·)).card < m := by

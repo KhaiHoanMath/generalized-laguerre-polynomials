@@ -21,10 +21,10 @@ see the [measure proof](ROOT_MEASURE_PROOF.md).
 
 Put `D=2n²`. The regular scaled polynomial is monic in `T` and satisfies
 
-\[
+$$
 F_0=1,\qquad F_1=T,\qquad
 F_{m+2}=(T+(m+1)v)F_{m+1}+(m+1)(1-vT)F_m.
-\]
+$$
 
 Its special fiber is the project's Hermite polynomial `h_n(T)`. Every
 monomial `T^j v^k` in `F_n` satisfies `j+k≤n`. These statements are proved
@@ -32,9 +32,9 @@ directly from the recurrence in
 [HermiteFormalPolynomial.lean](../Laguerre/HermiteFormalPolynomial.lean).
 For `v≠0`, the exact coordinate change is
 
-\[
+$$
 F_n(T,v)=v^n H_n(v^{-2})(T/v-v^{-2}).
-\]
+$$
 
 The arbitrary-field identity and its derivative are proved in
 [HermiteScalingField.lean](../Laguerre/HermiteScalingField.lean).
@@ -43,9 +43,9 @@ Let `ζ_1,…,ζ_n` be any complete injectively indexed Hermite root family,
 and let `t_i(v)` be the formal Taylor series of the corresponding actual
 analytic branches. Thus
 
-\[
+$$
 F_n(t_i(v),v)=0,\qquad t_i(0)=\zeta_i.
-\]
+$$
 
 Write `δ_i(v)=∂_T F_n(t_i(v),v)` and `u_i(v)=δ_i(v)⁻¹`.
 The derivative's constant coefficient is `h_n'(ζ_i)≠0`, so this is a
@@ -58,17 +58,17 @@ The original columns correspond to monomials `Z^a S^j` with
 `0≤a<n` and `a+2j≤D`. After `S=v⁻²`, `Z=t_i(v)/v`, and multiplication
 by `v^D`, a column becomes
 
-\[
+$$
 v^{D-a-2j}t_i(v)^a.
-\]
+$$
 
 The rows record odd Taylor orders `1,3,…,D+1` and odd powers in the
 Hermite quotient basis. The number of rows is `(n²+1)b`.
 The integral representatives have common denominator
 
-\[
+$$
 q=(n!)^{4n^2+2}.
-\]
+$$
 
 Normalizing by `q` gives the unique polynomial representative of degree
 below `n` for each actual power-series coefficient. Its parity is the
@@ -82,16 +82,16 @@ original rational matrix, including the division by `q`.
 Adjoin the even Taylor rows. A full row is a pair `r=(ℓ,k)`, where
 `0≤ℓ≤D+1` and `0≤k<b`; its Hermite basis exponent is
 
-\[
+$$
 a_r=2k+(\ell\bmod 2).
-\]
+$$
 
 A row is **good** when `ℓ+a_r≤D`. Since `ℓ+a_r` and `D` are even,
 it indexes the admissible monomial with parameter exponent
 
-\[
+$$
 j_r=\frac{D-\ell-a_r}{2}.
-\]
+$$
 
 The corresponding cleared column is `v^ℓ t_i(v)^{a_r}`. Its leading
 coefficient is exactly `ζ_i^{a_r}`. Therefore the full coefficient
@@ -102,21 +102,21 @@ This is proved in
 
 A complementary, **bad**, row has `ℓ+a_r>D`. Define
 
-\[
+$$
 e_r=D+1-\ell,\qquad c_r=n-1-a_r.
-\]
+$$
 
 Then `e_r,c_r≥0`, `e_r+c_r≤n−2`, and `e_r+c_r` is even. Consequently
 
-\[
+$$
 d_r=\frac{n-2-e_r-c_r}{2}
-\]
+$$
 
 is a natural number, and
 
-\[
+$$
 c_r+2d_r+e_r=n-2.
-\]
+$$
 
 All support, parity, and subtraction conditions are proved in
 [HermiteJetRowGeometry.lean](../Laguerre/HermiteJetRowGeometry.lean).
@@ -129,23 +129,23 @@ identification modulo the Hermite polynomial is used at this step.
 
 For each bad row form the explicit dual family
 
-\[
+$$
 G_{r,i}(v)=v^{e_r}t_i(v)^{c_r}u_i(v).
-\]
+$$
 
 The full-row pairing of a series family `G` is
 
-\[
+$$
 \mathcal L_G(\ell,k)=
 \sum_i\zeta_i^{a_r}[v^{D+1-\ell}]G_i(v).
-\]
+$$
 
 The complementary matrix has columns `𝓛_{G_r}`. At equal Taylor
 orders its entries are Euler interpolation sums
 
-\[
+$$
 \sum_i\frac{\zeta_i^{a_s+c_r}}{h_n'(\zeta_i)}.
-\]
+$$
 
 Lagrange interpolation gives zero below exponent `n−1`, and one at
 exponent `n−1`. Hence the bad-row block is unit triangular when Taylor
@@ -155,22 +155,22 @@ order is reversed and basis exponent increases. The proof is in
 
 Orthogonality to all primal columns uses the moments
 
-\[
+$$
 M_m(v)=\sum_i t_i(v)^m u_i(v).
-\]
+$$
 
 Euler interpolation gives `M_m=0` for `m<n−1` and `M_{n−1}=1`.
 The monic root equation gives, for `m≥n`,
 
-\[
+$$
 M_m=-\sum_{j<n}(F_n)_j M_{m-n+j}.
-\]
+$$
 
 The support bound `deg_v (F_n)_j≤n−j` and induction imply
 
-\[
+$$
 [v^k]M_m=0\quad\text{if }m+1<n+k.
-\]
+$$
 
 This is a formal coefficient proof in
 [FormalRootMoments.lean](../Laguerre/FormalRootMoments.lean). A temporary
@@ -195,9 +195,9 @@ invertibility of the good block then makes the difference zero. Therefore
 
 The reconstructed centered polynomial is
 
-\[
+$$
 W(Z,S)=\sum_{r\text{ bad}}y_r Z^{c_r}S^{d_r}.
-\]
+$$
 
 Its root-coordinate degree is below `n`, and its weighted degree, with
 weights `1` for `Z` and `2` for `S`, is at most `n−2`. Extraction of
@@ -207,10 +207,10 @@ the coefficient of `Z^{c_r}S^{d_r}` recovers `y_r`, so `y≠0` gives
 
 The cleared numerator and the associated series family are
 
-\[
+$$
 W_i^\flat(v)=\sum_r y_r v^{e_r}t_i(v)^{c_r},\qquad
 G_i(v)=W_i^\flat(v)u_i(v).
-\]
+$$
 
 [FullJetReconstruction.lean](../Laguerre/FullJetReconstruction.lean)
 assembles this construction from the complete formal root equations,
@@ -226,19 +226,19 @@ polynomial is nonzero at zero, as proved by
 
 Actual opposite branches satisfy
 
-\[
+$$
 t_{i^*}(v)=-t_i(-v),\qquad
 u_{i^*}(v)=-u_i(-v).
-\]
+$$
 
 These are proved in
 [HermiteFormalReflection.lean](../Laguerre/HermiteFormalReflection.lean),
 including the inverse identity using the actual derivative unit.
 Since every `e_r+c_r` is even,
 
-\[
+$$
 G_{i^*}(v)=-G_i(-v).
-\]
+$$
 
 A left annihilator of the original odd matrix extends by zero on the
 even full rows. Thus `𝓛_G(ℓ,k)=0` for every even `ℓ`.
@@ -249,18 +249,18 @@ full Vandermonde matrix forces `[v^j]G_i=0` for every `i`.
 
 It follows that
 
-\[
+$$
 v^{D+3}\mid G_i+G_{i^*}.
-\]
+$$
 
 Indeed, the even coefficients of the sum vanish by reflection, its odd
 coefficients through `D+1` vanish by the preceding argument, and `D+2`
 is even. Multiplying by the derivative units gives
 
-\[
+$$
 v^{D+3}\mid
 W_i^\flat\delta_{i^*}+W_{i^*}^\flat\delta_i.
-\]
+$$
 
 [FullJetParityCancellation.lean](../Laguerre/FullJetParityCancellation.lean)
 proves the Vandermonde and parity argument, and
@@ -274,10 +274,10 @@ Translate to the original coordinate by
 degree. In a generic splitting field of `H_n(S)(X)`, write
 `δ_i=H_n'(S)(x_i)` and form the ordered product
 
-\[
+$$
 N(S)=\prod_{i\ne j}\bigl(W_0(x_i,S)\delta_j+
 W_0(x_j,S)\delta_i\bigr).
-\]
+$$
 
 This is a polynomial in `S`. The universal symmetric-polynomial
 construction in [SymmetricPairProduct.lean](../Laguerre/SymmetricPairProduct.lean)
@@ -300,17 +300,17 @@ Under `S=v⁻²`, each numerator value has clearing exponent `n−2` and
 each derivative has exponent `n−1`. Therefore the product has exact
 clearing exponent
 
-\[
+$$
 M=(2n-3)n(n-1).
-\]
+$$
 
 The `n` opposite **ordered** pairs give divisibility by
 `v^{n(D+3)}`. Counting both orientations is intentional: the product is
 over ordered pairs. The exact surplus is
 
-\[
+$$
 n(D+3)-M=5n^2>0.
-\]
+$$
 
 Consequently a clearing of `N(v⁻²)` would be divisible by `v^{M+1}`.
 A nonzero polynomial in `v⁻²` has a nonzero coefficient at a
@@ -339,9 +339,9 @@ The already proved integral lifting and analytic estimates now give
 budget `exp(80 n⁶ log n)`. The actual imaginary quadratic block estimate
 is consequently
 
-\[
+$$
 \log s<1000n^6\log n.
-\]
+$$
 
 The manuscript's sharper fourth-power budget is **not** asserted by
 this proof. The sixth-power result is sufficient for the existing

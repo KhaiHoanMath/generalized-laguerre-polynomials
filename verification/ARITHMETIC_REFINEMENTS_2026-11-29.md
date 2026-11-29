@@ -5,6 +5,8 @@ Theorem 1.1. They do **not** complete its unrestricted Lean proof. The remaining
 analytic inputs are the varying-rank prime estimate and the nonsquare eight-form
 simultaneous estimate. The effective uniform cutoff and full Galois exception
 enumeration also remain unfinished.
+Section 6 completes the separate Appell parameter-degree calculation and
+proves uniform four-fiber separation through the explicit scale `n^(1/3472)`.
 
 ## 1. A reducible example must have growing prime rank
 
@@ -65,7 +67,7 @@ radical argument; the existence of a fixed-rank Baker–Wüstholz theorem alone
 does not remove that distinction.
 
 [SmallPrimeSupport.lean](../Laguerre/SmallPrimeSupport.lean) sharpens the
-location of this rank. In general, if `n≥2` and `rad(k)<n^m`, fewer than
+location of this rank. For positive `k`, if `n≥2` and `rad(k)<n^m`, fewer than
 `m` distinct prime divisors of `k` can be at least `n`: their product is
 at least `n` to the power of their number and divides the radical. In the
 four-fiber application there are at most five such primes. If
@@ -84,6 +86,16 @@ Thus the growing support necessarily comes from primes smaller than the
 degree. The endpoint `exists_reducible_four_fiber_small_prime_rank`
 includes the small radical, the upper bound five, and this inequality in
 one witness. A stronger endpoint again applies to every eligible pair.
+
+There is also a positive arithmetic criterion. For each fixed `R`, if
+every eligible pair among `s,s+1,s+2,s+3` has at most `R` prime divisors,
+then the fixed-rank irreducibility theorem applies beyond `N(R)`.
+Combining it with the proved odd-degree Galois theorem gives
+`exists_odd_arithmetic_of_bounded_four_fiber_rank`: both arithmetic
+conclusions hold in odd degree. In degree `3 (mod 4)`,
+`exists_symmetric_three_mod_four_of_bounded_four_fiber_rank` gives the
+full symmetric action. These are unconditional finite-support criteria;
+the threshold depends on the prescribed `R`.
 
 ## 2. The reduced denominator of a factor degree matters
 

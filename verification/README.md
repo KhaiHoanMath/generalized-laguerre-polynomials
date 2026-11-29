@@ -32,21 +32,34 @@ Lean/Lake still check which modules need rebuilding after source changes.
 This placement matters because the verification command runs after
 `leanprover/lean-action`, whose internal cache step is disabled here.
 
-### Additions and resource correction on 2026-11-29
+### Fresh complete verification on 2026-11-29
+
+The [current audit report](AUDIT_2026-11-29.md) records a successful fresh
+dependency build and complete final gate, with all 515 Lean source files
+unchanged during verification. The integrated audit checked **17,673
+declarations**: 7,723 in Laguerre, 8,815 in Baker–Wüstholz, 1,096 in the
+quantitative PNT library, and 39 in the Jordan library. Only `propext`,
+`Classical.choice`, and `Quot.sound` were permitted. Both library entry
+points, the independent contracts, and the Appendix B recomputation passed.
+
+### Additions and resource correction
 
 The new [arithmetic refinement note](ARITHMETIC_REFINEMENTS_2026-11-29.md)
-records the unconditional growing-prime-rank obstruction, the exact reduced
-denominator and gcd bounds for actual factor degrees, and the conversion
-to integral simultaneous coefficient matrices. Their independent contracts
+records the unconditional growing-prime-rank and quotient-independence
+obstructions, exact factor-degree bounds, integral simultaneous coefficient
+matrices, symmetric-group refinements, and the complete Appell reciprocal
+degree calculation with explicit scale `n^(1/3472)`. Their independent contracts
 are included in [Statements.lean](Statements.lean).
 
 The preceding [published CI run](https://github.com/KhaiHoanMath/generalized-laguerre-polynomials/actions/runs/46154825004)
 aborted in `BakerWustholz.BWPublic010` with Lean's memory-limit exception at
 the configured 3600 MB allowance. The vendor build remains sequential and
 now allows 4800 MB. This changes no theorem, proof source, or kernel trust
-setting. The historical build report below describes the previous local
-verification; it must not be read as a successful result for that failed CI
-run or as a fresh audit of the new modules.
+setting. The new fresh rebuild passed that module in 1042 seconds and
+completed every later checkpoint. The historical build report below
+describes the earlier local verification; the current audit is the
+2026-11-29 report linked above. Local success is distinct from the current
+GitHub Actions run status.
 
 ### Baker–Wüstholz integration checked on 2026-11-28
 

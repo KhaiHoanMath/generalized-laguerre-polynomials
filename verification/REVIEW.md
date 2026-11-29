@@ -41,11 +41,11 @@ The older classifications and their family-specific exclusions remain as compati
 
 The fixed-degree reducibility estimate is proved exactly:
 
-\[
+$$
  n\ge2,\quad s>0,\quad H_{n,s}\text{ reducible}
  \quad\Longrightarrow\quad
  s<\left\lfloor n^2/4\right\rfloor^n.
-\]
+$$
 
 [ExceptionalPairsSearch](../Laguerre/ExceptionalPairsSearch.lean) gives a terminating Boolean search for proper integral factors and an exact finite set of reducible positive parameters in each fixed degree. [ReducibleExceptions](../Laguerre/ReducibleExceptions.lean) assembles those rows below a supplied uniform cutoff. Conditional on Matveev's prime-logarithm estimate, it proves finiteness of all reducible positive integral pairs and existence of an exact finite list. It does not compute the cutoff or execute the enormous global search.
 
@@ -55,24 +55,24 @@ The full corollary also includes irreducible specializations whose Galois group 
 
 [`root_modulus_theorem`](../Laguerre/RootModulusMain.lean) applies to any `n≥2` and any continuous map `α:(0,∞)→ℂ` satisfying the actual root equation. It proves existence and uniqueness of a finite positive measure `μ` on `[0,n−1]`, absolutely continuous with respect to interval Lebesgue measure, such that
 
-\[
+$$
  |\alpha(s)|=s+\int_{[0,n-1]}\frac{s}{s+t}\,d\mu(t).
-\]
+$$
 
 The same statement exposes a purely imaginary Hermite root `w` and the actual matching limit
 
-\[
+$$
  \frac{\alpha(s)+s}{\sqrt{s}}\longrightarrow w,
  \qquad
  \mu([0,n-1])=\frac{n-1}{3}+\frac{(\operatorname{Im}w)^2}{6}.
-\]
+$$
 
 The internal Hermite polynomial has generating series `exp(Tz+z²/2)`. The theorem explicitly proves that `|Im w|` is a zero of Mathlib's probabilists' Hermite polynomial and that `α(s)=-s+w√s+O(1)`. The branch matching, bounded remainder, and mass use the same root. The theorem also proves smoothness of the excess, strict increase, strict concavity, and
 
-\[
+$$
  (-1)^r\frac{d^{r+1}}{ds^{r+1}}\bigl(|\alpha(s)|-s\bigr)>0
  \qquad(r\ge0,\ s>0).
-\]
+$$
 
 The measure is constructed, not assumed. The proof checks the filled Cayley compactification, disk Schwarz formula, positive weighted pushforward, boundary-support vanishing, Jacobian null-preimage property, and singular-weight integrability by Fatou and dominated convergence. Uniqueness follows from all moments and polynomial approximation. [Complete analytic proof note](ROOT_MEASURE_PROOF.md).
 

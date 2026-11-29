@@ -9,7 +9,7 @@ H_{n,s}(X)=\sum_{k=0}^n\binom nk(s)_kX^{n-k},
 \qquad (s)_k=s(s+1)\cdots(s+k-1).
 $$
 
-[Revised manuscript source](../paper/Generalized_Laguerre_Revised.tex) · [Public preprint on Hexagon](https://hexagonmath.org/pdf/2611.00087v1) · [Lean entry point](../Laguerre.lean) · [Manuscript review and proof coverage](REVIEW.md) · [Latest continuation and proof audit](CONTINUATION_2026-11-28.md) · [Hermite jet proof](HERMITE_JET_PROOF.md) · [Previous continuation](CONTINUATION_2026-11-27.md)
+[Revised manuscript source](../paper/Generalized_Laguerre_Revised.tex) · [Public preprint on Hexagon](https://hexagonmath.org/pdf/2611.00087v1) · [Lean entry point](../Laguerre.lean) · [Manuscript review and proof coverage](REVIEW.md) · [Current proof audit](AUDIT_2026-11-29.md) · [Current arithmetic and Appell refinements](ARITHMETIC_REFINEMENTS_2026-11-29.md) · [Previous continuation](CONTINUATION_2026-11-28.md) · [Hermite jet proof](HERMITE_JET_PROOF.md)
 
 The revised LaTeX source is the exact author-supplied copy used in this continuation. The theorem numbering below follows that copy.
 
@@ -29,6 +29,7 @@ The new [fixed-rank proof note](FIXED_RANK_LOGARITHM_PROOF.md) and [local factor
 | `exists_nearby_large_log_quotient_independent`, `exists_imaginary_two_block_quotient_obstruction` | The actual reference and eight extracted-root logarithms are independent modulo the cofactor/exceptional-prime span; the rank-25 scalar Baker–Wüstholz estimate is supplied internally. |
 | `uniform_from_prime_and_integral`, `padeTable_uniform_from_prime_and_integral` | Every positive integral parameter, and both actual Padé polynomials; only the varying-rank prime estimate and the integral-matrix eight-form estimate at ranks 9–33 remain. |
 | `exists_reducible_four_fiber_growing_rank`, `exists_reducible_four_fiber_small_prime_rank` | Unconditional: every sufficiently large reducible specialization supplies a small-radical pair with `log n<4096(r+2)log(r+2)`; at most five primes are at least `n`, and the corresponding small-prime bound is also proved. |
+| `exists_odd_arithmetic_of_bounded_four_fiber_rank`, `exists_symmetric_three_mod_four_of_bounded_four_fiber_rank` | For each fixed rank bound `R`, one threshold `N(R)` gives both arithmetic conclusions in odd degree, and the full symmetric action in degree three modulo four, whenever every eligible four-fiber pair has rank at most `R`. No logarithmic estimate is assumed. |
 | `factor_rational_density_bound`, `factor_degree_gcd_bound` | Unconditional reduced-denominator and actual gcd bounds for every proper monic rational factor, under the explicit large-parameter hypotheses. |
 | `no_half_degree_factor_of_height` | Excludes a half-degree factor when `1200(log(s+n)/log n)²≤n`, under the same hypotheses. |
 | `WeightedNearbyPowerData.exists_simultaneousData_common_denominator` | Actual selected basis and eight-row integer numerator matrix share one bounded nonzero determinant; the simultaneous transfer costs `K+1`. |
