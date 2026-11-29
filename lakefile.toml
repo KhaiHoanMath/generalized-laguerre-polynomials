@@ -13,7 +13,7 @@ name = "PrimeCycleJordan"
 
 [[lean_lib]]
 name = "BakerWustholz"
-moreLeanArgs = ["-j1", "-M3600"]
+moreLeanArgs = ["-j1", "-M4800"]
 
 [[require]]
 name = "mathlib"
