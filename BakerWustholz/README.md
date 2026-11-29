@@ -46,11 +46,17 @@ proofs from the mathematical definitions, without additional axioms.
 The vendor library is checked with the project's existing Lean 4.33.1 and
 Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`. It requires no
 extra `-D` elaboration options. A bounded sequential build uses the
-library-specific Lake setting `moreLeanArgs = ["-j1", "-M3600"]`.
+library-specific Lake setting `moreLeanArgs = ["-j1", "-M4800"]`.
 The dependency-order build script prevents several large modules from
 compiling concurrently. Individual source checks used one or two threads;
 their exact thread counts and peak memory are recorded in `provenance.json`.
 The one-thread library setting leaves additional memory headroom in CI.
+
+The 2026-11-28 build of commit `bdc09be` reached Lean's former 3600 MB
+limit in `BWPublic010` and aborted with a memory exception. The 4800 MB
+allowance corrects that resource limit while retaining the sequential build,
+the pinned proof sources, and full kernel checking. The failed run is
+[recorded in GitHub Actions](https://github.com/KhaiHoanMath/generalized-laguerre-polynomials/actions/runs/46154825004).
 
 If a missing Mathlib cache module is built from source manually, its
 package defaults are `-DautoImplicit=false -DmaxSynthPendingDepth=3`.

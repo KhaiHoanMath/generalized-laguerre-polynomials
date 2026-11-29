@@ -13,8 +13,9 @@ This note explains the alternative finite-algebra proof used in Lean.
 It replaces the previously missing global duality construction by two
 explicit triangular matrices and a symmetric polynomial product. No
 Riemann–Roch theorem is assumed. The general representing-measure
-construction for root moduli is unrelated to this proof and remains a
-separate unfinished task.
+construction for root moduli is independent of this proof and is now
+completed in [RootModulusMain.lean](../Laguerre/RootModulusMain.lean);
+see the [measure proof](ROOT_MEASURE_PROOF.md).
 
 ## 1. Actual formal roots and the finite matrix
 
@@ -345,10 +346,13 @@ is consequently
 The manuscript's sharper fourth-power budget is **not** asserted by
 this proof. The sixth-power result is sufficient for the existing
 nearby-node exclusion window `log s≤n⁷`, once the degree is large.
-[MainProvedJets.lean](../Laguerre/MainProvedJets.lean) uses this result and
-has three remaining universal inputs: `MatveevRationalEstimate`,
-`InnerSoclePrimitiveClassification`, and
-`SimultaneousRationalLogarithmLowerBound`.
+[MainProvedJets.lean](../Laguerre/MainProvedJets.lean) retains the earlier
+three-input interface for compatibility. The current endpoint in
+[IntegralLogarithmConsequences.lean](../Laguerre/IntegralLogarithmConsequences.lean)
+uses only `MatveevPrimeEstimate` and
+`IntegralNonsquareEightLogarithmEstimate K`. Finite-group classification
+is no longer an input: the subsequent inertia and double-transitivity
+arguments supplied its required consequence.
 
 The unrestricted Theorem 1.1 and an effective numerical uniform threshold
 are therefore not claimed as completed. The finite rank and imaginary

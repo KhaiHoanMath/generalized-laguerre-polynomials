@@ -1,6 +1,6 @@
 # Detailed proof map
 
-This detailed map also records retained intermediate and classification-based interfaces. The strongest current arithmetic endpoint is [BakerWustholzConsequences](../Laguerre/BakerWustholzConsequences.lean), with the varying-rank prime and nonsquare eight-form hypotheses; the complete measure theorem is [RootModulusMain](../Laguerre/RootModulusMain.lean).
+This detailed map also records retained intermediate and classification-based interfaces. The strongest current arithmetic endpoint is [IntegralLogarithmConsequences](../Laguerre/IntegralLogarithmConsequences.lean), with the varying-rank prime and integral-matrix nonsquare eight-form hypotheses; the complete measure theorem is [RootModulusMain](../Laguerre/RootModulusMain.lean). The [2026-11-29 refinement note](ARITHMETIC_REFINEMENTS_2026-11-29.md) gives the new unconditional prime-rank and factor-degree bounds.
 
 Lean 4 companion to the paper by **Khai-Hoan Nguyen-Dang**. The family is the monic normalization
 
@@ -23,6 +23,12 @@ The new [fixed-rank proof note](FIXED_RANK_LOGARITHM_PROOF.md) and [local factor
 
 | New public endpoint | Exact scope |
 | --- | --- |
+| `uniform_from_prime_and_integral`, `padeTable_uniform_from_prime_and_integral` | Every positive integral parameter, and both actual Padé polynomials; only the varying-rank prime estimate and the integral-matrix eight-form estimate at ranks 9–33 remain. |
+| `exists_reducible_four_fiber_growing_rank` | Unconditional: every sufficiently large reducible specialization supplies a small-radical pair with `log n<4096(r+2)log(r+2)`. |
+| `factor_rational_density_bound`, `factor_degree_gcd_bound` | Unconditional reduced-denominator and actual gcd bounds for every proper monic rational factor, under the explicit large-parameter hypotheses. |
+| `no_half_degree_factor_of_height` | Excludes a half-degree factor when `1200(log(s+n)/log n)²≤n`, under the same hypotheses. |
+| `WeightedNearbyPowerData.exists_simultaneousData_common_denominator` | Actual selected basis and eight-row integer numerator matrix share one bounded nonzero determinant; the simultaneous transfer costs `K+1`. |
+| `exists_nonsquareEight_iff_integral` | Equivalence between existence of the rational- and integral-matrix eight-form estimates; the general conversion is `K↦33K+33` for `K≥0`. |
 | `fixedEightRationalLogarithmEstimate_proved` | Unconditional, coefficient `2^128`, from the audited complete Baker–Wüstholz proof. |
 | `uniform_from_prime_and_nonsquare` | Every positive integral parameter; only the varying-rank prime estimate and eight-form ranks 9–33 remain. |
 | `exists_arithmetic_counterexample_windows` | Actual reducible or imaginary-block witnesses confined to the two stated open height intervals. |
@@ -49,7 +55,7 @@ Declaration names are in namespace `Laguerre`, with additional namespaces shown 
 | Theorem 1.1 in odd degree | `odd_degree_uniform_from_matveev_and_inner_socle` | [Only Matveev and the restricted inner-socle classification remain](../Laguerre/MainProvedJets.lean); neither quadratic estimate is assumed |
 | Corollary 1.2: effective finite exceptional set | `reducibleParameterRow`, `mem_reducibleParameterRow` | [Exact executable reducibility search in each fixed degree](../Laguerre/ExceptionalPairsSearch.lean); the full effective Galois exception set and a uniform computable cutoff remain unfinished |
 | Theorem 1.3: root-modulus representation | `measure_eq_of_bernsteinExcess_eq`, `quadratic_root_modulus_measure_unique` | [General uniqueness](../Laguerre/RootRepresentation.lean), [degree-two existence and consequences](../Laguerre/RootRepQuadraticAnalysis.lean), and general consequences from a supplied measure; arbitrary-degree existence, absolute continuity, normalization, and strict derivative signs are proved in [RootModulusMain](../Laguerre/RootModulusMain.lean) |
-| Corollary 1.4: exponential Padé table | `padeTable_uniform_from_matveev_inner_socle_and_simultaneous` | [Both actual normalized polynomials inherit the three remaining inputs](../Laguerre/MainProvedJets.lean); [unconditional arithmetic in the corresponding cubic regions](../Laguerre/CubicArithmetic.lean) |
+| Corollary 1.4: exponential Padé table | `padeTable_uniform_from_prime_and_integral` | [Both actual normalized polynomials inherit the two remaining logarithmic inputs](../Laguerre/IntegralLogarithmConsequences.lean); the older classification-based interface is retained in [MainProvedJets](../Laguerre/MainProvedJets.lean) |
 | Corollary 1.4 in every fixed polynomial region | `padeTable_polynomial_parameter_arithmetic` | [Unconditional for `b+1≤a^A` in the numerator and `a+1≤b^A` in the denominator](../Laguerre/PolynomialParameterArithmetic.lean), with one threshold for each fixed `A` |
 | Proposition 3.21: uniform irreducibility | `uniform_irreducible_of_matveev` | [Matveev is the sole remaining input](../Laguerre/UniformIrreducibility.lean); all family-specific analytic and arithmetic estimates are proved |
 | Small-parameter irreducibility | `exists_small_parameter_irreducible` | [Complete proof](../Laguerre/UniformIrreducibility.lean), using the proved general root gap and shrinking prime intervals |

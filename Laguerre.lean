@@ -33,6 +33,8 @@ import Laguerre.BoundaryCayleyJacobian
 import Laguerre.BoundaryCircleMeasure
 import Laguerre.BoundaryDensitySupport
 import Laguerre.BoundedCoordinates
+import Laguerre.BoundedPrimeIrreducibility
+import Laguerre.BoundedPrimeLogarithms
 import Laguerre.BoundedRankSimultaneousLogarithms
 import Laguerre.CoprimeInertiaPackets
 import Laguerre.CoprimeNodeModulus
@@ -59,6 +61,7 @@ import Laguerre.EnergyTaylor
 import Laguerre.ExceptionalPairs
 import Laguerre.ExceptionalPairsSearch
 import Laguerre.ExceptionalTraces
+import Laguerre.FactorDegreeDenominator
 import Laguerre.FactorInitialNodePowers
 import Laguerre.FactorOccupation
 import Laguerre.FactorPacketEnergy
@@ -158,8 +161,10 @@ import Laguerre.InertiaBlocks
 import Laguerre.InertiaBridges
 import Laguerre.InertiaField
 import Laguerre.InertiaOrbit
+import Laguerre.IntegralLogarithmConsequences
 import Laguerre.IntegralPolynomialJetBounds
 import Laguerre.IntegralPolynomialJets
+import Laguerre.IntegralSimultaneousLogarithms
 import Laguerre.IntegralTraces
 import Laguerre.Interpolation
 import Laguerre.Irreducibility
@@ -189,6 +194,7 @@ import Laguerre.NearbyAlternatingWitness
 import Laguerre.NearbyBlockExclusion
 import Laguerre.NearbyBlockWitness
 import Laguerre.NearbyFullSpanRank
+import Laguerre.NearbyIntegralLogarithms
 import Laguerre.NearbyLogBasis
 import Laguerre.NearbyLogCoordinates
 import Laguerre.NearbyLogForms
@@ -241,6 +247,7 @@ import Laguerre.PrimeCountingDensity
 import Laguerre.PrimeIntervals
 import Laguerre.PrimeNorms
 import Laguerre.PrimePacketCycles
+import Laguerre.PrimeRankConstants
 import Laguerre.PrimeReciprocalInterval
 import Laguerre.PrimeSemiprimeQuarterWidths
 import Laguerre.PrimeSemiprimeWidths
@@ -321,6 +328,7 @@ import Laguerre.QuarterRootIrreducibility
 import Laguerre.QuarterRootParameterArithmetic
 import Laguerre.QuarterRootWidthBounds
 import Laguerre.QuarticOddNodes
+import Laguerre.RationalDensityEnergy
 import Laguerre.RationalLogGap
 import Laguerre.RealRoots
 import Laguerre.ReducibleExceptions

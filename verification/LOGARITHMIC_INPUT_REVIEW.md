@@ -1,6 +1,25 @@
 # Review of candidate logarithmic-form dependencies
 
-Reviewed on **2026-11-27**, updated on **2026-11-28**. The complete Baker–Wüstholz development described at the end of this review is now imported and checked on the project's pinned Lean version. The other candidate developments below are source and parameter reviews; they are not imported or represented as fully rebuilt here.
+Reviewed on **2026-11-27**, updated on **2026-11-29**. The complete Baker–Wüstholz development described at the end of this review is now imported and checked on the project's pinned Lean version. The other candidate developments below are source and parameter reviews; they are not imported or represented as fully rebuilt here.
+
+## Current refinement
+
+The strongest endpoint is now `uniform_from_prime_and_integral` in
+[IntegralLogarithmConsequences](../Laguerre/IntegralLogarithmConsequences.lean).
+It accepts `MatveevPrimeEstimate` and
+`IntegralNonsquareEightLogarithmEstimate K`. A bounded common determinant
+clears every actual nearby coefficient, with transfer `K↦K+1`; the generic
+rational-matrix transfer is also proved, with `K↦33K+33` for `K≥0`.
+Neither conversion proves the simultaneous analytic inequality itself.
+
+The complete Baker–Wüstholz theorem now supplies a rank-sensitive
+unconditional four-fiber estimate. Every sufficiently large reducible
+specialization must have a small-radical pair whose prime rank satisfies
+`log n<4096(r+2)log(r+2)`. This excludes bounded ranks and certain growing
+ranks while leaving the full varying-rank problem open. The
+[refinement proof note](ARITHMETIC_REFINEMENTS_2026-11-29.md) records the
+constants and exact quantifier order. The source reviews below retain the
+earlier interfaces where useful for comparison.
 
 ## The original interface and the dependence needed by the argument
 

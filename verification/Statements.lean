@@ -254,3 +254,69 @@ example : ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → 0 < s →
 #print axioms Laguerre.odd_degree_uniform_from_prime
 #print axioms Laguerre.padeTable_uniform_from_prime_and_nonsquare
 #print axioms Laguerre.exists_one_node_bad_residues
+
+-- The current unrestricted endpoint accepts integral coefficient matrices.
+-- Expanding UniformFrom checks the degree/parameter quantifiers separately.
+example (hPrime : MatveevPrimeEstimate) {K : ℝ}
+    (hSL : IntegralNonsquareEightLogarithmEstimate K) :
+    ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → 0 < s →
+      Irreducible (H n (s : ℚ)) ∧ ContainsAlternating (H n (s : ℚ)) :=
+  uniform_from_prime_and_integral hPrime hSL
+
+example (hPrime : MatveevPrimeEstimate) {K : ℝ}
+    (hSL : IntegralNonsquareEightLogarithmEstimate K) :
+    ∃ N : ℕ,
+      (∀ a b : ℕ, N ≤ a → Irreducible (padeNumerator a b) ∧
+        ContainsAlternating (padeNumerator a b)) ∧
+      (∀ a b : ℕ, N ≤ b → Irreducible (padeDenominator a b) ∧
+        ContainsAlternating (padeDenominator a b)) :=
+  padeTable_uniform_from_prime_and_integral hPrime hSL
+
+-- The prime-rank restriction has one absolute threshold and no analytic input.
+example : ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → 0 < s →
+    ¬Irreducible (H n (s : ℚ)) →
+    ∃ i j : ℕ, i < j ∧ j ≤ 3 ∧
+      UniqueFactorizationMonoid.radical ((s+i)*(s+j)) < n^6 ∧
+      (let r := ((s+i)*(s+j)).primeFactors.card
+       Real.log n < 4096*((r : ℝ)+2)*Real.log ((r : ℝ)+2)) :=
+  exists_reducible_four_fiber_growing_rank
+
+-- The factor is an actual proper monic divisor; subtraction is in ℝ.
+example {n s a b : ℕ} (hn : 2 ≤ n) (hs : 0 < s)
+    (hu : 10000 ≤ Real.log (n : ℝ))
+    (hbig : (n : ℝ)^(5/2 : ℝ) ≤ s)
+    {f : ℚ[X]} (hf : f.Monic) (hdiv : f ∣ H n (s : ℚ))
+    (hd : 0 < f.natDegree) (hdn : f.natDegree < n)
+    (hb : 2 ≤ b) (hab : a.Coprime b)
+    (hdensity : (f.natDegree : ℝ)/n = (a : ℝ)/b) :
+    (n : ℝ) < 1200*(a : ℝ)*((b : ℝ)-(a : ℝ))*
+      (Real.log ((s : ℝ)+n)/Real.log n)^2 :=
+  factor_rational_density_bound hn hs hu hbig hf hdiv hd hdn hb hab hdensity
+
+example {n s : ℕ} (hn : 2 ≤ n) (hs : 0 < s)
+    (hu : 10000 ≤ Real.log (n : ℝ))
+    (hbig : (n : ℝ)^(5/2 : ℝ) ≤ s)
+    {f : ℚ[X]} (hf : f.Monic) (hdiv : f ∣ H n (s : ℚ))
+    (hd : 0 < f.natDegree) (hdn : f.natDegree < n) :
+    (f.natDegree.gcd n : ℝ)^2 < 300*(n : ℝ)*
+      (Real.log ((s : ℝ)+n)/Real.log n)^2 :=
+  factor_degree_gcd_bound hn hs hu hbig hf hdiv hd hdn
+
+example {n s : ℕ} (hn : 2 ≤ n) (hs : 0 < s)
+    (hu : 10000 ≤ Real.log (n : ℝ))
+    (hbig : (n : ℝ)^(5/2 : ℝ) ≤ s)
+    (hheight : 1200*(Real.log ((s : ℝ)+n)/Real.log n)^2 ≤ n)
+    {f : ℚ[X]} (hf : f.Monic) (hdiv : f ∣ H n (s : ℚ)) :
+    2*f.natDegree ≠ n :=
+  no_half_degree_factor_of_height hn hs hu hbig hheight hf hdiv
+
+#check Laguerre.exists_nonsquareEight_iff_integral
+#check Laguerre.WeightedNearbyPowerData.exists_simultaneousData_common_denominator
+#print axioms Laguerre.uniform_from_prime_and_integral
+#print axioms Laguerre.padeTable_uniform_from_prime_and_integral
+#print axioms Laguerre.exists_reducible_four_fiber_growing_rank
+#print axioms Laguerre.factor_rational_density_bound
+#print axioms Laguerre.factor_degree_gcd_bound
+#print axioms Laguerre.no_half_degree_factor_of_height
+#print axioms Laguerre.exists_nonsquareEight_iff_integral
+#print axioms Laguerre.weightedNearbyPowerEstimate_of_integral

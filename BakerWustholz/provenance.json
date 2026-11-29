@@ -1311,7 +1311,7 @@
   "build_options": {
     "vendor_library": [
       "-j1",
-      "-M3600"
+      "-M4800"
     ],
     "vendor_lean_D_options": [],
     "pinned_mathlib_source_build_options": [
@@ -1459,5 +1459,17 @@
         "lines": 1
       }
     ]
+  },
+  "ci_resource_adjustment_2026_11_29": {
+    "previous_commit": "bdc09be7eb99dc7a5693a280332a7c1dcc1dd1a8",
+    "failed_workflow_run": 46154825004,
+    "failed_module": "BakerWustholz.BWPublic010",
+    "observed_failure": "Lean memory_exception at interpreter with -M3600; exit code 134",
+    "new_vendor_library_options": [
+      "-j1",
+      "-M4800"
+    ],
+    "proof_source_changes": false,
+    "trust_options_changed": false
   }
 }

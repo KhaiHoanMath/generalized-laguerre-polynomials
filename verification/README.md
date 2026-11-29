@@ -25,6 +25,22 @@ dependency order, builds the library entry point, checks the public theorem cont
 certificate. The [GitHub Actions workflow](../.github/workflows/verify.yml)
 runs the same command on pushes and pull requests.
 
+### Additions and resource correction on 2026-11-29
+
+The new [arithmetic refinement note](ARITHMETIC_REFINEMENTS_2026-11-29.md)
+records the unconditional growing-prime-rank obstruction, the exact reduced
+denominator and gcd bounds for actual factor degrees, and the conversion
+to integral simultaneous coefficient matrices. Their independent contracts
+are included in [Statements.lean](Statements.lean).
+
+The preceding [published CI run](https://github.com/KhaiHoanMath/generalized-laguerre-polynomials/actions/runs/46154825004)
+aborted in `BakerWustholz.BWPublic010` with Lean's memory-limit exception at
+the configured 3600 MB allowance. The vendor build remains sequential and
+now allows 4800 MB. This changes no theorem, proof source, or kernel trust
+setting. The historical build report below describes the previous local
+verification; it must not be read as a successful result for that failed CI
+run or as a fresh audit of the new modules.
+
 ### Baker–Wüstholz integration checked on 2026-11-28
 
 Every module of the compatible Baker–Wüstholz proof was compiled on the pins
@@ -57,8 +73,10 @@ A theorem may still be conditional on an explicit mathematical hypothesis.
 That hypothesis belongs to the theorem's type and is not an axiom dependency.
 For this reason, a successful axiom audit does not establish that Theorem 1.1
 has been proved unconditionally. The strongest current reduction is in
-[BakerWustholzConsequences.lean](../Laguerre/BakerWustholzConsequences.lean). Its two inputs are
-`MatveevPrimeEstimate` and `NonsquareEightIntegerLogarithmEstimate K`.
+[IntegralLogarithmConsequences.lean](../Laguerre/IntegralLogarithmConsequences.lean). Its two inputs are
+`MatveevPrimeEstimate` and `IntegralNonsquareEightLogarithmEstimate K`.
+The latter requires integer coefficient matrices at ranks 9–33; the actual
+nearby-node construction has one bounded denominator for all eight rows.
 The fixed-eight input is supplied by the proved Baker–Wüstholz theorem.
 Finite-group classification and Hermite odd-jet rank are not hypotheses.
 The complete analytic representation and all derivative signs in
@@ -89,7 +107,9 @@ below also records retained interfaces and intermediate theorems.
 
 ```lean
 import Laguerre
-#check Laguerre.uniform_from_prime_and_nonsquare
+#check Laguerre.uniform_from_prime_and_integral
+#check Laguerre.exists_reducible_four_fiber_growing_rank
+#check Laguerre.factor_degree_gcd_bound
 #check Laguerre.odd_degree_uniform_from_prime
 #check Laguerre.exists_arithmetic_counterexample_windows
 #print axioms Laguerre.fixedEightRationalLogarithmEstimate_proved
@@ -97,7 +117,7 @@ import Laguerre
 #check Laguerre.exists_quarter_root_height_arithmetic
 #check Laguerre.padeTable_quarter_parameter_arithmetic
 #check Laguerre.root_modulus_theorem
-#print axioms Laguerre.uniform_from_prime_and_nonsquare
+#print axioms Laguerre.uniform_from_prime_and_integral
 #print axioms Laguerre.root_modulus_theorem
 ```
 
