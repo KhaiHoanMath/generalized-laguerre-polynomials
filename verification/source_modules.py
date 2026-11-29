@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""List the pinned Mathlib inputs or the complete local Lean build order.
+"""List the pinned dependency-cache inputs or the complete local Lean build order.
 
 Only Lean import headers are parsed. Text inside comments or later source
 strings cannot introduce a spurious build dependency.
@@ -13,6 +13,7 @@ ROOTS = (
     "Laguerre", "PrimeNumberTheoremAnd", "PrimeCycleJordan", "BakerWustholz",
     "RiemannGaussian",
 )
+TOOLCHAIN_ROOTS = ("Init", "Lean", "Std", "Lake")
 REPO = Path(__file__).resolve().parent.parent
 
 
@@ -113,7 +114,7 @@ def check_audit_coverage(sources, headers, audit_imports):
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument(
-        "mode", choices=("mathlib-imports", "module-order"), default="module-order",
+        "mode", choices=("cache-imports", "module-order"), default="module-order",
         nargs="?",
     )
     args = parser.parse_args()
@@ -138,10 +139,18 @@ def main():
     expected = {name for name in sources if name.startswith("Laguerre.")}
     if umbrella != expected:
         raise SystemExit("Laguerre.lean must import every project source module")
-    if args.mode == "mathlib-imports":
+    if args.mode == "cache-imports":
+        # Direct dependency imports need not lie in a selected Mathlib module's
+        # closure: the vendored PNT proof also imports Batteries.Tactic.Lemma.
+        extra_paths = [REPO / (root + ".lean") for root in ROOTS]
+        extra_paths += [REPO / "verification" / name
+                        for name in ("Audit.lean", "Statements.lean")]
+        cache_headers = list(headers.values()) + [
+            imports(path) for path in extra_paths if path.is_file()
+        ]
         result = sorted({
-            name for dependencies in headers.values() for name in dependencies
-            if name == "Mathlib" or name.startswith("Mathlib.")
+            name for dependencies in cache_headers for name in dependencies
+            if name.partition(".")[0] not in ROOTS + TOOLCHAIN_ROOTS
         })
     else:
         result = TopologicalSorter(graph).static_order()

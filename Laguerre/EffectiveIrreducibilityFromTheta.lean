@@ -44,8 +44,8 @@ theorem uniform_irreducible_explicit_of_theta {T n s : ℕ}
     Slab.exponential_prime_logarithm_estimate_nat hθ (le_max_left _ _) (le_max_right _ _)
     hn hs
 
-/-- A literal all-parameter irreducibility cutoff for the proposed
-`T=2,000,000` theta certificate. The analytic premise is not hidden. -/
+/-- A literal all-parameter irreducibility cutoff at `T = 2,000,000`, with
+the numerical theta estimate retained as an explicit input to this component theorem. -/
 theorem uniform_irreducible_explicit_of_theta_2000000 {n s : ℕ}
     (hθ : ThetaLogSquareBound 2000000)
     (hn : max (max 2 ((11+nearbyHeightConstant Slab.scalarNaturalCoefficient 4 192)^16))

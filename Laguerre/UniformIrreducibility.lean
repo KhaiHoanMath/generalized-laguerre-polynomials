@@ -14,9 +14,9 @@ specializations. In the large-parameter range even the former is unnecessary.
 
 The complete small-parameter theorem now supplies the general root gap,
 the quantitative prime number theorem, and the prime-square obstruction
-internally. Uniform irreducibility for all positive integral parameters
-therefore requires only the explicitly stated prime specialization of
-Matveev's estimate. Earlier interfaces are retained for compatibility.
+internally. The conditional all-parameter interface in this module takes
+the prime specialization of Matveev's estimate as its hypothesis.
+`Laguerre.TheoremOneOne` supplies the unconditional effective endpoint.
 -/
 
 namespace Laguerre
@@ -74,10 +74,9 @@ theorem log_degree_of_exp_threshold {n : ℕ} (hn : 3^10000 ≤ n) :
   norm_num at h
   linarith
 
-/-- Uniform irreducibility throughout the entire range `s ≥ n^(5/2)`.
-Matveev's prime-logarithm estimate is the only mathematical hypothesis
-not proved by this development. No family-specific factor or energy
-estimate remains as an argument. -/
+/-- Uniform irreducibility throughout `s ≥ n^(5/2)`, conditional on the
+stated prime-logarithm Matveev estimate. The factor and energy estimates
+are supplied internally. -/
 theorem large_parameter_irreducible_of_matveev (hMat : MatveevPrimeEstimate) :
     ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → 0 < s →
       (n:ℝ)^(5/2:ℝ) ≤ s → Irreducible (H n (s:ℚ)) := by
@@ -138,8 +137,8 @@ theorem exists_small_parameter_irreducible :
   exact ⟨N, fun n s hn hs hsize =>
     hsmall n s hn hs hsize (fun z hz => quarter_root_gap_nat n s hs hz)⟩
 
-/-- Uniform irreducibility for all positive integral parameters. The prime
-specialization of Matveev is the sole remaining mathematical input; the
+/-- Uniform irreducibility for all positive integral parameters, conditional
+on the prime specialization of Matveev; the
 general root gap and all family-specific arithmetic estimates are proved. -/
 theorem uniform_irreducible_of_matveev (hMat : MatveevPrimeEstimate) :
     ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → 0 < s → Irreducible (H n (s:ℚ)) := by

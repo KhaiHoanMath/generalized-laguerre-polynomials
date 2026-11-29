@@ -903,56 +903,7 @@ section
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
-/-! Guidance from the project lead (the requester):
 
-LEAD NOTES (Baker–Wüstholz drive). Route design: BW = Baker–Wüstholz, Crelle 442 (1993); section and lemma numbers are BW's. Shared definitions are in Submission.Work.BW.Defs (namespace Work.BW).
-Sibling nodes are dispatched in parallel, each as module Submission.Work.BW.<name> with its statement already in place: liouville_logForm, lehmer_bound, minkowski_basis, kummer_indep, logHeight_intermediate, discriminant_bound, siegel_numberField, small_relation, kummer_reduction, aux_poly, analytic_core, bw_independent, logindep_reduction. multiplicity_prop and group_reduction come later.
-If your proof needs a sibling's result, IMPORT its module and use its statement. Do NOT reprove it, and do not restate it under another name. Its sorry disappears when it lands.
-The constants are tight (see the notes below): do not weaken any numeric constant in your statement. If you believe the statement is false, give a concrete counterexample.
-
-# small_relation — Waldschmidt 1980 (Acta Arith. 37), 4.1, via BW §6; 3–6k lines, medium-high risk
-
-**Claim.** Let `ℓ₁..ℓ_m` be logarithms of the `φαᵢ`. Suppose they are ℚ-dependent but every
-`m-1` of them are independent, so the relation lattice has rank 1. Then there is an integer
-relation with all `yᵢ ≠ 0` and `max|yᵢ| ≤ (9md³)^m ∏ h'(αᵢ)`.
-
-This file formalises the reduction of the claim to the *structural* input
-`Work.BW.relation_lattice_basis` (imported below), which is the geometric-of-numbers /
-S-unit-lattice part of Waldschmidt's proof (Minkowski's second theorem applied to the body
-`∑ |yᵢ| d h'(αᵢ) ≤ T`, together with the Lehmer lower bound for non-torsion elements).
-
-## State of this file
-
-This file is **sorry-free**.  It proves `small_relation` from the single covolume/regulator input
-`Work.BW.relation_lattice_aligned_basis` (and the Lehmer bound `Work.BW.lehmer_bound`).
-
-Proved here (no `sorry`):
-
-* `muRel_of_theta_eq_zero` -- `theta y = 0` forces the product to be a root of unity;
-* `gap` -- the *gap*: every `y` with non-torsion product has `sum |y_i| d h'_i > 1/(60 d log 6d)`
-  (from the sibling `lehmer_bound` with subadditivity of heights and `|l_i|/d <= h'_i`);
-* `exists_relation` -- `Q`-dependence of the `l_i` gives a nonzero *integer* relation;
-* `coords_ne_zero_of_relation` -- such a relation has all coordinates nonzero (`hmin`);
-* `rel_proportional` -- any two relations are proportional, so the relation lattice has rank 1;
-* `theta_mem_two_pi_I_rat` -- for `y` in the torsion-relation lattice, `theta y = (n/q) 2 pi i`;
-* `small_relation_one` -- the case `m = 1`;
-* linearity of `theta`, the coordinate bound `|y_i| <= sum_j |y_j| d h'_j`, and the triangle
-  inequality for the weighted `l^1` length;
-* the main theorem, for `m = 0` (vacuous), `m = 1`, and for `m >= 2` both rank one (`e 1 = 0`,
-  where `Gamma = Z . e 0` and `theta (e 0) = 0`) and rank two (`e 1 <> 0`, where the anti-aligned
-  combination `e 0 + e 1` is a nonzero relation of weighted length `<= F (e 0) + F (e 1) <= T`).
-
-## The single input
-
-All the difficulty sits in the covolume/regulator statement
-`Work.BW.relation_lattice_aligned_basis`: the `S`-unit transference between the relation lattice
-`Gamma` and the log image (see `Submission/Work/BW/relation_covolume.lean` and
-`Work.BW.transference_covolume`).  Writing `theta (e j) = c_j lambda_0` for a `Z`-basis of
-`Gamma`, separate bounds `F (e j) <= B` give only `F y* <= max |c| * B <= B^2` -- the *quadratic*
-bound of `Work.BW.rank_two_relation`.  The linear bound needs the basis *adapted to* `ker theta`
-(`theta (e 0) + theta (e 1) = 0`), and the existence of such a basis with
-`F (e 0) + F (e 1) <= T` is exactly the covolume bound.
--/
 
 namespace Work.BW
 
@@ -1864,35 +1815,7 @@ section
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
-/-! Guidance from the project lead (the requester):
 
-LEAD NOTES (Baker–Wüstholz drive). Route design: BW = Baker–Wüstholz, Crelle 442 (1993); section and lemma numbers are BW's. Shared definitions are in Submission.Work.BW.Defs (namespace Work.BW).
-Sibling nodes are dispatched in parallel, each as module Submission.Work.BW.<name> with its statement already in place: liouville_logForm, lehmer_bound, minkowski_basis, kummer_indep, logHeight_intermediate, discriminant_bound, siegel_numberField, small_relation, kummer_reduction, aux_poly, analytic_core, bw_independent, logindep_reduction. multiplicity_prop and group_reduction come later.
-If your proof needs a sibling's result, IMPORT its module and use its statement. Do NOT reprove it, and do not restate it under another name. Its sorry disappears when it lands.
-The constants are tight (see the notes below): do not weaken any numeric constant in your statement. If you believe the statement is false, give a concrete counterexample.
-
-# logindep_reduction — BW §6 (p. 26–27); 2–3k lines, medium risk
-
-**Claim.** If the principal logs are ℚ-dependent, then `BWHolds φ α` follows from `BWHolds`
-for fewer logs.
-
-**Steps.**
-1. **Fallback.** As in `bw_independent` step 2, reduce to primitive `b₀` with `H ≥ X(n,d)`,
-   using `liouville_logForm`.
-2. **Small relation.** Take a minimal dependent subset `{1..m}` (after reindexing), and order
-   it so that `h'(α_m)` is maximal in it. `small_relation` gives `y` with all `yᵢ ≠ 0`,
-   `∑yᵢℓᵢ = 0`, and `Y = max|yᵢ| ≤ (9md³)^m∏h'`.
-   * The case `α_i = 1` (`ℓᵢ = 0`) is included, with `m = 1`.
-3. **Eliminate `α_m`.** Set `b⁽ᵐ⁾ = y_m b₀ - b₀ₘ y`. Then `lam(b⁽ᵐ⁾) = y_m Λ₀ ≠ 0`, and the
-   `m`-th coordinate vanishes, so this is a form in `n-1` logs.
-4. **Apply `IH` at `n-1`** with `B' = max(2, 2YB)`.
-5. **Arithmetic (BW p. 27).**
-   * `max(log B', 1/d)/h'(α_m) ≤ d(H + 3m log(9md))`. This uses `h'(α_m) ≥ 1/d`,
-     `log x/x ≤ 1/e`, and `H ≥ log(9md)`.
-   * `log|y_m| ≤ 3md^m H∏h'`.
-   * `(3m+1)dC(n-1,d) + 3md^m ≤ C(n,d)`. This holds with large room, because
-     `C(n,d)/C(n-1,d) ≥ 32(n+1)nd`.
--/
 
 namespace Work.BW
 

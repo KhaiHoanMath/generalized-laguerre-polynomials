@@ -18,8 +18,8 @@ internally. The universal rational Matveev estimate and three residual group
 estimates remain explicit mathematical hypotheses.
 
 Their thresholds are explicit expressions in common thresholds for the
-supplied estimates. The unconditional existential arithmetic endpoint is
-`theorem_one_one` in `TheoremOneOne`: its import graph supplies both the
+supplied estimates. The unconditional effective arithmetic endpoint is
+`theorem_one_one_effective` in `TheoremOneOne`: its import graph supplies both the
 scalar and simultaneous logarithm estimates. The declarations in this
 file remain useful compatibility and intermediate assembly interfaces.
 -/

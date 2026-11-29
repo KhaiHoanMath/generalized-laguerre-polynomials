@@ -1482,5 +1482,23 @@
       "proof_source_hashes_match_recorded_manifest": true,
       "peak_memory_measured": false
     }
+  },
+  "comment_cleanup_2026_11_29": {
+    "base_commit": "bba399201df3ea2ff00b8b31fb326f735cd6362c",
+    "certificate": "comment_cleanup_2026-11-29.json",
+    "files": 20,
+    "module_comments_removed": 94,
+    "obsolete_comments_removed": 12,
+    "comments_revised": 37,
+    "source_bytes_removed": 995731,
+    "non_comment_bytes_identical": true,
+    "scope": "Remove repeated upstream task-dispatch comments and correct obsolete proof-status commentary. Preserve mathematical explanations, theorem docstrings, SOURCE markers, copyright notices and author attributions.",
+    "historical_records_preserved": [
+      "source_manifest.json",
+      "comment_sanitization.json",
+      "final_namespace_transforms",
+      "target433_verification"
+    ],
+    "verification_boundary": "The certificate records exact source correspondence with the verified base commit, not a new compiler run. Current compilation and axiom-audit results are reported by the normal repository gate."
   }
 }

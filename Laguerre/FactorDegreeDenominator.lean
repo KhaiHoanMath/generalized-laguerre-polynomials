@@ -101,8 +101,7 @@ theorem factor_degree_denominator_bound {n s a b : ℕ}
   nlinarith
 
 /-- Half-degree factors are impossible throughout the closed
-square-root quotient range. This excludes that factor shape even when
-the full irreducibility theorem is not yet available. -/
+square-root quotient range, directly from the factor-degree bound. -/
 theorem no_half_degree_factor_of_height {n s : ℕ}
     (hn : 2 ≤ n) (hs : 0 < s) (hu : 10000 ≤ Real.log (n : ℝ))
     (hbig : (n : ℝ)^(5/2 : ℝ) ≤ s)

@@ -3,16 +3,15 @@ import Laguerre.UniformIrreducibility
 import Laguerre.Effective
 
 /-!
-# Finite enumeration of all reducible positive integral pairs
+# Exact reducibility exceptions from a uniform threshold
 
-The fixed-degree factor search is executable. Given a uniform
-irreducibility threshold, its finitely many remaining rows enumerate
-exactly all reducible positive integral pairs. Matveev's prime-logarithm
-estimate supplies the threshold as an explicit mathematical premise.
-
-This proves the reducibility part of Corollary 1.2 under that premise.
-It does not enumerate the Galois exceptions, implement effective Runge
-theory, or compute the uniform threshold.
+The fixed-degree factor search is executable. Given a uniform irreducibility
+threshold, its finitely many remaining rows enumerate exactly all reducible
+positive integral pairs. This module provides the generic
+threshold-to-enumeration theorem and the historical Matveev interface.
+The unconditional computable cutoff and exact finite set are assembled in
+`TheoremOneOne`. Exceptional irreducible Galois images and effective arithmetic
+Runge bounds are outside this module.
 -/
 
 namespace Laguerre

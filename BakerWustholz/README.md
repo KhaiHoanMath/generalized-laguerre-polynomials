@@ -1,113 +1,91 @@
-# Baker–Wüstholz proof backport
+# Baker–Wüstholz proof
 
-This directory contains a Lean 4.33.1 backport of the Baker–Wüstholz
-proof submitted in `SkidanovAlex/leaneval-deepseek` at commit
-`896822d055dbaee35de1ca04cf46c2bf203000c9`. Its mathematical statement is the
-LeanEval benchmark from `leanprover/lean-eval` at commit
-`f03b744959aac50ab1dd8ee2d4dd4397df5d4e6f`.
+This directory contains a Lean 4.33.1 backport of the proof submitted in
+[`SkidanovAlex/leaneval-deepseek`](https://github.com/SkidanovAlex/leaneval-deepseek/tree/896822d055dbaee35de1ca04cf46c2bf203000c9)
+at commit `896822d055dbaee35de1ca04cf46c2bf203000c9`. The statement is the
+[LeanEval benchmark](https://github.com/leanprover/lean-eval/tree/f03b744959aac50ab1dd8ee2d4dd4397df5d4e6f)
+at commit `f03b744959aac50ab1dd8ee2d4dd4397df5d4e6f`.
+
+The Laguerre application uses the specialization to at most eight logarithms
+of positive rational numbers, with coefficient `2^128`. The varying-rank
+scalar and simultaneous estimates used elsewhere in the project have their
+own proofs; they are not consequences of this fixed-eight specialization.
 
 ## Entry points
 
-- `RationalEight.lean` specializes the unrestricted number-field theorem to a
-  real linear form in at most eight logarithms of positive rational numbers.
-  The explicit coefficient is `2^128`.
-- `BenchmarkFixture.lean` contains the exact benchmark definitions of the
-  constant and modified height. `BenchmarkStatement.lean` defines the full
-  expected proposition while importing only that fixture, without any candidate
-  proof module. `BenchmarkContract.lean` directly supplies the imported theorem
-  as a proof of this proposition, with exactly the original hypotheses.
-- `ClosureAudit.lean` checks every exported declaration in this directory,
-  including transitive dependencies, allowing only `propext`,
-  `Classical.choice`, and `Quot.sound`.
+| File | Content |
+| --- | --- |
+| [RationalEight.lean](RationalEight.lean) | The real rational specialization used by the Laguerre proof. |
+| [BenchmarkFixture.lean](BenchmarkFixture.lean) and [BenchmarkStatement.lean](BenchmarkStatement.lean) | The benchmark definitions and complete expected proposition, elaborated before importing the candidate proof. |
+| [BenchmarkContract.lean](BenchmarkContract.lean) | The universal number-field theorem with exactly the benchmark hypotheses; `exact_universal_contract` checks the independently defined proposition. |
+| [ClosureAudit.lean](ClosureAudit.lean) | The transitive axiom check for the exported Baker–Wüstholz declarations. The repository audit additionally checks private declarations by source module. |
 
-The fixed-eight corollary does not establish the arbitrary-rank Matveev
-estimate or a simultaneous logarithmic-form estimate.
-
-## Source organization
+## Sources and compatibility
 
 The 991 candidate files and one benchmark fixture are combined in dependency
-order into 24 module-mode checkpoints. `SOURCE` markers retain the original
-module boundaries. Private helper names are made unique during amalgamation.
-Two private definitions needed across checkpoint boundaries are exported.
-The final module paths are rooted at `BakerWustholz`.
+order into 24 module checkpoints. `SOURCE` markers preserve the original
+module boundaries. Private helper names are made unique during amalgamation;
+two definitions needed across checkpoint boundaries are exported.
+[source_manifest.json](source_manifest.json) records the original upstream
+modules and their hashes.
 
-The pinned Mathlib version predates several API changes. The backport records
-all identifier substitutions and explicit proof adjustments in
-`provenance.json`. `SymmetricEval.lean` contains the later Mathlib symmetric
-polynomial evaluation API and its small prerequisites. `Compat004.lean` adds
-Hasse-derivative/map compatibility and the finite-place extension formula.
-`Compat007.lean` proves evaluation of a finite sum of derivations.
-`Compat014.lean` proves the later Krull-dimension/nontriviality equivalences
-and a finite-span height bound from the pinned APIs. These are
-proofs from the mathematical definitions, without additional axioms.
+The project pins Mathlib commit
+`0df444a360eaa60ab8c11dca51a86af692955474`. The exact API changes, source
+hashes, and earlier compilation records are in
+[provenance.json](provenance.json). The compatibility modules provide:
 
-## Build settings
+- `SymmetricEval`: symmetric-polynomial evaluation and its prerequisites.
+- `Compat004`: Hasse-derivative compatibility and the finite-place extension formula.
+- `Compat007`: evaluation of a finite sum of derivations.
+- `Compat014`: Krull-dimension and nontriviality equivalences, and a finite-span height bound.
 
-The vendor library is checked with the project's existing Lean 4.33.1 and
-Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`. It requires no
-extra `-D` elaboration options. A bounded sequential build uses the
-library-specific Lake setting `moreLeanArgs = ["-j1", "-M4800"]`.
-The dependency-order build script prevents several large modules from
-compiling concurrently. Individual source checks used one or two threads;
-their exact thread counts and peak memory are recorded in `provenance.json`.
-The one-thread library setting leaves additional memory headroom in CI.
+An internal ring-equivalence helper requires `Module.Free ℤ` instances,
+supplied in its applications to rings of integers. A finite product of
+integral denominators replaces the later `natDenominator` API. Neither
+adaptation adds a hypothesis to the universal benchmark theorem.
 
-The 2026-11-28 build of commit `bdc09be` reached Lean's former 3600 MB
-limit in `BWPublic010` and aborted with a memory exception. The 4800 MB
-allowance corrects that resource limit while retaining the sequential build,
-the pinned proof sources, and full kernel checking. The failed run is
-[recorded in GitHub Actions](https://github.com/KhaiHoanMath/generalized-laguerre-polynomials/actions/runs/46154825004).
+## Verification
 
-A fresh local rebuild on 2026-11-29 passed `BWPublic010` with these
-settings in 1042 seconds, then completed the full proof closure,
-`RationalEight`, and the independent `BenchmarkContract`. All 37
-published Lean source hashes still agree with the recorded source
-manifest. The new resource record in `provenance.json` supplements the
-historical build measurements; it does not replace them or claim a
-measured peak memory value for the new run.
+Run the complete repository gate from the repository root:
 
-If a missing Mathlib cache module is built from source manually, its
-package defaults are `-DautoImplicit=false -DmaxSynthPendingDepth=3`.
-These are Mathlib's own settings, already applied by its normal Lake build;
-they are not added assumptions or project-wide proof options.
-No kernel checking or trust-level setting is weakened.
+```sh
+bash verification/check.sh --fetch-cache
+```
 
-The older absolute-norm API requires `Module.Free ℤ` instances in one
-internal ring-equivalence helper. Its actual applications are rings of
-integers. The independently checked universal endpoint has exactly the
-benchmark hypotheses. The unavailable `natDenominator` API is replaced by
-a direct finite product of chosen integral denominators, with the same
-common-denominator conclusion.
+The gate validates all local modules through Lake and rebuilds stale modules,
+checks the public theorem contracts, and permits only `propext`,
+`Classical.choice`, and `Quot.sound` as transitive axioms. The independent contract is
+`BWBenchmarkContract.exact_universal_contract`.
 
-## Verification status
+Large modules are built sequentially. The library settings in
+[lakefile.toml](../lakefile.toml) are `moreLeanArgs = ["-j1", "-M4800"]`.
+These control resources without weakening kernel checking. The
+[verification guide](../verification/README.md) explains the complete gate
+and the distinction between source checks and mathematical coverage.
 
-The original Lean 4.35 proof closure, independent benchmark contract,
-universal theorem, and rational corollary have been checked. Their transitive
-axiom sets contain only the three standard Lean foundations. That audit
-checked 4,872 exported declarations from 30 modules.
+## Comment cleanup and historical records
 
-The Lean 4.33.1 mathematical proof closure passed an independent full build
-and exact benchmark contract. The final audit checked 4,890 exported declarations from
-35 imported modules, with only the same three standard foundations. Every checked
-source hash and compiler result is recorded in `provenance.json`. The expected
-universal proposition is elaborated separately before importing the candidate
-proof, and its exact contract is `BWBenchmarkContract.exact_universal_contract`.
+[comment_sanitization.json](comment_sanitization.json) records the original
+publication cleanup of runtime metadata and trailing whitespace.
+[comment_cleanup_2026-11-29.json](comment_cleanup_2026-11-29.json) records the
+later cleanup of 20 files: 94 repeated task-dispatch module comments and
+12 obsolete status comments were removed, and 37 comments were revised,
+based on commit `bba399201df3ea2ff00b8b31fb326f735cd6362c`.
+The cleanup removes 995,731 bytes while preserving every byte outside
+comments. Mathematical explanations and theorem docstrings are retained,
+with obsolete claims about admitted proofs and blocked dependencies corrected.
+`SOURCE` markers, copyright notices, and author attributions are unchanged.
 
-Before publication, upstream workspace addresses, local execution paths, and
-command metadata were removed only from comments. Pre-existing trailing
-whitespace was trimmed: 15 comment lines and one space after an equality sign
-in `BWPublic009.lean`. One surplus blank EOF line was removed from each of
-`BWPublic007A.lean` and `BWPublic007B.lean`.
-The complete certificate in `comment_sanitization.json`
-records the kernel-checked and published source hashes. Every proof token and
-line indentation is identical; all other non-comment bytes are unchanged.
-Fresh CI builds the published files.
+The later certificate contains the before/after source hashes, the hash of
+the unchanged non-comment source, and the exact edited-comment spans and
+hashes. It records a source comparison; compiler and axiom-audit results
+come from the repository verification gate. Earlier manifests and
+compilation records remain historical snapshots, with the later
+normalization identified separately in `provenance.json`.
 
-## License and attribution
+## License
 
-The proof source and Mathlib adaptations are released under Apache 2.0.
-The upstream license and notices are preserved as `LICENSE` and `NOTICE`.
-Original copyright and author comments remain in the source fragments.
-The notices in `NOTICE` cover the upstream repository; this directory includes
-only its Baker–Wüstholz proof closure and the explicitly identified Mathlib
-compatibility sources.
+The proof and identified Mathlib adaptations use the Apache 2.0 license.
+The upstream [LICENSE](LICENSE) and [NOTICE](NOTICE) are retained. This
+directory contains the Baker–Wüstholz proof closure and the compatibility
+sources identified in the provenance record.

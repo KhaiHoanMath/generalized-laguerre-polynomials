@@ -3,16 +3,15 @@ import Laguerre.NearbyIntegralLogarithms
 import Laguerre.PositiveDiscriminant
 
 /-!
-# Uniform arithmetic from the remaining integral-matrix input
+# Conditional uniform arithmetic from integral logarithm matrices
 
 The proved Baker–Wüstholz theorem supplies every fixed-eight single-form
-estimate. The two hypotheses below are the remaining varying-rank prime
+estimate. The two hypotheses below are the varying-rank prime
 estimate and the eight-form estimate with integer coefficients at ranks
 nine through thirty-three. The common-denominator construction transfers
 the latter to the actual nearby-node forms.
 
-These are conditional endpoints: neither remaining logarithmic estimate
-is asserted by this module.
+The unconditional effective endpoint is in `Laguerre.TheoremOneOne`.
 -/
 
 noncomputable section
@@ -32,7 +31,7 @@ theorem uniform_from_prime_and_integral
     (weightedNearbyPowerEstimate_of_integral (le_max_left 0 K)
       (hSL.mono (le_max_right 0 K)))
 
-/-- Both normalized Padé polynomials inherit the same two remaining
+/-- Both normalized Padé polynomials inherit the same two explicit
 inputs, with their existing numerator and denominator parameter shifts. -/
 theorem padeTable_uniform_from_prime_and_integral
     (hPrime : MatveevPrimeEstimate) {K : ℝ}
@@ -60,8 +59,8 @@ theorem uniform_symmetric_from_prime_and_integral
   obtain ⟨hi, ha⟩ := hN n s hn hs
   exact ⟨hi, galois_image_eq_top_of_mod_four hs hmod ha⟩
 
-/-- In degree three modulo four, only the varying-rank prime estimate
-remains: the proved odd-degree argument supplies alternating containment. -/
+/-- In degree three modulo four, this interface uses only the varying-rank
+prime estimate: the proved odd-degree argument supplies alternating containment. -/
 theorem uniform_symmetric_three_mod_four_from_prime
     (hPrime : MatveevPrimeEstimate) :
     ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → 0 < s → n % 4 = 3 →

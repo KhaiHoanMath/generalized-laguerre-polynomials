@@ -26,8 +26,8 @@ theorem exists_containsAlternating_of_irreducible :
     Multiform.Explicit.weakEightCoefficient_pos
     Multiform.Explicit.weak_integral_eight_explicit
 
-/-- The complete uniform arithmetic statement follows from the remaining
-varying-rank prime estimate. All simultaneous logarithm estimates used in
+/-- A conditional uniform arithmetic statement from the varying-rank
+prime estimate. All simultaneous logarithm estimates used in
 the Galois argument are supplied by proved theorems. -/
 theorem uniform_from_prime (hPrime : MatveevPrimeEstimate) :
     ∃ N : ℕ, UniformFrom N := by
@@ -56,8 +56,8 @@ theorem exists_arithmetic_of_log_ge_twice_degree :
     exact ((reducible_parameter_cap (by omega) hs hred).2).not_ge hheight
   exact ⟨hi,hN n s (by omega) hs hi⟩
 
-/-- A possible failure of Theorem 1.1 is now necessarily reducible. The
-imaginary two-block alternative is excluded unconditionally. -/
+/-- Beyond one absolute threshold, a hypothetical arithmetic counterexample
+must be reducible and lie in the displayed logarithmic window. -/
 theorem exists_arithmetic_counterexample_reducible_window :
     ∃ N : ℕ,∀ n s : ℕ,N≤n → 0<s →
       ¬(Irreducible (H n (s : ℚ)) ∧ ContainsAlternating (H n (s : ℚ))) →

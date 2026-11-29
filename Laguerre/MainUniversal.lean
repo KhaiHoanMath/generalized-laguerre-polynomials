@@ -2,25 +2,22 @@ import Laguerre.MainClassification
 import Laguerre.NearbyBlockExclusion
 
 /-!
-# The uniform theorem with one remaining family-specific construction
+# A conditional route through weighted nearby powers
 
-The actual nearby-node construction and its numerical contradiction reduce
-the last block exclusion to a universal weighted-powers estimate. Thus the
-strongest general assembly now has three universal mathematical inputs and
-one family-specific height bound. This is still a conditional theorem.
+This assembly takes the rational Matveev estimate, the finite primitive-group
+classification, the rank-eight weighted-powers estimate, and an imaginary
+quadratic block-height bound as explicit hypotheses. The nearby-node
+construction and the other block estimates are supplied internally.
 
-The universal inputs are rational Matveev, the finite primitive-group
-classification, and the rank-eight weighted-powers estimate. The only
-family-specific input is the imaginary quadratic block height. Its
-conjugation, algebraic-integrality, and Hermite-node constructions are
-proved separately; the quantitatively bounded integral jets remain open.
+The unconditional effective endpoint is in `Laguerre.TheoremOneOne`, using
+the proved scalar and simultaneous bounds and quantitative block estimates.
 -/
 
 namespace Laguerre
 open Polynomial
 
-/-- Theorem 1.1 reduced to three universal estimates and the remaining
-imaginary quadratic construction. The nearby-node arithmetic, primitive
+/-- A conditional assembly from three universal estimates and an
+imaginary quadratic height bound. The nearby-node arithmetic, primitive
 exceptional-action exclusions, and all other block cases are proved. -/
 theorem uniform_from_three_universal_estimates_and_imaginary_bound
     (hMat : MatveevRationalEstimate) (hBG : BurnessGuralnickClassification)

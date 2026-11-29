@@ -15,8 +15,8 @@ with necessarily growing support among primes below the degree.
 Every possible irreducible member without alternating containment has
 an actual imaginary quadratic block system and a nearby-node witness
 whose nine large logarithms are independent modulo its small logarithms.
-These are unconditional necessary conditions, not a proof that the two
-remaining obstruction classes are empty.
+These necessary conditions are intermediate results. The unconditional
+effective arithmetic theorem is assembled in `Laguerre.TheoremOneOne`.
 -/
 
 noncomputable section

@@ -3,17 +3,16 @@ import Laguerre.MainFiniteJets
 import Laguerre.PrimitiveClassificationAlmostSimple
 
 /-!
-# Uniform arithmetic after the finite Hermite jet rank is proved
+# A conditional assembly with proved Hermite interpolation
 
 The finite odd-jet surjectivity and the complete imaginary quadratic
-height construction are theorems. The remaining inputs in this assembly
+height construction are theorems. The explicit inputs in this assembly
 are the rational Matveev estimate, the simultaneous rational logarithm
 bound, and the restricted primitive classification for prime-order
 elements lying in a nonabelian simple socle.
 
-The conclusion has an existential degree threshold. This file does not
-assert that the three remaining universal inputs have been proved or
-that the threshold has been made numerically effective.
+The conclusion has an existential degree threshold under those hypotheses.
+The unconditional effective endpoint is in `Laguerre.TheoremOneOne`.
 -/
 
 namespace Laguerre
@@ -68,9 +67,8 @@ theorem alternating_from_matveev_inner_socle_and_simultaneous
       exact hheight.le.trans hcomparison
   exact hnear n s (by omega) hs (bounds.nearby_lower.trans hlow).le hup hf B
 
-/-- The strongest current uniform Theorem 1.1 interface has three
-explicit universal inputs. The finite Hermite interpolation assertion
-has been proved and is no longer a hypothesis. -/
+/-- This conditional uniform interface has three explicit universal inputs.
+Its finite Hermite interpolation assertion is proved. -/
 theorem uniform_from_matveev_inner_socle_and_simultaneous
     (hMat : MatveevRationalEstimate) (hClass : InnerSoclePrimitiveClassification)
     (hSL : SimultaneousRationalLogarithmLowerBound) :

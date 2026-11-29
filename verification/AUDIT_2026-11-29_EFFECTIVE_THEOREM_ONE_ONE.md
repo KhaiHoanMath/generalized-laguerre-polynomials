@@ -1,5 +1,13 @@
 # Theorem 1.1: complete effective proof — 2026-11-29
 
+This report records the source snapshot published as
+[`bba3992`](https://github.com/KhaiHoanMath/generalized-laguerre-polynomials/commit/bba399201df3ea2ff00b8b31fb326f735cd6362c).
+Its manifests and compiler measurements describe that revision. Later
+comment cleanup is recorded separately in the
+[normalization certificate](../BakerWustholz/comment_cleanup_2026-11-29.json);
+[GitHub Actions](https://github.com/KhaiHoanMath/generalized-laguerre-polynomials/actions/workflows/verify.yml)
+records verification of subsequent revisions.
+
 The full effective statement of Theorem 1.1 is proved at a specified
 computable absolute degree cutoff. The same natural number works for
 every positive integral parameter, with no additional analytic,
@@ -270,11 +278,11 @@ dependency, and build-option fingerprint checks.
 The preceding explicit-component snapshot is
 [commit ad04f91](https://github.com/KhaiHoanMath/generalized-laguerre-polynomials/commit/ad04f911a5c91c08526ebbb43c8e852bdc42edb6),
 whose [CI run](https://github.com/KhaiHoanMath/generalized-laguerre-polynomials/actions/runs/46232076135)
-succeeded. Its [historical audit](AUDIT_2026-11-29_EFFECTIVE_COMPONENTS.md)
+succeeded. Its [historical audit](https://github.com/KhaiHoanMath/generalized-laguerre-polynomials/blob/bba399201df3ea2ff00b8b31fb326f735cd6362c/verification/AUDIT_2026-11-29_EFFECTIVE_COMPONENTS.md)
 checked 19,148 declarations and 599 Lean files; the four then-open
 quantitative threshold packages are now supplied.
 
-The earlier [unconditional-existence audit](AUDIT_2026-11-29_THEOREM_ONE_ONE.md)
+The earlier [unconditional-existence audit](https://github.com/KhaiHoanMath/generalized-laguerre-polynomials/blob/bba399201df3ea2ff00b8b31fb326f735cd6362c/verification/AUDIT_2026-11-29_THEOREM_ONE_ONE.md)
 retains its separate 592-file snapshot. The older reports and manifests
 describe their own revisions. This continuation preserves the manuscript
 and every previously vendored Baker–Wüstholz, PNT, and Jordan proof source.

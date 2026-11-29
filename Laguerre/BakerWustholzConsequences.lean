@@ -12,9 +12,9 @@ explicit absolute coefficient `2^128`. The Galois conclusions below no longer
 take a logarithmic-form estimate as a hypothesis. Their irreducibility
 hypotheses are displayed where still needed.
 
-The final unrestricted arithmetic implication still has two mathematical
-inputs: the varying-rank prime estimate and the nonsquare eight-form estimate.
-Neither is asserted by Baker–Wüstholz or by this module.
+The conditional unrestricted-arithmetic interface takes the varying-rank
+prime estimate and the nonsquare eight-form estimate as inputs. The
+unconditional effective endpoint is in `Laguerre.TheoremOneOne`.
 -/
 
 noncomputable section
@@ -169,8 +169,8 @@ theorem exists_arithmetic_counterexample_windows :
     by_contra! hsmall
     exact hbad (hq n s (by omega) hs hsmall)
 
-/-- The unrestricted theorem with only the two genuinely remaining
-logarithmic obligations: arbitrary prime rank and nonsquare simultaneous rank. -/
+/-- A conditional unrestricted theorem from two logarithmic estimates:
+arbitrary prime rank and nonsquare simultaneous rank. -/
 theorem uniform_from_prime_and_nonsquare
     (hPrime : MatveevPrimeEstimate) {K : ℝ}
     (hSL : NonsquareEightIntegerLogarithmEstimate K) :
@@ -178,7 +178,7 @@ theorem uniform_from_prime_and_nonsquare
   uniform_from_prime_eight_and_nonsquare hPrime (by norm_num)
     fixedEightRationalLogarithmEstimate_proved hSL
 
-/-- In odd degree, only the varying-rank prime estimate remains. -/
+/-- In odd degree this interface takes only the varying-rank prime estimate. -/
 theorem odd_degree_uniform_from_prime
     (hPrime : MatveevPrimeEstimate) :
     ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → Odd n → 0 < s →

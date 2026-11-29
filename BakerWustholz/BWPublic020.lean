@@ -1580,51 +1580,7 @@ section
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
-/-! Guidance from the project lead (the requester):
 
-LEAD NOTES (Baker–Wüstholz drive). Route design: BW = Baker–Wüstholz, Crelle 442 (1993); section and lemma numbers are BW's. Shared definitions are in Submission.Work.BW.Defs (namespace Work.BW).
-Sibling nodes are dispatched in parallel, each as module Submission.Work.BW.<name> with its statement already in place: liouville_logForm, lehmer_bound, minkowski_basis, kummer_indep, logHeight_intermediate, discriminant_bound, siegel_numberField, small_relation, kummer_reduction, aux_poly, analytic_core, bw_independent, logindep_reduction. multiplicity_prop and group_reduction come later.
-If your proof needs a sibling's result, IMPORT its module and use its statement. Do NOT reprove it, and do not restate it under another name. Its sorry disappears when it lands.
-The constants are tight (see the notes below): do not weaken any numeric constant in your statement. If you believe the statement is false, give a concrete counterexample.
-
-# bw_independent — BW §5 + §11 assembly (p. 25–26, 36); 2–4k lines, medium risk
-
-**Claim.** `BWHolds φ α` when the principal logs are ℚ-independent, given `BWHolds` for fewer
-logs.
-
-**Steps.**
-1. **Primitive form.** Let `g = gcd(b)` and `b = g b₀`, so `log|Λ| ≥ log|Λ₀|`. Put
-   `H = hL b₀ d = h'(L)`; then `H ≤ max(log B, 1/d)`.
-2. **§5 fallback: `H < X(n,d)`.** Use `liouville_logForm` with `y = b₀`:
-   `log|Λ₀| ≥ -d(∑h' + log 2)·max|b₀|`.
-   * `n·max h' + log 2 ≤ d^{n-1}(n+d)∏h'`, since each `h' ≥ 1/d`.
-   * If `H ≤ 1`: `max|b₀| ≤ e ≤ e d H`, and `e·d^{n+1}(n+d) ≤ C(n,d)`.
-   * If `1 ≤ H < X`: `max|b₀| = e^H < C/(d^n(n+d)) ≤ H·C/(d^n(n+d))`.
-3. **Choose `k`.** Let `k` maximise `h'(α_k)`.
-   * If `b₀ k = 0`, drop `α_k` and use `IH` at `n-1`. This uses `C(n-1,d)·d ≤ C(n,d)` and
-     `h'(α_k) ≥ 1/d`.
-   * `n = 1` is handled by step 2 or directly by Liouville: `d(dh' + d log 2)` against
-     `C(1,d) h' /d`.
-4. **Kummer reduction.** Apply `kummer_reduction` with `c' = 60d log 6d` (`lehmer_bound`).
-   * Check `e ≤ c = c'^n n!`.
-   * Check `log c < nH`: this follows from `H ≥ X` and
-     `c'(n!)^{1/n}(n+d)d^n ≤ C(n,d)`.
-5. **Minimal rank.** Take the least `r` with `BH` (`Nat.find`).
-   * **`r = 1`** (BW p. 36): `qL = L₁`, `q ≤ 2^v dσ₁`, and Liouville on `α'₁` gives
-     `log|Λ| ≥ -3d²σ₁`. Then use `3d²κ(1) ≤ C(n,d)`.
-   * **`r ≥ 2`**: suppose the bound fails, so (8) `log|Λ₀| ≤ -κ'(r)∏σ·H`, since
-     `κ'(r)κ(r) ≤ C(n,d)`.
-     1. Derive (10) from `h ≤ (n+1)H max(2^v/c,1)`, using `v log2 ≤ log c·max(…)` and
-        `log c < nH`.
-     2. Choose `ι` (r-1 independent `∂*`).
-     3. Chain `aux_poly`, `analytic_core`, `group_reduction` to get `BH` at `ρ < r`. This
-        contradicts minimality.
-
-**Arithmetic checks, done by hand.**
-* `κ'(r)κ(r)/C(n,d) = (r/n)^{r+1}·log(2rd)/log(2nd) ≤ 1`, with equality at `r = n`.
-* `3d²κ(1) ≪ C`.
-* The Lehmer condition has at least 10⁸ room.
--/
 
 
 open Complex

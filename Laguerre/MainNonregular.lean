@@ -3,21 +3,20 @@ import Laguerre.PrimitiveClassificationNonregular
 import Laguerre.NearbyLoxtonReduction
 
 /-!
-# The uniform theorem after the nonregular and simultaneous-form reductions
+# A conditional assembly through nonregular primitive actions
 
 This assembly uses the proved regular-normal exclusion and the complete
 extraction of the nearby logarithmic forms. Its explicit inputs are:
 
 * the rational Matveev estimate;
-* the remaining universal primitive classification for actions without
+* the universal primitive classification for actions without
   a regular normal subgroup, at the fixed two-thirds threshold;
 * the rational simultaneous logarithmic lower bound;
 * the imaginary quadratic block height estimate.
 
-The conclusion gives an existential uniform degree threshold. The three
-universal statements and the imaginary height construction remain
-hypotheses; this file does not assert unconditional Theorem 1.1 or an
-explicit effective numerical threshold.
+The conclusion gives an existential uniform degree threshold under these
+hypotheses. The unconditional effective endpoint is in
+`Laguerre.TheoremOneOne`.
 -/
 
 namespace Laguerre
@@ -58,7 +57,7 @@ theorem alternating_from_matveev_nonregular_simultaneous_and_imaginary_bound
     · exact (imag n s (by omega) hs hf hlarge B htwo hreal).trans bounds.imaginary_upper
   exact hnear n s (by omega) hs (bounds.nearby_lower.trans hlow).le hup.le hf B
 
-/-- The strongest uniform assembly using the remaining nonregular
+/-- Uniform arithmetic using the nonregular
 classification, literal simultaneous logarithmic lower bound, Matveev,
 and the imaginary quadratic height construction. All assumptions are
 explicit and the degree threshold is existential. -/
@@ -77,8 +76,7 @@ theorem uniform_from_matveev_nonregular_simultaneous_and_imaginary_bound
 
 /-- A weaker imaginary input suffices after enlarging the proved
 nearby-node window: every imaginary quadratic block need only satisfy
-`log s ≤ n^7`. This is still an explicit hypothesis, rather than a claimed
-construction of the imaginary block estimate. -/
+`log s ≤ n^7`. That height bound is an explicit premise of this interface. -/
 theorem alternating_from_matveev_nonregular_simultaneous_and_imaginary_window
     (hMat : MatveevRationalEstimate) (hClass : NonregularPrimitiveClassification)
     (hSL : SimultaneousRationalLogarithmLowerBound) (Nimag : ℕ)

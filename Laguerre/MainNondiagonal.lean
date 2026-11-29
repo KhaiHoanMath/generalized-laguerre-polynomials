@@ -2,15 +2,15 @@ import Laguerre.MainNonregular
 import Laguerre.PrimitiveClassificationNondiagonal
 
 /-!
-# Uniform assembly after the diagonal classification reduction
+# A conditional assembly through nondiagonal primitive actions
 
 The primitive-group input is restricted further by the proved diagonal
 support obstruction, at the four-fifths fixed-point threshold. The
-remaining inputs are the rational Matveev estimate, the universal
+explicit inputs are the rational Matveev estimate, the universal
 nondiagonal primitive classification, the simultaneous rational logarithm
 lower bound, and the imaginary quadratic block window `log s ≤ n^7`.
-Every premise is explicit. The conclusion is an existential uniform
-threshold, not an unconditional or numerically effective Theorem 1.1.
+The conclusion has an existential uniform threshold under those hypotheses.
+The unconditional effective endpoint is in `Laguerre.TheoremOneOne`.
 -/
 
 namespace Laguerre
@@ -20,8 +20,7 @@ attribute [local instance] Polynomial.Gal.splits_ℚ_ℂ
 
 /-- A weaker imaginary input suffices after enlarging the proved
 nearby-node window: every imaginary quadratic block need only satisfy
-`log s ≤ n^7`. This is still an explicit hypothesis, rather than a claimed
-construction of the imaginary block estimate. -/
+`log s ≤ n^7`. That height bound is an explicit premise of this interface. -/
 theorem alternating_from_matveev_nondiagonal_simultaneous_and_imaginary_window
     (hMat : MatveevRationalEstimate) (hClass : NondiagonalPrimitiveClassification)
     (hSL : SimultaneousRationalLogarithmLowerBound) (Nimag : ℕ)

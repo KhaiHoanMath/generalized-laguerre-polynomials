@@ -1,0 +1,1479 @@
+{
+  "base_commit": "bba399201df3ea2ff00b8b31fb326f735cd6362c",
+  "scope": "Remove repeated upstream dispatch comments and correct obsolete proof-status commentary; all edits are confined to comments.",
+  "proof_source_compiled_in_this_step": false,
+  "original_source_manifests_and_historical_compile_records_changed": false,
+  "files": [
+    {
+      "source": "BakerWustholz/BWPublic000.lean",
+      "before_sha256": "6b14ec72acc2e2c366286fc621b6fa0a977094353f40d94a2a61fc9d6770c277",
+      "after_sha256": "bebc62f2378822487ca132e5d10d1c749740fd3c3b903546f0713a52df70c35b",
+      "non_comment_sha256": "39df36782976f29cf8df7397e5684188f706eae37a0cbe17617eeeefdbab399a",
+      "non_comment_bytes_identical": true,
+      "comment_edits": [
+        {
+          "start_line_before": 691,
+          "end_line_before": 715,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 2147,
+          "after_bytes": 0,
+          "before_sha256": "511d23dab9c97d1e05e485b66334b614c2c66603a7c7c3c7a420c0b2d4a33c60",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 6086,
+          "end_line_before": 6123,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 2775,
+          "after_bytes": 0,
+          "before_sha256": "042b3e97332a4e9c58b288d8cd341f59d179c854c901d2aa904088950ff3383f",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "source": "BakerWustholz/BWPublic004.lean",
+      "before_sha256": "9b834fe660c9dd90bd547b8b1db03051be09837e1b917e56ce6cf5e1cfe95a5c",
+      "after_sha256": "db57928ac925e4fd4f7ff562e407fa6f9321a64eb8d45e5134c4aae68fb94474",
+      "non_comment_sha256": "cde14341e585f93743e7d2c7e8ea8a16c0a15b4ac1a0be8d5210233b14540ba9",
+      "non_comment_bytes_identical": true,
+      "comment_edits": [
+        {
+          "start_line_before": 461,
+          "end_line_before": 480,
+          "kind": "revise_comment",
+          "before_bytes": 1233,
+          "after_bytes": 1223,
+          "before_sha256": "cf918937d500ea50b45a70df5caeac0c29c213d13dc57053b8f4434e2d5dec1a",
+          "after_sha256": "3612835bc217f6ddf3ebcc1a8e40f2d56ddc86b48dca692cf5b61d37eecfc426"
+        },
+        {
+          "start_line_before": 763,
+          "end_line_before": 803,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 3090,
+          "after_bytes": 0,
+          "before_sha256": "aaa4c159640b24f0d0a853888cc3474a8d038e67fcf273a24b9f8a4c6a9dd571",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 1130,
+          "end_line_before": 1169,
+          "kind": "revise_comment",
+          "before_bytes": 2471,
+          "after_bytes": 2064,
+          "before_sha256": "65c9e7661d724acc71452b9b638c5b3199d5cb2fc7f9571fef4d26d1fa69d8d8",
+          "after_sha256": "a1005f9a0d614d43ed83543abf596c2b48bc6627243692bb5ef674ee97a387c8"
+        },
+        {
+          "start_line_before": 1248,
+          "end_line_before": 1389,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 7721,
+          "after_bytes": 0,
+          "before_sha256": "80cc1db6695a5699fe91ae0f1b32ccf6f72ad6111b9f2f4d5168a0764b85a324",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 1475,
+          "end_line_before": 1495,
+          "kind": "revise_comment",
+          "before_bytes": 1464,
+          "after_bytes": 474,
+          "before_sha256": "86e84b5954681d7bfbf225be33fb2e500581f722fd444cbaefef9a3e828a51bb",
+          "after_sha256": "51fbca151f5a046d999c8ac12e90a4fc5fa220b65aad7bc8f09a90d5dce9a9fe"
+        },
+        {
+          "start_line_before": 3790,
+          "end_line_before": 3928,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 7723,
+          "after_bytes": 0,
+          "before_sha256": "be8d8da81d5a5d201c6c9a462913a75b6e9e6e92dcc4c25b71eec15934139702",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 5102,
+          "end_line_before": 5126,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 1885,
+          "after_bytes": 0,
+          "before_sha256": "50f0a382ed9661e2db1544397affc1462c40f248cd78662036dc78c6feaeb635",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "source": "BakerWustholz/BWPublic005.lean",
+      "before_sha256": "dfdad4258a04560439b43c93abfd023e7e7338f87b179f874e51c245a942b720",
+      "after_sha256": "e3a6104a6c9e5000ae6f4f16bd1dc5c1c0b3cbe632cb5b2d95374529231d379f",
+      "non_comment_sha256": "07114eef0a3951a8977f14b96624080006c3634d1f71692ee705a24411c8878f",
+      "non_comment_bytes_identical": true,
+      "comment_edits": [
+        {
+          "start_line_before": 2137,
+          "end_line_before": 2165,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 2378,
+          "after_bytes": 0,
+          "before_sha256": "d47dbb1078d3b67f5f4048cdd9943eaa0d5a99ead4ba3a39adc8b12aee09a3e2",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 2370,
+          "end_line_before": 2414,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 3645,
+          "after_bytes": 0,
+          "before_sha256": "88f343ee216fae2c0b28afc9fdfb0dd6189cf4db810346a41f83c18b3097222c",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 2419,
+          "end_line_before": 2458,
+          "kind": "revise_comment",
+          "before_bytes": 2445,
+          "after_bytes": 2307,
+          "before_sha256": "868b44d84d73ec276a385c723087a1d788fbaabfe329e20442f5b116bf5f2758",
+          "after_sha256": "b7bc9e5e55a8eb6a94692d5492e44fe6d412816664a5199257c1915b72e7c928"
+        },
+        {
+          "start_line_before": 2626,
+          "end_line_before": 2629,
+          "kind": "revise_comment",
+          "before_bytes": 341,
+          "after_bytes": 190,
+          "before_sha256": "0bde79df067341afad04efd63cfcdee029dae683c405924377b8b14bba4cb39a",
+          "after_sha256": "e33976b69e9f9217e2241d18c0fd0fb883244f365e75d9f62d5c907f664ac8c8"
+        },
+        {
+          "start_line_before": 2789,
+          "end_line_before": 3013,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 12409,
+          "after_bytes": 0,
+          "before_sha256": "ca2242d21fb055afca63f5ef2858bd838b469ed68ae808680f2d97fb7df264b3",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 3038,
+          "end_line_before": 3262,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 12410,
+          "after_bytes": 0,
+          "before_sha256": "9989f22bccbf6269e33310a5e2596fac52c8e81e0f8e8bd8379befb5b61bdd50",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 4581,
+          "end_line_before": 4805,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 12416,
+          "after_bytes": 0,
+          "before_sha256": "847eedfdfd98a3d3423617575ab219195aa501bae1bbb3279b78cf6ea728f85f",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 5449,
+          "end_line_before": 5673,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 12410,
+          "after_bytes": 0,
+          "before_sha256": "8d7a6b88d380d93ca6ca4b9a05578bfd2a541cf6834c69ab9f55b16e1470eb03",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 5914,
+          "end_line_before": 5917,
+          "kind": "revise_comment",
+          "before_bytes": 315,
+          "after_bytes": 302,
+          "before_sha256": "c4acf9d849da44b340f19027fec72583d91e9cff113802580c04e80183ff2905",
+          "after_sha256": "1389fb79d1fe43578377741182ae742c6dbc43bd90ba611becdbf634d49a5caf"
+        },
+        {
+          "start_line_before": 5923,
+          "end_line_before": 5923,
+          "kind": "remove_obsolete_comment",
+          "before_bytes": 102,
+          "after_bytes": 0,
+          "before_sha256": "07bb19558a7cf4a77e403016fd2d6ace0d38ca60f385a5d4a544ece8c1adbe5c",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 6100,
+          "end_line_before": 6324,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 12407,
+          "after_bytes": 0,
+          "before_sha256": "e20dd96d293ed5349e742e6ddac5615db6d46f62641ed7e92c15f1b5f8594c8c",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 6352,
+          "end_line_before": 6576,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 12410,
+          "after_bytes": 0,
+          "before_sha256": "bc08fdc8021b6f82e0d44ce56451d19115c7292d77284b90778313854c8b675b",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 6773,
+          "end_line_before": 6997,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 12408,
+          "after_bytes": 0,
+          "before_sha256": "919566aa2517a5f19ed5e624bc7789e2b03c71bf3015ff043b9e7fd96525a8da",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "source": "BakerWustholz/BWPublic006.lean",
+      "before_sha256": "68bb75962ffb4ec20bbad21258dc0b312348b33e1933f8f2e115dab006f5ae8a",
+      "after_sha256": "28931cc68cfb9b4052beac9e85102585c565289b2d4c79060797324b37c67d11",
+      "non_comment_sha256": "2a3613bd40b8c0f8bb8d6a771c00f6c4f16b78b884c3631cad3b0a80b4e7d0f9",
+      "non_comment_bytes_identical": true,
+      "comment_edits": [
+        {
+          "start_line_before": 19,
+          "end_line_before": 243,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 12408,
+          "after_bytes": 0,
+          "before_sha256": "11c39cb32e2359fe0ffa2c7b67db931affdfcf03afb66e7d308eebe997328715",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 498,
+          "end_line_before": 566,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 3799,
+          "after_bytes": 0,
+          "before_sha256": "a419f2b4f4f9f3c7ecf3359e4d7f86b152499a7060fc56f16862a38cc2c45e3f",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 682,
+          "end_line_before": 906,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 12404,
+          "after_bytes": 0,
+          "before_sha256": "0a9e702c84a5cb4cee19f1af5eeb2550305416195cee01561cef3a5d8f55dfa1",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 1168,
+          "end_line_before": 1392,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 12405,
+          "after_bytes": 0,
+          "before_sha256": "13ec0c132590c1e9df2e20659b8ae336d3e440a8775aebd01c1736e10e1fb0ec",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 2012,
+          "end_line_before": 2017,
+          "kind": "revise_comment",
+          "before_bytes": 427,
+          "after_bytes": 405,
+          "before_sha256": "17478106a0457cdb91ef8bb2f1e3ba3f49a53c69de8fb08d6c75518a0e274349",
+          "after_sha256": "29096aa27e5be9a35feadb7c8c3d7a815207d04042c0e34ccdaac74a7a11d188"
+        },
+        {
+          "start_line_before": 2420,
+          "end_line_before": 2420,
+          "kind": "revise_comment",
+          "before_bytes": 60,
+          "after_bytes": 29,
+          "before_sha256": "284194af48f58d2392a57209f946b8aa57c8601b40f942c6be83e8c5591adc42",
+          "after_sha256": "01fd75ba660a12f89c333997b3357e02d9b6578933b5f2e1cb6fc774a1562749"
+        },
+        {
+          "start_line_before": 2718,
+          "end_line_before": 2718,
+          "kind": "revise_comment",
+          "before_bytes": 61,
+          "after_bytes": 27,
+          "before_sha256": "68a3e01ef129a0f37dec6eb2d1106e484c68efcd06bf2ea020fa53172b3c482f",
+          "after_sha256": "5de800ccd783f55bfcc521cd0bd889662a5df7e2ef770d58f83bd9eea4906f3f"
+        },
+        {
+          "start_line_before": 4090,
+          "end_line_before": 4314,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 12405,
+          "after_bytes": 0,
+          "before_sha256": "fbfdafef08a3f96dd6818e79e5b3e6a0e2b8885143889e5b411c9c61e8f4313a",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 5050,
+          "end_line_before": 5071,
+          "kind": "revise_comment",
+          "before_bytes": 1809,
+          "after_bytes": 1649,
+          "before_sha256": "533fef73806d92cd1a93d7e7dc75ba826aa7d65dfdc0fd2269d2fb126e7d2c81",
+          "after_sha256": "9d4aaf98d6635bbee4ab655b5cb26b07a33a517819a1b8f33236504ffba30a4c"
+        },
+        {
+          "start_line_before": 5379,
+          "end_line_before": 5409,
+          "kind": "revise_comment",
+          "before_bytes": 2363,
+          "after_bytes": 1941,
+          "before_sha256": "b410f75ce32ea395f82b96c9df30eb68b785db2f9d119cb4f3eec6adb04ef356",
+          "after_sha256": "cd1d53b22778cb15eb3d6b33d392ef6a64fdc7bb46ecf552b3b0d60436efac6f"
+        },
+        {
+          "start_line_before": 6304,
+          "end_line_before": 6308,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 394,
+          "after_bytes": 0,
+          "before_sha256": "cb10928a9ee99864ceb712c7a79bdb2b23ef0cbdd326abcdd76400b82cc16a6c",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 6441,
+          "end_line_before": 6443,
+          "kind": "revise_comment",
+          "before_bytes": 252,
+          "after_bytes": 244,
+          "before_sha256": "364ca3b7cb81a4b16d08fdcac3d505d124329e18034206ec102496d8498f7a36",
+          "after_sha256": "c19324548a86abf4c75988bdf9390660b692dd64022fed5254875ddf40717f46"
+        }
+      ]
+    },
+    {
+      "source": "BakerWustholz/BWPublic007.lean",
+      "before_sha256": "0a8bac8d69acbb13619887c83ada10a01e0461f2bf231b85ae1b28a326e5ec98",
+      "after_sha256": "83b13c73f24da5ead2238a593ea844e6f438454d801ade83a66f664b52711c0e",
+      "non_comment_sha256": "1df2e2e11a519dbad030bf5a86f321c89442f5fca31201e42dff85851cf58f78",
+      "non_comment_bytes_identical": true,
+      "comment_edits": [
+        {
+          "start_line_before": 200,
+          "end_line_before": 424,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 12406,
+          "after_bytes": 0,
+          "before_sha256": "f649c1d4edc1255d7aa7fbfc2d2cc4c38b9eafce4769f2378298014016f29412",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 1203,
+          "end_line_before": 1247,
+          "kind": "revise_comment",
+          "before_bytes": 2970,
+          "after_bytes": 2899,
+          "before_sha256": "8be14975b8413f790e819c87a56f68d153b2c1c91ba856edbbf67da506ce505e",
+          "after_sha256": "4025d12bc2875d858798d6922f7f4248eab62f771d183a8862577aac3fc92605"
+        },
+        {
+          "start_line_before": 1942,
+          "end_line_before": 1946,
+          "kind": "revise_comment",
+          "before_bytes": 343,
+          "after_bytes": 137,
+          "before_sha256": "2319289bbb1c58ee56296d3a467fe3f635c3ca905828f5d58f605d231edc99d3",
+          "after_sha256": "42e1e5bf1913c13a3f1ce480fd35e098a79d409dca03dcfcf85e555febabd977"
+        },
+        {
+          "start_line_before": 3069,
+          "end_line_before": 3070,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 140,
+          "after_bytes": 0,
+          "before_sha256": "876fd8d6e026a0a1da332f3df6cb61814947d9db5fb59e223e3a1554190f1f8d",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "source": "BakerWustholz/BWPublic007A.lean",
+      "before_sha256": "e75cd8fc92cdb99d7d7f231d7e3afd0184b7080fc9726babad595494715b825b",
+      "after_sha256": "18971aae5671d4d0ff54d5cb059459659d86226b7789b7f3e0b8f468e378ddf1",
+      "non_comment_sha256": "65da48722268c4b92003d742c2f23ae0044edf5d8325b9c3061d17f59777d88b",
+      "non_comment_bytes_identical": true,
+      "comment_edits": [
+        {
+          "start_line_before": 1066,
+          "end_line_before": 1290,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 12411,
+          "after_bytes": 0,
+          "before_sha256": "02b159bb41f7b102a412e163ddd8d0fc8bbe93279d8c57cd7f2e0c1233b052f6",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "source": "BakerWustholz/BWPublic008.lean",
+      "before_sha256": "9b6c170270db93bbbf8ca3b7ad3fb11b45abb6f19f894656aa17bb6c53169438",
+      "after_sha256": "fd9edab6b202dcaac88cf9defbdaaffd137cf83d709f5ed7ab6af4639ab88e90",
+      "non_comment_sha256": "e0c72fd406b6cf48d3a17495134cbef198c12d73f9d0f8ad43af480872de2b19",
+      "non_comment_bytes_identical": true,
+      "comment_edits": [
+        {
+          "start_line_before": 19,
+          "end_line_before": 243,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 12419,
+          "after_bytes": 0,
+          "before_sha256": "41126912dcb91091ed91b9b834f71c66dc945959b704eb11a2deead4b5c8fe48",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 1624,
+          "end_line_before": 1848,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 12418,
+          "after_bytes": 0,
+          "before_sha256": "b4708a5e60d4fb24597e4f7de3d3e6b803df5a85d4a176d2316995d3a2b53695",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 2783,
+          "end_line_before": 2787,
+          "kind": "revise_comment",
+          "before_bytes": 343,
+          "after_bytes": 137,
+          "before_sha256": "2319289bbb1c58ee56296d3a467fe3f635c3ca905828f5d58f605d231edc99d3",
+          "after_sha256": "42e1e5bf1913c13a3f1ce480fd35e098a79d409dca03dcfcf85e555febabd977"
+        },
+        {
+          "start_line_before": 3803,
+          "end_line_before": 3803,
+          "kind": "revise_comment",
+          "before_bytes": 92,
+          "after_bytes": 88,
+          "before_sha256": "2490e872c76505a438f70623f089d209ac5152b368170c5f6220567dbd091b48",
+          "after_sha256": "570c1b0f27ad45368506438bea653c515da0db3c2032d7bd3cab6589e975304b"
+        },
+        {
+          "start_line_before": 3820,
+          "end_line_before": 3822,
+          "kind": "revise_comment",
+          "before_bytes": 854,
+          "after_bytes": 193,
+          "before_sha256": "02531e138a6ebd6e394f3de7d3406b0073fb1b0b1ec052b80add044b191db783",
+          "after_sha256": "0ce76a11a7bc0351fda9988b9d507c6b1c8a393fc21b30bf139fd7ed223acd58"
+        },
+        {
+          "start_line_before": 3870,
+          "end_line_before": 3870,
+          "kind": "revise_comment",
+          "before_bytes": 82,
+          "after_bytes": 68,
+          "before_sha256": "fd2ab783cc854cffcfc6e3842ce38364da9f676dc4b55668713b524ca34e6020",
+          "after_sha256": "c8e07302f1433a0ea30ca2a9f9a4744cb3ddd3b45d3e15703f5840946403d112"
+        },
+        {
+          "start_line_before": 3911,
+          "end_line_before": 3911,
+          "kind": "revise_comment",
+          "before_bytes": 817,
+          "after_bytes": 166,
+          "before_sha256": "796da5d9f1c5ff39022962e9e045eb327d01aea2a7d1d239fc95d1d4227d3c7e",
+          "after_sha256": "c9847c18cbc49df984c9e34c8e6893a7b36fedc3c322f085ad8596a5b334a686"
+        },
+        {
+          "start_line_before": 4026,
+          "end_line_before": 4026,
+          "kind": "revise_comment",
+          "before_bytes": 563,
+          "after_bytes": 147,
+          "before_sha256": "9ddaba3d883bdb195c2fc054dbffb2cb1d2d34aeea0ad6207a419cfacead249c",
+          "after_sha256": "61425f3ffcce975e42f4b0e75e5306317817fed6aec0308673e628e8100876f3"
+        },
+        {
+          "start_line_before": 4185,
+          "end_line_before": 4193,
+          "kind": "revise_comment",
+          "before_bytes": 1242,
+          "after_bytes": 271,
+          "before_sha256": "5571ca5e0b31da1a300b57cbfb1b7552ab62f228c1cba8f11dfa7dd75c8d43e0",
+          "after_sha256": "981977f2387de77b55894fd5f1292a12af0e2107d440c5696df831b1cd22663c"
+        },
+        {
+          "start_line_before": 4264,
+          "end_line_before": 4266,
+          "kind": "revise_comment",
+          "before_bytes": 211,
+          "after_bytes": 191,
+          "before_sha256": "798ffac55791114607e0afb90368b0f121d01c8e80d124ba76e0213cf294df43",
+          "after_sha256": "8682414cda4f3435208b81aa9573bc8029aacbdcb9cab3870fb4646a916eaef0"
+        },
+        {
+          "start_line_before": 4313,
+          "end_line_before": 4316,
+          "kind": "revise_comment",
+          "before_bytes": 1111,
+          "after_bytes": 317,
+          "before_sha256": "6b55da7dabf5d0e472e27c5bbe8c5e448cb8ad0f32c5735af522e826f3d089e4",
+          "after_sha256": "cc856de309165bcc06f441a22a835b2518db4fda72ba31c4dcfede3e0170fd41"
+        },
+        {
+          "start_line_before": 4378,
+          "end_line_before": 4602,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 12405,
+          "after_bytes": 0,
+          "before_sha256": "e5617e2a2c81493944f9f9cdcd322996b60b7c441c81151b125e7c4b206c1f9f",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 4974,
+          "end_line_before": 4988,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 790,
+          "after_bytes": 0,
+          "before_sha256": "6b8573b30cc9b643e883953cccfb410bd33463962e7117abc666af15cb7b19a9",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 5386,
+          "end_line_before": 5397,
+          "kind": "revise_comment",
+          "before_bytes": 1023,
+          "after_bytes": 150,
+          "before_sha256": "4d48985afec40596e28b986e2d124396d2f59bd35827a2b16ea863136929fac3",
+          "after_sha256": "16b7e6c436563da0152d95f6f2d52efcfdc5edc25f19f748632e8a21f9e2a0b4"
+        }
+      ]
+    },
+    {
+      "source": "BakerWustholz/BWPublic009.lean",
+      "before_sha256": "bde32c87e3409f5f03e147d3f0d0e5217ca096338ae2758aaed37a6db3eeba6f",
+      "after_sha256": "9f9560b38ad6d573d89e586b06bf2651e625bb633d4d968d51d4fb98c9b93db1",
+      "non_comment_sha256": "6c257624298297caec7cc6a71bf2f984b33c42578fbbd19d7587c029c628ff9a",
+      "non_comment_bytes_identical": true,
+      "comment_edits": [
+        {
+          "start_line_before": 19,
+          "end_line_before": 243,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 12412,
+          "after_bytes": 0,
+          "before_sha256": "98c2d5acaf126a903f7d1365e317630efa1f258154d7d204f0271bc12dfdf7c1",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 1304,
+          "end_line_before": 1326,
+          "kind": "revise_comment",
+          "before_bytes": 1318,
+          "after_bytes": 1056,
+          "before_sha256": "cca6ccb0ababab4c17eb1c4a92efa23bd85b15f24acdae48ba89f900f84eb50c",
+          "after_sha256": "ca18a609d7f514cb50333b6b2268a93639f889747602ead52fdd375c60c86efb"
+        },
+        {
+          "start_line_before": 1442,
+          "end_line_before": 1442,
+          "kind": "revise_comment",
+          "before_bytes": 76,
+          "after_bytes": 28,
+          "before_sha256": "612104ce9531fa090c6746f57a33c736b9e8fc53f3fc48688e8ee83cfd42c077",
+          "after_sha256": "d2e69fe60985f64d716e1486118cfd47c6a45a97210dcd363ba0b9ada7291ef0"
+        },
+        {
+          "start_line_before": 4000,
+          "end_line_before": 4107,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 5239,
+          "after_bytes": 0,
+          "before_sha256": "e46a44af609633bb537c66914547cc9bc146b7f987e1a3e44d70631a8359740a",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 4543,
+          "end_line_before": 4767,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 12411,
+          "after_bytes": 0,
+          "before_sha256": "63e65a250f999b32373e271120fbab7190bef2f344f2ada367ce939342ba2ee0",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 6121,
+          "end_line_before": 6345,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 12412,
+          "after_bytes": 0,
+          "before_sha256": "87ec2d4576e50dcd18aa06ca8765f2f0a49ac3ecdfc89a131defb0b382d6dfe0",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 6496,
+          "end_line_before": 6720,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 12406,
+          "after_bytes": 0,
+          "before_sha256": "842d7e9449c21ede1e57c530677186e13da58f5407fb303643a400cbf9ea8f45",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "source": "BakerWustholz/BWPublic010.lean",
+      "before_sha256": "915ebf341d19cf0339c73ceef51cb72f596ddbebd998469d9c669cad00097da7",
+      "after_sha256": "b0f247682381b493ee68d4097c72cfc17ccdcd465b0c9bd7830c3bc20476e77f",
+      "non_comment_sha256": "c00a057e03d93f70f61b7d742482b62fb307d7cf9a6c88e1b727fc6dcbd996b2",
+      "non_comment_bytes_identical": true,
+      "comment_edits": [
+        {
+          "start_line_before": 383,
+          "end_line_before": 607,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 12415,
+          "after_bytes": 0,
+          "before_sha256": "b9ebae7a3df4568297462951034a463dcd6f21d659f1d6fb6bc1d5e40695e2ca",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 1647,
+          "end_line_before": 1871,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 12414,
+          "after_bytes": 0,
+          "before_sha256": "014ed2c34a57e135cb70fe200f42cd8347c0df57eec8ca49885cc51067cb9752",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 2466,
+          "end_line_before": 2690,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 12411,
+          "after_bytes": 0,
+          "before_sha256": "25173a14ec8b4253a42fe1106e1f0b6ab575aee29fd3983ce1968f15a8890edb",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 2955,
+          "end_line_before": 3179,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 12419,
+          "after_bytes": 0,
+          "before_sha256": "115fccc882473dce68051ad5777b00a59c4e0a10e09cf849f2845f6ea9518181",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 3427,
+          "end_line_before": 3651,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 12415,
+          "after_bytes": 0,
+          "before_sha256": "eb5f0c6c334f9a80ca2f6485a7cd4b1e6cab1da8e700aba8699b57acde0b42c1",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 3841,
+          "end_line_before": 4065,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 12414,
+          "after_bytes": 0,
+          "before_sha256": "e0b84e772889b8572b0f63eea07cc6f385d9a4212d9f313bb95952104f0e8ff4",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 4195,
+          "end_line_before": 4419,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 12407,
+          "after_bytes": 0,
+          "before_sha256": "2a8c87e3898e4079cdbadbc86a083112db46fdd43693ee6214b3f63f03ad5da4",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 4829,
+          "end_line_before": 5053,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 12386,
+          "after_bytes": 0,
+          "before_sha256": "f5526cc67f54f8b4bcf63ab94900e87a693d5b9afea95de3499d5c67baed1146",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 5317,
+          "end_line_before": 5541,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 12404,
+          "after_bytes": 0,
+          "before_sha256": "c39aba27059318e9552dbda7fcbf4e80cdc6f6a21e3e660d522d306a3d1ff572",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "source": "BakerWustholz/BWPublic011.lean",
+      "before_sha256": "9929d32eb2f85fd070f9a45e39b2bb03be6c4d8d6c13070ac067f00b7d386107",
+      "after_sha256": "bebd2a5d207b178b2ce0eb9767f3ec32a4d35a2e1bd6d12d0f99945cece901e3",
+      "non_comment_sha256": "c25bcef9e7dc0c516593364c3605290f4d49979e0e906adb61bb3e86af078ad6",
+      "non_comment_bytes_identical": true,
+      "comment_edits": [
+        {
+          "start_line_before": 93,
+          "end_line_before": 317,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 12411,
+          "after_bytes": 0,
+          "before_sha256": "63e65a250f999b32373e271120fbab7190bef2f344f2ada367ce939342ba2ee0",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 1741,
+          "end_line_before": 1741,
+          "kind": "remove_obsolete_comment",
+          "before_bytes": 98,
+          "after_bytes": 0,
+          "before_sha256": "8d865f7c30eea4974b2e8a8d329916bd9a9b638c0128f42a34c0f108126a80e6",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 1742,
+          "end_line_before": 1742,
+          "kind": "remove_obsolete_comment",
+          "before_bytes": 100,
+          "after_bytes": 0,
+          "before_sha256": "9997f3e4111855cfc99095fc5b6625c1a485b119cb90bbd9aef66826fa5c06df",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 1743,
+          "end_line_before": 1743,
+          "kind": "remove_obsolete_comment",
+          "before_bytes": 97,
+          "after_bytes": 0,
+          "before_sha256": "ad0f4bdb357669d007676ea89aedf13cc0f827b6cbeaf47cac58eb70752417a5",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 1744,
+          "end_line_before": 1744,
+          "kind": "remove_obsolete_comment",
+          "before_bytes": 85,
+          "after_bytes": 0,
+          "before_sha256": "90dbf154f87a7ff8f2464f38c673fd20891eb62d9692eaeccae7e0a18b7ca38d",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 1745,
+          "end_line_before": 1745,
+          "kind": "remove_obsolete_comment",
+          "before_bytes": 88,
+          "after_bytes": 0,
+          "before_sha256": "d7e9ea79c614d1aab39cf9c129c70284e188741df1b7fb234d0ba2445a070b8e",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 3115,
+          "end_line_before": 3121,
+          "kind": "revise_comment",
+          "before_bytes": 648,
+          "after_bytes": 473,
+          "before_sha256": "9cc448aff33c914ce2c6fb47c92f4c7fb0ee99aef77274700ff19aa497176fa6",
+          "after_sha256": "43a99d123b9a47046d21542a9bd59d65e29395ecff56c5acb7510e3a8726754b"
+        },
+        {
+          "start_line_before": 3561,
+          "end_line_before": 3561,
+          "kind": "remove_obsolete_comment",
+          "before_bytes": 91,
+          "after_bytes": 0,
+          "before_sha256": "885bc953fcaf815326133715962be5a928ac29c849b04cdae9c9e66685031814",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 3562,
+          "end_line_before": 3562,
+          "kind": "remove_obsolete_comment",
+          "before_bytes": 81,
+          "after_bytes": 0,
+          "before_sha256": "55900e6502e5ca41c5beaf2f914dda84af2f062c0cd5f3815711454521aeb9ce",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 3563,
+          "end_line_before": 3563,
+          "kind": "remove_obsolete_comment",
+          "before_bytes": 82,
+          "after_bytes": 0,
+          "before_sha256": "4eafa68246313d3359ede3381bc397a9ae5efad00a5a9d3a643f4b248371c603",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 3587,
+          "end_line_before": 3593,
+          "kind": "revise_comment",
+          "before_bytes": 482,
+          "after_bytes": 194,
+          "before_sha256": "cc2c9f228f0c8fb71480581af1b1b82fea9647024b02a6c6560b26bb952bb05b",
+          "after_sha256": "291f9067b8aade74b1ce939246a9850d07a60523af8e8f83aac522f8bbd45e97"
+        },
+        {
+          "start_line_before": 4279,
+          "end_line_before": 4503,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 12412,
+          "after_bytes": 0,
+          "before_sha256": "3d7a1fd83e1c6cb318f7659fb7e314b99abeed54083c3925f531c2ed5aceadc6",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 5401,
+          "end_line_before": 5625,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 12418,
+          "after_bytes": 0,
+          "before_sha256": "59002776f48f29345a1a78f9dac163409540c8d37ae17e89708d806e164ce36f",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 5887,
+          "end_line_before": 6111,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 12413,
+          "after_bytes": 0,
+          "before_sha256": "46c480929181ca261c415ee8395c4707773810dbdc668b91738b03c276e1efc5",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 6278,
+          "end_line_before": 6502,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 12413,
+          "after_bytes": 0,
+          "before_sha256": "ca1e8f3922dd5ccb371d490f38b738adda80e405f9563754ee08b3c758b02850",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 6587,
+          "end_line_before": 6811,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 12421,
+          "after_bytes": 0,
+          "before_sha256": "3eb86459e84e480456f851e8838a9bc00af0397434c2f22f135b17f6e4d9d416",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "source": "BakerWustholz/BWPublic012.lean",
+      "before_sha256": "bdfa1bead790e2360ea10866b882b5a811ba6e13e6388f796264f44113751efa",
+      "after_sha256": "2183d78d2305e95141760035fec0526298949a820dea88c2f96d8c962042d752",
+      "non_comment_sha256": "75155629449ea8e1e394c5744c54882570720930abe3a7604d4237b8bd0484b5",
+      "non_comment_bytes_identical": true,
+      "comment_edits": [
+        {
+          "start_line_before": 551,
+          "end_line_before": 559,
+          "kind": "revise_comment",
+          "before_bytes": 894,
+          "after_bytes": 860,
+          "before_sha256": "483b6fd65ea3ec06d9575b922cbb939529c4482846887757fc2ffffad8c645ae",
+          "after_sha256": "37fb68b712927c2db50ae998c332add6f4d61b1ec67c4512d6a1ebe9441206be"
+        },
+        {
+          "start_line_before": 3809,
+          "end_line_before": 4124,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 19359,
+          "after_bytes": 0,
+          "before_sha256": "d040942e3d030ecc4681dd31ef4f38ac242cf034eac81d9895d6af9862935be4",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 5501,
+          "end_line_before": 5504,
+          "kind": "revise_comment",
+          "before_bytes": 221,
+          "after_bytes": 219,
+          "before_sha256": "0a17d9f610c7d5fe6c70a7715858892fbe147a9294dd9015db143b3415419632",
+          "after_sha256": "31c5f5e1cbd9663a07e389fa1779f5cef2df3ea60cb59b34f52f777976c95d9c"
+        },
+        {
+          "start_line_before": 6442,
+          "end_line_before": 6455,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 1485,
+          "after_bytes": 0,
+          "before_sha256": "d7b0343a95d438a3e628e7656eaa4de4c4052aca326941e08f1acf33dc0381a0",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "source": "BakerWustholz/BWPublic013.lean",
+      "before_sha256": "e0335d393c2afe292fcfbfdc0804e7cf5460c493ba5900a0c8c5aff0b0146073",
+      "after_sha256": "1962e476c165f4b4c41e6bf48766cdeefc6fe484549bfad32331a9e1ac22304b",
+      "non_comment_sha256": "1efc9cd0205d2a2ca13c2d83794427e1d812071a4690efdae8f75dfbc92bc9d8",
+      "non_comment_bytes_identical": true,
+      "comment_edits": [
+        {
+          "start_line_before": 71,
+          "end_line_before": 386,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 19357,
+          "after_bytes": 0,
+          "before_sha256": "8364982456f1d7fbc3585b869719bab0d09effd94c743bb9526a7a4bae589ee4",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 840,
+          "end_line_before": 1155,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 19352,
+          "after_bytes": 0,
+          "before_sha256": "f36aa38b0654907280f97e959b947bcee84bd9efd9989868d0dfd042765365a0",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 1266,
+          "end_line_before": 1353,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 5105,
+          "after_bytes": 0,
+          "before_sha256": "f6b30787acfed2bd9235ed795a406966bbc60c775c2e5935b28a28a270ebe0df",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 3007,
+          "end_line_before": 3042,
+          "kind": "revise_comment",
+          "before_bytes": 2366,
+          "after_bytes": 2367,
+          "before_sha256": "61c6c0d06ef986eed7481686d4bee2499667c9a2b347340615428756b6f756b9",
+          "after_sha256": "70d40607c867298088bf98651bc9cc8d1d03ec96203c2ba5cb8439d117dc932f"
+        },
+        {
+          "start_line_before": 3481,
+          "end_line_before": 3599,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 8474,
+          "after_bytes": 0,
+          "before_sha256": "3c412aec0317f3813b90c1889044c0bb319edb92ff253e9d382bbf29ba8eddf6",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 3797,
+          "end_line_before": 4112,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 19359,
+          "after_bytes": 0,
+          "before_sha256": "21415eee599fe825e29d1982796c8bd63abcec3a5073b25ce566ab8db46df95b",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 4330,
+          "end_line_before": 4336,
+          "kind": "revise_comment",
+          "before_bytes": 278,
+          "after_bytes": 266,
+          "before_sha256": "d9ebc633cc299fced6da742ce9d0bec89994bd9e925fd4748b5a997cb43b4125",
+          "after_sha256": "d063c58f1d9d6847786745c12caf1f96a8f730b87107ffbce06bdba0aa13c577"
+        },
+        {
+          "start_line_before": 6098,
+          "end_line_before": 6106,
+          "kind": "revise_comment",
+          "before_bytes": 784,
+          "after_bytes": 772,
+          "before_sha256": "78cc74fa5726c39c34a92282bfc5366904ea66357fb1f9bd7603d9adcdecae44",
+          "after_sha256": "29ca4adc263692a759f5803bc4654a24606df812ac7c2111d69148154fdc3cdf"
+        },
+        {
+          "start_line_before": 6979,
+          "end_line_before": 6990,
+          "kind": "revise_comment",
+          "before_bytes": 1120,
+          "after_bytes": 840,
+          "before_sha256": "4c4239291b7e6ff48d974c74ec7dee558a20b3b764ef4bfc70b93fe86f9aaf0d",
+          "after_sha256": "6a275ac8db506338a14a0cb7a923cc013d4eff2623c12d7a6e25c1ee7164e2c6"
+        }
+      ]
+    },
+    {
+      "source": "BakerWustholz/BWPublic014.lean",
+      "before_sha256": "e98b8c308650bcf444068dc0fe4e8fc78a0fd2cff1e1e817d5523e9f71785b95",
+      "after_sha256": "b14253e1326385ffbcccf80f4d5f2468f005b55fcbee79fe19a00d48711c0813",
+      "non_comment_sha256": "7b9566514912c0dbf3c57c037cbd336b9479cc3b6682f3557f21c6b4e2d21fb5",
+      "non_comment_bytes_identical": true,
+      "comment_edits": [
+        {
+          "start_line_before": 22,
+          "end_line_before": 337,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 19357,
+          "after_bytes": 0,
+          "before_sha256": "355cf770e1874554bd07c4731d0d50f3d48ea7e2213ffa2a6b44e5f75c57e683",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 1223,
+          "end_line_before": 1538,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 19353,
+          "after_bytes": 0,
+          "before_sha256": "4b4f72a7f8675588e21fa2c2dfadcc5f3e69515e0ae92775555d4e5a24679169",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 2375,
+          "end_line_before": 2690,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 19362,
+          "after_bytes": 0,
+          "before_sha256": "f3ba5270d676abecb7f883d96e2089744b4708fed4e97c7c73ff41b9aa270691",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 2774,
+          "end_line_before": 3089,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 19357,
+          "after_bytes": 0,
+          "before_sha256": "cc032b9bd6f33f1212422957a365d7d4137d6ea672d5baaee67571e4a79a0f17",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 3273,
+          "end_line_before": 3588,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 19356,
+          "after_bytes": 0,
+          "before_sha256": "dc2aa91760845b8c12a9de3460a63d682888de4d2aee419aab4c5f776a14bd47",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 6319,
+          "end_line_before": 6479,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 8855,
+          "after_bytes": 0,
+          "before_sha256": "e7cb286815e34fb8db852eb859b0a5ecd852a8167505b668781f1f320b4fd1d1",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 6565,
+          "end_line_before": 6667,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 7815,
+          "after_bytes": 0,
+          "before_sha256": "0b150c314196755cdfda8c4a39b2ab879bc9b90f4c8cf520c888b5a3ecf59837",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "source": "BakerWustholz/BWPublic015.lean",
+      "before_sha256": "0e10a51496e6f5b3850a7a0d259a12af0999b5ade9a0b20e8f3fab40603464ff",
+      "after_sha256": "6411b50107bf0808629f10baf38a5ba274f6842eb164e57a698c150f7e9da5dc",
+      "non_comment_sha256": "78793410c1ab563e585a9f5d95ce072c1088dc12b480f5915f26dc663ffde0b0",
+      "non_comment_bytes_identical": true,
+      "comment_edits": [
+        {
+          "start_line_before": 19,
+          "end_line_before": 121,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 7815,
+          "after_bytes": 0,
+          "before_sha256": "0b150c314196755cdfda8c4a39b2ab879bc9b90f4c8cf520c888b5a3ecf59837",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 247,
+          "end_line_before": 349,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 7870,
+          "after_bytes": 0,
+          "before_sha256": "ac3c4cfea6d106a450b516df13e49ee8ac2b933d7a6564c61c34a6ffd14f7637",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 3231,
+          "end_line_before": 3349,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 8474,
+          "after_bytes": 0,
+          "before_sha256": "3c412aec0317f3813b90c1889044c0bb319edb92ff253e9d382bbf29ba8eddf6",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 3659,
+          "end_line_before": 3777,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 8474,
+          "after_bytes": 0,
+          "before_sha256": "3c412aec0317f3813b90c1889044c0bb319edb92ff253e9d382bbf29ba8eddf6",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 4027,
+          "end_line_before": 4145,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 8474,
+          "after_bytes": 0,
+          "before_sha256": "3c412aec0317f3813b90c1889044c0bb319edb92ff253e9d382bbf29ba8eddf6",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 4620,
+          "end_line_before": 4935,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 19356,
+          "after_bytes": 0,
+          "before_sha256": "137b9d50e9d11028ff9a3681542ab7c1939506e15ab8b0d3ad690321bec83d0b",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 5079,
+          "end_line_before": 5166,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 5098,
+          "after_bytes": 0,
+          "before_sha256": "488b2b8f7dd528495ac494fb9618730995a2de8be08ba966d3d4f7a2e5d5a8cd",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 5517,
+          "end_line_before": 5604,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 5101,
+          "after_bytes": 0,
+          "before_sha256": "39dba10c8117a1871b4713cfa33d7ace2a88002e85481360b34259e97eaacee8",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 5743,
+          "end_line_before": 5830,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 5106,
+          "after_bytes": 0,
+          "before_sha256": "85da1099e564431c8a6a262b7a312d8b0d9d9c3b96d186f3e0ead0af2dd09978",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 6005,
+          "end_line_before": 6092,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 5103,
+          "after_bytes": 0,
+          "before_sha256": "fb88f6ff3a2dfef884749f9d4b47c5fd65b1b9eb4ea29d3e490235ae3e5c620a",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 6455,
+          "end_line_before": 6770,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 19354,
+          "after_bytes": 0,
+          "before_sha256": "b791a03f275cdcc2d532bf94767408f5df6d33c060dee6b9fcce59f85129351b",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 6813,
+          "end_line_before": 6900,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 5112,
+          "after_bytes": 0,
+          "before_sha256": "15543a7184e31b36eed27e29c13be2797e76ac0ac6f06f4bb19179fee0573d89",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "source": "BakerWustholz/BWPublic016.lean",
+      "before_sha256": "9d405eccc89085171ef6546f402f1a0611cae3c60871b9e2b5d2df8269cd4b8a",
+      "after_sha256": "68f3db8f86d02bb6b6e5c8a578b08025b0cabecdfeebfd31fae97ad67d2f19ca",
+      "non_comment_sha256": "60ed76bde45b22541da9094e0b7f02152679ef986bcc5391dbb34e9998638abe",
+      "non_comment_bytes_identical": true,
+      "comment_edits": [
+        {
+          "start_line_before": 283,
+          "end_line_before": 367,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 5051,
+          "after_bytes": 0,
+          "before_sha256": "2c0e9cdddb0287868e475a6103dffa8e68790447e5381a975b6f824d074c8ff6",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 1955,
+          "end_line_before": 1982,
+          "kind": "revise_comment",
+          "before_bytes": 1784,
+          "after_bytes": 1774,
+          "before_sha256": "540a5262938a2af7beacb512cd05f2006e82186b1d5c9d36655e7d08555ad11f",
+          "after_sha256": "9743b591e00d22001aded7424d93b3e4599d76012e9a8ca82f798226948aeb6c"
+        },
+        {
+          "start_line_before": 3257,
+          "end_line_before": 3344,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 5121,
+          "after_bytes": 0,
+          "before_sha256": "17028faad5ca0a1fcc5bf8a2524c552478cc779ef19314c9fc7b27526a8f6257",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 3527,
+          "end_line_before": 3549,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 1269,
+          "after_bytes": 0,
+          "before_sha256": "66b847debf46b171cb9aa24b4d0deff9495a8e3a7deea574417d934c95ab1c35",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 3955,
+          "end_line_before": 4115,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 8858,
+          "after_bytes": 0,
+          "before_sha256": "e15eda60107d4855a3850e0dbaa0833d824fe0550f4df663853f7db795b881e5",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "source": "BakerWustholz/BWPublic017.lean",
+      "before_sha256": "bac593f9e115334e986b361276b707d6cb763d1587e28ac7eec6751ee30dc004",
+      "after_sha256": "eb995ac83950e3f7f8ce5061ac8106b012851b7f45a975fd22d3d5069d63a91c",
+      "non_comment_sha256": "fbd3bedbbfc30d25eb9f2807726bcd953adc9317847da66b9a2d6f1cf634fec0",
+      "non_comment_bytes_identical": true,
+      "comment_edits": [
+        {
+          "start_line_before": 1115,
+          "end_line_before": 1275,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 8853,
+          "after_bytes": 0,
+          "before_sha256": "c061e8dd5d6f3b3dc8e4538744c387307674f37c368c0410e53833aa5dd36e5c",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 1573,
+          "end_line_before": 1660,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 5103,
+          "after_bytes": 0,
+          "before_sha256": "1187877fac71a7bc8d27e4a7edfbd6b73d28751bc7701dc0088594c5c119f306",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 1761,
+          "end_line_before": 1848,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 5096,
+          "after_bytes": 0,
+          "before_sha256": "f0cbddf04619ea7259e7d8edfd08117949a4d64411bb03afc822d7ca25a5d7d1",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 2822,
+          "end_line_before": 2835,
+          "kind": "remove_obsolete_comment",
+          "before_bytes": 830,
+          "after_bytes": 0,
+          "before_sha256": "0e44f6bf4ad41ab7ba213eb9d0eafd78425dbf1871e7fecccd26bf5a9c90bbba",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 5791,
+          "end_line_before": 6106,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 19357,
+          "after_bytes": 0,
+          "before_sha256": "629650fc08ff56f07bf6c4efcdc6cb0e54a00dabb2d157ea2d98be56b477d0f2",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 6233,
+          "end_line_before": 6548,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 19364,
+          "after_bytes": 0,
+          "before_sha256": "00233e2bc6941e2b09b5a31214a80d2f10d479586278490ea9bcd05ba52e7c80",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "source": "BakerWustholz/BWPublic018.lean",
+      "before_sha256": "707cb6dca7777c9500285c8eae5563c3c20753b034d93d1228c0a64a3b6f26ca",
+      "after_sha256": "a87b64dd07fee2f40e26a9a44ca7813159a42f7dbcd6512bac1ccbce55fb980b",
+      "non_comment_sha256": "3192a48180c849d52954314d5032da5d12bf363c4af39722e89d9b4c26d381f4",
+      "non_comment_bytes_identical": true,
+      "comment_edits": [
+        {
+          "start_line_before": 1087,
+          "end_line_before": 1087,
+          "kind": "remove_obsolete_comment",
+          "before_bytes": 26,
+          "after_bytes": 0,
+          "before_sha256": "633d45015dc467d06b35229b5e1e4c02c47bfd2dca6eb2c4db75bde8977a9fe6",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 3123,
+          "end_line_before": 3149,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 2088,
+          "after_bytes": 0,
+          "before_sha256": "a84d0a30ad89e471106e0578e3a51521c4b363c164f4c57b10e93cb3c4848a5b",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 3743,
+          "end_line_before": 3837,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 6303,
+          "after_bytes": 0,
+          "before_sha256": "5d47dfb161e18b18771b234d3e319532acff2f3a207c1310cd9ff1ecc63e7721",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 5897,
+          "end_line_before": 6130,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 17083,
+          "after_bytes": 0,
+          "before_sha256": "2a485cf7619be526f05f055a4b4456ea53873c2e6d6a0c6f06f7bfd61e9798ce",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 6466,
+          "end_line_before": 6699,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 17083,
+          "after_bytes": 0,
+          "before_sha256": "2a485cf7619be526f05f055a4b4456ea53873c2e6d6a0c6f06f7bfd61e9798ce",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "source": "BakerWustholz/BWPublic019.lean",
+      "before_sha256": "58906e27d2b894d5e54d7a11c5625ab9aacb003e1210e6348c8b4011449ed026",
+      "after_sha256": "aeaa5fc0a9f3d7a3e02952a6f77df64f8e4111e238ba16257fcb8a92ee0e40de",
+      "non_comment_sha256": "688cf8bfb35685135540a4a220de94fb9251dfc0e8810f522fd880fc6ed4b2b2",
+      "non_comment_bytes_identical": true,
+      "comment_edits": [
+        {
+          "start_line_before": 20,
+          "end_line_before": 114,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 6301,
+          "after_bytes": 0,
+          "before_sha256": "697903856997ea9a7565d688f9391b59fa7a977386ea58b27643609e812c14fc",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 209,
+          "end_line_before": 442,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 17083,
+          "after_bytes": 0,
+          "before_sha256": "2a485cf7619be526f05f055a4b4456ea53873c2e6d6a0c6f06f7bfd61e9798ce",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 503,
+          "end_line_before": 818,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 19359,
+          "after_bytes": 0,
+          "before_sha256": "e20f50abbccf1112b8197121dad02772720d30e668a2329f37d802b0eb2cd78c",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 820,
+          "end_line_before": 879,
+          "kind": "revise_comment",
+          "before_bytes": 4799,
+          "after_bytes": 1134,
+          "before_sha256": "97388250e0579e38b9ac67dcc090b91c7619d9b1fe78c8ddb5876f4f21e4a9d5",
+          "after_sha256": "7a34b125d59ad49553b75f0da354a07a2286d28af84581511c5b4cc7c083f1b2"
+        },
+        {
+          "start_line_before": 944,
+          "end_line_before": 1007,
+          "kind": "revise_comment",
+          "before_bytes": 4975,
+          "after_bytes": 3637,
+          "before_sha256": "2afbe07e5b578f44e61ffb74dbbe2d6a018b5766b4ad4e048791dd716a6b5cac",
+          "after_sha256": "1f0d13475130aa1b34cf3ac41fe4b4b7321f83c1d421d93cb2606f57f7abdebc"
+        },
+        {
+          "start_line_before": 5715,
+          "end_line_before": 6030,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 19357,
+          "after_bytes": 0,
+          "before_sha256": "4b5eecaf45fd05d78e6df305b684bb6db47df279b6ed544f4501d8ad762e2ba7",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 6470,
+          "end_line_before": 6491,
+          "kind": "remove_obsolete_comment",
+          "before_bytes": 1576,
+          "after_bytes": 0,
+          "before_sha256": "2201d4383495e1ede0109025306750afdbb00964669515ddab2d7e7fb5df6aed",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "source": "BakerWustholz/BWPublic020.lean",
+      "before_sha256": "35978360708aaa28871a18de0ca374e852912c4012aa9213f4453f8959d47827",
+      "after_sha256": "60bf84b3bc24283566376e97a62f97a54b7af3220e312549d02180cf17f8ce31",
+      "non_comment_sha256": "565f50dd6f01d1f96f9c878aee16314afa58aa8c83b479535ce8b984d2c541c3",
+      "non_comment_bytes_identical": true,
+      "comment_edits": [
+        {
+          "start_line_before": 1583,
+          "end_line_before": 1627,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 3035,
+          "after_bytes": 0,
+          "before_sha256": "7f6937ad010bc0c5130448a0f44452629ed907979a60440b05e6a4bf4a5e787d",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "source": "BakerWustholz/BWPublic021.lean",
+      "before_sha256": "78a5ff1250f89a90bb5dadfe3aaf8510e8eb7a2c65b5dfb291e0adf88806ebd9",
+      "after_sha256": "119d928e7143b908c3ebfb3cd112d63b6ba2999b379636deaa1f1bebd9e1ffbb",
+      "non_comment_sha256": "899964f260bb9e1c9000cdd7d56b33d45ac8db80e9b316a7c18d4841041b80b4",
+      "non_comment_bytes_identical": true,
+      "comment_edits": [
+        {
+          "start_line_before": 906,
+          "end_line_before": 955,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 3751,
+          "after_bytes": 0,
+          "before_sha256": "53cd30077e02fb1ca05eafcffcbe08017fb89f61d113bfc8b1e39dd07749c405",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start_line_before": 1867,
+          "end_line_before": 1895,
+          "kind": "remove_dispatch_comment",
+          "before_bytes": 2188,
+          "after_bytes": 0,
+          "before_sha256": "f0effb598b7f3e5f431166826333223e17e833871b83a804b99c94519e939315",
+          "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  ],
+  "dispatch_blocks_removed": 94,
+  "other_comments_removed": 12,
+  "comments_revised": 37,
+  "bytes_removed": 995731
+}

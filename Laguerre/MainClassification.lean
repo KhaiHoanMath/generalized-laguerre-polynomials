@@ -3,17 +3,18 @@ import Laguerre.PrimitiveClassificationReduction
 import Laguerre.TwoBlockReduction
 
 /-!
-# The uniform theorem after the primitive arithmetic is completed
+# A conditional assembly through primitive-group classification
 
 The proper subset and Cartesian action models have been excluded by proved
 arithmetic. The primitive conclusion therefore needs only the precisely
-stated universal Burness--Guralnick classification. The two remaining
-family estimates concern actual two-block systems.
+stated universal Burness--Guralnick classification. The two family estimates
+in this interface concern actual two-block systems.
 
-The theorem in this file is still conditional: Matveev, the universal
+The theorem in this file is conditional: Matveev, the universal
 finite-group classification, imaginary quadratic interpolation, and the
 two-block nearby-node estimate are explicit arguments. In odd degree the
 two-block cases cannot occur, leaving just the two universal inputs.
+The unconditional effective endpoint is in `Laguerre.TheoremOneOne`.
 -/
 
 namespace Laguerre
@@ -21,7 +22,7 @@ open Polynomial MulAction
 
 attribute [local instance] Polynomial.Gal.splits_ℚ_ℂ
 
-/-- The two family-specific obligations left after all other block and
+/-- The two family-specific inputs used after all other block and
 primitive arithmetic. The nearby-node statement is needed only for an
 actual partition into exactly two blocks. -/
 structure ResidualQuadraticInputs (n s : ℕ) : Prop where
@@ -32,7 +33,7 @@ structure ResidualQuadraticInputs (n s : ℕ) : Prop where
     ∀ B : RootBlock (H n (s : ℚ)), B.count = 2 → False
 
 /-- Alternating containment from the two universal estimates and the two
-remaining quadratic-block constructions. All actual primitive-action and
+quadratic-block estimates. All actual primitive-action and
 other block estimates are supplied by proofs in the repository. -/
 theorem alternating_from_matveev_classification_and_quadratic_estimates
     (hMat : MatveevRationalEstimate) (hBG : BurnessGuralnickClassification)

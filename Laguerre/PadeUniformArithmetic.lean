@@ -4,13 +4,14 @@ import Laguerre.MainUniversal
 import Laguerre.PadeTable
 
 /-!
-# Uniform arithmetic of the actual exponential Padé table
+# Conditional arithmetic interfaces for the exponential Padé table
 
 The irreducibility conclusion needs only the prime-base Matveev estimate.
 The alternating-group conclusion is provided both for the earlier three-field
 interface and for the classification and quadratic-block interface. All
 polynomial normalizations and transports of actual root actions are supplied
 internally. Each theorem exposes its remaining mathematical inputs.
+The unconditional effective Padé corollary is in `Laguerre.TheoremOneOne`.
 -/
 
 noncomputable section
@@ -18,7 +19,7 @@ namespace Laguerre
 open Polynomial
 
 /-- Both normalized Padé polynomials are uniformly irreducible in their
-own degree. The only unproved input is the prime-base Matveev estimate. -/
+own degree under the prime-base Matveev estimate. -/
 theorem padeTable_irreducible_of_matveev (hMat : MatveevPrimeEstimate) :
     ∃ N : ℕ,
       (∀ a b : ℕ, N≤a → Irreducible (padeNumerator a b)) ∧

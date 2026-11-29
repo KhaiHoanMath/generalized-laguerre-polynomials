@@ -256,7 +256,7 @@ example : ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → 0 < s →
 #print axioms Laguerre.padeTable_uniform_from_prime_and_nonsquare
 #print axioms Laguerre.exists_one_node_bad_residues
 
--- The current unrestricted endpoint accepts integral coefficient matrices.
+-- This historical conditional interface accepts integral coefficient matrices.
 -- Expanding UniformFrom checks the degree/parameter quantifiers separately.
 example (hPrime : MatveevPrimeEstimate) {K : ℝ}
     (hSL : IntegralNonsquareEightLogarithmEstimate K) :

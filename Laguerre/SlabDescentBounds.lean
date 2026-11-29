@@ -4,8 +4,8 @@ import Laguerre.SlabDyadicParameters
 /-!
 # Support counts and the terminal contradiction in dyadic descent
 
-Pure torus polynomials have at most the product of their torus degree
-bounds plus one many monomials. Once repeated halving makes every torus
+Pure torus polynomials in `r` variables, each of degree at most `d`,
+have at most `(d + 1)^r` monomials. Once repeated halving makes every torus
 degree zero, a nonzero polynomial is a nonzero constant and cannot vanish.
 -/
 

@@ -688,31 +688,7 @@ section
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
-/-! Guidance from the project lead (the requester):
 
-LEAD NOTES (Baker–Wüstholz drive). Route design: BW = Baker–Wüstholz, Crelle 442 (1993); section and lemma numbers are BW's. Shared definitions are in Submission.Work.BW.Defs (namespace Work.BW).
-Sibling nodes are dispatched in parallel, each as module Submission.Work.BW.<name> with its statement already in place: liouville_logForm, lehmer_bound, minkowski_basis, kummer_indep, logHeight_intermediate, discriminant_bound, siegel_numberField, small_relation, kummer_reduction, aux_poly, analytic_core, bw_independent, logindep_reduction. multiplicity_prop and group_reduction come later.
-If your proof needs a sibling's result, IMPORT its module and use its statement. Do NOT reprove it, and do not restate it under another name. Its sorry disappears when it lands.
-The constants are tight (see the notes below): do not weaken any numeric constant in your statement. If you believe the statement is false, give a concrete counterexample.
-
-# liouville_logForm — BW L3 (p. 25–26), ~400–800 lines, low risk
-
-**Claim.** Take nonzero `αᵢ ∈ K`, arbitrary logarithms `ℓᵢ` (`exp ℓᵢ = φ αᵢ`), and `y ∈ ℤⁿ` with
-`Λ = ∑ yᵢℓᵢ ≠ 0`. Then `log|Λ| ≥ -∑|yᵢ| h(αᵢ) - d log 2`, where `h = logHeight₁` is the relative height.
-
-**Proof (BW p. 25).**
-1. If `|Λ| ≥ log 2`, then `log|Λ| ≥ log log 2 > -log 2 ≥ -d log 2`.
-2. Otherwise let `a = ∏ αᵢ^{yᵢ}` (zpow), so `φ a = exp Λ`.
-   * If `a = 1`, then `Λ ∈ 2πiℤ \ {0}` and `|Λ| ≥ 2π`, a contradiction. So `a' = a - 1 ≠ 0`.
-3. `|φ a'| = |e^Λ - 1| ≤ |Λ| e^{|Λ|}`.
-4. Let `v₀` be the place of `φ`. The product formula (`NumberField.prod_abs_eq_one`) gives
-   `mult(v₀)·log|φa'| = -∑_{v≠v₀} log|a'|_v ≥ -∑_{v≠v₀} log⁺|a'|_v`.
-5. Bound `log⁺|a'|_v` by `log⁺|a|_v` at finite places, and by `log⁺|a|_v + mult(v)·log 2` at
-   infinite places.
-6. The bound from step 5 is at most `h(a) + (d - mult v₀) log 2`, and
-   `h(a) ≤ ∑|yᵢ|h(αᵢ)` (`logHeight₁_zpow`, `logHeight₁_mul_le`).
-7. Divide by `mult v₀ ≥ 1` and combine with step 3.
--/
 
 namespace Work.BW
 
@@ -6083,44 +6059,7 @@ section
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 
-/-! Guidance from the project lead (the requester):
 
-LEAD NOTES (Baker-Wüstholz drive). Route design: BW = Baker-Wüstholz, Crelle 442 (1993); section and lemma numbers are BW's. Shared definitions are in Submission.Work.BW.Defs (namespace Work.BW).
-Sibling nodes are dispatched in parallel, each as module Submission.Work.BW.<name> with its statement already in place: liouville_logForm, lehmer_bound, minkowski_basis, kummer_indep, logHeight_intermediate, discriminant_bound, siegel_numberField, small_relation, kummer_reduction, aux_poly, analytic_core, bw_independent, logindep_reduction. multiplicity_prop and group_reduction come later.
-If your proof needs a sibling's result, IMPORT its module and use its statement. Do NOT reprove it, and do not restate it under another name. Its sorry disappears when it lands.
-The constants are tight (see the notes below): do not weaken any numeric constant in your statement. If you believe the statement is false, give a concrete counterexample.
-
-# lehmer_bound - BW L5 (p. 28-29), 3-6k lines, medium risk
-
-**Claim.** Take `β ≠ 0` and `ℓ ≠ 0` with `exp ℓ = φβ`. Then `1 < c'·max(h(β), |ℓ|)` with
-`c' = 60 d log(6d)`. Since `h'` is BW's modified height, this is equivalent to `h'(β) < c' h̄(β)`.
-
-**Proof (BW).** Split into three cases.
-* **`β` not an algebraic integer.** The leading coefficient is `≥ 2`, so `h(β) ≥ log 2`.
-* **`β` a root of unity of order `k`.** Every logarithm of `φβ` has `|ℓ| ≥ 2π/k`, including
-  `ℓ ∈ 2πiℤ` when `β = 1`, and `φ(k) ≤ d`.
-  * The elementary bound `φ(k) ≥ k/(log₂k + 1)` suffices: `∏_{p|k}(1-1/p) ≥ 1/(ω+1)` and
-    `ω ≤ log₂ k`.
-* **`β` an algebraic integer, not a root of unity, of degree `δ ≤ d`.**
-  * Then `h(β) = (d/δ) log M(β) ≥ log M(β)`.
-  * Blanksby-Montgomery gives `M > 1 + 1/(52δ log 6δ)`.
-
-**Only this much is needed downstream.** `kummer_reduction` takes the constant `c'` as a
-hypothesis, and `bw_independent` then needs `log(c'^n n!) < n·X(n,d)`. That holds with large
-room for **any** `c' ≤ 10⁸·d·log(6d)`. So instead of Blanksby-Montgomery (Fourier analysis),
-use an elementary Dobrowolski-type bound: Dobrowolski 1979, or the Cantor-Straus
-confluent-Vandermonde proof, or Voutier's explicit version. A bound of the form
-`log M(β) ≥ 1/(K δ log 6δ)` with `K ≤ 10⁸` suffices. If you change the constant, restate this
-lemma with it.
-
-**Assets.**
-* Mathlib `MahlerMeasure` (in `NumberTheory/MahlerMeasure.lean`):
-  `pow_eq_one_of_mahlerMeasure_eq_one` (Kronecker).
-* `NumberField.Embeddings` also has Kronecker.
-* A bridge `logHeight₁ β = (d/δ) log M(minpoly)` is needed and is not in Mathlib.
-
-**Do not** use a `1/δ²`-quality bound: it fails for `d ≳ 10¹⁰` (see DESIGN §5).
--/
 
 /-
 This file proves `Work.BW.lehmer_bound` from three auxiliary statements proved in sibling nodes:
