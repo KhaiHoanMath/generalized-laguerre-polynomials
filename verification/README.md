@@ -98,11 +98,13 @@ derivative signs are checked. The [root-measure note](ROOT_MEASURE_PROOF.md)
 specifies the interval, branch labels, and boundary interpretation.
 
 The reducibility part of Corollary 1.2 has an exact computable finite-set
-witness. The full Galois-exception statement still requires specialization
-of the proved prime-fiber criteria to the concrete cover, effective Runge
-bounds, and exact executable fixed-degree Galois rows. The retained Runge
-contracts check the established group and arithmetic steps with all their
-hypotheses visible.
+witness. Global Galois-exception finiteness is now proved with every
+concrete specialization, infinity, local Runge, and analytic branch step
+supplied internally. Exact executable membership tests and bounded rows
+are also proved. A computable global Runge parameter cutoff, needed for
+complete enumeration, remains unfinished. The
+[Galois-exception proof note](GALOIS_EXCEPTION_PROOF.md) distinguishes
+these conclusions, and the public contracts check their literal types.
 
 The separate application developments and unused auxiliary proof routes
 are outside the current source scope. The inventory enforces that every
@@ -121,6 +123,10 @@ import Laguerre
 #print axioms Laguerre.theorem_one_one_effective
 #check Laguerre.padeTable_uniform_effective
 #check Laguerre.mem_effectiveReduciblePairs
+#print axioms Laguerre.galois_exception_pairs_finite
+#check Laguerre.arithmetic_exception_pairs_finite
+#check Laguerre.galoisExceptionTest_eq_true
+#check Laguerre.mem_galoisExceptionRowUpTo
 #check Laguerre.arithmetic_degree_le_four
 #check Laguerre.quartic_galois_image_eq_alternating_iff_pell
 #check Laguerre.generic_splittingField_galois_image_eq_top
@@ -131,7 +137,7 @@ import Laguerre
 
 Run it with `lake env lean path/to/file.lean`. The maintained
 [public contracts](Statements.lean) give literal statements for these
-endpoints and the retained Runge arithmetic criteria.
+endpoints, the exact bounded searches, and the Runge arithmetic criteria.
 
 ## Verification records and provenance
 

@@ -15,7 +15,9 @@ namespace Laguerre
 
 open Polynomial Finset
 
-private theorem coeff_bound_of_root_bound (r : Multiset ℂ) {R : ℝ} (hR : 0 ≤ R)
+/-- A root-radius bound controls every coefficient of the corresponding
+monic polynomial. The estimate also supports exact splitting-field certificates. -/
+theorem coeff_bound_of_root_bound (r : Multiset ℂ) {R : ℝ} (hR : 0 ≤ R)
     (hr : ∀ z ∈ r, ‖z‖ ≤ R) (k : ℕ) :
     ‖((r.map (fun z => (X : ℂ[X])-C z)).prod).coeff k‖ ≤ (1+R)^r.card := by
   induction r using Multiset.induction_on generalizing k with

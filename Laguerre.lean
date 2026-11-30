@@ -1,9 +1,8 @@
 import Laguerre.TheoremOneOne
+import Laguerre.CorollaryOneTwo
 import Laguerre.RootModulusSharpMain
 import Laguerre.LowDegreeArithmetic
 import Laguerre.GenericGalois
-import Laguerre.EffectiveRungeGroups
-import Laguerre.RungeArithmeticFixedField
 
 /-!
 # Main results for generalized Laguerre polynomials
@@ -16,9 +15,11 @@ import Laguerre.RungeArithmeticFixedField
 * `LowDegreeArithmetic`: degrees one through four, including the exact
   quartic Pell criterion.
 * `GenericGalois`: the full generic symmetric action in characteristic zero.
-* `EffectiveRungeGroups` and `RungeArithmeticFixedField`: the proved group
-  and arithmetic prime-fiber steps toward the remaining Galois-exception
-  part of Corollary 1.2; an effective Runge bound is still required.
+* `CorollaryOneTwo`: finiteness of the actual Galois exceptions and of
+  the combined arithmetic exceptions, with every specialization, infinity,
+  local Runge, and analytic coverage step proved. Exact executable
+  membership tests and bounded rows are supplied; a computable global
+  Runge parameter cutoff remains unfinished.
 
 Every project proof module belongs to the transitive import closure of
 these endpoints. `verification/Statements.lean` checks their literal types.

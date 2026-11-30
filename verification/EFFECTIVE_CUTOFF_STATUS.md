@@ -494,6 +494,10 @@ membership theorem
 
 This completes the reducibility part of Corollary 1.2 with a specified
 finite-set witness. Its huge enumeration has not been executed. The
-separate fixed-degree arithmetic Runge analysis is still needed for the
-full set of irreducible specializations with exceptional Galois image;
-that task is distinct from the completed uniform degree threshold.
+separate fixed-degree arithmetic Runge argument now proves qualitative
+finiteness of the Galois exceptions; the exact executable Galois test and
+bounded rows are also proved. Constructing a computable global Runge
+parameter cutoff remains unfinished, so the entire Galois-exception set
+does not yet have a completed executable enumeration. This is distinct
+from the completed uniform degree threshold. See
+[GALOIS_EXCEPTION_PROOF.md](GALOIS_EXCEPTION_PROOF.md).

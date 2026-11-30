@@ -193,7 +193,7 @@ transitivity. The actual inertia packet of width $n-1$ gives double
 transitivity, and the packet of width two supplies a transposition.
 The public endpoint concerns the polynomial's actual splitting field.
 
-## Retained Runge steps and the remaining part of Corollary 1.2
+## Galois-exception finiteness and the remaining effective bound
 
 [EffectiveRungeGroups](../Laguerre/EffectiveRungeGroups.lean) proves the
 finite-group criterion for the Hermite inertia cycle type, with the
@@ -208,10 +208,26 @@ fixed field with decomposition-group coset orbits. In the unramified
 case, it identifies the existence of a degree-one prime with the
 existence of a fixed coset.
 
-These are group and arithmetic prime-fiber statements with their precise
-hypotheses. Completing the Galois-exception part of Corollary 1.2 still
-requires the concrete cover's specialization and infinity data, an
-effective Runge height bound, and the resulting exact exceptional rows.
+The concrete Laguerre application is now proved.
+[RungeLaguerreSpecialization](../Laguerre/RungeLaguerreSpecialization.lean)
+constructs the actual unramified positive fiber and its specialized Galois
+embedding. [RungeLaguerreInfinityOrbits](../Laguerre/RungeLaguerreInfinityOrbits.lean)
+constructs the actual infinity places and proves multiple primes, hence
+`ef<d`, for every eligible fixed-field cover.
+
+The local DVR jet construction, integral primitive equation, conjugate
+localizations, convergent Laurent realizations, and full analytic branch
+factorization supply the entire Runge finiteness argument.
+[CorollaryOneTwo](../Laguerre/CorollaryOneTwo.lean) concludes global
+Galois-exception finiteness and combined arithmetic-exception finiteness
+without any of these steps as an extra hypothesis.
+
+[GaloisExceptionSearch](../Laguerre/GaloisExceptionSearch.lean) separately
+provides total executable membership and exact bounded rows, using finite
+certificates for the actual splitting-field degree. Constructing all Runge
+data and a global parameter cutoff through executable representations
+remains unfinished. The qualitative finiteness theorem is not an
+executable stopping rule. See the [detailed proof note](GALOIS_EXCEPTION_PROOF.md).
 
 ## Verification
 

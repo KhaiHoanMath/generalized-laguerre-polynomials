@@ -17,7 +17,10 @@ $$
 It gives irreducibility over `ℚ` and alternating containment in the actual
 Galois action for every positive integral parameter. Theorem 1.3, including
 its root-modulus measure, explicit density, and exact support, is also proved.
-The full Galois-exception part of Corollary 1.2 remains incomplete.
+The finiteness of the Galois exceptions in Corollary 1.2 is proved, and
+membership has a terminating executable test. A computable global Runge
+parameter cutoff, needed to enumerate the complete exception set, remains
+unfinished.
 
 ## Main results and precise scope
 
@@ -29,7 +32,8 @@ public endpoints against literal mathematical statements.
 | --- | --- | --- |
 | Theorem 1.1 | [`theorem_one_one_effective`](Laguerre/TheoremOneOne.lean) | Effective uniform irreducibility and alternating containment, with every analytic, arithmetic, and group-theoretic input proved. |
 | Corollary 1.2: reducibility | [`effectiveReduciblePairs`, `mem_effectiveReduciblePairs`](Laguerre/TheoremOneOne.lean) | A computable finite set contains exactly the reducible positive integral pairs. Its enumeration has not been executed. |
-| Corollary 1.2: full Galois-exception set | [EffectiveRungeGroups](Laguerre/EffectiveRungeGroups.lean), [RungeArithmeticFixedField](Laguerre/RungeArithmeticFixedField.lean) | The finite-group criterion, actual fixed-field prime/decomposition-orbit correspondence, and unramified degree-one criterion are proved. Specialization to the concrete cover, effective Runge bounds, and exact executable Galois-exception rows remain unfinished. |
+| Corollary 1.2: Galois-exception finiteness | [`galois_exception_pairs_finite`, `arithmetic_exception_pairs_finite`](Laguerre/CorollaryOneTwo.lean) | Finiteness for the actual Galois exceptions and the combined arithmetic exceptions, with the concrete specialization, infinity places, local Runge construction, and complete analytic branch coverage proved. |
+| Exact Galois tests and bounded rows | [`galoisExceptionTest`, `galoisExceptionRowUpTo`, `arithmeticExceptionRowUpTo`](Laguerre/GaloisExceptionSearch.lean) | Total executable membership and exact enumeration on a supplied finite parameter interval. An executable global Runge cutoff remains unfinished. |
 | Theorem 1.3 | [`root_modulus_theorem`](Laguerre/RootModulusMain.lean), [`sharp_root_modulus_theorem`](Laguerre/RootModulusSharpMain.lean) | Measure construction, uniqueness, absolute continuity, explicit density, exact support, Hermite mass, and strict derivative signs for actual continuous root branches. |
 | Corollary 1.4 | [`padeTable_uniform_effective`](Laguerre/TheoremOneOne.lean) | Both normalized exponential Padé polynomials, with the same cutoff for their own degree and no restriction on the other table index. |
 | Symmetric Galois image | [`uniform_symmetric_mod_four_effective`](Laguerre/TheoremOneOne.lean) | Full symmetric image in degrees congruent to 2 or 3 modulo 4, at the same cutoff. |
@@ -82,6 +86,50 @@ The exact search specification is
 This proves finiteness of the reducible positive integral pairs. It does
 not assert that the finite set is empty or enumerate the irreducible
 specializations whose Galois image fails to contain the alternating group.
+
+## Galois exceptions in Corollary 1.2
+
+[CorollaryOneTwo.lean](Laguerre/CorollaryOneTwo.lean) proves
+
+```lean
+Set.Finite {p : ℕ × ℕ | 0 < p.1 ∧ 0 < p.2 ∧
+  ¬ContainsAlternating (H p.1 (p.2 : ℚ))}
+```
+
+It also proves finiteness when reducibility is included in the exception
+condition. These statements have no Runge, specialization, branch-coverage,
+or fixed-degree finiteness premise. `ContainsAlternating` refers to the
+actual complex-root permutation action, as expanded in the literal contracts.
+
+The proof constructs the arithmetic specialization homomorphism, the actual
+fixed-field infinity primes, and an integral primitive cover equation.
+More than one infinity prime gives the strict local inequality `ef<d`.
+Finite-dimensional local jet cancellation produces an integer auxiliary
+of smaller degree. Its positive infinity valuation becomes actual analytic
+decay on each of the complete conjugate branches. At integral points the
+auxiliary eventually vanishes, and its nonzero resultant bounds the
+remaining parameters. The [Galois-exception proof note](verification/GALOIS_EXCEPTION_PROOF.md)
+gives the constructions and their interfaces.
+
+The separately proved executable specification is
+
+```lean
+galoisExceptionTest n s = true ↔
+  0 < n ∧ 0 < s ∧ ¬ContainsAlternating (H n (s : ℚ))
+```
+
+The test searches finite certificates for the exact splitting field and
+uses the criterion `n! ≤ 2 * splittingFieldDegree` for alternating
+containment. Certificate existence proves termination. This exhaustive
+algorithm establishes computability; it is not intended as a practical
+Galois-group implementation.
+
+**The effective global enumeration is still incomplete.**
+`galoisExceptionRowUpTo n B` and `arithmeticExceptionRowUpTo n B` are exact
+for `s ≤ B`. The current Runge proof establishes existence of a parameter
+bound but does not yet construct its complete data through executable
+representations. Finiteness plus decidable membership does not supply
+that stopping rule. No complete Galois-exception enumeration has been run.
 
 ## The root-modulus theorem
 

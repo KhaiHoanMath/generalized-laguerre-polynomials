@@ -1,4 +1,5 @@
 import Laguerre.TheoremOneOne
+import Laguerre.CorollaryOneTwo
 import Laguerre.RootModulusMain
 import Laguerre.RootModulusSharpMain
 import Laguerre.LowDegreeArithmetic
@@ -15,9 +16,10 @@ of their proof implementations. Galois images are actual root actions, the
 root-modulus representation uses its integral kernel explicitly, and the
 sharp support endpoint is written in terms of the ordered branch index.
 
-The final section checks the proved finite-group and arithmetic prime-fiber
-steps toward the Galois-exception part of Corollary 1.2. The effective Runge
-bound and the resulting full Galois-exception enumeration remain unfinished.
+The Corollary 1.2 contracts check global Galois-exception finiteness,
+the exact executable membership test, and the bounded rows. The final
+sections also check the finite-group and arithmetic prime-fiber criteria.
+A computable global Runge cutoff and complete enumeration remain unfinished.
 -/
 
 noncomputable section
@@ -74,6 +76,47 @@ example : ∀ n s : ℕ, theoremOneOneCutoff ≤ n → 0 < s →
   uniform_symmetric_mod_four_effective
 
 end EffectiveArithmetic
+
+section GaloisExceptions
+
+-- Finiteness concerns the actual specialized root action, with no Runge premise.
+example : Set.Finite {p : ℕ × ℕ | 0 < p.1 ∧ 0 < p.2 ∧
+    ¬(alternatingGroup ((H p.1 (p.2 : ℚ)).rootSet ℂ) ≤
+      (Gal.galActionHom (H p.1 (p.2 : ℚ)) ℂ).range)} :=
+  galois_exception_pairs_finite
+
+example : Set.Finite {p : ℕ × ℕ | 0 < p.1 ∧ 0 < p.2 ∧
+    (¬Irreducible (H p.1 (p.2 : ℚ)) ∨
+      ¬(alternatingGroup ((H p.1 (p.2 : ℚ)).rootSet ℂ) ≤
+        (Gal.galActionHom (H p.1 (p.2 : ℚ)) ℂ).range))} :=
+  arithmetic_exception_pairs_finite
+
+-- This is a computable definition, with the exact canonical splitting-field degree.
+example (n s : ℕ) (hs : 0 < s) : laguerreSplittingDegree n s hs =
+    Module.finrank ℚ (H n (s : ℚ)).SplittingField :=
+  laguerreSplittingDegree_spec n s hs
+
+example (n s : ℕ) : galoisExceptionTest n s = true ↔
+    0 < n ∧ 0 < s ∧
+      ¬(alternatingGroup ((H n (s : ℚ)).rootSet ℂ) ≤
+        (Gal.galActionHom (H n (s : ℚ)) ℂ).range) :=
+  galoisExceptionTest_eq_true n s
+
+-- The supplied bound is explicit in the specification; no full-row cutoff is hidden.
+example (n B s : ℕ) : s ∈ galoisExceptionRowUpTo n B ↔
+    s ≤ B ∧ 0 < n ∧ 0 < s ∧
+      ¬(alternatingGroup ((H n (s : ℚ)).rootSet ℂ) ≤
+        (Gal.galActionHom (H n (s : ℚ)) ℂ).range) :=
+  mem_galoisExceptionRowUpTo n B s
+
+example (n B s : ℕ) : s ∈ arithmeticExceptionRowUpTo n B ↔
+    s ≤ B ∧ 0 < n ∧ 0 < s ∧
+      (¬Irreducible (H n (s : ℚ)) ∨
+        ¬(alternatingGroup ((H n (s : ℚ)).rootSet ℂ) ≤
+          (Gal.galActionHom (H n (s : ℚ)) ℂ).range)) :=
+  mem_arithmeticExceptionRowUpTo n B s
+
+end GaloisExceptions
 
 section LowDegrees
 
