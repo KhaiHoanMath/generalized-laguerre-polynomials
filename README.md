@@ -59,15 +59,16 @@ Each linked declaration gives the exact hypotheses and quantifiers.
 | --- | --- | --- |
 | Theorem 1.1 | [`theorem_one_one_effective`](Laguerre/TheoremOneOne.lean) | Complete effective uniform irreducibility and alternating containment. |
 | Corollary 1.2: reducibility | [`effectiveReduciblePairs`, `mem_effectiveReduciblePairs`](Laguerre/TheoremOneOne.lean) | A computable finite set contains exactly the reducible positive integral pairs. The search has not been executed. |
-| Corollary 1.2: full Galois-exception set | [EffectiveRungeGroups](Laguerre/EffectiveRungeGroups.lean) | The finite-group orbit criterion is proved. Arithmetic specialization, effective Runge bounds, and exact computable Galois-exception rows remain unfinished. |
+| Corollary 1.2: full Galois-exception set | [EffectiveRungeGroups](Laguerre/EffectiveRungeGroups.lean), [RungeArithmeticFixedField](Laguerre/RungeArithmeticFixedField.lean) | The finite-group criterion, actual fixed-field prime/decomposition-orbit correspondence, and unramified degree-one criterion are proved. The application to the concrete cover, effective Runge bounds, and exact executable Galois-exception rows remain unfinished. |
 | Theorem 1.3 | [`root_modulus_theorem`](Laguerre/RootModulusMain.lean), [`sharp_root_modulus_theorem`](Laguerre/RootModulusSharpMain.lean) | Complete measure construction, uniqueness, absolute continuity, density, exact support, Hermite mass, and strict derivative signs for actual continuous root branches. |
 | Corollary 1.4 | [`padeTable_uniform_effective`](Laguerre/TheoremOneOne.lean) | Both normalized exponential Padé polynomials, with the same cutoff for their own degree and no restriction on the other table index. |
 | Symmetric Galois image | [`uniform_symmetric_mod_four_effective`](Laguerre/TheoremOneOne.lean) | Full symmetric image in degrees congruent to 2 or 3 modulo 4, at the same cutoff. |
 | Degrees one through four | [LowDegreeArithmetic](Laguerre/LowDegreeArithmetic.lean) | Both arithmetic conclusions for every positive integral parameter; exact symmetric images in degrees two and three and a Pell criterion in degree four. |
 | Generic Galois group | [`generic_splittingField_galois_image_eq_top`](Laguerre/GenericGalois.lean) | Full symmetric action over every characteristic-zero rational function field, for `n ≥ 2`. |
-| Two-scale Appell application | [AppellUniformScales](Laguerre/AppellUniformScales.lean) | Uniform trace separation for nonexceptional scales `2 ≤ c ≤ n^(1/3472)`; the convolution root strip and full irreducibility application remain unfinished. |
-| Trimmed exponentials | [TrimmedDiscriminant](Laguerre/TrimmedDiscriminant.lean), [TrimmedInertia](Laguerre/TrimmedInertia.lean) | Exact local valuations, separability, prime-width inertia cycles, and sufficient Galois criteria. Composite-width cyclic inertia and the full uniform parameter-window application remain unfinished. |
-| Composita and Jacobians | [Manuscript review](verification/REVIEW.md) | Group-theoretic and discriminant reductions are proved; the full compositum and geometric applications remain unfinished. |
+| Two-scale Appell application | [AppellConvolutionStrip](Laguerre/AppellConvolutionStrip.lean), [AppellIrreducibilityRational](Laguerre/AppellIrreducibilityRational.lean) | Convolution root strip and rational-parameter irreducibility for polynomially bounded denominators and nonexceptional scales `2 ≤ c ≤ n^(1/3472)`. The degree thresholds are existential; a computable cutoff remains unfinished. |
+| Trimmed exponentials | [TrimmedDiscriminant](Laguerre/TrimmedDiscriminant.lean), [TrimmedCompositeInertia](Laguerre/TrimmedCompositeInertia.lean) | Exact local valuations, separability, cyclic inertia of order `N/gcd(N,e)`, and the complete composite-width cycle type. The full uniform parameter-window application remains unfinished. |
+| Splitting-field composita | [CompositumNormalization](Laguerre/CompositumNormalization.lean), [CompositumLaguerre](Laguerre/CompositumLaguerre.lean) | Complete actual-field Galois group and degree, with every discriminant square-class relation retained; applies to arbitrary separable polynomials of distinct degrees at least five with alternating containment, and unconditionally to sufficiently large Laguerre degrees. |
+| Jacobians, Hodge and Tate classes | [Manuscript review](verification/REVIEW.md) | The geometric applications remain unfinished. |
 
 For example, the exact quartic classification is
 
@@ -85,6 +86,18 @@ at least five.
 The [proof map](verification/PROOF_MAP.md) organizes the declarations by
 mathematical role. The [manuscript review](verification/REVIEW.md) records
 coverage and differences in intermediate bounds or proof routes.
+
+For the Appell application, fix `B ≥ 0` and `ε > 0`. For all sufficiently
+large `n`, the actual polynomial at `s = a/b` is irreducible whenever
+`a,b > 0`, `gcd(a,b)=1`, `b ≤ n^B`, and `n^ε ≤ log a`, uniformly over
+the indicated nonexceptional integer scales. The scale `2` is proved
+nonexceptional. The proof supplies the convolution, trace, finite-fiber,
+prime-support, and logarithmic estimates internally.
+
+For a finite family of separable polynomials with distinct degrees `nᵢ ≥ 5`
+and alternating containment, the compositum degree is
+`2^a * ∏ᵢ (nᵢ! / 2)`, where `a` is the dimension of the span of their
+discriminant square classes. No independence of those classes is assumed.
 
 The arithmetic proof combines the [scalar logarithm estimate](verification/SCALAR_LOGARITHM_PROOF.md),
 [simultaneous logarithm estimate](verification/MULTIFORM_LOGARITHM_PROOF.md),

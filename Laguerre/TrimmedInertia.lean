@@ -123,7 +123,9 @@ end HeightOne
 section IntegralRoots
 variable {E : Type*} [Field E] [Algebra ℚ E]
 
-private theorem root_isRoot (n u : ℕ)
+/-- A member of the rational polynomial's root set satisfies the mapped
+polynomial over the extension field. -/
+theorem root_isRoot (n u : ℕ)
     (x : ((polynomial n u).map (Int.castRingHom ℚ)).rootSet E) :
     ((polynomial n u).map (Int.castRingHom E)).IsRoot x.val := by
   have h := Polynomial.aeval_eq_zero_of_mem_rootSet x.property
@@ -197,7 +199,8 @@ private theorem integralRoot_smul (g : (rationalPolynomial n u).Gal) (x : (ratio
   apply RingOfIntegers.coe_injective
   rfl
 
-private theorem inertia_preserves_packet (w : HeightOneSpectrum (𝓞 (rationalPolynomial n u).SplittingField))
+/-- The actual ideal inertia action preserves the zero packet. -/
+theorem inertia_preserves_packet (w : HeightOneSpectrum (𝓞 (rationalPolynomial n u).SplittingField))
     (g : w.asIdeal.inertia (rationalPolynomial n u).Gal) (x : (rationalPolynomial n u).rootSet (rationalPolynomial n u).SplittingField)
     (hx : x ∈ inertiaPacket n u w) : g • x ∈ inertiaPacket n u w := by
   rw [mem_inertiaPacket] at hx ⊢
@@ -205,7 +208,8 @@ private theorem inertia_preserves_packet (w : HeightOneSpectrum (𝓞 (rationalP
   have h := w.asIdeal.add_mem (g.property (integralRoot n u x)) hx
   simpa only [sub_add_cancel] using h
 
-private theorem inertia_fixes_outside_packet (N p : ℕ) (hp : p.Prime)
+/-- Actual inertia fixes each root outside the zero packet. -/
+theorem inertia_fixes_outside_packet (N p : ℕ) (hp : p.Prime)
     (w : HeightOneSpectrum (𝓞 (rationalPolynomial n u).SplittingField))
     [w.asIdeal.LiesOver (Ideal.span {(p : ℤ)})]
     (hN : N ≤ n) (hnode : p ∣ u+N)

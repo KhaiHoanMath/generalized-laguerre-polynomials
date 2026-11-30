@@ -22,6 +22,10 @@ refer to the [revised manuscript](../paper/Generalized_Laguerre_Revised.tex).
 | Explicit density, exact support, and sharp mass bounds | `OrderedRootLogFamily.sharp_root_modulus_theorem` | [RootModulusSharpMain](../Laguerre/RootModulusSharpMain.lean) |
 | Full generic symmetric action | `generic_splittingField_galois_image_eq_top` | [GenericGalois](../Laguerre/GenericGalois.lean) |
 | Arithmetic in degrees one through four | `arithmetic_degree_le_four` | [LowDegreeArithmetic](../Laguerre/LowDegreeArithmetic.lean) |
+| Rational Appell irreducibility | `Appell.eventually_family_irreducible_rational_scales`, `Appell.eventually_family_irreducible_rational` | [AppellIrreducibilityRational](../Laguerre/AppellIrreducibilityRational.lean) |
+| Complete trimmed inertia cycle type | `Trimmed.node_inertia_card`, `Trimmed.exists_node_inertia_generator`, `Trimmed.exists_galois_node_cycle_type` | [TrimmedCompositeInertia](../Laguerre/TrimmedCompositeInertia.lean) |
+| General splitting-field compositum | `Independence.splittingFieldCompositumEquiv_of_separable`, `Independence.splittingField_compositum_degree_of_separable` | [CompositumNormalization](../Laguerre/CompositumNormalization.lean) |
+| Actual Laguerre compositum | `laguerreCompositumEquiv`, `laguerre_compositum_degree` | [CompositumLaguerre](../Laguerre/CompositumLaguerre.lean) |
 
 The arithmetic endpoints use the actual polynomial `H` over `ℚ` and its
 Galois permutation image on the complex root set. Their common cutoff is
@@ -146,14 +150,15 @@ and symmetric otherwise.
 
 | Application | Proved content | Remaining construction |
 | --- | --- | --- |
-| Corollary 1.2 | [ExceptionalPairsSearch](../Laguerre/ExceptionalPairsSearch.lean) decides reducibility in each bounded row; [ReducibleExceptions](../Laguerre/ReducibleExceptions.lean) assembles the rows. [EffectiveRungeGroups](../Laguerre/EffectiveRungeGroups.lean) proves the finite-group orbit criterion for every degree at least five. | The arithmetic infinity/decomposition-group correspondence, specialization, effective Runge bounds, and exact executable Galois-exception rows. |
+| Corollary 1.2 | Exact reducibility search, finite-group Runge criterion, and [RungeArithmeticFixedField](../Laguerre/RungeArithmeticFixedField.lean): actual fixed-field primes correspond to decomposition-group coset orbits; in an unramified fiber, degree-one primes correspond to fixed cosets. | Identification of the concrete cover's specialization and arithmetic infinity data, effective Runge bounds, and exact executable Galois-exception rows. |
 | Exponential Padé table | [PadeTable](../Laguerre/PadeTable.lean) defines and verifies both normalized polynomials and their Taylor contact. [GaloisTransport](../Laguerre/GaloisTransport.lean) transports the actual root actions. | The uniform conclusion is complete in `padeTable_uniform_effective`. |
-| Two-scale Appell family | `Appell.eventually_four_fibers_explicit_scale` in [AppellUniformScales](../Laguerre/AppellUniformScales.lean), with nonexceptional scales `2 ≤ c ≤ n^(1/3472)`; Lean resultant certificates and independent Appendix B recomputation. | The convolution root-strip argument and full irreducibility application. |
-| Trimmed exponentials | [TrimmedNodes](../Laguerre/TrimmedNodes.lean), [TrimmedNewton](../Laguerre/TrimmedNewton.lean), [TrimmedSeparable](../Laguerre/TrimmedSeparable.lean), [TrimmedDiscriminant](../Laguerre/TrimmedDiscriminant.lean), and [TrimmedInertia](../Laguerre/TrimmedInertia.lean) prove exact local conditions and sufficient alternating/symmetric criteria. | General composite-width cyclic inertia and the uniform parameter-window application. |
-| Composita and Jacobians | Subdirect-product and sign-vector reductions and their discriminant interpretation. | The full compositum theorem and the Hodge, Tate, and Jacobian applications. |
+| Two-scale Appell family | [AppellConvolution](../Laguerre/AppellConvolution.lean) proves half-plane and strip preservation; [AppellConvolutionStrip](../Laguerre/AppellConvolutionStrip.lean) applies it to the actual family. [AppellIrreducibilityRational](../Laguerre/AppellIrreducibilityRational.lean) proves rational-parameter irreducibility for `b ≤ n^B`, `n^ε ≤ log a`, and nonexceptional scales `2 ≤ c ≤ n^(1/3472)`. | Computable degree cutoffs; the current thresholds are existential. |
+| Trimmed exponentials | Exact coefficient and discriminant valuations, separability, and [TrimmedCompositeInertia](../Laguerre/TrimmedCompositeInertia.lean): actual inertia is cyclic of order `N/gcd(N,e)` with the full cycle formula. The earlier alternating/symmetric criteria remain available. | The complete uniform parameter-window application, including the sharp logarithmic estimate and global nonsquare-discriminant witnesses. |
+| Composita | [CompositumParity](../Laguerre/CompositumParity.lean), [CompositumGalois](../Laguerre/CompositumGalois.lean), [CompositumNormalization](../Laguerre/CompositumNormalization.lean): actual splitting-field group and degree with all square-class relations. [CompositumLaguerre](../Laguerre/CompositumLaguerre.lean) supplies the family hypotheses. | The splitting-field conclusion is complete. |
+| Jacobians, Hodge and Tate classes | The splitting-field conclusions needed for the arithmetic input are available. | The constructions and geometric theorems for Jacobians, their representations, and cycle classes. |
 
-In particular, the finite-group Runge criterion alone does not identify
-arithmetic points at infinity or prove an integral-point bound. The
+In particular, the arithmetic prime-fiber correspondence does not yet identify
+the concrete cover's points at infinity or prove an integral-point bound. The
 [manuscript review](REVIEW.md) states the required bridges and the exact
 hypotheses of the trimmed-exponential local criteria.
 

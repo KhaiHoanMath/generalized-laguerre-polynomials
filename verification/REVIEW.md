@@ -53,7 +53,7 @@ $$
 
 [ExceptionalPairsSearch](../Laguerre/ExceptionalPairsSearch.lean) gives a terminating Boolean search for proper integral factors and an exact finite set of reducible positive parameters in each fixed degree. [ReducibleExceptions](../Laguerre/ReducibleExceptions.lean) assembles those rows below a supplied uniform cutoff. [TheoremOneOne](../Laguerre/TheoremOneOne.lean) now supplies that cutoff as `theoremOneOneCutoff`: the computable finite set `effectiveReduciblePairs` contains exactly all reducible positive integral pairs, by `mem_effectiveReduciblePairs`. Thus the reducibility part has both a finite-set witness and a checked exact specification. The enormous search has not been executed.
 
-The full corollary also includes irreducible specializations whose Galois group does not contain the alternating group. [Effective](../Laguerre/Effective.lean) proves the relevant finite-group orbit and decomposition criteria and the finite-list assembly. The passage from places at infinity to effectively bounded integral points requires arithmetic Runge theory, which is not formalized here. General computable fixed-degree Galois-exception rows and the full exact finite set have not yet been constructed.
+The full corollary also includes irreducible specializations whose Galois group does not contain the alternating group. [Effective](../Laguerre/Effective.lean) proves the finite-group criteria and finite-list assembly. [RungeArithmeticFixedField](../Laguerre/RungeArithmeticFixedField.lean) now supplies the arithmetic prime/decomposition-orbit correspondence in actual intermediate fixed fields. Effective Runge bounds, general computable fixed-degree Galois-exception rows, and the full exact finite set have not yet been constructed.
 
 ### Small degrees and the remaining arithmetic Runge bridge
 
@@ -61,7 +61,9 @@ The full corollary also includes irreducible specializations whose Galois group 
 
 [EffectiveRungeGroups](../Laguerre/EffectiveRungeGroups.lean) supplies the proved prime-cycle theorem to the historical orbit argument. Its `multiple_orbits_hermite_inertia_proved` has no external Jordan premise. It proves more than one orbit for any subgroup satisfying the displayed normalizer and Hermite-cycle hypotheses, in every degree at least five.
 
-The remaining step is arithmetic. The actual formal Laurent roots and reflection must be identified with inertia and the decomposition group at parameter infinity; the resulting coset orbits must be related to closed points on each intermediate cover; specialization must produce the relevant rational points; and an effective integral-point bound must be proved. A sufficient concrete output for the arithmetic bounding step would be a computable `galoisExceptionBound n` bounding every positive integral irreducible specialization whose Galois image omits the alternating group. This has not yet been constructed. A bound supplies finitely many candidates; an exact executable Galois-exception row additionally needs a proved decision procedure for the Galois-group condition. The existing Boolean search decides reducibility, while `Effective.exceptionalPairsBelow_spec` assumes supplied exact rows.
+[RungeArithmeticPrimes](../Laguerre/RungeArithmeticPrimes.lean), [RungeArithmeticSpecialization](../Laguerre/RungeArithmeticSpecialization.lean), and [RungeArithmeticFixedField](../Laguerre/RungeArithmeticFixedField.lean) prove the following algebraic bridge. Let `A` be an integrally closed domain with fraction field `K`, let `L/K` be finite Galois with group `G`, and let `Q` lie above `p`. For every subgroup `H`, the primes above `p` in the integral closure of `A` in the actual fixed field `Lᴴ` correspond to the orbits of `D = Stab_G(Q)` on `G/H`. For `A` a rational algebra and an unramified fiber, existence of a residue-degree-one prime is equivalent to a `D`-fixed coset. The integral-closure/fixed-field isomorphism and residue-degree transport are constructed in the proofs.
+
+The concrete cover still needs its specialized Galois action and its Laurent roots/reflection at infinity identified with these arithmetic objects. The projective pole support and an effective integral-point bound must also be constructed. A sufficient output for the bounding step would be a computable `galoisExceptionBound n` bounding every positive integral irreducible specialization whose Galois image omits the alternating group. A bound supplies finitely many candidates; an exact executable row additionally needs a proved decision procedure for that Galois-group condition. The existing Boolean search decides reducibility, while `Effective.exceptionalPairsBelow_spec` assumes supplied exact rows.
 
 The mathematical reference is [Levin, Theorem 1.2](https://www.numdam.org/article/JTNB_2008__20_2_385_0.pdf): the number of components of the pole support over the base field must exceed the number of allowed places. For integral parameters over the rationals, the condition is at least two components over the rationals; merely counting geometric branches is insufficient. The finite-group orbit theorem does not by itself establish this arithmetic correspondence or the effective bound.
 
@@ -110,11 +112,34 @@ The detailed declaration map is in [PROOF_MAP](PROOF_MAP.md). In particular:
 | Local and finite-group arguments | Actual inertia root packets, prime-cycle Jordan theorem, coprime packet transitivity, pair-block exclusion, subpower block obstruction, many-block witness, real/imaginary quadratic block traces, and elementary two-orbit and small-support arguments. |
 | Generic Galois group | Full symmetric action over the rational function field for every characteristic-zero base field and `n≥2`, and primitivity of the actual generic root extension. |
 | Appendix B | Lean finite-field/resultant certificates and independent recomputation of all 28 printed residues modulo 479 and the two auxiliary resultant checks. |
-| Two-scale Appell family | Actual coefficient and negative-fiber identities, finite exceptional scales, nonzero obstruction determinants, reciprocity and exact coefficient-degree bounds, and uniform rational four-fiber separation for all `2≤c≤n^(1/3472)` outside that set. The convolution strip and full irreducibility application remain unfinished. |
-| Trimmed exponentials | The endpoint-valuation irreducibility theorem, exact node reduction, coefficient valuations, weighted Gauss endpoints, and factor-degree restrictions are proved. The actual polynomial is separable at a large-prime node, with discriminant valuation `e*(N-1)`. Actual prime-width inertia cycles give alternating containment and an arithmetic two-node criterion for full symmetric image under irreducibility. General composite-width cyclic inertia and the full uniform parameter-window application remain unfinished. |
-| Composita and Jacobian applications | Subdirect-product and sign-vector reductions and the relation to discriminant square classes are proved. The full compositum theorem and the Hodge, Tate, and Jacobian applications are not claimed as complete formalizations. |
+| Two-scale Appell family | The actual convolution root strip, factor trace bound, rational finite-fiber argument, and irreducibility application are proved, uniformly for nonexceptional scales `2≤c≤n^(1/3472)`. Thresholds are existential; their effective construction remains unfinished. |
+| Trimmed exponentials | Endpoint-valuation irreducibility, exact local valuations, separability, discriminant valuation `e*(N-1)`, and cyclic inertia with the full composite-width cycle formula are proved. The sufficient alternating/symmetric criteria are available; the full uniform parameter-window application remains unfinished. |
+| Composita | The actual product splitting-field Galois group and degree are proved for arbitrary separable polynomials of distinct degrees at least five with alternating containment, retaining all discriminant square-class relations. The Laguerre application supplies its hypotheses internally. |
+| Jacobian applications | The Jacobian, Hodge, and Tate conclusions remain unfinished. |
 
 The energy constants use proved elementary prime estimates and can differ from the manuscript's sharper intermediate constants. They preserve the inequalities needed by the formal arithmetic deductions. The fixed-polynomial, lcm-budget, small-power, and full eighth-root parameter statements are separate exact theorems; none is described as unrestricted uniformity.
+
+### Appell convolution and rational irreducibility
+
+[AppellConvolution](../Laguerre/AppellConvolution.lean) proves the polar-derivative half-plane lemma, apolar separation, and half-plane preservation of the normalized Walsh convolution. [AppellConvolutionFamily](../Laguerre/AppellConvolutionFamily.lean) identifies that convolution with the actual finite Appell polynomial. [AppellConvolutionStrip](../Laguerre/AppellConvolutionStrip.lean) then proves, for `n≥2`, `s>0`, and `c>0`,
+
+$$
+ |\operatorname{Re}(\alpha+(1+c)s)|\le(1+c)(n-1)
+$$
+
+for every root, and the corresponding bound for the centered trace of every monic rational factor. Multiplicities are retained; no separability premise is required for this trace step.
+
+[AppellIrreducibilityRational](../Laguerre/AppellIrreducibilityRational.lean) proves that, for fixed `B≥0` and `ε>0`, all sufficiently large degrees satisfy
+
+$$
+ b\le n^B,\qquad n^\varepsilon\le\log a
+ \quad\Longrightarrow\quad
+ P^{(c)}_{n,a/b}\text{ is irreducible over }\mathbb Q,
+$$
+
+where `a,b>0`, `gcd(a,b)=1`, and `c` is any nonexceptional integer with `2≤c≤n^(1/3472)`. Scale `2` is proved nonexceptional. The proof clears denominators in the actual polynomial, bounds homogeneous finite-fiber values, derives prime-support bounds for two distinct nodes `a+i*b`, and applies the proved scalar logarithm estimate. The integral specialization is also exported in [AppellIrreducibility](../Laguerre/AppellIrreducibility.lean).
+
+The inclusive scale bound follows from treating the two obstruction determinants separately, each with coefficient degree at most `1736`. The final threshold is existential. This proves the irreducibility conclusion, but does not yet formalize the manuscript's computable-cutoff clause.
 
 ### Trimmed exponentials: exact local scope
 
@@ -128,7 +153,26 @@ $$
 
 For rationally irreducible `E(n,u)`, the additional inequalities `n < 2*N` and `N+3 ≤ n` imply alternating containment. The theorem `symmetric_image_of_prime_and_even_nodes` obtains the actual full symmetric complex-root image by adding a second node `M` with `1 ≤ M ≤ n`, even `M`, a prime `q > n` dividing `u+M`, and odd `v_q(u+M)`. These are explicit sufficient arithmetic conditions. The existing endpoint-valuation theorem can supply irreducibility when its own finite-prime gcd condition holds.
 
-The general cyclic tame-inertia generator and composite-width cycle type `(N/g)^g 1^(n-N)`, with `g=gcd(N,e)`, are not yet proved. The manuscript's uniform parameter-window theorem also requires uniform arithmetic witnesses and the global nonsquare-discriminant argument; the local criteria do not by themselves complete that application.
+[TrimmedRootSeparation](../Laguerre/TrimmedRootSeparation.lean) proves the exact pairwise root valuations. [InertiaCharacter](../Laguerre/InertiaCharacter.lean) constructs the leading residue character, and [ValuationInertia](../Laguerre/ValuationInertia.lean) supplies its invariance and residue-action properties from the actual inertia subgroup. The character is faithful on every packet root. [InertiaCharacterOrder](../Laguerre/InertiaCharacterOrder.lean) reduces the Newton slope to identify the group order.
+
+Consequently [TrimmedCompositeInertia](../Laguerre/TrimmedCompositeInertia.lean) proves that actual inertia is cyclic of order `d=N/gcd(N,e)` and constructs a generator of cycle type `(N/g)^g 1^(n-N)`, where `g=gcd(N,e)`. No coprimality or prime-width hypothesis is imposed. Mathlib omits fixed points from `cycleType`: when `d=1` the permutation is the identity; when `d>1` the cycle multiset is `g` copies of `d`. The global endpoint chooses a prime ideal above `p` internally.
+
+The full uniform parameter window remains unfinished. Its lower bound `(log n)^κ` for every `κ>5` uses a sharper simultaneous logarithm estimate than the currently proved `4r` exponent. The global nonsquare-discriminant argument also needs uniform arithmetic witnesses. The local cycle formula does not supply either missing input.
+
+### Actual composita and remaining geometry
+
+[CompositumGalois](../Laguerre/CompositumGalois.lean) constructs the root enumerations and faithful restriction action in the splitting field of the product. [CompositumParity](../Laguerre/CompositumParity.lean) identifies its image using every binary relation among discriminant square classes. [CompositumNormalization](../Laguerre/CompositumNormalization.lean) removes monicity: scalar normalization preserves roots and multiplies the discriminant by a nonzero square, so the complete relation space is unchanged.
+
+For separable `fᵢ` over a characteristic-zero field `K`, with distinct degrees `nᵢ≥5` and actual alternating containment, the resulting group consists exactly of the tuples in `∏ᵢ S_{nᵢ}` whose signs satisfy all those square-class relations. If `a` is the dimension of the span of the discriminant classes, then
+
+$$
+ [\operatorname{Spl}_K(\prod_i f_i):K]
+   =2^a\prod_i\frac{n_i!}{2}.
+$$
+
+[CompositumLaguerre](../Laguerre/CompositumLaguerre.lean) applies this to distinct degrees `nᵢ≥max(theoremOneOneCutoff,5)` and arbitrary positive integral parameters. It supplies irreducibility, separability, and alternating containment from Theorem 1.1. The empty family is included, with degree one.
+
+The geometric continuation is not formalized. It requires constructions of hyperelliptic Jacobians, their endomorphisms and Tate-module representations, Hodge structures and cycle classes, together with the relevant geometric theorems. The pinned dependencies do not yet supply that chain. No axioms for those conclusions have been introduced.
 
 ## Primary references and proof trust
 

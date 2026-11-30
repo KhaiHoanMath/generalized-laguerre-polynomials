@@ -144,7 +144,7 @@ def main():
         # closure: the vendored PNT proof also imports Batteries.Tactic.Lemma.
         extra_paths = [REPO / (root + ".lean") for root in ROOTS]
         extra_paths += [REPO / "verification" / name
-                        for name in ("Audit.lean", "Statements.lean")]
+                        for name in ("Audit.lean", "Statements.lean", "ApplicationStatements.lean")]
         cache_headers = list(headers.values()) + [
             imports(path) for path in extra_paths if path.is_file()
         ]

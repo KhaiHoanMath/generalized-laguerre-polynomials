@@ -69,6 +69,23 @@ private theorem separable_coefficient_valuation (n u N p : ℕ) (hp : p.Prime)
 
 end HeightOne
 
+/-- Every nonunit root at a large-prime node has the exact Newton slope.
+The valuation on the splitting field is normalized by its ramification
+index above the rational prime. -/
+theorem node_root_valuation {L : Type*} [Field L] [NumberField L]
+    (n u N p : ℕ) (hp : p.Prime)
+    (w : HeightOneSpectrum (𝓞 L))
+    [w.asIdeal.LiesOver (Ideal.span {(p : ℤ)})]
+    (hnp : n < p) (hN0 : 0 < N) (hN : N ≤ n) (hnode : p ∣ u+N)
+    {x : L} (hx : ((polynomial n u).map (Int.castRingHom L)).IsRoot x)
+    (hvx : w.valuation L x < 1) :
+    (w.valuation L x)^N =
+      exp (-((padicValNat p (u+N)*w.asIdeal.ramificationIdx ℤ : ℕ) : ℤ)) := by
+  apply Newton.valuation_root_pow_of_two_levels (w.valuation L)
+    (n := n) (w := N) ?_ hN0 hN exp_pos
+    (separable_coefficient_valuation n u N p hp w hnp hN hnode) hx hvx
+  rw [(monic_polynomial n u).natDegree_map, natDegree_polynomial]
+
 /-- At any prime above the large rational prime, the derivative at every
 actual root has the root value to the power `N-1`. This includes unit roots. -/
 theorem node_derivative_valuation {L : Type*} [Field L] [NumberField L]

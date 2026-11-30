@@ -37,7 +37,7 @@ checks below; running an individual command checks only its stated part.
 | --- | --- |
 | [Source inventory](source_modules.py) | Every `Laguerre` module is imported by the entry point, every local proof module is reachable from the axiom audit, and the local import graph is complete. Cache inputs include direct external imports such as Batteries modules outside the selected Mathlib closure. |
 | [Module build](build_modules.py) | Ordinary Lake traces validate all local module targets and both entry points. Stale targets are rebuilt in dependency order; no substitute build traces are created. |
-| [Public contracts](Statements.lean) | The exported theorems inhabit independently written statements about the actual polynomials, root sets, and Galois actions. |
+| [Public contracts](Statements.lean), [application contracts](ApplicationStatements.lean) | The exported theorems inhabit independently written statements about the actual polynomials, root sets, Galois actions, prime fibers, and splitting fields. |
 | [Axiom audit](Audit.lean) | The transitive axiom dependencies of every declaration in the audited local modules lie in the permitted set below. |
 | [Appendix B calculation](appell_certificate.py) | Independent integer arithmetic recomputes the 28 printed residues modulo 479 and the two auxiliary resultant checks. |
 
@@ -93,13 +93,15 @@ cutoff is a closed computable natural expression. Its decimal value and the
 global reducibility enumeration have not been evaluated; see the
 [cutoff note](EFFECTIVE_CUTOFF_STATUS.md).
 
-The full Galois-exception part of Corollary 1.2 still needs arithmetic
-specialization, effective Runge bounds, and executable fixed-degree Galois
-rows. The full Appell, trimmed-exponential parameter-window, and geometric
-applications also remain unfinished. [REVIEW.md](REVIEW.md) states precisely
-which portions are proved. Earlier conditional assembly lemmas retain their
-original hypotheses; they do not impose those hypotheses on the current
-effective theorem.
+The Appell convolution and rational irreducibility application, composite-width
+trimmed inertia, and actual splitting-field compositum theorem are proved.
+The Appell thresholds are existential. The full Galois-exception part of
+Corollary 1.2 still needs the application of the arithmetic prime-fiber results
+to the concrete cover, effective Runge bounds, and executable fixed-degree
+Galois rows. The full trimmed-exponential parameter window and geometric
+applications also remain unfinished. [REVIEW.md](REVIEW.md) gives the precise
+scope. Earlier conditional assembly lemmas retain their original hypotheses;
+they do not impose those hypotheses on the current effective theorem.
 
 ## Inspect the exported statements
 
@@ -123,7 +125,10 @@ import Laguerre
 
 Run it with `lake env lean path/to/file.lean`. The maintained
 [public contracts](Statements.lean) provide a broader collection of literal
-statements; the [proof map](PROOF_MAP.md) locates their supporting declarations.
+statements. The [application contracts](ApplicationStatements.lean) check the
+Appell, Runge, trimmed-inertia, and compositum endpoints, including arbitrary
+nonmonic polynomials and the empty compositum. The [proof map](PROOF_MAP.md)
+locates their supporting declarations.
 
 ## Recorded verification and provenance
 

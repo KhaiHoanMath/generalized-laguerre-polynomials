@@ -13,8 +13,8 @@ and every proper rational degree parameter.
 
 Reciprocity bounds each determinant's parameter degree by 1736. The proof
 treats the two determinants separately and tolerates specialization degree
-drops. The full Appell irreducibility theorem still requires its separate
-root and arithmetic inputs.
+drops. `AppellIrreducibilityRational` supplies the convolution and arithmetic
+inputs and proves irreducibility of the actual rational-parameter family.
 -/
 
 noncomputable section
