@@ -18,9 +18,7 @@ It gives irreducibility over `ℚ` and alternating containment in the actual
 Galois action for every positive integral parameter. Theorem 1.3, including
 its root-modulus measure, explicit density, and exact support, is also proved.
 The finiteness of the Galois exceptions in Corollary 1.2 is proved, and
-membership has a terminating executable test. A computable global Runge
-parameter cutoff, needed to enumerate the complete exception set, remains
-unfinished.
+membership has a terminating executable test.
 
 ## Main results and precise scope
 
@@ -33,7 +31,7 @@ public endpoints against literal mathematical statements.
 | Theorem 1.1 | [`theorem_one_one_effective`](Laguerre/TheoremOneOne.lean) | Effective uniform irreducibility and alternating containment, with every analytic, arithmetic, and group-theoretic input proved. |
 | Corollary 1.2: reducibility | [`effectiveReduciblePairs`, `mem_effectiveReduciblePairs`](Laguerre/TheoremOneOne.lean) | A computable finite set contains exactly the reducible positive integral pairs. Its enumeration has not been executed. |
 | Corollary 1.2: Galois-exception finiteness | [`galois_exception_pairs_finite`, `arithmetic_exception_pairs_finite`](Laguerre/CorollaryOneTwo.lean) | Finiteness for the actual Galois exceptions and the combined arithmetic exceptions, with the concrete specialization, infinity places, local Runge construction, and complete analytic branch coverage proved. |
-| Exact Galois tests and bounded rows | [`galoisExceptionTest`, `galoisExceptionRowUpTo`, `arithmeticExceptionRowUpTo`](Laguerre/GaloisExceptionSearch.lean) | Total executable membership and exact enumeration on a supplied finite parameter interval. An executable global Runge cutoff remains unfinished. |
+| Exact Galois tests and bounded rows | [`galoisExceptionTest`, `galoisExceptionRowUpTo`, `arithmeticExceptionRowUpTo`](Laguerre/GaloisExceptionSearch.lean) | Total executable membership and exact enumeration on a supplied finite parameter interval. |
 | Theorem 1.3 | [`root_modulus_theorem`](Laguerre/RootModulusMain.lean), [`sharp_root_modulus_theorem`](Laguerre/RootModulusSharpMain.lean) | Measure construction, uniqueness, absolute continuity, explicit density, exact support, Hermite mass, and strict derivative signs for actual continuous root branches. |
 | Corollary 1.4 | [`padeTable_uniform_effective`](Laguerre/TheoremOneOne.lean) | Both normalized exponential Padé polynomials, with the same cutoff for their own degree and no restriction on the other table index. |
 | Symmetric Galois image | [`uniform_symmetric_mod_four_effective`](Laguerre/TheoremOneOne.lean) | Full symmetric image in degrees congruent to 2 or 3 modulo 4, at the same cutoff. |
