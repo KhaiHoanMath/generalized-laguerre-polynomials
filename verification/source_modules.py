@@ -133,18 +133,26 @@ def main():
     } - graph.keys()
     if missing:
         raise SystemExit("Missing local Lean dependencies: " + ", ".join(sorted(missing)))
-    umbrella = {
-        name for name in imports(REPO / "Laguerre.lean") if name.startswith("Laguerre.")
-    }
+    umbrella = set()
+    pending = imports(REPO / "Laguerre.lean")
+    while pending:
+        name = pending.pop()
+        if not name.startswith("Laguerre.") or name in umbrella:
+            continue
+        if name not in headers:
+            raise SystemExit("Missing entry-point dependency: " + name)
+        umbrella.add(name)
+        pending.extend(headers[name])
     expected = {name for name in sources if name.startswith("Laguerre.")}
     if umbrella != expected:
-        raise SystemExit("Laguerre.lean must import every project source module")
+        raise SystemExit("Laguerre modules outside the main-results import closure: " +
+                         ", ".join(sorted(expected - umbrella)))
     if args.mode == "cache-imports":
         # Direct dependency imports need not lie in a selected Mathlib module's
         # closure: the vendored PNT proof also imports Batteries.Tactic.Lemma.
         extra_paths = [REPO / (root + ".lean") for root in ROOTS]
         extra_paths += [REPO / "verification" / name
-                        for name in ("Audit.lean", "Statements.lean", "ApplicationStatements.lean")]
+                        for name in ("Audit.lean", "Statements.lean")]
         cache_headers = list(headers.values()) + [
             imports(path) for path in extra_paths if path.is_file()
         ]

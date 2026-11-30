@@ -6,8 +6,14 @@ positive-measure and strict-derivative assertions of Theorem 1.3 for every
 degree `n ≥ 2` and every continuous choice `f : ℝ → ℂ` of an actual root
 of `H n s` on `s > 0`.
 
-Its only inputs are the degree bound, continuity on the positive axis,
-and the actual polynomial root equations. In particular, no representing
+[`RootModulusSharpMain.lean`](../Laguerre/RootModulusSharpMain.lean)
+also gives the explicit boundary density, exact support for each
+near-origin phase label, and strict mass bounds. It imports the main
+theorem and proves that every continuous actual branch belongs to the
+ordered family used for these refinements.
+
+The inputs of `root_modulus_theorem` are the degree bound, continuity on
+the positive axis, and the actual polynomial root equations. No representing
 measure, positivity assumption on boundary data, logarithmic estimate,
 or asymptotic hypothesis is supplied by the caller.
 
@@ -31,8 +37,9 @@ subtype `Set.Icc (0 : ℝ) ((n : ℝ) - 1)`. It proves:
 - for every `s > 0`,
   `‖f s‖ = s + bernsteinExcess μ s`, where
   `bernsteinExcess μ s = ∫ t, s / (s + (t : ℝ)) ∂μ`;
-- uniqueness among all finite positive measures on the same interval
-  with this transform;
+- uniqueness among all finite nonnegative Borel measures on the same
+  interval with this transform, without requiring absolute continuity
+  of a competing measure;
 - smoothness of `s ↦ ‖f s‖ - s` on the positive axis;
 - for every natural number `r` and every `s > 0`,
   `0 < (-1 : ℝ)^r * iteratedDeriv (r+1) (fun s => ‖f s‖ - s) s`;
@@ -42,26 +49,46 @@ The internal Hermite normalization has generating series
 `exp(T*u + u²/2)` and purely imaginary roots. Thus the paper's absolute
 real Hermite zero has square `w.im²`. The constructed `w` is identified by
 the actual root-scaling limit, obtained from continuity of the Hermite
-germ under `v = 1/sqrt(s)` in `HermiteScalingLimit.lean`. The strengthened
+germ under `v = 1/sqrt(s)` in `HermiteScalingLimit.lean`. The
 coverage theorem in `HermiteCoverage.lean` carries this limit together
 with the modulus expansion and its `O(1/s)` remainder.
 
 `HermiteProbabilists.lean` proves the exact rotation to Mathlib's
-probabilists' normalization. `RootHermiteRemainder.lean` retains an analytic
-Hermite germ through the prescribed root and proves convergence of its
+probabilists' normalization. The absolute zero is `ξ = |w.im|`; the
+signed value `w.im` distinguishes the upper and lower conjugate branches.
+The asymptotic term is `+i*ξ*sqrt(s)` for the upper branch and its negative
+for the lower branch. The real branch in odd degree has `ξ=0`.
+`RootHermiteRemainder.lean` constructs an analytic Hermite germ through
+the prescribed root and proves convergence of its
 centered remainder to the derivative of that germ at zero. Uniqueness of
 the scaling limit identifies the same `w`, yielding the main theorem's
 explicit `O(1)` characterization.
 
-The subtype in `root_modulus_theorem` gives support contained in
-`[0,n-1]`. The subsequent `RootModulusDensity.lean` identifies the
+The measure's pushforward from the interval subtype to `ℝ` has support
+contained in `[0,n-1]`. `RootModulusDensity.lean` identifies the
 constructed measure with the explicit boundary-density candidate.
 `RootModulusExactSupport.lean` proves the branch-dependent exact support,
 and `RootModulusSharpMain.lean` assembles this conclusion with the actual
-Hermite mass, transform, and strict mass bounds. Absolute continuity is
-also proved independently and is unconditional.
+Hermite mass, transform, and strict mass bounds. All strict inequalities
+are stated for `s>0`. The restriction `n≥2` is essential: at degree one,
+the modulus is `s` and its excess is identically zero.
 
 ## Identification of the explicit density
+
+For the normalized analytic modulus `q`, the candidate on `[0,n-1]` is
+
+$$
+ d\mu(t)=\rho(t)\,dt,\qquad
+ \rho(t)=\frac{\operatorname{Im}q(-t+i0)}{\pi t}\quad(t>0).
+$$
+
+Here `q(-t+i0)` is the continuous upper boundary value
+`upperRootExtension q (-(t : ℂ))`. The value assigned to the density
+at zero does not change the measure. `RootBoundaryDensity.lean` proves
+integrability at zero from a uniform `O(t^(1/n))` root bound; boundary
+continuity gives integrability on the rest of the compact interval.
+Nonnegativity follows from the proved boundary-sign theorem for the
+actual normalized modulus.
 
 `RootModulusDensity.lean` proves that the angular Cayley coordinate maps
 `(0,2π)` onto the real axis and has absolute Jacobian `(1+T²)/2`.
@@ -94,20 +121,25 @@ The following additional steps prove the exact-support proposition.
 3. `RootBoundarySharpDensity.lean` applies this to every interval
    `(m,m+1)` in the density coordinate. For label `i`, put
    `L=n-1-min(i,n-1-i)`. The density is strictly positive on each such
-   interval with `m<L` and vanishes for `t≥L`. Continuity includes the
-   singular integer parameters in the vanishing statement. It also
-   vanishes for `t≤0`.
+   interval with `m∈ℕ` and `m<L`, and vanishes for `t≥L`. Continuity
+   includes the singular integer parameters in the vanishing statement.
+   It also vanishes for `t≤0`.
 4. Removing the countable integer set gives the exact almost-everywhere
    criterion `density(t)≠0 ↔ 0<t<L`. The candidate's pushforward from
    the interval subtype to the real line equals this full real density
    measure. `BoundaryDensitySupport.lean` identifies its null sets with
    those of Lebesgue measure restricted to `(0,L)`, proving that its
-   topological support is the closure `[0,L]`.
+   topological support is the closure `[0,L]`. Thus positivity on the
+   whole open support interval is an almost-everywhere assertion;
+   the pointwise result applies to its noninteger points. The absence
+   of endpoint atoms is consistent with both endpoints belonging to
+   the topological support.
 5. `RootOriginLabels.lean` proves that the carried argument of label `i`
    tends to `(2i+1)π/n` at zero. This is the exact near-origin phase
-   labeling in the manuscript. For the smaller conjugate label `j`,
-   the support endpoint is therefore `n-1-j`, including the middle
-   real branch in odd degree.
+   labeling in the manuscript. For the smaller conjugate label
+   `j=min(i,n-1-i)`, the support endpoint is therefore `n-1-j`, including the middle
+   real branch in odd degree. The mass uses the Hermite zero identified
+   by the same branch's scaling limit.
 6. `BernsteinSharpMassBounds.lean` integrates the strict kernel
    inequalities on `0<t<L`. Positive total mass and finiteness give
    `mass*s/(s+L)<excess(s)<mass` for every `s>0`. Both hypotheses and
@@ -127,13 +159,13 @@ a boundary-sign result, or Hermite asymptotics.
 ## Construction and analytic reconstruction
 
 For an actual normalized modulus continuation `q`, put
-`E(z) = upperSlitExtension q z - z`. Existing family-specific results
+`E(z) = upperSlitExtension q z - z`. The root-family results
 give holomorphicity above the real axis, continuity on the closed upper
 half-plane, nonnegative imaginary boundary values, vanishing imaginary
 boundary values outside `[-(n-1),0]`, and a real finite Hermite limit at
 infinity. They also prove `E(s) → 0` as `s ↓ 0`.
 
-The new proof reconstructs `E` directly from those boundary values.
+The proof reconstructs `E` directly from those boundary values.
 
 1. **Compactification.** `HalfPlaneCompactification.lean` proves that a
    finite uniform limit at infinity in the open upper half-plane extends
@@ -204,7 +236,7 @@ The new proof reconstructs `E` directly from those boundary values.
    endpoint atoms. Thus `ν`, and then its inverse-weighted measure
    `μ`, are absolutely continuous.
 
-## Application to every actual root branch
+## Every continuous actual root branch
 
 `RootModulusStieltjes.lean` supplies all the generic analytic and
 boundary hypotheses from actual Laguerre root equations.
@@ -215,21 +247,21 @@ root-scaling limit identifying the Hermite zero in the mass formula.
 
 `RootModulusConsequences.lean` transfers the representation to any
 continuous positive-axis root choice by uniqueness of continuation.
-It also transfers the existing Bernstein derivative identities to that
+It also transfers the Bernstein derivative identities to that
 actual modulus excess. The total mass is strictly positive for `n≥2`,
 and the zero atom is absent, so the positive mass away from zero makes
 every alternating derivative inequality strict.
 
 The final assembly is `root_modulus_theorem` in
-`RootModulusMain.lean`. General uniqueness remains the existing
+`RootModulusMain.lean`. General uniqueness is
 `measure_eq_of_bernsteinExcess_eq`: equal transforms imply equal moments,
 and polynomial approximation determines the finite measures.
 
 ## Verification
 
-The full construction is checked by Lean 4.33.1 and the repository's
-pinned Mathlib. All newly introduced analytic modules compile without
-proof placeholders or additional axioms. The primary imported analytic
+Verification uses Lean 4.33.1 and the repository's pinned Mathlib, with
+the compiler and axiom checks described in the
+[verification guide](README.md). The primary imported analytic
 inputs are Mathlib's Poisson formula, the open mapping theorem,
 one-dimensional change of variables, Fatou's lemma, and dominated
 convergence. The mathematical proof above is implemented in the

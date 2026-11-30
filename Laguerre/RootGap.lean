@@ -182,7 +182,7 @@ theorem monotone_bernsteinExcess {L : ℝ} (μ : Measure (Set.Icc (0:ℝ) L)) [I
     (add_pos_of_pos_of_nonneg hb t.prop.1)).mpr
   nlinarith [mul_nonneg (sub_nonneg.mpr hsb) t.prop.1]
 
-/-- The root-gap comparison once the representing measure of Theorem 2.5 is supplied. -/
+/-- The root-gap comparison from a positive root-modulus representation. -/
 theorem root_gap_from_bernstein_representation {L : ℝ} (μ : Measure (Set.Icc (0:ℝ) L))
     [IsFiniteMeasure μ] (q : ℝ → ℝ) (hq : ∀ s>0, q s = s+bernsteinExcess μ s)
     (n : ℕ) {z : ℂ} (hroot : (H n (1:ℂ)).IsRoot z) (hbase : q 1 = ‖z‖)

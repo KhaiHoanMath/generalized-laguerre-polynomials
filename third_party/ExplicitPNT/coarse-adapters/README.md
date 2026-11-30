@@ -12,10 +12,9 @@ The complete consuming proof is
 [`Laguerre/ExplicitChebyshev.lean`](../../../Laguerre/ExplicitChebyshev.lean).
 Its conclusion concerns Mathlib's actual Chebyshev theta function, with
 the sole premise `Real.exp 2000000 ≤ x`. The
-[normal verification report](../../../verification/AUDIT_2026-11-29_EFFECTIVE_THEOREM_ONE_ONE.md)
-records the integrated source build, literal contracts, and full transitive
-axiom audit. The [source manifest](../../../verification/EFFECTIVE_THEOREM_ONE_ONE_SOURCES.sha256)
-includes every adapter after module relocation.
+[verification guide](../../../verification/README.md) specifies the
+integrated source build, literal contracts, and full transitive axiom audit.
+Every relocated adapter is included in the source inventory and the audit.
 
 | Module | Role |
 | --- | --- |

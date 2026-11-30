@@ -96,7 +96,7 @@ theorem moments_eq_of_bernsteinExcess_eq {L : ℝ} (μ ν : Measure (Set.Icc (0 
       exact (mul_left_cancel₀ hu.ne' (by linarith))
   simpa [weightedKernel] using extend k (hpos k)
 
-/-- Uniqueness of the finite Borel measure in Theorem 2.5, in every degree. -/
+/-- Uniqueness of the finite Borel measure in the root-modulus representation. -/
 theorem measure_eq_of_bernsteinExcess_eq {L : ℝ} (μ ν : Measure (Set.Icc (0 : ℝ) L))
     [IsFiniteMeasure μ] [IsFiniteMeasure ν]
     (h : ∀ s > 0, bernsteinExcess μ s = bernsteinExcess ν s) : μ = ν := by

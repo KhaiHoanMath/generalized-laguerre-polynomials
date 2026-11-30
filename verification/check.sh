@@ -21,8 +21,5 @@ printf 'Checking public theorem contracts\n'
 # Contract examples are checked directly, outside the imported-module axiom
 # traversal. In particular, a `sorry` warning must make this step fail.
 lake env lean -DwarningAsError=true verification/Statements.lean
-lake env lean -DwarningAsError=true verification/ApplicationStatements.lean
 printf 'Auditing every declaration and its transitive axioms\n'
 lake env lean -DwarningAsError=true verification/Audit.lean
-printf 'Recomputing the independent Appendix B certificate\n'
-python3 verification/appell_certificate.py

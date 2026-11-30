@@ -33,16 +33,16 @@ $$
 \boxed{N=\texttt{uniformArithmeticCutoff}\;2000000.}
 $$
 
-The existing existential theorem uses this natural expression as its
-witness. The complete [normal verification report](AUDIT_2026-11-29_EFFECTIVE_THEOREM_ONE_ONE.md)
-and [source manifest](EFFECTIVE_THEOREM_ONE_ONE_SOURCES.sha256) identify the
-checked source snapshot. This note records the constituent formulas;
-the decimal cutoff and its enormous global reducibility search are not evaluated.
+The existential theorem uses this natural expression as its witness.
+The [verification guide](README.md) gives the complete build, statement,
+and axiom checks for the current sources. This note records the constituent
+formulas; the decimal cutoff and its enormous global reducibility search
+have not been evaluated.
 
 ## The complete downstream route
 
-The following sixteen modules replace the former qualitative threshold
-extractions. Their reusable analytic premise is the same numerical theta
+The following sixteen modules assemble the effective threshold.
+Their reusable analytic premise is the same numerical theta
 certificate above, which the public theorem supplies internally.
 
 | Modules | Quantitative task |

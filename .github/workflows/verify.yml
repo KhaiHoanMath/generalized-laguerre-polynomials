@@ -24,7 +24,7 @@ jobs:
           restore-keys: |
             lean-project-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ hashFiles('lakefile.toml') }}-
             lean-project-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
-      - name: Build, audit axioms, and check the Appell certificate
+      - name: Build, check statements, and audit axioms
         run: bash verification/check.sh --fetch-cache
       - name: Report cache size and disk space
         run: |

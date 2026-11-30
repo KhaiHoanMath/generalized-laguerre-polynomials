@@ -1,184 +1,250 @@
-# The proved route through double transitivity and coprime widths
+# Effective Galois proof through double transitivity and small support
 
-The current [`theorem_one_one_effective`](../Laguerre/TheoremOneOne.lean) proves uniform irreducibility and alternating containment at a specified computable cutoff, with no additional classification or logarithmic-form hypothesis. This note explains the elementary group route that removed classification from the arithmetic proof. Its historical assembly lemmas retain the displayed Matveev and simultaneous logarithm premises; the current endpoint uses the proved weaker estimates described in the [logarithmic review](LOGARITHMIC_INPUT_REVIEW.md) and [explicit-cutoff note](EFFECTIVE_CUTOFF_STATUS.md).
+The current [Theorem 1.1 endpoint](../Laguerre/TheoremOneOne.lean) proves
+uniform irreducibility and alternating containment at a closed computable
+degree cutoff. This note follows the elementary group route used by
+that effective proof.
 
-This note records the elementary group and arithmetic arguments that removed the classification premise, including the treatment of the parameter interval that was previously left open.
+Write $G_{n,s}$ for the actual Galois permutation image on the complex
+roots of $H_{n,s}$. Irreducibility supplies a transitive action on
+exactly $n$ roots. The final assembly first proves primitivity, then
+alternating containment for every primitive action. Both steps have
+specified natural degree cutoffs, independent of the positive integer
+parameter $s$.
 
-## 1. Double transitivity and small support
+The common numerical prime input is
 
-`PrimitiveDoubleTransitive.lean` proves that a doubly transitive group of degree `n`, with minimum nonidentity support `m ≥ 4`, satisfies `n ≤ 6*m`. Its exact counting inequality is
+$$
+|\vartheta(x)-x|\le\frac{5x}{(\log x)^2}
+\qquad(x\ge e^T).
+$$
 
-\[
- m(n-m)\le 3\bigl((n-m)+(m-2)(m-1)\bigr).
-\]
+[ExplicitChebyshev](../Laguerre/ExplicitChebyshev.lean) proves it for
+$T=2000000$. The statements below use
+`EffectiveCutoff.ThetaLogSquareBound T` in their reusable forms; the
+public endpoint supplies the proved certificate. Effective theorem and
+cutoff names below are in namespace `Laguerre.EffectiveCutoff`.
 
-Minimum support two and three are handled by the proved primitive swap and three-cycle theorems. A doubly transitive group containing a nonidentity permutation supported on at most one tenth of its letters therefore contains the alternating group. The proof follows Schomburg's presentation of Bochert's commutator argument; the code attribution and pinned upstream sources are recorded in [DoubleTransitiveSupport_PROVENANCE](../third_party/DoubleTransitiveSupport_PROVENANCE.md).
+## 1. Double transitivity and small support force alternating containment
 
-The actual inertia construction and the cubic prime-cycle theorem supply arbitrarily small fixed reciprocal support uniformly over all positive integral parameters. Thus `exists_two_pretransitive_containsAlternating` has no classification or logarithmic-form premise.
+[PrimitiveDoubleTransitive](../Laguerre/PrimitiveDoubleTransitive.lean)
+proves the commutator-counting inequality
 
-## 2. Joining two inertia orbits
+$$
+m(n-m)\le3\bigl((n-m)+(m-2)(m-1)\bigr)
+$$
 
-`PrimitiveTwoOrbitSmallSupport.lean` proves the following elementary statement. Suppose a faithful primitive action contains a nonidentity element moving at most `m` letters. Let a subgroup fix the complement of two finite sets `A` and `B` pointwise and act transitively on each set. If
+for a nonidentity element of minimum support $m$ in a doubly transitive
+group. When $m\ge4$, it implies $n\le6m$. Minimum support two and
+three are handled by the proved primitive transposition and three-cycle
+theorems. Consequently a doubly transitive group with a nonidentity
+element supported on at most $n/10$ letters contains $A_n$.
 
-\[
- m<|A|,\qquad m<|B|,\qquad |A\cup B|+m<n,
-\]
+The action-level endpoint is
+`Primitive.alternatingGroup_le_range_of_two_pretransitive_small_support`.
+The elementary argument follows the source attribution in
+[DoubleTransitiveSupport_PROVENANCE](../third_party/DoubleTransitiveSupport_PROVENANCE.md).
+
+[EffectiveSmallSupport](../Laguerre/EffectiveSmallSupport.lean) constructs
+the required small-support elements for the actual Laguerre action.
+Above the cubic parameter boundary
+$s>n^3/(10\log n)$, the rough-prime noncube progression theorem supplies
+a node whose valuation is not divisible by three. Its inertia packet
+gives a nonidentity element with
+
+$$
+c\,|\operatorname{supp}(g)|\le n
+$$
+
+at the named natural threshold `smallSupportCutoff c`. In the cubic
+range, the effective prime-cycle argument already gives alternating
+containment and hence a three-cycle. Together these give
+`smallSupport_all_parameters_explicit`.
+
+The conclusion needed later is
+`two_pretransitive_containsAlternating_explicit`: an irreducible,
+doubly transitive actual Laguerre action contains the alternating group
+past `twoTransitiveAlternatingCutoff T`.
+
+## 2. Two local packets become one transitive packet
+
+[PrimitiveTwoOrbitSmallSupport](../Laguerre/PrimitiveTwoOrbitSmallSupport.lean)
+proves a finite-group statement. Suppose a faithful primitive action has
+a nonidentity element moving at most $m$ letters. Let a subgroup fix
+the complement of $A\cup B$ and act transitively on each of $A$ and
+$B$. If
+
+$$
+m<|A|,\qquad m<|B|,\qquad |A\cup B|+m<n,
+$$
 
 then the ambient action is doubly transitive.
 
-The proof has two parts. First, the normal closure of all elements moving at most `m` letters is a nontrivial normal subgroup and hence is transitive. If none of those elements sent a letter of `A` into `B`, consider the set of letters reachable from `A` by one such element. The local subgroup spreads each connection across `A`, while every small-support element fixes some letter of `A`. These observations make the reachable set invariant under the whole normal closure. It contains `A` and avoids the nonempty set `B`, contradicting transitivity.
+The normal closure of the small-support elements is nontrivial and
+therefore transitive. This forces a small-support element to carry a
+point of $A$ into $B$. Such an element fixes a point in each packet.
+The local subgroup and its conjugate then act transitively on their
+combined packet, while fixing its complement. The support has size at
+most $|A\cup B|+m<n$. The proved Jordan fixing-subgroup criterion
+upgrades this proper transitive packet to double transitivity.
 
-Second, take a small-support element `g` crossing from `A` into `B`. It fixes at least one letter in each set. The original subgroup and its conjugate by `g` therefore join `A`, `B`, `gA`, and `gB` into a single orbit. Their support lies in
+The endpoint is
+`Primitive.two_pretransitive_of_two_packets_and_small_support`.
+[TwoOrbitInertiaPackets](../Laguerre/TwoOrbitInertiaPackets.lean) and
+[DoublePrimePacketAlternating](../Laguerre/DoublePrimePacketAlternating.lean)
+apply it to actual inertia.
 
-\[
- (A\cup B)\cup g(A\cup B),
-\]
+Specifically, let $P$ be prime with
+$n<3P$ and $100P\le49n$. A node of width $P$ or $2P$, divisible
+by a prime $p>n$ with node valuation not divisible by $P$, forces
+alternating containment in a primitive action. At width $P$, the
+actual prime cycle and the proved prime-cycle Jordan theorem apply.
+At width $2P$, the packet is either transitive or consists of two
+orbits of size $P$. Support at most $n/100$ meets the two-packet
+inequalities.
 
-whose cardinality is at most `|A ∪ B| + m`. This is a proper transitive packet with at least two letters. Mathlib's proved Jordan fixing-subgroup criterion gives double transitivity.
+The effective endpoint
+`containsAlternating_of_one_or_two_prime_width_node_explicit` is in
+[EffectiveSmallSupport](../Laguerre/EffectiveSmallSupport.lean).
 
-For a Newton node of width `2P`, where `P` is prime and does not divide the node valuation, each inertia orbit in the packet has at least `P` roots. `TwoOrbitInertiaPackets.lean` proves that the packet is consequently one orbit or precisely two orbits of size `P`. `DoublePrimePacketAlternating.lean` transports the actual packet to the complex roots and applies the preceding argument. The endpoint
+## 3. A primitive exception has small logarithmic height
 
-`exists_containsAlternating_of_one_or_two_prime_width_node`
+Suppose a primitive action fails to contain $A_n$. The preceding node
+criterion forces $P$ to divide the large-prime valuations at both
+selected widths $P$ and $2P$.
 
-has one uniform degree threshold and applies at widths `P` and `2P` whenever
+[EffectivePrimeCounting](../Laguerre/EffectivePrimeCounting.lean) supplies
+the finite allocation budget for primes
+$n/3<P\le49n/100$.
+[PrimitiveHeightWitness](../Laguerre/PrimitiveHeightWitness.lean)
+constructs the resulting paired-node witness with its bounded cofactors.
+[BlockHeight](../Laguerre/BlockHeight.lean) applies the proved fixed-eight
+rational logarithm estimate to that witness.
 
-\[
- n<3P,\qquad 100P\le49n.
-\]
+The estimate's coefficient is $C=2^{128}$, supplied by
+`fixedEightRationalLogarithmEstimate_proved` in
+[BakerWustholzConsequences](../Laguerre/BakerWustholzConsequences.lean).
+Thus `primitive_nonalternating_height_explicit` in
+[EffectivePrimitiveGalois](../Laguerre/EffectivePrimitiveGalois.lean)
+gives
 
-At width `P`, `PrimePacketCycles.lean` supplies the actual prime cycle and the proved prime-cycle Jordan theorem. At width `2P`, support at most `n/100` fits inside both prime-sized orbits and inside the fixed complement.
+$$
+\log s\le K(\log n)^9,\qquad K=24000\cdot2^{128}.
+$$
 
-Liebeck's general two-orbit theorem is stronger in a different direction: it needs no small-support premise. See Martin W. Liebeck, *Extensions of a theorem of Jordan on primitive permutation groups*, J. Austral. Math. Soc. Series A **34** (1983), 155–171, Theorem 1, [DOI](https://doi.org/10.1017/S1446788700023181). That general theorem has not been imported or assumed. The argument needed here is proved directly with the additional small-support information already available for the Laguerre action.
+The natural cutoff also requires $n\ge3^K$, which gives $K\le\log n$.
+Every remaining primitive exception therefore satisfies
 
-## 3. The primitive exceptional height cap
+$$
+\log s\le(\log n)^{10}.
+$$
 
-For a primitive action without alternating containment, the preceding local result forces `P` to divide every large-prime valuation at both selected nodes of widths `P` and `2P`.
+The next step excludes this entire range at a specified natural degree.
 
-`PrimitiveHeightPrimes.lean` proves that the trimmed interval `(n/3,49n/100]` still meets the same finite allocation budget as the original many-block argument:
+## 4. Coprime widths pay the full smooth-node deletion cost
 
-\[
- \frac{\pi(n)}7+\frac{n}{1000\log n}
- <\#\{P\text{ prime}:n/3<P\le49n/100\}.
-\]
+Set
 
-`PrimitiveHeightWitness.lean` therefore constructs the complete paired-node arithmetic witness: at most six assigned exceptional primes and combined cofactor logarithmic height at most `1000 (log n)^2`. Every prime ideal, inertia subgroup, and packet used in that construction belongs to the actual splitting field and root action.
+$$
+E=\left\lceil\frac{\log(s+n)}{\log n}\right\rceil.
+$$
 
-The existing rational Matveev calculation then gives
+[ParameterHeightExponent](../Laguerre/ParameterHeightExponent.lean)
+proves that $E$ bounds every positive node valuation at a prime
+$p>n$, and that $s\le n^E$. If a proper width $w\ge2$ is coprime
+to every positive integer at most $E$, its inertia packet is transitive.
+A primitive action with such a packet is doubly transitive.
 
-\[
- \log s\le K(\log n)^9,
- \qquad K=24000\cdot2^{68},
-\]
+[CoprimeWidthCriterion](../Laguerre/CoprimeWidthCriterion.lean) proves
+the required existence of a large-prime node. For a finite set $W$ of
+proper widths, maximal-valuation deletion removes at most $\pi(n)$
+nodes, and the retained smooth parts have product dividing $(n-1)!$.
+A prime greater than $n$ therefore occurs at a selected node whenever
 
-whenever alternating containment fails in a sufficiently large primitive action. The endpoint is `exists_primitive_nonalternating_height_of_matveev`. Its only external input is `MatveevRationalEstimate`.
+$$
+n\log n < \bigl(|W|-\pi(n)\bigr)\log s.
+$$
 
-## 4. Coprime widths and the exact deletion budget
+Its endpoint `two_pretransitive_of_many_coprime_widths` combines this
+strict mass inequality with coprimality. In
+[EffectivePrimitivePolylog](../Laguerre/EffectivePrimitivePolylog.lean),
+the inequality is discharged by three exhaustive constructions.
 
-Let
+| Range | Construction and proved bounds |
+| --- | --- |
+| $s\le n$, or $E\le10^8$ | Reduce to $s\le n^{10^8}$. [EffectivePolynomialOddNodes](../Laguerre/EffectivePolynomialOddNodes.lean) constructs a proper odd width coprime to its node valuation using a factorial-step progression. |
+| $E>10^8$ and $E\le(\log n)/100$ | [PrimorialTotient](../Laguerre/PrimorialTotient.lean) proves $Q^2\le4E\varphi(Q)^2$ for $Q=\operatorname{primorial}(E)$. [CoprimeWidthDensity](../Laguerre/CoprimeWidthDensity.lean) constructs widths in $[2,n/2]$ with $n\le32\sqrt E\,|W|$. [PolylogWidthMass](../Laguerre/PolylogWidthMass.lean) proves the strict mass inequality. |
+| $E>10^8$ and $E>(\log n)/100$ | The parameter-height bound gives $E\le(\log n)^{10}$. [EffectiveSemiprimeWidths](../Laguerre/EffectiveSemiprimeWidths.lean) constructs proper semiprime widths with $|W|\ge1000n/\log n$, each coprime to every integer from $1$ through $E$. [PolylogWidthMass](../Laguerre/PolylogWidthMass.lean) again proves the mass inequality. |
 
-\[
- E=\left\lceil\frac{\log(s+n)}{\log n}\right\rceil.
-\]
+The semiprime construction uses disjoint products of a smaller prime
+with suitable partner primes. Its explicit prime estimates pay the
+entire subtraction of $\pi(n)$ in the deletion budget.
 
-Every positive valuation at a prime `p > n` is at most `E`. A width `w` coprime to every integer from `1` through `E` consequently has a coprime Newton slope at every such prime dividing its node. Its entire inertia packet is one orbit, so a proper packet upgrades a primitive action to double transitivity.
+`primitive_polylog_containsAlternating_explicit` now proves alternating
+containment for every irreducible primitive action with
+$\log s\le(\log n)^{10}$. Combining it with the height cap proves
+`primitive_containsAlternating_explicit` for **every** positive parameter,
+past `primitiveAlternatingCutoff T`.
 
-The remaining issue is to obtain a rough prime at one of those nodes. `CoprimeWidthCriterion.lean` solves exactly the finite counting problem needed here. For a set `W` of proper widths, maximal-valuation deletion removes at most `π(n)` nodes. The retained smooth parts have product dividing `(n−1)!`. Thus a rough-prime node exists whenever
+## 5. Excluding all nontrivial block systems
 
-\[
- n\log n < (|W|-\pi(n))\log s.
-\]
+The remaining input is primitivity itself.
+[EffectiveBlockReduction](../Laguerre/EffectiveBlockReduction.lean)
+uses the proved subpower block bounds, rough-prime progressions, and
+fixed-eight logarithm estimate to reduce a nontrivial block system to
+two blocks.
 
-This inequality is proved as an explicit premise-to-conclusion theorem and is then verified by the two constructions below. No existence of a rough prime is inferred merely from a small upper bound on its possible valuation.
+[EffectiveImaginaryWindow](../Laguerre/EffectiveImaginaryWindow.lean)
+excludes the real quadratic case. The actual imaginary block-height
+construction then forces
 
-### Primorial widths
+$$
+n\sqrt n<\log s<1000n^6\log n.
+$$
 
-Write `Q = primorial(E)`. `PrimorialTotient.lean` proves the elementary bound
+The coefficient and rank estimates behind this construction are
+explained in the [Hermite jet note](HERMITE_JET_PROOF.md).
+At the explicit degree threshold, the displayed interval lies inside
 
-\[
- Q^2\le4E\varphi(Q)^2,
- \qquad Q\le2\sqrt E\,\varphi(Q).
-\]
+$$
+n\le\log s\le n^7.
+$$
 
-For an odd prime `p`, the inequality
+[EffectivePrimeCounting](../Laguerre/EffectivePrimeCounting.lean)
+constructs the actual weighted nearby-node witness.
+[EffectiveNearbyWindow](../Laguerre/EffectiveNearbyWindow.lean) excludes
+such a witness throughout this window using the simultaneous eight-form
+estimate from
+[ExplicitMultiformCoefficient](../Laguerre/ExplicitMultiformCoefficient.lean).
+Its coefficient is the natural number
+`Multiform.Explicit.weakEightCoefficient` and its exponent is $132$.
 
-\[
- \left(\frac p{p-1}\right)^2\le\frac p{p-2}
-\]
+Consequently `galois_primitive_explicit` in
+[EffectivePrimitivity](../Laguerre/EffectivePrimitivity.lean) proves
+primitivity for every irreducible member past `primitiveCutoff T`.
 
-is the telescoping mechanism behind the bound. Together with `Q ≤ 4^E` and periodic counting of integers coprime to `Q`, `CoprimeWidthDensity.lean` produces widths in `[2,n/2]` with
+## 6. The effective public conclusion
 
-\[
- n\le32\sqrt E\,|W|
-\]
+[EffectiveTheoremOneOne](../Laguerre/EffectiveTheoremOneOne.lean)
+defines the common cutoff as
 
-whenever `n ≥ 8`, `E ≥ 1`, and `E ≤ (log n)/100`. `PolylogWidthMass.lean` verifies the required logarithmic mass for `E ≥ 100000000`. The bounded range of `E` is handled by the already proved fixed-polynomial parameter theorem.
+$$
+\max\!\left\{
+\texttt{uniformIrreducibilityCutoff}(T),
+\texttt{primitiveCutoff}(T),
+\texttt{primitiveAlternatingCutoff}(T)
+\right\}.
+$$
 
-### Semiprime widths
+The first component supplies irreducibility, the second supplies
+primitivity, and the third supplies alternating containment.
+[TheoremOneOne](../Laguerre/TheoremOneOne.lean) instantiates the entire
+construction at $T=2000000$ with `ExplicitPNT.theta_error`.
+The final statement has no remaining classification, logarithmic-form,
+packet, or prime-distribution premise.
 
-For larger `E`, choose primes `q` in `(n^a,n^{1/4}]` and partner primes
-
-\[
- \frac{n}{4q}<p\le\frac{n}{2q}.
-\]
-
-The products `pq` are proper widths, and `p > q` for sufficiently large `n`. Different smaller prime factors give disjoint products. The uniform partner-prime count and Abel summation show that choosing a sufficiently small fixed positive `a` gives an arbitrarily large prescribed constant `C` in
-
-\[
- |W|\ge C\frac n{\log n}.
-\]
-
-Every prime factor of each selected width exceeds `n^a`. The construction therefore avoids every exponent `E ≤ n^a`. `SemiprimeWidthCounting.lean` also exports the convenient consequence that it avoids all `E ≤ (log n)^k`, for every fixed natural `k`, after one degree threshold.
-
-The subtraction of `π(n)` is essential: a positive constant smaller than one in this width count would not suffice for the deletion argument. The proved assembly uses `C = 1000` and verifies the mass inequality in `PolylogWidthMass.lean`.
-
-## 5. Unconditional parameter ranges
-
-`PolylogParameterArithmetic.lean` combines the fixed-polynomial, primorial, and semiprime branches. Its endpoint
-
-`exists_polylog_parameter_arithmetic`
-
-proves irreducibility and actual alternating containment, with one degree threshold, for every positive integer parameter satisfying
-
-\[
- \log s\le(\log n)^6.
-\]
-
-`SmallPowerParameterArithmetic.lean` strengthens this to one fixed positive power of the degree:
-
-\[
- \exists\varepsilon>0\;\exists N\;\forall n\ge N\;\forall s>0,
- \quad \log s\le n^\varepsilon
- \Longrightarrow
- H_{n,s}\text{ irreducible and }A_n\le G_{n,s}.
-\]
-
-This uses the same fixed-power semiprime construction, with `ε` chosen smaller than both its exponent cutoff and the existing unconditional irreducibility/primitivity exponent. Both endpoints are unconditional. The earlier fixed-polynomial and least-common-multiple ranges remain useful concrete special cases.
-
-The final extension reaches the entire previously proved irreducibility range. `SemiprimeEighthWidths.lean` fixes the smaller-prime interval to `(n^(1/8),n^(1/4)]` and obtains at least `n/(1000 log n)` composite widths whose prime factors all exceed `n^(1/8)`. `PrimeSemiprimeWidths.lean` adds every prime width strictly between `n^(1/8)` and `n`. The two families are disjoint. The omitted small primes and the endpoint cost at most `n^(1/8)+2`, so the union satisfies
-
-\[
- |W|-\pi(n)\ge\frac{n}{2000\log n}
-\]
-
-eventually. This proves a positive surplus after the full deletion cost has been paid. Above the already proved `n^ε` lower branch, `log s` eventually dominates every fixed multiple of `(log n)^2`, so the surplus satisfies the strict mass inequality. The ceiling exponent remains at most `n^(1/8)` throughout this range.
-
-Consequently `SubexponentialParameterArithmetic.lean` proves the unconditional endpoint
-
-\[
- \exists N\;\forall n\ge N\;\forall s>0,
- \quad \log s<n^{1/8}
- \Longrightarrow
- H_{n,s}\text{ irreducible and }A_n\le G_{n,s}.
-\]
-
-The exported theorem is `exists_subexponential_parameter_arithmetic`; the actual normalized Padé polynomials inherit the same range in `padeTable_subexponential_parameter_arithmetic`. The inequality at the eighth-root boundary is strict, matching the proved irreducibility theorem. These remain existential uniform degree thresholds; the code does not supply a practical numerical cutoff.
-
-## 6. Historical assemblies after removing classification
-
-`PrimitiveMatveev.lean` applies the unconditional power range to the primitive exceptional cap. Every fixed multiple of `(log n)^9` is eventually below `n^ε`. Hence `exists_primitive_containsAlternating_of_matveev` needs the rational Matveev estimate alone. The odd-degree two-block obstruction then gives `odd_degree_uniform_from_matveev` and its normalized Padé counterparts with the same single external input.
-
-For arbitrary degree, `HighParameterAlternating.lean` proves alternating containment for all `log s ≥ (log n)^6`, with no upper parameter bound, from the rational Matveev and simultaneous rational logarithm inputs. Primitive actions are placed in the existing nearby-node window by the primitive cap. Nonprimitive actions are reduced to two blocks and then bounded by the proved real or imaginary quadratic block estimates. The simultaneous nearby-node theorem excludes that window.
-
-`MainLogarithmic.lean` combines the unconditional lower range with this complementary upper range. Its `uniform_from_two_logarithmic_estimates` proves the unrestricted `UniformFrom` conclusion from precisely the two displayed logarithmic estimates.
-
-The legacy `InnerSoclePrimitiveClassification` statement itself remains unproved. It is available as a premise of the older classification route and is not a dependency of the current effective theorem. The historical Matveev and sharper simultaneous signatures also retain their explicit hypotheses. Separate proved scalar and simultaneous estimates discharge all logarithmic inputs needed by the current theorem; the audit of the older conditional interfaces alone would not establish that fact. The [current public contracts](Statements.lean) independently check the unrestricted effective endpoint.
+The [cutoff note](EFFECTIVE_CUTOFF_STATUS.md) records the natural
+expressions. The [public statement checks](Statements.lean) verify the
+actual polynomial, root action, and uniform quantifiers. The
+[proof map](PROOF_MAP.md) relates this argument to the retained
+root-modulus, low-degree, generic-group, and Runge results.

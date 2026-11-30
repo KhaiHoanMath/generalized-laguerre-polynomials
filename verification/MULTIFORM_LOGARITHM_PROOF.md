@@ -2,8 +2,8 @@
 
 ## Proved statements
 
-The simultaneous logarithm input is discharged, and its coefficient is now
-an explicit computable natural number. The public analytic endpoint is
+The simultaneous logarithm estimate has an explicit computable natural
+coefficient. Its public endpoint is
 
 ```lean
 Laguerre.Multiform.Explicit.weak_integral_eight_explicit :
@@ -14,10 +14,9 @@ Laguerre.Multiform.Explicit.weak_integral_eight_explicit :
 Here `weakEightCoefficient = multiformCoefficientNat 33`; the natural
 recursion and its correctness theorem are in
 [ExplicitMultiformCoefficient](../Laguerre/ExplicitMultiformCoefficient.lean).
-The earlier existential endpoint
-`Multiform.exists_weak_integral_eight_logarithm_estimate` remains available.
-The actual Galois proof now uses the explicit coefficient and the elementary
-window cutoffs described below.
+[EffectivePrimitivity](../Laguerre/EffectivePrimitivity.lean) uses this
+coefficient and the explicit window cutoffs described below to exclude
+nontrivial blocks of the actual root action.
 
 The constant is uniform over ranks **9 through 33**, all positive integer
 bases with rationally independent real logarithms, all integer matrices
@@ -37,27 +36,26 @@ $$
 \exp\!\left(-C\Omega^{1/8}\bigl(\log(B\Omega)\bigr)^{132}\right).
 $$
 
-Both independence conditions are over the rationals. The logarithmic
-power is deliberately nonoptimal. It is larger than the power in the
-classical Loxton–Stewart estimate, but the eighth-root height product is
-preserved, and this is enough for the actual Laguerre argument.
+Both independence conditions are over the rationals. The fixed exponent
+132 retains the eighth-root height product. Its contribution to the
+nearby-node inequality is a fixed power of `log n`, which the explicit
+degree cutoff absorbs.
 
-The resulting family theorem has no logarithm estimate as a hypothesis:
+The public arithmetic endpoint is
 
 ```lean
-Laguerre.exists_containsAlternating_of_irreducible :
-  ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → 0 < s →
-    Irreducible (H n (s : ℚ)) →
-    ContainsAlternating (H n (s : ℚ))
+Laguerre.theorem_one_one_effective :
+  Laguerre.UniformFrom Laguerre.theoremOneOneCutoff
 ```
 
-`ContainsAlternating` concerns the image of the actual Galois action on
-the complex roots. The assertion is uniform in the positive integral
-parameter, in both even and odd degree. The varying-rank scalar prime
-estimate for irreducibility is also proved in
-[SlabScalarEstimate](../Laguerre/SlabScalarEstimate.lean).
-[TheoremOneOne](../Laguerre/TheoremOneOne.lean) combines the two arguments
-to prove the unconditional uniform arithmetic conclusion of Theorem 1.1.
+For every `n ≥ theoremOneOneCutoff` and every positive integer `s`, this
+asserts irreducibility of `H n (s : ℚ)` and alternating containment in the
+actual Galois action on its complex roots. The cutoff is independent of
+`s` and applies in both even and odd degree.
+[TheoremOneOne](../Laguerre/TheoremOneOne.lean) supplies all logarithmic,
+prime-distribution, and finite-group inputs from proved theorems. The
+varying-rank scalar estimate used for irreducibility is described in the
+[scalar proof note](SCALAR_LOGARITHM_PROOF.md).
 
 ## The general rational theorem
 
@@ -140,7 +138,11 @@ The proof uses the existing `rank_loss_budget` and contains no finite
 choice of real coefficients. All definitions of these natural constants
 are executable arithmetic, finite sums, factorials, and recursion.
 
-Thus the eight-form constant is the specified natural number $C_{33}$. It is used by the complete [explicit primitivity cutoff](../Laguerre/EffectivePrimitivity.lean) and ultimately by `theoremOneOneCutoff`; the [cutoff proof note](EFFECTIVE_CUTOFF_STATUS.md) records the remaining constituent formulas.
+Thus the eight-form constant is the specified natural number $C_{33}$.
+It enters the [explicit primitivity cutoff](../Laguerre/EffectivePrimitivity.lean)
+and ultimately `theoremOneOneCutoff`. The
+[cutoff proof note](EFFECTIVE_CUTOFF_STATUS.md) records the constituent
+formulas.
 
 ## Construction of the smaller system
 
@@ -224,13 +226,16 @@ and [MultiformBalancedReduction](../Laguerre/MultiformBalancedReduction.lean)
 prove its geometric-height, logarithmic-parameter, and form bounds.
 This completes the actual rank reduction used by the induction.
 
-## Why the weaker logarithmic power closes the Galois proof
+## Why exponent 132 suffices for the Galois proof
 
-The existing arithmetic construction reduces a possible irreducible
-specialization without alternating containment to an imaginary
-two-block witness. Its actual nearby-node system has rank between 9
-and 33 and eight independent forms. The common integer denominator is
-retained when the new integral-matrix estimate is applied.
+To prove primitivity, assume that an irreducible specialization has a
+nontrivial root block. Beyond its explicit degree cutoff,
+[EffectiveImaginaryWindow](../Laguerre/EffectiveImaginaryWindow.lean)
+reduces this to an imaginary quadratic two-block configuration. The
+actual nearby-node witness, constructed in
+[EffectivePrimeCounting](../Laguerre/EffectivePrimeCounting.lean), has
+rank between 9 and 33 and eight independent forms. Its common integer
+denominator is retained when the integral-matrix estimate is applied.
 
 Write $L=\log s$ and $u=\log n$. In the remaining window,
 $n\le L\le n^7$. The proved estimate, with any fixed exponent
@@ -251,10 +256,9 @@ $$
 Thus $n\le C_1(\log n)^{32+8(E+1)}$, which is impossible for all
 sufficiently large $n$. For $E=132$, the exponent is 1096.
 [WeakIntegralLogarithms](../Laguerre/WeakIntegralLogarithms.lean) proves
-the entire application, including the common-denominator loss and the
-eventual inequality. The continuation in
-[EffectiveNearbyWindow](../Laguerre/EffectiveNearbyWindow.lean) replaces
-this eventuality by the explicit cutoff below.
+the weighted nearby-node inequality, including the common-denominator
+loss. [EffectiveNearbyWindow](../Laguerre/EffectiveNearbyWindow.lean)
+excludes that inequality beyond the explicit cutoff below.
 
 ## Explicit elementary window cutoffs
 
@@ -286,8 +290,7 @@ $$
 
 `no_weighted_nearby_of_weak_nat` excludes the actual weighted data whenever
 $n\ge N_e$ and $n\le\log s\le n^7$. Its proof derives every elementary
-comparison from this threshold; it does not call the earlier qualitative
-logarithmic-window theorem. In the actual application,
+comparison from this threshold. In the actual application,
 $C=C_{33}$, $E=132$, $m=1064$, and $P=1096$.
 
 The other window comparison also has a closed natural threshold:
@@ -304,41 +307,40 @@ n\le\frac{n^2}{128000\cdot2^{128}(\log n)^7},\qquad
 1000n^6\log n\le n^7.
 $$
 
-The retained `exists_containsAlternating_of_weak_nat` therefore combines
-these two explicit cutoffs with only the following three structural
-threshold-producing theorems:
-
-| Threshold | Proved source theorem |
-| --- | --- |
-| $N_g$: primitive alternating containment | [`exists_primitive_containsAlternating`](../Laguerre/BakerWustholzConsequences.lean) |
-| $N_b$: imaginary quadratic two-block reduction and height window | [`exists_imaginary_two_block_obstruction`](../Laguerre/BakerWustholzConsequences.lean) |
-| $N_w$: actual nearby-node witness | [`exists_nearbyBlockWitness`](../Laguerre/NearbyBlockWitness.lean) |
-
-The retained assembly has threshold $\max\{N_g,N_b,N_w,N_h,N_e\}$ and remains a proved existential interface. The effective successor uses [EffectiveImaginaryWindow](../Laguerre/EffectiveImaginaryWindow.lean), [EffectivePrimeCounting](../Laguerre/EffectivePrimeCounting.lean), [EffectivePrimitivity](../Laguerre/EffectivePrimitivity.lean), and [EffectivePrimitiveGalois](../Laguerre/EffectivePrimitiveGalois.lean). All structural starting degrees are specified natural expressions. [ExplicitChebyshev](../Laguerre/ExplicitChebyshev.lean) supplies their common numerical prime input, so the final `theorem_one_one_effective` has no additional mathematical premise. The [cutoff proof note](EFFECTIVE_CUTOFF_STATUS.md) gives the complete construction.
-
-## Consequences and scalar completion
-
-The proof also gives the full symmetric action in sufficiently large
-degrees two and three modulo four, conditional only on irreducibility. Both arithmetic
-conclusions hold unconditionally for $\log s\ge2n\log n$, in every
-degree above one threshold. Together with the new square-root lower
-region, the intermediate reduction confined any hypothetical failure to
-a reducible member in
+The complete primitivity cutoff in
+[EffectivePrimitivity](../Laguerre/EffectivePrimitivity.lean) is
 
 $$
-\frac{\sqrt n\log n}{5000}<\log s<2n\log n.
+N_{\mathrm{prim}}(T)=
+\max\{N_{\mathrm{im}}(T,2^{128}),N_{\mathrm{w}}(T),N_h,N_e(C_{33},132)\}.
 $$
 
-The separate [scalar descent proof](SCALAR_LOGARITHM_PROOF.md) now excludes
-this possibility beyond one absolute degree threshold. Its exponential-rank
-constant comes from a different construction: the fixed-rank constants
-constructed in this multiform argument are not asserted to have suitable
-growth as the rank tends to infinity.
+Here `imaginaryBlockCutoff` in
+[EffectiveImaginaryWindow](../Laguerre/EffectiveImaginaryWindow.lean)
+is $N_{\mathrm{im}}$, and `nearbyWitnessCutoff` in
+[EffectivePrimeCounting](../Laguerre/EffectivePrimeCounting.lean)
+is $N_{\mathrm{w}}$. The theorem `galois_primitive_explicit` proves
+primitivity beyond this cutoff for every positive integral parameter
+whose polynomial is irreducible. Its only analytic premise is
+`ThetaLogSquareBound T`; the logarithmic estimates are supplied internally.
 
-[ExponentialPrimeLogarithms](../Laguerre/ExponentialPrimeLogarithms.lean)
-and [ExponentialPrimeConsequences](../Laguerre/ExponentialPrimeConsequences.lean)
-prove that the scalar target may use any absolute $C\ge1$ and any
-fixed natural exponent $k$:
+[EffectivePrimitiveGalois](../Laguerre/EffectivePrimitiveGalois.lean)
+then proves alternating containment for the primitive action at the
+specified cutoff `primitiveAlternatingCutoff T`. Together with the
+irreducibility cutoff, these are the three terms in
+`uniformArithmeticCutoff T`, defined in
+[EffectiveTheoremOneOne](../Laguerre/EffectiveTheoremOneOne.lean).
+[ExplicitChebyshev](../Laguerre/ExplicitChebyshev.lean) proves the common
+prime-distribution certificate for `T = 2000000`, giving the closed
+`theoremOneOneCutoff`. The [cutoff proof note](EFFECTIVE_CUTOFF_STATUS.md)
+gives the complete construction.
+
+## Combination with scalar irreducibility
+
+The fixed-rank argument above supplies the simultaneous eight-form
+estimate. Uniform irreducibility uses a scalar estimate whose constant
+is controlled as the number of prime bases varies. With absolute
+$C\ge1$ and a fixed natural exponent $k$, the scalar statement is
 
 $$
 \log|\Lambda|>
@@ -346,20 +348,30 @@ $$
 \left(1+\log B+\sum_{p\in P}\log p\right)^k.
 $$
 
-The product and the radical-logarithm factor are uniformly subpolynomial
-in the radical. The coefficient-logarithm factor is bounded by a
-constant times $\sqrt B$, which closes the nearby-integer height
-inequality. The conversion is independent of the scalar proof. Its premise
-is now supplied, with `k=4`, by
-[`Slab.exponential_prime_logarithm_estimate_proved`](../Laguerre/SlabScalarEstimate.lean).
-[`theorem_one_one`](../Laguerre/TheoremOneOne.lean) combines both completed
-arguments and has no additional mathematical hypothesis.
+[ScalarNaturalCoefficient](../Laguerre/ScalarNaturalCoefficient.lean)
+proves this with $C=2^{65}50000^4$ and $k=4$.
+[EffectivePrimeHeights](../Laguerre/EffectivePrimeHeights.lean) supplies
+explicit bounds for the prime product and radical-logarithm factor.
+The coefficient-logarithm factor is bounded by a constant times
+$\sqrt B$, which closes the nearby-integer height inequality.
+[EffectiveLargeParameter](../Laguerre/EffectiveLargeParameter.lean)
+applies it to the actual factor obstruction, and
+[EffectiveIrreducibilityFromTheta](../Laguerre/EffectiveIrreducibilityFromTheta.lean)
+combines it with the explicit small-parameter theorem.
+
+The resulting irreducibility theorem supplies the hypothesis needed by
+the Galois argument. Thus
+[`theorem_one_one_effective`](../Laguerre/TheoremOneOne.lean) proves both
+arithmetic conclusions at the same computable degree cutoff, with no
+additional mathematical premise. The [scalar proof note](SCALAR_LOGARITHM_PROOF.md)
+explains the varying-rank construction and its constants.
 
 ## Verification
 
-The public analytic and Galois endpoints have passed normal builds on
-the pinned Lean 4.33.1/mathlib toolchain. Their actual imported transitive
-axiom checks report only `propext`, `Classical.choice`, and `Quot.sound`.
-The complete repository-wide gate and independent literal statements
-passed; their results are recorded in the [audit report](AUDIT_2026-11-29_EFFECTIVE_THEOREM_ONE_ONE.md).
-No new logarithmic axiom or admitted proof is used.
+Follow the [verification guide](README.md) to run the complete check on
+the source revision being reviewed. It builds the retained proof modules,
+checks the independent [literal statements](Statements.lean), and runs the
+[transitive axiom audit](Audit.lean). The permitted axioms are
+`propext`, `Classical.choice`, and `Quot.sound`; any other transitive axiom
+dependency makes the audit fail. No logarithmic estimate is supplied as
+an axiom in the effective arithmetic endpoint.

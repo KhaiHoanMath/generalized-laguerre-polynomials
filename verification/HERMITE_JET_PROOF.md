@@ -9,13 +9,13 @@ representatives appearing in its statement are the actual Hermite Taylor
 representatives specified in
 [HermiteJetSurjectivity.lean](../Laguerre/HermiteJetSurjectivity.lean).
 
-This note explains the alternative finite-algebra proof used in Lean.
-It replaces the previously missing global duality construction by two
-explicit triangular matrices and a symmetric polynomial product. No
-Riemann–Roch theorem is assumed. The general representing-measure
-construction for root moduli is independent of this proof and is now
-completed in [RootModulusMain.lean](../Laguerre/RootModulusMain.lean);
-see the [measure proof](ROOT_MEASURE_PROOF.md).
+The finite-algebra proof uses two explicit triangular matrices and a
+symmetric polynomial product to establish the full rational row rank.
+The representing-measure construction for root moduli is independent of
+this argument; its complete statement is in
+[RootModulusMain.lean](../Laguerre/RootModulusMain.lean), with the sharp
+support statement in [RootModulusSharpMain.lean](../Laguerre/RootModulusSharpMain.lean).
+See the [measure proof](ROOT_MEASURE_PROOF.md).
 
 ## 1. Actual formal roots and the finite matrix
 
@@ -334,33 +334,46 @@ to the exact odd-row equivalence and supported weighted columns.
 Thus the conclusion is full row rank of the original rational matrix,
 not of a replacement matrix with additional polynomial coefficients.
 
-The already proved integral lifting and analytic estimates now give
-`coarseIntegralHermiteJetInterpolation` unconditionally, with coefficient
-budget `exp(80 n⁶ log n)`. The actual imaginary quadratic block estimate
-is consequently
+The integral lifting and analytic estimates give
+`coarseIntegralHermiteJetInterpolation`, with coefficient budget
+`exp(80 n⁶ log n)`. The resulting imaginary quadratic block estimate is
 
 $$
 \log s<1000n^6\log n.
 $$
 
-The manuscript's sharper fourth-power budget is **not** asserted by
-this proof. The sixth-power result is sufficient for the existing
-nearby-node exclusion window `log s≤n⁷`, once the degree is large.
-[MainProvedJets.lean](../Laguerre/MainProvedJets.lean) retains the earlier
-three-input interface for compatibility. The current endpoint in
-[IntegralLogarithmConsequences.lean](../Laguerre/IntegralLogarithmConsequences.lean)
-uses only `MatveevPrimeEstimate` and
-`IntegralNonsquareEightLogarithmEstimate K`. Finite-group classification
-is no longer an input: the subsequent inertia and double-transitivity
-arguments supplied its required consequence.
+This sixth-power bound is the one used in
+[EffectiveImaginaryWindow.lean](../Laguerre/EffectiveImaginaryWindow.lean).
+The theorem `imaginary_two_block_obstruction_explicit` proves that an
+actual nontrivial block of an irreducible specialization, beyond the
+specified structural cutoff, has two blocks, no real embedding, and
 
-The unrestricted Theorem 1.1 and an effective numerical uniform threshold
-are therefore not claimed as completed. The finite rank and imaginary
-height construction are no longer among their missing inputs.
+$$
+n\sqrt n<\log s<1000n^6\log n.
+$$
+
+The explicit elementary comparisons in
+[EffectiveNearbyWindow.lean](../Laguerre/EffectiveNearbyWindow.lean)
+place this interval inside `n ≤ log s ≤ n⁷`. The proved eight-form
+logarithm estimate then excludes the actual nearby-node data of such a
+block. [EffectivePrimitivity.lean](../Laguerre/EffectivePrimitivity.lean)
+assembles the conclusion at the computable cutoff `primitiveCutoff`.
+
+[EffectiveTheoremOneOne.lean](../Laguerre/EffectiveTheoremOneOne.lean)
+combines this primitivity result with explicit uniform irreducibility
+and primitive alternating containment. The numerical Chebyshev estimate
+is supplied by [ExplicitChebyshev.lean](../Laguerre/ExplicitChebyshev.lean).
+The final endpoint in [TheoremOneOne.lean](../Laguerre/TheoremOneOne.lean)
+is therefore `theorem_one_one_effective : UniformFrom theoremOneOneCutoff`,
+with no additional mathematical premise. The
+[cutoff note](EFFECTIVE_CUTOFF_STATUS.md) records the constituent natural
+expressions.
 
 ## Reproduction
 
-Run the repository's full build and axiom audit, then inspect:
+Follow the [verification guide](README.md) to run the complete build,
+literal statement contracts, and transitive axiom audit. After that build,
+the following commands inspect the jet theorem and its effective use:
 
 ```lean
 import Laguerre
@@ -369,12 +382,13 @@ import Laguerre
 #print axioms Laguerre.hermiteOddJetSurjectivity
 #check Laguerre.coarseIntegralHermiteJetInterpolation
 #print axioms Laguerre.coarseIntegralHermiteJetInterpolation
-#check Laguerre.RootBlock.imaginary_block_height_sixth
-#print axioms Laguerre.RootBlock.imaginary_block_height_sixth
-#check Laguerre.uniform_from_matveev_inner_socle_and_simultaneous
+#check Laguerre.EffectiveCutoff.imaginary_two_block_obstruction_explicit
+#check Laguerre.EffectiveCutoff.galois_primitive_explicit
+#check Laguerre.theorem_one_one_effective_explicit
+#print axioms Laguerre.theorem_one_one_effective
 ```
 
-The independent finite rank script remains useful as a small-degree
-cross-check. Its ranks `34` for `n=4` and `111` for `n=6` are examples;
-they are not the justification of the universal theorem. The `n=2`
-matrix has a rank defect and is explicitly outside the proved statement.
+The odd-jet matrix theorem starts at even degree `n ≥ 4`. Its proof is
+uniform in that range and does not rely on computations in selected
+small degrees. The degree-two case is outside this matrix assertion;
+it is included in the separate arithmetic and root-modulus theorems.

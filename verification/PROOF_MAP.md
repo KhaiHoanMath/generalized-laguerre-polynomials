@@ -1,185 +1,224 @@
 # Proof map
 
-This guide follows the current proof routes and lists representative public
-declarations. All names are in namespace `Laguerre` unless another namespace is
-shown. The linked source files give the complete hypotheses and types.
+This guide maps the retained main results to their public declarations and
+proof dependencies. Names are in namespace `Laguerre` unless another
+namespace is shown; each source link gives the complete theorem type.
 
-The [main README](../README.md) states the uniform theorem. The
-[manuscript review](REVIEW.md) records differences in intermediate bounds and
-the parts of the paper that remain unfinished. The theorem numbers below
-refer to the [revised manuscript](../paper/Generalized_Laguerre_Revised.tex).
+The [library entry point](../Laguerre.lean) has six direct imports.
+[RootModulusSharpMain](../Laguerre/RootModulusSharpMain.lean) also imports
+[RootModulusMain](../Laguerre/RootModulusMain.lean), so the retained scope has
+seven named root modules. Every `Laguerre` proof module belongs to their
+transitive import closure. The [main README](../README.md) summarizes the
+results; theorem numbers follow the
+[manuscript](../paper/Generalized_Laguerre_Revised.tex).
 
 ## Public results
 
-| Result | Declaration | Source |
+| Result | Representative declarations | Source |
 | --- | --- | --- |
-| Effective Theorem 1.1 | `theorem_one_one_effective`, `theorem_one_one_effective_explicit` | [TheoremOneOne](../Laguerre/TheoremOneOne.lean) |
-| Existential uniform arithmetic | `theorem_one_one`, `theorem_one_one_explicit`, `uniform_irreducibility` | [TheoremOneOne](../Laguerre/TheoremOneOne.lean) |
-| Effective Padé-table corollary | `padeTable_uniform_effective` | [TheoremOneOne](../Laguerre/TheoremOneOne.lean) |
+| Effective Theorem 1.1 for the actual polynomial and root action | `theorem_one_one_effective`, `theorem_one_one_effective_explicit` | [TheoremOneOne](../Laguerre/TheoremOneOne.lean) |
+| Existential uniform theorem and irreducibility | `theorem_one_one`, `theorem_one_one_explicit`, `uniform_irreducibility` | [TheoremOneOne](../Laguerre/TheoremOneOne.lean) |
+| Both normalized exponential Padé polynomials | `padeTable_uniform_effective` | [TheoremOneOne](../Laguerre/TheoremOneOne.lean) |
 | Symmetric image in degrees 2 or 3 modulo 4 | `uniform_symmetric_mod_four_effective` | [TheoremOneOne](../Laguerre/TheoremOneOne.lean) |
-| Exact computable set of reducible positive integral pairs | `effectiveReduciblePairs`, `mem_effectiveReduciblePairs` | [TheoremOneOne](../Laguerre/TheoremOneOne.lean) |
-| Root-modulus representation | `root_modulus_theorem` | [RootModulusMain](../Laguerre/RootModulusMain.lean) |
-| Explicit density, exact support, and sharp mass bounds | `OrderedRootLogFamily.sharp_root_modulus_theorem` | [RootModulusSharpMain](../Laguerre/RootModulusSharpMain.lean) |
-| Full generic symmetric action | `generic_splittingField_galois_image_eq_top` | [GenericGalois](../Laguerre/GenericGalois.lean) |
-| Arithmetic in degrees one through four | `arithmetic_degree_le_four` | [LowDegreeArithmetic](../Laguerre/LowDegreeArithmetic.lean) |
-| Rational Appell irreducibility | `Appell.eventually_family_irreducible_rational_scales`, `Appell.eventually_family_irreducible_rational` | [AppellIrreducibilityRational](../Laguerre/AppellIrreducibilityRational.lean) |
-| Complete trimmed inertia cycle type | `Trimmed.node_inertia_card`, `Trimmed.exists_node_inertia_generator`, `Trimmed.exists_galois_node_cycle_type` | [TrimmedCompositeInertia](../Laguerre/TrimmedCompositeInertia.lean) |
-| General splitting-field compositum | `Independence.splittingFieldCompositumEquiv_of_separable`, `Independence.splittingField_compositum_degree_of_separable` | [CompositumNormalization](../Laguerre/CompositumNormalization.lean) |
-| Actual Laguerre compositum | `laguerreCompositumEquiv`, `laguerre_compositum_degree` | [CompositumLaguerre](../Laguerre/CompositumLaguerre.lean) |
+| Exact computable set of reducible positive integral pairs | `effectiveReduciblePairs`, `mem_effectiveReduciblePairs`, `reducible_pairs_finite` | [TheoremOneOne](../Laguerre/TheoremOneOne.lean) |
+| Root-modulus representation for every continuous actual branch | `root_modulus_theorem` | [RootModulusMain](../Laguerre/RootModulusMain.lean) |
+| Explicit density, exact support, and strict mass bounds | `OrderedRootLogFamily.sharp_root_modulus_theorem`, `exists_ordered_root_branch_eq` | [RootModulusSharpMain](../Laguerre/RootModulusSharpMain.lean) |
+| Arithmetic in degrees one through four and the quartic Pell criterion | `arithmetic_degree_le_four`, `quartic_galois_image_eq_alternating_iff_pell` | [LowDegreeArithmetic](../Laguerre/LowDegreeArithmetic.lean) |
+| Full generic symmetric action in characteristic zero | `generic_splittingField_galois_image_eq_top` | [GenericGalois](../Laguerre/GenericGalois.lean) |
+| Proved finite-group criterion for Runge's method | `Effective.multiple_orbits_hermite_inertia_proved` | [EffectiveRungeGroups](../Laguerre/EffectiveRungeGroups.lean) |
+| Actual fixed-field prime fibers and the unramified degree-one criterion | `Effective.card_primesOver_fixedField_eq_orbits`, `Effective.fixedField_exists_degreeOne_prime_iff_fixed_coset` | [RungeArithmeticFixedField](../Laguerre/RungeArithmeticFixedField.lean) |
 
-The arithmetic endpoints use the actual polynomial `H` over `ℚ` and its
-Galois permutation image on the complex root set. Their common cutoff is
+## Effective uniform arithmetic
+
+The common degree cutoff is the closed natural expression
 
 ```lean
 def theoremOneOneCutoff : ℕ :=
   EffectiveCutoff.uniformArithmeticCutoff 2000000
 ```
 
-It is a closed computable natural expression. The decimal value and the
-associated global reducibility search have not been evaluated. This finite
-search concerns reducibility; the full Galois-exception set of Corollary 1.2
-requires the separate arithmetic steps described below.
+For every `n ≥ theoremOneOneCutoff` and every positive integer `s`,
+`theorem_one_one_effective_explicit` concludes
 
-## The proof of Theorem 1.1
+$$
+H_{n,s}\text{ is irreducible over }\mathbb Q,\qquad
+A_{\operatorname{Roots}(H_{n,s})}
+\le \operatorname{im}\bigl(\operatorname{Gal}(H_{n,s})
+\curvearrowright\operatorname{Roots}_{\mathbb C}(H_{n,s})\bigr).
+$$
 
-The following table follows the effective arithmetic route. Each stage
-supplies the inputs used by the next deductions.
+The theorem supplies every prime-distribution, logarithmic, factor, and
+group estimate internally. Its cutoff uses natural arithmetic, powers,
+factorials, maxima, and finite recursions. The decimal value and the
+associated global reducibility search have not been evaluated.
 
-| Stage | Modules | Role |
+### The effective proof chain
+
+| Stage | Sources | Mathematical role |
 | --- | --- | --- |
-| Prime distribution | [ExplicitChebyshev](../Laguerre/ExplicitChebyshev.lean), [EffectivePrimeIntervals](../Laguerre/EffectivePrimeIntervals.lean), [EffectivePrimeCounting](../Laguerre/EffectivePrimeCounting.lean) | Prove the actual Chebyshev estimate at `exp 2000000` and specified bounds for the prime intervals and counts used later. |
-| Scalar logarithms | [SlabScalarEstimate](../Laguerre/SlabScalarEstimate.lean), [ScalarNaturalCoefficient](../Laguerre/ScalarNaturalCoefficient.lean) | Prove the varying-rank prime logarithm estimate and its natural coefficient `2^65 * 50000^4`, with logarithmic exponent 4. |
-| Irreducibility | [EffectivePrimeHeights](../Laguerre/EffectivePrimeHeights.lean), [EffectiveLargeParameter](../Laguerre/EffectiveLargeParameter.lean), [EffectiveSmallParameter](../Laguerre/EffectiveSmallParameter.lean), [EffectiveIrreducibilityFromTheta](../Laguerre/EffectiveIrreducibilityFromTheta.lean) | Combine height bounds, the four-fiber restriction, and the factor-degree/Farey estimates across both parameter ranges. |
-| Simultaneous logarithms | [MultiformRankReduction](../Laguerre/MultiformRankReduction.lean), [ExplicitMultiformCoefficient](../Laguerre/ExplicitMultiformCoefficient.lean) | Prove a rational multiform estimate by rank descent, with a natural coefficient recurrence covering the eight-form application at ranks 9–33. |
-| Primitivity | [EffectiveBlockReduction](../Laguerre/EffectiveBlockReduction.lean), [EffectiveImaginaryWindow](../Laguerre/EffectiveImaginaryWindow.lean), [EffectiveNearbyWindow](../Laguerre/EffectiveNearbyWindow.lean), [EffectivePrimitivity](../Laguerre/EffectivePrimitivity.lean) | Reduce a hypothetical block system to the imaginary quadratic window and exclude that window using the actual nearby-node witness. |
-| Alternating containment | [EffectivePrimitiveGalois](../Laguerre/EffectivePrimitiveGalois.lean), [EffectivePolynomialOddNodes](../Laguerre/EffectivePolynomialOddNodes.lean), [EffectiveSemiprimeWidths](../Laguerre/EffectiveSemiprimeWidths.lean), [EffectivePrimitivePolylog](../Laguerre/EffectivePrimitivePolylog.lean), [EffectiveSmallSupport](../Laguerre/EffectiveSmallSupport.lean) | Establish double transitivity in the surviving primitive range and apply the proved small-support argument. |
-| Assembly | [EffectiveTheoremOneOne](../Laguerre/EffectiveTheoremOneOne.lean), [TheoremOneOne](../Laguerre/TheoremOneOne.lean) | Take the maximum of the three natural cutoffs and supply the numerical prime certificate internally. |
+| Numerical prime certificate | [ExplicitChebyshev](../Laguerre/ExplicitChebyshev.lean), [EffectivePrimeIntervals](../Laguerre/EffectivePrimeIntervals.lean), [EffectivePrimeCounting](../Laguerre/EffectivePrimeCounting.lean) | Prove $\lvert\vartheta(x)-x\rvert\le5x/(\log x)^2$ for $x\ge e^{2000000}$, then derive the required interval and counting bounds. |
+| Uniform irreducibility | [EffectivePrimeHeights](../Laguerre/EffectivePrimeHeights.lean), [EffectiveLargeParameter](../Laguerre/EffectiveLargeParameter.lean), [EffectiveSmallParameter](../Laguerre/EffectiveSmallParameter.lean), [EffectiveIrreducibilityFromTheta](../Laguerre/EffectiveIrreducibilityFromTheta.lean) | Use the four-fiber height bound, the actual root gap, prime-square restrictions, and the tangent/Farey factor-degree bounds to cover all positive parameters. |
+| Primitivity | [EffectiveBlockReduction](../Laguerre/EffectiveBlockReduction.lean), [EffectiveImaginaryWindow](../Laguerre/EffectiveImaginaryWindow.lean), [EffectiveNearbyWindow](../Laguerre/EffectiveNearbyWindow.lean), [EffectivePrimitivity](../Laguerre/EffectivePrimitivity.lean) | Reduce a hypothetical block system to an imaginary quadratic block, bound its parameter height, and exclude the resulting nearby-node configuration with the proved simultaneous estimate. |
+| Alternating containment in primitive actions | [EffectiveSmallSupport](../Laguerre/EffectiveSmallSupport.lean), [EffectivePolynomialOddNodes](../Laguerre/EffectivePolynomialOddNodes.lean), [EffectiveSemiprimeWidths](../Laguerre/EffectiveSemiprimeWidths.lean), [EffectivePrimitivePolylog](../Laguerre/EffectivePrimitivePolylog.lean), [EffectivePrimitiveGalois](../Laguerre/EffectivePrimitiveGalois.lean) | Construct small-support permutations and transitive inertia packets; establish double transitivity and apply the elementary support theorem. The fixed-eight logarithm estimate reduces every remaining primitive case to the tenth logarithmic power range. |
+| Final assembly | [EffectiveTheoremOneOne](../Laguerre/EffectiveTheoremOneOne.lean), [TheoremOneOne](../Laguerre/TheoremOneOne.lean) | Take the maximum of the irreducibility, primitivity, and primitive alternating cutoffs, then supply the numerical prime certificate. |
 
-### The logarithmic inputs are proved
+The irreducibility argument is more than the union of a small-parameter
+range and a large-height range. The small-parameter proof treats
+$s<n^{5/2}$; the reducible-height estimate, Farey alternative, and tangent
+lower bound exclude a proper factor in the complementary range.
+The [cutoff note](EFFECTIVE_CUTOFF_STATUS.md) records the actual natural
+expressions and their comparisons.
 
-`Slab.exponential_prime_logarithm_estimate_proved` supplies one absolute
-exponential rank constant for arbitrary finite sets of distinct primes. The
-[scalar note](SCALAR_LOGARITHM_PROOF.md) explains the auxiliary polynomial,
-integer and half-integer extrapolation, multiquadratic separation, and parity
-descent used in its proof.
+The group argument uses the elementary double-transitivity and
+small-support route. The [group note](DOUBLE_TRANSITIVITY_ROUTE.md) follows
+its current effective assembly, including the full cost of deleting
+smooth nodes.
 
-`Multiform.exists_rational_multiform_estimate` proves, for every
-`1 ≤ t ≤ r`, a constant `C > 0` such that the specified independent rational
-logarithm systems satisfy a bound of the form
+### Proved logarithmic estimates
+
+| Estimate used | Supplied coefficient and endpoint | Source |
+| --- | --- | --- |
+| Varying-rank prime logarithm estimate | `Slab.scalarNaturalCoefficient = 2^65 * 50000^4`, logarithmic exponent 4; `Slab.exponential_prime_logarithm_estimate_nat` | [ScalarNaturalCoefficient](../Laguerre/ScalarNaturalCoefficient.lean), [scalar proof note](SCALAR_LOGARITHM_PROOF.md) |
+| Fixed-eight rational logarithm estimate | Coefficient `2^128`; `fixedEightRationalLogarithmEstimate_proved` | [BakerWustholzConsequences](../Laguerre/BakerWustholzConsequences.lean), [Baker–Wüstholz sources](../BakerWustholz/README.md) |
+| Simultaneous estimate for eight integral forms | Natural rank-33 coefficient `Multiform.Explicit.weakEightCoefficient` and exponent 132; `Multiform.Explicit.weak_integral_eight_explicit` | [ExplicitMultiformCoefficient](../Laguerre/ExplicitMultiformCoefficient.lean), [multiform proof note](MULTIFORM_LOGARITHM_PROOF.md) |
+
+The [logarithmic input note](LOGARITHMIC_INPUT_REVIEW.md) gives the precise
+height, independence, coefficient, and nonvanishing conditions. The
+effective endpoint invokes the proved estimates with those conditions
+discharged.
+
+### Corollaries at the same cutoff
+
+[PadeTable](../Laguerre/PadeTable.lean) identifies the actual normalized
+Padé numerator and denominator, and
+[GaloisTransport](../Laguerre/GaloisTransport.lean) transports their root
+actions. The cutoff applies to the numerator degree independently of the
+other table index, and likewise to the denominator degree.
+
+[PositiveDiscriminant](../Laguerre/PositiveDiscriminant.lean) supplies the
+discriminant argument giving the full symmetric image when
+$n\equiv2,3\pmod4$.
+
+[ReducibleExceptions](../Laguerre/ReducibleExceptions.lean) combines a
+fixed-degree parameter bound with a finite decision procedure.
+`mem_effectiveReduciblePairs` proves the exact equivalence
 
 $$
-\max_i |\Lambda_i| >
-\exp\!\left(-C\,\Omega^{1/t}
-                 (\log(B\Omega))^{4r}\right).
+(n,s)\in\texttt{effectiveReduciblePairs}
+\iff n>0,\ s>0,\ H_{n,s}\text{ is reducible over }\mathbb Q.
 $$
 
-Here the bases are positive rationals, their logarithms and the integer form
-rows satisfy the stated independence conditions, the height caps are at least
-2, and `B ≥ 4`. The coefficient depends on the ranks, not the bases or entries.
-The natural rank recurrence supplies an eight-form bound with exponent 132
-for every rank from 9 through 33. [WeakIntegralLogarithms](../Laguerre/WeakIntegralLogarithms.lean)
-and [EffectiveNearbyWindow](../Laguerre/EffectiveNearbyWindow.lean) apply it to
-the actual nodes. The [multiform note](MULTIFORM_LOGARITHM_PROOF.md) gives the
-construction and reduction steps.
+This finite-set construction proves the reducibility conclusion of
+Corollary 1.2. The additional Galois-exception work is described below.
 
-The fixed-eight rational estimate with coefficient `2^128` is supplied by
-`fixedEightRationalLogarithmEstimate_proved` in
-[BakerWustholzConsequences](../Laguerre/BakerWustholzConsequences.lean), using
-the checked [Baker–Wüstholz development](../BakerWustholz/README.md).
-The sharper historical Matveev and Loxton/Stewart interfaces are distinct
-statements; their exact coefficients and exponents are not asserted by the
-new sufficient estimates.
+## Complete root-modulus theorem
 
-## Theorem 1.3 and root geometry
-
-For every degree `n ≥ 2` and continuous actual positive-axis root branch
-`α`, `root_modulus_theorem` constructs a unique finite positive measure
-on `[0,n−1]` satisfying
+For every $n\ge2$ and continuous choice $\alpha(s)$ of an actual root
+for $s>0$, `root_modulus_theorem` constructs a unique finite positive
+measure on $[0,n-1]$ with
 
 $$
 |\alpha(s)|=s+\int_{[0,n-1]}\frac{s}{s+t}\,d\mu(t).
 $$
 
-It identifies the same Hermite root in the asymptotic expansion
-`α(s) = −s + w√s + O(1)` and the mass
-`(n−1)/3 + (Im w)^2/6`. It also proves absolute continuity, smoothness,
-strict increase, strict concavity, and all strict alternating derivative signs
-of the modulus excess.
+The measure is absolutely continuous. The same theorem identifies a
+purely imaginary Hermite root $w$, with $|\operatorname{Im}w|$ a zero
+of Mathlib's probabilists' Hermite polynomial, such that
+
+$$
+\alpha(s)=-s+w\sqrt s+O(1),\qquad
+\mu([0,n-1])=\frac{n-1}{3}+\frac{(\operatorname{Im}w)^2}{6}.
+$$
+
+The modulus excess is smooth, strictly increasing, strictly concave,
+and has strict alternating derivative signs in every positive order.
 
 | Ingredient | Representative declarations | Source |
 | --- | --- | --- |
-| Polynomial identities and root geometry | `discr_H`, `centered_partial_trace`, `roots_on_nonreal_ray_unique` | [Discriminant](../Laguerre/Discriminant.lean), [Traces](../Laguerre/Traces.lean), [RootRaySeparation](../Laguerre/RootRaySeparation.lean). |
-| Analytic root continuation | `exists_analytic_root_log_on_slitPlane`, `exists_holomorphic_root_modulus` | [RootRepGlobal](../Laguerre/RootRepGlobal.lean), [RootModulusContinuation](../Laguerre/RootModulusContinuation.lean) |
-| Hermite asymptotics | `exists_holomorphic_root_modulus_complex_infty`, `exists_holomorphic_root_modulus_complex_infty_remainder` | [HermiteGlobalAsymptotics](../Laguerre/HermiteGlobalAsymptotics.lean), [HermiteRemainder](../Laguerre/HermiteRemainder.lean) |
-| Measure construction and density | `actualRootModulus_bernsteinMeasure_eq_candidate`, `actualRootModulus_candidate_spec` | [RootModulusMeasure](../Laguerre/RootModulusMeasure.lean), [RootModulusDensity](../Laguerre/RootModulusDensity.lean) |
-| Exact support and branch coverage | `OrderedRootLogFamily.sharp_root_modulus_theorem`, `exists_ordered_root_branch_eq` | [RootModulusExactSupport](../Laguerre/RootModulusExactSupport.lean), [RootModulusSharpMain](../Laguerre/RootModulusSharpMain.lean) |
+| Root geometry | `discr_H`, `centered_partial_trace`, `roots_on_nonreal_ray_unique` | [Discriminant](../Laguerre/Discriminant.lean), [Traces](../Laguerre/Traces.lean), [RootRaySeparation](../Laguerre/RootRaySeparation.lean) |
+| Global analytic continuation | `exists_analytic_root_log_on_slitPlane`, `exists_holomorphic_root_modulus` | [RootRepGlobal](../Laguerre/RootRepGlobal.lean), [RootModulusContinuation](../Laguerre/RootModulusContinuation.lean) |
+| Hermite asymptotics and remainder | `exists_holomorphic_root_modulus_complex_infty`, `exists_holomorphic_root_modulus_complex_infty_remainder` | [HermiteGlobalAsymptotics](../Laguerre/HermiteGlobalAsymptotics.lean), [HermiteRemainder](../Laguerre/HermiteRemainder.lean) |
+| Measure construction and boundary density | `actualRootModulus_bernsteinMeasure_eq_candidate`, `actualRootModulus_candidate_spec` | [RootModulusMeasure](../Laguerre/RootModulusMeasure.lean), [RootModulusDensity](../Laguerre/RootModulusDensity.lean) |
+| Exact support and coverage of all branches | `OrderedRootLogFamily.sharp_root_modulus_theorem`, `exists_ordered_root_branch_eq` | [RootModulusExactSupport](../Laguerre/RootModulusExactSupport.lean), [RootModulusSharpMain](../Laguerre/RootModulusSharpMain.lean) |
 
-The sharp theorem gives the boundary density, support
-`[0,n−1−min(i,n−1−i)]` for ordered label `i`, and both strict mass bounds.
-`exists_ordered_root_branch_eq` shows that every continuous actual branch
-belongs to this family. The [root-measure note](ROOT_MEASURE_PROOF.md)
-explains the Cayley transformation, boundary reconstruction, support, and
-uniqueness arguments.
+For ordered label $i$, set
+$L_i=n-1-\min(i,n-1-i)$ and let $\theta_i$ be its Hermite mass.
+The sharp theorem gives the explicit boundary-density measure, support
+exactly $[0,L_i]$, and
 
-## Local arithmetic, energy, and finite degrees
+$$
+\frac{\theta_i s}{s+L_i}<|\alpha_i(s)|-s<\theta_i
+\qquad(s>0).
+$$
+
+`exists_ordered_root_branch_eq` proves that every continuous actual branch
+belongs to this ordered family. The
+[root-measure note](ROOT_MEASURE_PROOF.md) explains the boundary
+reconstruction, support, and uniqueness arguments.
+
+## Arithmetic and geometric ingredients retained for the main proofs
 
 | Topic | Representative declarations | Source |
 | --- | --- | --- |
-| Four-fiber restriction | `four_fiber_prime_support` | [FourFiberTheorem](../Laguerre/FourFiberTheorem.lean) |
+| Four-fiber arithmetic restriction | `four_fiber_prime_support` | [FourFiberTheorem](../Laguerre/FourFiberTheorem.lean) |
 | Actual root packets and factor occupations | `Adelic.node_root_packets`, `Adelic.node_factor_occupation_dvd` | [LaguerreRootPackets](../Laguerre/LaguerreRootPackets.lean), [FactorOccupation](../Laguerre/FactorOccupation.lean) |
 | Global matrix energy | `Adelic.adelic_matrix_energy`, `Adelic.laguerre_matrix_energy_budget` | [MatrixEnergy](../Laguerre/MatrixEnergy.lean), [LaguerreEnergy](../Laguerre/LaguerreEnergy.lean) |
-| Factor and block energy | `Adelic.factor_energy_budget`, `RootBlock.laguerre_packet_energy_bound` | [EnergyProjectors](../Laguerre/EnergyProjectors.lean), [RootBlockEnergy](../Laguerre/RootBlockEnergy.lean) |
-| Factor-degree obstruction | `farey_factor_degree`, `tangent_factor_degree` | [FactorPacketEnergy](../Laguerre/FactorPacketEnergy.lean), [UniformArithmetic](../Laguerre/UniformArithmetic.lean) |
-| Hermite interpolation | `hermiteOddJetSurjectivity`, `coarseIntegralHermiteJetInterpolation` | [HermiteOddJetRank](../Laguerre/HermiteOddJetRank.lean) |
+| Factor-degree estimates | `farey_factor_degree`, `tangent_factor_degree` | [FactorPacketEnergy](../Laguerre/FactorPacketEnergy.lean), [UniformArithmetic](../Laguerre/UniformArithmetic.lean) |
+| Actual Hermite jet surjectivity | `hermiteOddJetSurjectivity` | [HermiteOddJetRank](../Laguerre/HermiteOddJetRank.lean) |
 | Imaginary quadratic block height | `RootBlock.imaginary_block_height_sixth` | [MainProvedJets](../Laguerre/MainProvedJets.lean) |
-| Generic root-field primitivity | `generic_root_adjoin_isAtom` | [GenericRootField](../Laguerre/GenericRootField.lean) |
-| Exact quartic group | `quartic_galois_image_eq_alternating_iff_pell` | [LowDegreeArithmetic](../Laguerre/LowDegreeArithmetic.lean) |
 
-The proved imaginary block bound is `log s < 1000*n^6*log n`.
-It suffices for the arithmetic proof; the manuscript's sharper fourth-power
-intermediate bound is not claimed by this construction. The
-[Hermite jet note](HERMITE_JET_PROOF.md) explains the exact rank theorem and
-the coefficient bounds.
+The block-height construction proves $\log s<1000n^6\log n$, which is
+the bound used by the effective primitivity argument. The
+[Hermite jet note](HERMITE_JET_PROOF.md) explains its rank and coefficient
+estimates.
 
-Degrees one through four have both arithmetic conclusions for every positive
-integral parameter. The quadratic and cubic images are symmetric. The quartic
-image is alternating exactly when `(s+1)^2 = 3*u^2+1` for some natural `u`,
-and symmetric otherwise.
+## Low degrees and the generic Galois group
 
-## Further applications and remaining scope
+[LowDegreeArithmetic](../Laguerre/LowDegreeArithmetic.lean) proves
+irreducibility and alternating containment in every degree from one
+through four, for every positive integral parameter. Degrees two and
+three have full symmetric image. In degree four the image equals $A_4$
+exactly when
 
-| Application | Proved content | Remaining construction |
-| --- | --- | --- |
-| Corollary 1.2 | Exact reducibility search, finite-group Runge criterion, and [RungeArithmeticFixedField](../Laguerre/RungeArithmeticFixedField.lean): actual fixed-field primes correspond to decomposition-group coset orbits; in an unramified fiber, degree-one primes correspond to fixed cosets. | Identification of the concrete cover's specialization and arithmetic infinity data, effective Runge bounds, and exact executable Galois-exception rows. |
-| Exponential Padé table | [PadeTable](../Laguerre/PadeTable.lean) defines and verifies both normalized polynomials and their Taylor contact. [GaloisTransport](../Laguerre/GaloisTransport.lean) transports the actual root actions. | The uniform conclusion is complete in `padeTable_uniform_effective`. |
-| Two-scale Appell family | [AppellConvolution](../Laguerre/AppellConvolution.lean) proves half-plane and strip preservation; [AppellConvolutionStrip](../Laguerre/AppellConvolutionStrip.lean) applies it to the actual family. [AppellIrreducibilityRational](../Laguerre/AppellIrreducibilityRational.lean) proves rational-parameter irreducibility for `b ≤ n^B`, `n^ε ≤ log a`, and nonexceptional scales `2 ≤ c ≤ n^(1/3472)`. | Computable degree cutoffs; the current thresholds are existential. |
-| Trimmed exponentials | Exact coefficient and discriminant valuations, separability, and [TrimmedCompositeInertia](../Laguerre/TrimmedCompositeInertia.lean): actual inertia is cyclic of order `N/gcd(N,e)` with the full cycle formula. The earlier alternating/symmetric criteria remain available. | The complete uniform parameter-window application, including the sharp logarithmic estimate and global nonsquare-discriminant witnesses. |
-| Composita | [CompositumParity](../Laguerre/CompositumParity.lean), [CompositumGalois](../Laguerre/CompositumGalois.lean), [CompositumNormalization](../Laguerre/CompositumNormalization.lean): actual splitting-field group and degree with all square-class relations. [CompositumLaguerre](../Laguerre/CompositumLaguerre.lean) supplies the family hypotheses. | The splitting-field conclusion is complete. |
-| Jacobians, Hodge and Tate classes | The splitting-field conclusions needed for the arithmetic input are available. | The constructions and geometric theorems for Jacobians, their representations, and cycle classes. |
+$$
+(s+1)^2=3u^2+1
+$$
 
-In particular, the arithmetic prime-fiber correspondence does not yet identify
-the concrete cover's points at infinity or prove an integral-point bound. The
-[manuscript review](REVIEW.md) states the required bridges and the exact
-hypotheses of the trimmed-exponential local criteria.
+for some $u\in\mathbb N$, and equals $S_4$ otherwise.
 
-## Additional interfaces and verification
+[GenericGalois](../Laguerre/GenericGalois.lean) proves the full symmetric
+action over the rational function field of any characteristic-zero base
+field, in every degree $n\ge2$. Generic irreducibility gives
+transitivity. The actual inertia packet of width $n-1$ gives double
+transitivity, and the packet of width two supplies a transposition.
+The public endpoint concerns the polynomial's actual splitting field.
 
-Earlier fixed-polynomial, fourth-root, square-root, and large-parameter
-theorems remain available. They can be useful independently of the coarse
-absolute cutoff. The historical assembly interfaces, including
-`uniform_from_prime_and_integral`,
-`uniform_from_matveev_inner_socle_and_simultaneous`, and
-`uniform_from_prime_and_nonsquare`, retain their explicit inputs.
-These are alternative conditional implications. The effective public theorem
-uses the proved instances and quantitative route described above.
+## Retained Runge steps and the remaining part of Corollary 1.2
 
-The [logarithmic review](LOGARITHMIC_INPUT_REVIEW.md) and
-[group-proof note](DOUBLE_TRANSITIVITY_ROUTE.md) distinguish those interfaces
-from the current proof. The [cutoff note](EFFECTIVE_CUTOFF_STATUS.md) records
-the complete natural expression.
+[EffectiveRungeGroups](../Laguerre/EffectiveRungeGroups.lean) proves the
+finite-group criterion for the Hermite inertia cycle type, with the
+prime-cycle Jordan theorem supplied internally. For a transitive subgroup
+missing the alternating group and a decomposition subgroup satisfying
+the displayed normalizer condition, it gives more than one orbit on the
+coset space.
 
-Follow the [verification guide](README.md) to build every source module,
-check the [literal public contracts](Statements.lean), audit transitive axioms,
-and recompute the finite certificate. The allowed axioms are
-`propext`, `Classical.choice`, and `Quot.sound`; an explicit hypothesis of
-a conditional theorem must still be supplied.
+[RungeArithmeticFixedField](../Laguerre/RungeArithmeticFixedField.lean)
+identifies primes of the integral closure in the actual intermediate
+fixed field with decomposition-group coset orbits. In the unramified
+case, it identifies the existence of a degree-one prime with the
+existence of a fixed coset.
+
+These are group and arithmetic prime-fiber statements with their precise
+hypotheses. Completing the Galois-exception part of Corollary 1.2 still
+requires the concrete cover's specialization and infinity data, an
+effective Runge height bound, and the resulting exact exceptional rows.
+
+## Verification
+
+The [verification guide](README.md) describes the current gate:
+build every retained source, check the
+[literal public statements](Statements.lean), and audit transitive axiom
+dependencies. The allowed axioms are `propext`, `Classical.choice`, and
+`Quot.sound`. The literal statement checks separately ensure that the
+public arithmetic and root-modulus endpoints have the intended
+polynomials, actions, quantifiers, and hypotheses.

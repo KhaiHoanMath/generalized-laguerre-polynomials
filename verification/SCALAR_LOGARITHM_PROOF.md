@@ -1,11 +1,10 @@
 # Scalar prime logarithms by dyadic torus descent
 
-This note describes the varying-rank scalar logarithm argument and the exact
-interfaces used to connect it to uniform irreducibility. The proof follows
-the dyadic extrapolation and parity-descent strategy of Matveev, with looser
-absolute constants and a fourth-power logarithmic budget. The arithmetic
-application needs this weaker bound; it does not need the sharp numerical
-constant in the manuscript's original `MatveevPrimeEstimate` interface.
+This note describes the varying-rank scalar logarithm argument and its
+use in effective uniform irreducibility. The proof uses dyadic
+extrapolation and parity descent, with explicit absolute constants and
+a fourth-power logarithmic budget. The resulting estimate is uniform in
+the number of prime bases.
 
 The argument is split into ordinary integer-polynomial algebra, complex
 extrapolation, and explicit inequalities. The actual cycle and its final
@@ -13,8 +12,8 @@ instantiation are proved in
 [`SlabScalarCycle`](../Laguerre/SlabScalarCycle.lean) and
 [`SlabScalarEstimate`](../Laguerre/SlabScalarEstimate.lean). The endpoint
 `Slab.exponential_prime_logarithm_estimate_proved` has no mathematical
-premise. The assembly lemmas which accept a cycle or a logarithm estimate
-remain independently reusable intermediate results.
+premise. Its computable natural majorant is used by the explicit degree
+cutoffs described below.
 
 ## 1. The scalar bound used by the arithmetic application
 
@@ -274,7 +273,7 @@ $$
 Its numerical size is deliberately generous. Only its independence from
 the primes, their number, and the coefficients matters to the application.
 
-[ScalarNaturalCoefficient](../Laguerre/ScalarNaturalCoefficient.lean) now
+[ScalarNaturalCoefficient](../Laguerre/ScalarNaturalCoefficient.lean)
 supplies the computable natural majorant
 
 $$
@@ -295,7 +294,7 @@ instance. No unspecified scalar logarithmic constant remains in that path.
 ## 8. Explicit prime-product and nearby-height constants
 
 The [quantitative scalar adapter](../Laguerre/EffectivePrimeHeights.lean)
-now supplies closed natural coefficients for the arithmetic application.
+supplies closed natural coefficients for the arithmetic application.
 For natural $C\ge1$, positive natural $d$, and natural $k$, define
 
 $$
@@ -383,28 +382,20 @@ $n\ge N_L$, $s>0$, and $\log s\ge n^{1/8}$.
 Equivalently, `reducible_height_explicit` bounds every reducible
 specialization by $\log s<n^{1/8}$ in that degree range.
 
-The retained wrapper
-`EffectiveCutoff.uniform_irreducible_with_explicit_large_cutoff` obtains
-an existential cutoff $N_s$ from the proved
-small-parameter theorem. It proves irreducibility for every positive
-integral parameter when
+[EffectiveIrreducibilityFromTheta](../Laguerre/EffectiveIrreducibilityFromTheta.lean)
+combines this large-parameter bound with the explicit small-parameter
+estimate in [EffectiveSmallParameter](../Laguerre/EffectiveSmallParameter.lean).
+The theorem `uniform_irreducible_explicit_of_theta` assumes only the
+numerical Chebyshev certificate and the displayed degree threshold.
+The scalar logarithm estimate and its natural coefficient are supplied
+inside the proof.
 
-$$
-n\ge\max\{N_L,N_s,3^{10000}\}.
-$$
-
-The small-parameter source theorem applies to $s<n^{5/2}$; the existing
-`irreducible_from_two_estimates` argument combines it with the displayed
-reducible-height bound. No new scalar logarithm estimate, finite-product
-constant, or large-parameter threshold is a premise of this wrapper.
-
-The fully quantitative successor is
-[`uniform_irreducible_explicit_of_theta`](../Laguerre/EffectiveIrreducibilityFromTheta.lean).
-With the actual certificate from
-[`ExplicitChebyshev`](../Laguerre/ExplicitChebyshev.lean), its small-parameter
-cutoff is the specified natural number $N_s=3^{50000002}$. This already
-dominates the elementary $3^{10000}$ gate, so the irreducibility cutoff is
-$\max\{N_L,N_s\}$.
+With `T = 2000000`,
+[ExplicitChebyshev](../Laguerre/ExplicitChebyshev.lean) supplies that
+certificate and the small-parameter cutoff is the specified natural
+number $N_s=3^{50000002}$. This dominates the elementary $3^{10000}$
+gate in `irreducible_from_two_estimates`, so the uniform irreducibility
+cutoff is exactly $\max\{N_L,N_s\}$.
 
 The independent [multiform Galois proof](MULTIFORM_LOGARITHM_PROOF.md)
 uses the specified natural coefficient $C_{33}$ and explicit window
@@ -427,7 +418,12 @@ II*, Izvestiya: Mathematics 64 (2000), especially the dyadic extrapolation
 and parity descent in Section 18:
 [article page](https://www.mathnet.ru/eng/im314).
 
-The proof above changes constants and uses a weaker logarithmic power,
-so it is checked through its own inequalities. It is not a citation used
-as a Lean axiom. The completed [audit](AUDIT_2026-11-29_EFFECTIVE_THEOREM_ONE_ONE.md) covers every new
-declaration and permits only `propext`, `Classical.choice`, and `Quot.sound`.
+The displayed constants and fourth-power budget are proved through the
+algebraic, analytic, and arithmetic inequalities described above. The
+source guides the construction; it is not introduced as a Lean axiom.
+
+Follow the [verification guide](README.md) for the complete check on the
+source revision being reviewed. The [literal statement contracts](Statements.lean)
+check the actual arithmetic conclusions, and the
+[transitive axiom audit](Audit.lean) covers every retained local declaration.
+It permits only `propext`, `Classical.choice`, and `Quot.sound`.

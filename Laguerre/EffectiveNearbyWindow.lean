@@ -6,8 +6,9 @@ import Laguerre.WeakIntegralLogarithms
 
 The natural coefficient and exponent of the simultaneous estimate give a
 computable degree threshold excluding weighted nearby data throughout
-`n ≤ log s ≤ n^7`. The final Galois wrapper retains the three existing
-structural thresholds; it does not claim a numerical cutoff for them.
+`n ≤ log s ≤ n^7`. The existential Galois wrapper in this module uses
+three structural thresholds. The fully effective assembly in
+`EffectiveTheoremOneOne` supplies numerical bounds for these steps.
 -/
 
 namespace Laguerre
@@ -193,9 +194,9 @@ theorem no_weighted_nearby_of_weak_nat {C E : ℕ} (hC : 0 < C)
         ring
   exact weak_weighted_window_contradiction P hn0 hu.le hK hsmall hlo hhi hestimate
 
-/-- The all-parameter Galois implication uses both displayed elementary
-window cutoffs and only the three previously established structural
-thresholds. No effective value for those structural thresholds is claimed. -/
+/-- An existential all-parameter Galois implication using both elementary
+window cutoffs and three structural thresholds. The numerical bounds for
+the complete effective theorem are assembled in `EffectiveTheoremOneOne`. -/
 theorem exists_containsAlternating_of_weak_nat {C E : ℕ} (hC : 0 < C)
     (hSL : WeakIntegralEightLogarithmEstimate (C : ℝ) E) :
     ∃ N : ℕ, ∀ n s : ℕ, N ≤ n → 0 < s → Irreducible (H n (s : ℚ)) →

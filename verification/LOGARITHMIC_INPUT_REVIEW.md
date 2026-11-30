@@ -15,9 +15,8 @@ checks.
 | At most eight rational logarithms | `fixedEightRationalLogarithmEstimate_proved` in [BakerWustholzConsequences](../Laguerre/BakerWustholzConsequences.lean) | Supplies the fixed-rank block and primitive-action bounds. |
 | Eight independent forms at ranks 9–33 | `Multiform.Explicit.weak_integral_eight_explicit` in [ExplicitMultiformCoefficient](../Laguerre/ExplicitMultiformCoefficient.lean) | Excludes the surviving imaginary quadratic block window. |
 
-All names are in namespace `Laguerre`. These endpoints supply their
-logarithmic estimates internally. The older assembly theorems that accept
-stronger estimates as hypotheses remain available as separate interfaces.
+All names are in namespace `Laguerre`. Theorem 1.1 uses proofs of these
+three estimates, with the domains and constants specified below.
 
 ### Scalar estimate with varying prime rank
 
@@ -82,9 +81,10 @@ $$
 \exp\!\left(-C_r\,\Omega^{1/t}(\log(B\Omega))^{4r}\right).
 $$
 
-Here `h(a/b)=log max(a,b)` for reduced positive rationals, and the natural
-recursion `multiformCoefficientNat r` supplies `Cᵣ`. The same recursion at
-rank 33 and exponent 132 covers all eight-form systems at ranks 9–33.
+Here `h(a/b)=log max(a,b)` for reduced positive rationals, as in
+`Height.logHeight₁`. The natural recursion `multiformCoefficientNat r`
+supplies `Cᵣ`. Its value at rank 33 and exponent 132 cover all eight-form
+systems at ranks 9–33.
 Its positive-integer-base specialization is `WeakIntegralEightLogarithmEstimate
 (weakEightCoefficient : ℝ) 132`.
 
@@ -118,12 +118,11 @@ parameter by `B`. The corollary permits dependent logarithms and zero
 coefficients. Its nonzero-logarithm convention extends to unit bases by
 omitting and reinstating those terms: `Aⱼ ≥ 0.16` and
 $C_{r+1}^{\mathrm M}\ge30C_r^{\mathrm M}$ ensure that the displayed bound only becomes weaker.
-The retained
 [MatveevRationalEstimate](../Laguerre/MatveevRational.lean) uses the second
-constant and allows unreduced positive numerators and denominators.
-That exact estimate is not proved here for arbitrary ranks. The
-current arithmetic proof uses the sufficient scalar and fixed-eight
-estimates stated above, with their own coefficients and hypotheses.
+constant and allows unreduced positive numerators and denominators. It
+records the estimate as a proposition; the arbitrary-rank statement is
+not proved in this repository. The arithmetic proof uses the scalar and
+fixed-eight estimates stated above, with their own coefficients and hypotheses.
 
 **Loxton–Stewart.**
 [J. H. Loxton, *Some problems involving powers of integers*, Acta Arithmetica
@@ -131,20 +130,20 @@ estimates stated above, with their own coefficients and hypotheses.
 is quoted in
 [C. L. Stewart, *On heights of multiplicatively dependent algebraic
 numbers*, Acta Arithmetica 133 (2008), 97–108, Lemma 1, p. 103](https://uwaterloo.ca/pure-mathematics/sites/default/files/uploads/documents/aa133-2-01.pdf).
-For positive rational bases with independent logarithms and a rational
-coefficient matrix of full row rank, its bound has exponent
-`(16r)^(200r) (Ω log Ω)^(1/t) log(BΩ)`, where `Ω` is the product of
-logarithmic base-height caps and `B` bounds the polynomial heights of the
-coefficients. Such a bound controls reduced denominators as well as
-numerators; a bound on absolute values alone is insufficient.
+For `r ≥ 2` positive rational bases with logarithms independent over
+`ℚ`, and `t ≥ 1` rational coefficient rows independent over `ℚ`, let
+`Hⱼ ≥ max(4, H(αⱼ))` and `B ≥ max(4, H(bᵢⱼ))`, where
+`H(a/b)=max(|a|,b)` in reduced form with `b>0`. With
+`Ω = ∏ⱼ log Hⱼ`, the bound has exponent
+`(16r)^(200r) (Ω log Ω)^(1/t) log(BΩ)`.
+The coefficient-height hypothesis controls reduced denominators as well
+as numerators; a bound on absolute values alone is insufficient.
 
-The corresponding
 [SimultaneousRationalLogarithmLowerBound](../Laguerre/SimultaneousLogarithmInput.lean)
-remains an explicit hypothesis of the older reduction in
-[NearbyLoxtonReduction](../Laguerre/NearbyLoxtonReduction.lean).
-The current proof uses the independently proved integer-coefficient
-multiform estimate, retaining the required `Ω^(1/t)` dependence with a
-larger logarithmic power. It does not identify these two propositions.
+records this rational-coefficient estimate as a proposition. Theorem 1.1
+uses the proved integer-coefficient multiform estimate above, with its
+`Ω^(1/t)` dependence and larger logarithmic power. The literal
+Loxton–Stewart estimate is not a hypothesis of the main theorem.
 
 Theorem 1.1 supplies all three proved estimates and the numerical prime
 distribution bound before assembling its computable degree cutoff. Its

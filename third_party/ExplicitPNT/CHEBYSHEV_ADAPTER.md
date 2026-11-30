@@ -33,9 +33,9 @@ for its actual theta function from `t ≥ 2000000`. The real-cutoff theorem
 substitutes `t = log x` and has no additional hypothesis beyond
 `exp 2000000 ≤ x`.
 
-All constants, the literal theta statement, and transitive axioms are
-checked in the [full normal audit](../../verification/AUDIT_2026-11-29_EFFECTIVE_THEOREM_ONE_ONE.md).
-The [source manifest](../../verification/EFFECTIVE_THEOREM_ONE_ONE_SOURCES.sha256)
-identifies the exact integrated proof, including these separate elementary
-adapters. The upstream license is preserved at
+The [complete verification command](../../verification/README.md) builds
+the integrated proof, including these separate elementary adapters, and
+audits every declaration's transitive axioms. The
+[cutoff note](../../verification/EFFECTIVE_CUTOFF_STATUS.md) records the
+constants and the literal theta statement. The upstream license is preserved at
 [`RiemannGaussian/LICENSE`](../../RiemannGaussian/LICENSE).
